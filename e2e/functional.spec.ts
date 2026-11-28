@@ -135,3 +135,23 @@ test('imports a supported CyberChef recipe through the recipe board', async ({
   await page.getByRole('button', { name: 'Carica', exact: true }).click();
   await expect(page.getByText('V2ViRmFuZw==').last()).toBeVisible();
 });
+
+test('computes an HMAC and clears the key when leaving the operation', async ({
+  page,
+}) => {
+  const operation = page.getByRole('combobox', { name: 'Operazione' });
+  await operation.selectOption('hmac-sha-256');
+  await page
+    .getByRole('textbox', { name: 'Input', exact: true })
+    .fill('what do ya want for nothing?');
+  const key = page.getByLabel('Chiave (testo UTF-8)');
+  await key.fill('Jefe');
+  await expect(
+    page.getByText(
+      '5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843',
+    ),
+  ).toBeVisible();
+  await operation.selectOption('base64-encode');
+  await operation.selectOption('hmac-sha-256');
+  await expect(key).toHaveValue('');
+});

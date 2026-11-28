@@ -10,6 +10,20 @@ export type TranslateParams = Record<string, string | number>;
 type Catalog = Record<string, string>;
 
 const it: Catalog = {
+  'op.hmac-sha-256.label': 'HMAC-SHA-256',
+  'hmac.key': 'Chiave (testo UTF-8)',
+  'hmac.enterKey':
+    'Inserisci una chiave per calcolare il codice di autenticazione.',
+  'op.hmac-sha-256.description':
+    'Calcola il codice di autenticazione del messaggio in esadecimale, nel browser.',
+  'defense.hmac-sha-256.what':
+    'Combina il messaggio e una chiave condivisa con HMAC-SHA-256.',
+  'defense.hmac-sha-256.where':
+    'Verifica autenticità e integrità quando mittente e destinatario condividono una chiave segreta.',
+  'defense.hmac-sha-256.notProve':
+    'Il codice non cifra il messaggio e non identifica chi possiede la chiave.',
+  'defense.hmac-sha-256.defense':
+    'Usa una chiave casuale dedicata e verifica il codice con un confronto a tempo costante.',
   'recipe.err.unsupported-import':
     'La ricetta CyberChef contiene un passaggio o parametri incompatibili.',
   'app.encodingHint':
@@ -585,6 +599,19 @@ const it: Catalog = {
 };
 
 const en: Catalog = {
+  'op.hmac-sha-256.label': 'HMAC-SHA-256',
+  'hmac.key': 'Key (UTF-8 text)',
+  'hmac.enterKey': 'Enter a key to compute the authentication code.',
+  'op.hmac-sha-256.description':
+    'Compute the message authentication code in hexadecimal, in the browser.',
+  'defense.hmac-sha-256.what':
+    'Combine the message and a shared key with HMAC-SHA-256.',
+  'defense.hmac-sha-256.where':
+    'Check authenticity and integrity when sender and recipient share a secret key.',
+  'defense.hmac-sha-256.notProve':
+    'The code does not encrypt the message or identify who holds the key.',
+  'defense.hmac-sha-256.defense':
+    'Use a dedicated random key and verify the code with a constant-time comparison.',
   'recipe.err.unsupported-import':
     'The CyberChef recipe contains an unsupported step or unsupported settings.',
   'app.encodingHint':

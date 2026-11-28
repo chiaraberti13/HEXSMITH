@@ -1,15 +1,31 @@
 import { encodingHints } from '../lib/encoding-hints.ts';
 import { useRef, useState } from 'react';
 import { OPERATIONS, OPERATION_BY_ID } from '../content/operations.ts';
-import { defaultParams } from '../content/types.ts';
+import {
+  asAnyOperation,
+  defaultParams,
+  type OperationMeta,
+} from '../content/types.ts';
 import { formatResult } from '../content/result.ts';
 import { translateError } from '../content/format.ts';
 import { translate, type Lang } from '../i18n/index.ts';
+import { hmacSha256Op } from '../lib/hmac.ts';
 import { useOperation } from './useOperation.ts';
 import { DefensePanel } from './DefensePanel.tsx';
 import { ReportView } from './ReportView.tsx';
 
 const FIRST_OP_ID = OPERATIONS[0]?.id ?? '';
+
+// Keep keyed operations outside the recipe catalog and its import allowlist.
+const HMAC: OperationMeta = {
+  id: hmacSha256Op.id,
+  i18nBase: hmacSha256Op.id,
+  category: 'hash',
+  op: asAnyOperation(hmacSha256Op),
+  booleanParams: [],
+  defense: {},
+};
+const WORKBENCH_OPERATIONS = [...OPERATIONS, HMAC];
 
 interface WorkbenchProps {
   lang: Lang;
@@ -26,14 +42,20 @@ export function Workbench({ lang }: WorkbenchProps) {
 
   const [input, setInput] = useState('WebFang');
   const [opId, setOpId] = useState(FIRST_OP_ID);
-  const meta = OPERATION_BY_ID.get(opId);
+  const isHmac = opId === HMAC.id;
+  const meta = isHmac ? HMAC : OPERATION_BY_ID.get(opId);
   const [params, setParams] = useState<Record<string, unknown>>(() =>
     meta ? defaultParams(meta) : {},
   );
   const operationSelect = useRef<HTMLSelectElement>(null);
   const [copied, setCopied] = useState(false);
 
-  const { result, error, pending } = useOperation(meta, input, params);
+  const { result, error, pending } = useOperation(
+    isHmac && !params.key ? undefined : meta,
+    input,
+    params,
+    isHmac,
+  );
 
   function selectOperation(id: string) {
     setOpId(id);
@@ -114,7 +136,7 @@ export function Workbench({ lang }: WorkbenchProps) {
             value={opId}
             onChange={(event) => selectOperation(event.target.value)}
           >
-            {OPERATIONS.map((operation) => (
+            {WORKBENCH_OPERATIONS.map((operation) => (
               <option key={operation.id} value={operation.id}>
                 {translate(lang, `op.${operation.i18nBase}.label`)}
               </option>
@@ -140,13 +162,30 @@ export function Workbench({ lang }: WorkbenchProps) {
             </label>
           ))}
 
+          {isHmac && (
+            <label className="wf-field">
+              <span>{t('hmac.key')}</span>
+              <input
+                type="password"
+                className="wf-select"
+                autoComplete="off"
+                maxLength={4096}
+                value={String(params.key ?? '')}
+                onChange={(event) => {
+                  setCopied(false);
+                  setParams({ key: event.target.value });
+                }}
+              />
+            </label>
+          )}
+
           <div className="wf-output-head">
             <span className="wf-panel__label">{t('app.outputLabel')}</span>
             <button
               type="button"
               className="wf-button"
               onClick={copyOutput}
-              disabled={!display}
+              disabled={!display || (isHmac && !params.key)}
             >
               {copied ? t('app.copied') : t('app.copy')}
             </button>
@@ -157,7 +196,9 @@ export function Workbench({ lang }: WorkbenchProps) {
               <span className="wf-output__error" role="alert">
                 {translateError(lang, error)}
               </span>
-            ) : input === '' ? (
+            ) : isHmac && !params.key ? (
+              <span className="wf-output__hint">{t('hmac.enterKey')}</span>
+            ) : input === '' && !isHmac ? (
               <span className="wf-output__hint">{t('app.emptyInput')}</span>
             ) : report ? (
               <ReportView report={report} lang={lang} />

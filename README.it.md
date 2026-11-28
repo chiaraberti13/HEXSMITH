@@ -59,6 +59,7 @@ guidata e il wizard "non so cosa mi serve".
 
 - **Trasformazioni** tra testo e byte, tra cui Base64, URL, entità HTML, esadecimale, escape Unicode e hashing.
 - Il workbench suggerisce quando provare a decodificare testo esadecimale o Base64 standard. Il cambio di operazione richiede una selezione.
+- **HMAC-SHA-256** calcola nel workbench un codice esadecimale con una chiave UTF-8 mantenuta in memoria. Cambiando operazione, la chiave viene rimossa. HMAC è disponibile nel solo workbench.
 - **Ricette** componibili con annulla/ripristina e importazione ed esportazione nel formato WebFang.
   In Componi puoi incollare il JSON di CyberChef con To Base64 standard, To Hex (None o Space, senza andare a capo) o From Hex (None). WebFang rifiuta l’intero import se un passaggio o le sue impostazioni sono incompatibili.
 - **Ispezione locale** di JWT, delle intestazioni `Set-Cookie` e `Content-Security-Policy` e di richieste HTTP testuali (nessun traffico inviato). L’ispezione HTTP include una guida su come proxy e applicazione possano vedere percorsi diversi.
