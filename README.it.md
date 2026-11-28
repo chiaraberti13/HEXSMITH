@@ -59,7 +59,7 @@ guidata e il wizard "non so cosa mi serve".
 
 - **Trasformazioni** tra testo e byte, tra cui Base64, URL, entità HTML, esadecimale, escape Unicode e hashing.
 - **Ricette** componibili con annulla/ripristina e importazione ed esportazione nel formato WebFang.
-- **Ispezione locale** di JWT, delle intestazioni `Set-Cookie` e `Content-Security-Policy` e di richieste HTTP testuali (nessun traffico inviato).
+- **Ispezione locale** di JWT, delle intestazioni `Set-Cookie` e `Content-Security-Policy` e di richieste HTTP testuali (nessun traffico inviato). L’ispezione HTTP include una guida su come proxy e applicazione possano vedere percorsi diversi.
 - **Percorsi guidati** con pannelli di difesa, anteprima HTML sanificata e tester di espressioni regolari.
 
 ## 🗺️ Diagramma dell’architettura

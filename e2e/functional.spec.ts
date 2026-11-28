@@ -93,3 +93,21 @@ test('dialogs take focus and restore it when dismissed with Escape', async ({
     await expect(trigger).toBeFocused();
   }
 });
+
+test('explains HTTP request interpretation in both languages', async ({
+  page,
+}) => {
+  await page
+    .getByRole('combobox', { name: 'Operazione' })
+    .selectOption('http-inspect');
+  await page
+    .getByText('Come cambia il percorso tra client e applicazione')
+    .click();
+  await expect(
+    page.getByText('Il client chiede la pagina /help.'),
+  ).toBeVisible();
+  await page.getByRole('combobox', { name: 'Lingua' }).selectOption('en');
+  await expect(
+    page.getByText('The client requests the /help page.'),
+  ).toBeVisible();
+});

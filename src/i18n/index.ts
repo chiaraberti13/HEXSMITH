@@ -522,6 +522,13 @@ const it: Catalog = {
   'defense.csp-analyze.defense':
     "Evita unsafe-inline/unsafe-eval (usa nonce o hash), imposta default-src e object-src 'none', restringi le sorgenti ed evita i jolly.",
 
+  'http.flow.title': 'Come cambia il percorso tra client e applicazione',
+  'http.flow.client': 'Il client chiede la pagina /help.',
+  'http.flow.proxy':
+    'Il proxy riscrive /help come /guida e inoltra la richiesta.',
+  'http.flow.app': 'L’applicazione riceve /guida e seleziona la pagina.',
+  'http.flow.check':
+    'In un test di integrazione, verifica quale percorso vede ogni componente e che i controlli di accesso proteggano la risorsa servita.',
   'op.http-inspect.label': 'Richiesta HTTP — ispeziona',
   'op.http-inspect.description':
     'Scompone una richiesta HTTP testuale (metodo, risorsa, versione, header) ed evidenzia le ambiguità di interpretazione. Nessun traffico inviato.',
@@ -1069,6 +1076,13 @@ const en: Catalog = {
   'defense.csp-analyze.defense':
     "Avoid unsafe-inline/unsafe-eval (use nonces or hashes), set default-src and object-src 'none', restrict sources and avoid wildcards.",
 
+  'http.flow.title': 'How the path changes between the client and the app',
+  'http.flow.client': 'The client requests the /help page.',
+  'http.flow.proxy':
+    'The proxy rewrites /help to /guida and forwards the request.',
+  'http.flow.app': 'The application receives /guida and selects the page.',
+  'http.flow.check':
+    'In an integration test, check which path each component sees and whether access checks protect the resource being served.',
   'op.http-inspect.label': 'HTTP request — inspect',
   'op.http-inspect.description':
     'Breaks a textual HTTP request down (method, target, version, headers) and flags interpretation ambiguities. No traffic is sent.',

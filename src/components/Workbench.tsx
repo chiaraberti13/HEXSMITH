@@ -152,6 +152,18 @@ export function Workbench({ lang }: WorkbenchProps) {
         </section>
       </div>
 
+      {opId === 'http-inspect' && (
+        <details className="wf-panel wf-http-flow">
+          <summary>{t('http.flow.title')}</summary>
+          <ol className="wf-http-flow__steps" role="list">
+            <li>{t('http.flow.client')}</li>
+            <li>{t('http.flow.proxy')}</li>
+            <li>{t('http.flow.app')}</li>
+          </ol>
+          <p>{t('http.flow.check')}</p>
+        </details>
+      )}
+
       {/* Difesa: sempre accanto al passaggio selezionato */}
       {meta && <DefensePanel subject={meta} lang={lang} />}
     </div>

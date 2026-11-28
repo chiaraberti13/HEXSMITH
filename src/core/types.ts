@@ -1,4 +1,4 @@
-import type { ZodType, ZodTypeDef } from 'zod';
+import type { ZodType } from 'zod';
 
 /**
  * Contratto dati testo/byte di WebFang (vedi roadmap: "Modello dati").
@@ -94,6 +94,6 @@ export interface Operation<P = Record<string, unknown>> {
    * L'input dello schema è `unknown` (i parametri arrivano non fidati da URL/JSON
    * e vengono convalidati); l'output tipizzato è `P`.
    */
-  paramsSchema: ZodType<P, ZodTypeDef, unknown>;
+  paramsSchema: ZodType<P, unknown>;
   run(input: WfValue, params: P, ctx: RunContext): Promise<WfResult> | WfResult;
 }

@@ -41,7 +41,7 @@ const paramValue = z.union([
 export const recipeStepSchema = z.object({
   opId: z.string().min(1).max(64),
   params: z
-    .record(paramValue)
+    .record(z.string(), paramValue)
     .default({})
     .refine((params) => Object.keys(params).length <= MAX_PARAMS_PER_STEP, {
       message: `too many parameters (max ${MAX_PARAMS_PER_STEP})`,

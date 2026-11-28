@@ -123,6 +123,17 @@ body {
   flex: 1;
 }
 
+.wf-http-flow summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.wf-http-flow__steps {
+  list-style: decimal;
+  padding-inline-start: 1.5rem;
+  margin-block: 0.75rem;
+}
+
 /* ---- Workbench ---- */
 .wf-workbench {
   display: flex;
