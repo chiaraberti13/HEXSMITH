@@ -123,3 +123,15 @@ test('suggests decoding without automatically changing the selected operation', 
   await expect(operation).toHaveValue('base64-decode');
   await expect(operation).toBeFocused();
 });
+
+test('imports a supported CyberChef recipe through the recipe board', async ({
+  page,
+}) => {
+  await page.getByRole('tab', { name: 'Componi' }).click();
+  await page.getByRole('button', { name: 'Importa JSON' }).click();
+  await page
+    .getByRole('textbox', { name: 'Importa JSON' })
+    .fill('[{"op":"To Base64","args":["A-Za-z0-9+/="]}]');
+  await page.getByRole('button', { name: 'Carica', exact: true }).click();
+  await expect(page.getByText('V2ViRmFuZw==').last()).toBeVisible();
+});

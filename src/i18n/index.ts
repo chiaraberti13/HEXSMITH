@@ -10,6 +10,8 @@ export type TranslateParams = Record<string, string | number>;
 type Catalog = Record<string, string>;
 
 const it: Catalog = {
+  'recipe.err.unsupported-import':
+    'La ricetta CyberChef contiene un passaggio o parametri incompatibili.',
   'app.encodingHint':
     'Il testo corrisponde al formato di questa codifica. Seleziona per provare a decodificarlo.',
   // --- chrome ---
@@ -50,7 +52,7 @@ const it: Catalog = {
     'Ricetta troppo lunga per un link condivisibile: usa Esporta JSON.',
   'recipe.export': 'Esporta JSON',
   'recipe.import': 'Importa JSON',
-  'recipe.importPlaceholder': 'Incolla qui il JSON della ricetta…',
+  'recipe.importPlaceholder': 'Incolla il JSON di WebFang o di CyberChef…',
   'recipe.load': 'Carica',
   'recipe.loadedFromUrl': 'Ricetta caricata dal link condiviso.',
   'recipe.err.corrupt': 'Link o JSON corrotto.',
@@ -583,6 +585,8 @@ const it: Catalog = {
 };
 
 const en: Catalog = {
+  'recipe.err.unsupported-import':
+    'The CyberChef recipe contains an unsupported step or unsupported settings.',
   'app.encodingHint':
     'The text matches this encoding format. Select it to try decoding.',
   'app.tagline': 'Offensive Web Toolkit — context → transformation → defense',
@@ -621,7 +625,7 @@ const en: Catalog = {
     'Recipe too long for a shareable link: use Export JSON.',
   'recipe.export': 'Export JSON',
   'recipe.import': 'Import JSON',
-  'recipe.importPlaceholder': 'Paste the recipe JSON here…',
+  'recipe.importPlaceholder': 'Paste WebFang or CyberChef recipe JSON…',
   'recipe.load': 'Load',
   'recipe.loadedFromUrl': 'Recipe loaded from the shared link.',
   'recipe.err.corrupt': 'Corrupt link or JSON.',
