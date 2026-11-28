@@ -26,6 +26,11 @@ Use this section only for changes already merged into `main` but not yet include
 - Updated `dompurify` from 3.2.6 to 3.5.0 to close the moderate XSS-bypass advisories affecting the sanitizer behind the Defense Playground.
 - Aggiornata `dompurify` da 3.2.6 a 3.5.0 per chiudere gli advisory XSS moderati che toccavano il sanitizer del Defense Playground.
 
+### Fixed
+
+- Light-theme contrast: amber/bronze accents used as text (links, brand, output, active buttons, labels) fell below WCAG AA (3.07–3.38:1); darkened them to meet 4.5:1 on all light surfaces. Covered by a new 320 px + light-theme axe gate.
+- Contrasto del tema chiaro: gli accenti ambra/bronzo usati come testo (link, brand, output, pulsanti attivi, etichette) erano sotto WCAG AA (3,07–3,38:1); scuriti per raggiungere 4,5:1 su tutte le superfici chiare. Coperto da un nuovo gate axe a 320 px e tema chiaro.
+
 ### Security
 
 - Recipe import now bounds resource use before decompression, parsing and validation (compressed-hash cap, decompressed/imported JSON cap, per-parameter string and parameter-count limits), rejecting decompression bombs and oversized inputs with a `too-large` outcome.

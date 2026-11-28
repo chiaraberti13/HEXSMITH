@@ -26,8 +26,11 @@
   --wf-border: rgba(120, 80, 30, 0.28);
   --wf-fg: #2a2016;
   --wf-muted: #6a5a48;
-  --wf-amber: #b9741a;
-  --wf-bronze: #9a5a1e;
+  /* Ambra/bronzo scuriti per il tema chiaro: usati come COLORE DI TESTO (link,
+     brand, output, pulsanti attivi, etichette) devono reggere 4.5:1 anche sulla
+     superficie più chiara. Verificato in e2e/a11y-responsive.spec.ts. */
+  --wf-amber: #8a5212;
+  --wf-bronze: #7e4a12;
   --wf-danger: #b4232a;
   --wf-ok: #1f7a3a;
 }
