@@ -44,11 +44,22 @@ export function cspReport(directives: CspDirective[]): Report {
   for (const directive of directives) {
     const joined = directive.sources.join(' ');
     if (names.has(directive.name)) {
-      fields.push({
-        label: directive.name,
-        value: joined ? `ignorata / ignored: ${joined}` : 'ignorata / ignored',
-        severity: 'warn',
-      });
+      fields.push(
+        joined
+          ? {
+              label: directive.name,
+              value: `ignored: ${joined}`,
+              valueKey: 'report.csp.ignoredWith',
+              valueParams: { sources: joined },
+              severity: 'warn',
+            }
+          : {
+              label: directive.name,
+              value: 'ignored',
+              valueKey: 'report.csp.ignored',
+              severity: 'warn',
+            },
+      );
       continue;
     }
     names.add(directive.name);
@@ -58,24 +69,32 @@ export function cspReport(directives: CspDirective[]): Report {
       return keyword === "'unsafe-inline'" || keyword === "'unsafe-eval'";
     });
     const wildcard = directive.sources.includes('*');
-    fields.push({
-      label: directive.name,
-      value: joined || '(nessuna sorgente / no sources)',
-      severity: unsafe ? 'danger' : wildcard ? 'warn' : 'info',
-    });
+    const severity = unsafe ? 'danger' : wildcard ? 'warn' : 'info';
+    fields.push(
+      joined
+        ? { label: directive.name, value: joined, severity }
+        : {
+            label: directive.name,
+            value: '(no sources)',
+            valueKey: 'report.csp.noSources',
+            severity,
+          },
+    );
   }
 
   if (!names.has('default-src')) {
     fields.push({
       label: 'default-src',
-      value: 'assente / missing',
+      value: 'missing',
+      valueKey: 'report.common.missing',
       severity: 'warn',
     });
   }
   if (!names.has('object-src')) {
     fields.push({
       label: 'object-src',
-      value: "assente / missing (consigliato 'none')",
+      value: "missing (recommended 'none')",
+      valueKey: 'report.csp.missingRecommendNone',
       severity: 'warn',
     });
   }

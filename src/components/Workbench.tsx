@@ -138,7 +138,7 @@ export function Workbench({ lang }: WorkbenchProps) {
             ) : input === '' ? (
               <span className="wf-output__hint">{t('app.emptyInput')}</span>
             ) : report ? (
-              <ReportView report={report} />
+              <ReportView report={report} lang={lang} />
             ) : display ? (
               <>
                 <pre className="wf-output__value">{display.text}</pre>

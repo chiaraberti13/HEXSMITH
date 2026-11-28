@@ -34,10 +34,23 @@ export type OperationCategory = 'transform' | 'analyze' | 'generate';
 /** Severità di un campo di report (per la UI: info/attenzione/pericolo). */
 export type ReportSeverity = 'info' | 'warn' | 'danger';
 
+/**
+ * Un campo di report. `label`/`value` sono il testo già risolto (letterale), usato
+ * per i token tecnici (nomi di direttiva, `HttpOnly`, `alg`, chiavi di claim…) e per
+ * i valori dinamici. Le FRASI traducibili (presente/assente, scaduto, non verificata…)
+ * si esprimono invece con una chiave i18n opzionale + parametri, risolta dalla UI
+ * nella lingua corrente: così il report non mescola più IT ed EN nello stesso testo.
+ * Quando `labelKey`/`valueKey` sono presenti prevalgono su `label`/`value`.
+ */
 export interface ReportField {
-  /** Chiave traducibile o etichetta già risolta. */
   label: string;
   value: string;
+  /** Chiave i18n per l'etichetta (prevale su `label`), con parametri opzionali. */
+  labelKey?: string;
+  labelParams?: Record<string, string | number>;
+  /** Chiave i18n per il valore (prevale su `value`), con parametri opzionali. */
+  valueKey?: string;
+  valueParams?: Record<string, string | number>;
   severity?: ReportSeverity;
 }
 
@@ -45,6 +58,8 @@ export interface ReportField {
 export interface Report {
   title: string;
   fields: ReportField[];
+  /** Chiave i18n per il titolo (prevale su `title`), per report localizzabili. */
+  titleKey?: string;
 }
 
 /** Risultato di un'operazione: un valore (text/bytes) oppure un report. */

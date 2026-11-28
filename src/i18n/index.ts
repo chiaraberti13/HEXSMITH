@@ -57,6 +57,19 @@ const it: Catalog = {
     'La ricetta usa un’operazione sconosciuta: rifiutata.',
   'recipe.err.too-large': 'Ricetta troppo grande: rifiutata.',
 
+  // --- report (famiglia analyze): frasi localizzate ---
+  'report.common.present': 'presente',
+  'report.common.missing': 'assente',
+  'report.cookie.name': 'nome',
+  'report.cookie.value': 'valore',
+  'report.csp.ignored': 'ignorata',
+  'report.csp.ignoredWith': 'ignorata: {sources}',
+  'report.csp.noSources': '(nessuna sorgente)',
+  'report.csp.missingRecommendNone': 'assente (consigliato ’none’)',
+  'report.jwt.claimExpired': '{raw} — {date} (scaduto)',
+  'report.jwt.sigPresent': 'presente (non verificata)',
+  'report.jwt.sigAbsent': 'assente',
+
   // --- flusso "contesto XSS" ---
   'tab.context': 'Contesto XSS',
   'xss.title': 'Capire un contesto XSS',
@@ -574,6 +587,19 @@ const en: Catalog = {
   'recipe.err.invalid': 'Invalid recipe.',
   'recipe.err.unknown-op': 'The recipe uses an unknown operation: rejected.',
   'recipe.err.too-large': 'Recipe too large: rejected.',
+
+  // --- report (analyze family): localized phrases ---
+  'report.common.present': 'present',
+  'report.common.missing': 'missing',
+  'report.cookie.name': 'name',
+  'report.cookie.value': 'value',
+  'report.csp.ignored': 'ignored',
+  'report.csp.ignoredWith': 'ignored: {sources}',
+  'report.csp.noSources': '(no sources)',
+  'report.csp.missingRecommendNone': "missing (recommended 'none')",
+  'report.jwt.claimExpired': '{raw} — {date} (expired)',
+  'report.jwt.sigPresent': 'present (not verified)',
+  'report.jwt.sigAbsent': 'absent',
 
   'tab.context': 'XSS context',
   'xss.title': 'Understand an XSS context',

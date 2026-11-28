@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { cspReport, parseCsp } from './csp.ts';
 import { isWfError } from '../core/index.ts';
+import { translate } from '../i18n/index.ts';
 
 describe('CSP analyzer', () => {
   it('parses directives and their sources', () => {
@@ -33,10 +34,34 @@ describe('CSP analyzer', () => {
       { label: 'script-src', value: "'self'", severity: 'info' },
       {
         label: 'script-src',
-        value: "ignorata / ignored: 'unsafe-inline'",
+        value: "ignored: 'unsafe-inline'",
+        valueKey: 'report.csp.ignoredWith',
+        valueParams: { sources: "'unsafe-inline'" },
         severity: 'warn',
       },
     ]);
+  });
+
+  it('localizes report phrases to the selected language', () => {
+    const report = cspReport(
+      parseCsp("script-src 'self'; SCRIPT-SRC 'unsafe-inline'"),
+    );
+    const ignored = report.fields[1];
+    expect(ignored?.valueKey).toBeDefined();
+    expect(translate('it', ignored!.valueKey!, ignored!.valueParams)).toBe(
+      "ignorata: 'unsafe-inline'",
+    );
+    expect(translate('en', ignored!.valueKey!, ignored!.valueParams)).toBe(
+      "ignored: 'unsafe-inline'",
+    );
+
+    const objectSrc = report.fields.find((f) => f.label === 'object-src');
+    expect(translate('it', objectSrc!.valueKey!)).toBe(
+      'assente (consigliato ’none’)',
+    );
+    expect(translate('en', objectSrc!.valueKey!)).toBe(
+      "missing (recommended 'none')",
+    );
   });
 
   it('warns when default-src and object-src are missing', () => {
