@@ -111,3 +111,15 @@ test('explains HTTP request interpretation in both languages', async ({
     page.getByText('The client requests the /help page.'),
   ).toBeVisible();
 });
+
+test('suggests decoding without automatically changing the selected operation', async ({
+  page,
+}) => {
+  const input = page.getByRole('textbox', { name: 'Input', exact: true });
+  const operation = page.getByRole('combobox', { name: 'Operazione' });
+  await input.fill('SGk=');
+  await expect(operation).toHaveValue('base64-encode');
+  await page.getByRole('button', { name: 'Base64 — decodifica' }).click();
+  await expect(operation).toHaveValue('base64-decode');
+  await expect(operation).toBeFocused();
+});

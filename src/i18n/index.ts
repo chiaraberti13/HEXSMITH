@@ -10,6 +10,8 @@ export type TranslateParams = Record<string, string | number>;
 type Catalog = Record<string, string>;
 
 const it: Catalog = {
+  'app.encodingHint':
+    'Il testo corrisponde al formato di questa codifica. Seleziona per provare a decodificarlo.',
   // --- chrome ---
   'app.tagline': 'Offensive Web Toolkit — contesto → trasformazione → difesa',
   'app.inputLabel': 'Input',
@@ -581,6 +583,8 @@ const it: Catalog = {
 };
 
 const en: Catalog = {
+  'app.encodingHint':
+    'The text matches this encoding format. Select it to try decoding.',
   'app.tagline': 'Offensive Web Toolkit — context → transformation → defense',
   'app.inputLabel': 'Input',
   'app.inputPlaceholder': 'Paste or type the text to transform…',

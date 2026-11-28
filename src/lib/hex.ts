@@ -24,11 +24,11 @@ export function hexDecode(value: string): Uint8Array {
   }
   const out = new Uint8Array(clean.length / 2);
   for (let i = 0; i < out.length; i++) {
-    const byte = parseInt(clean.substr(i * 2, 2), 16);
-    if (Number.isNaN(byte)) {
+    const pair = clean.slice(i * 2, i * 2 + 2);
+    if (!/^[\da-f]{2}$/i.test(pair)) {
       throw new WfError('DECODE_FAILED', { pos: i * 2 });
     }
-    out[i] = byte;
+    out[i] = Number.parseInt(pair, 16);
   }
   return out;
 }

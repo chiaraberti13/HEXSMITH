@@ -58,6 +58,7 @@ correct fix into their stack. A beginner uses the guided mode and the
 ## What exists today?
 
 - **Transformations** between text and bytes, including Base64, URL encoding, HTML entities, hex, Unicode escapes, and hashing.
+- The workbench can suggest decoding for hex and standard Base64. Select a suggestion to change the operation.
 - **Composable recipes** with undo/redo and import and export in WebFang format.
 - **Local inspection** of JWTs, the `Set-Cookie` and `Content-Security-Policy` headers, and raw HTTP requests (no traffic is sent). The HTTP inspector includes a short guide to how a proxy and an application can see different paths.
 - **Guided workflows** with defense panels, a sanitized HTML preview, and a regular expression tester.

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { encodingHints } from '../lib/encoding-hints.ts';
+import { useRef, useState } from 'react';
 import { OPERATIONS, OPERATION_BY_ID } from '../content/operations.ts';
 import { defaultParams } from '../content/types.ts';
 import { formatResult } from '../content/result.ts';
@@ -29,6 +30,7 @@ export function Workbench({ lang }: WorkbenchProps) {
   const [params, setParams] = useState<Record<string, unknown>>(() =>
     meta ? defaultParams(meta) : {},
   );
+  const operationSelect = useRef<HTMLSelectElement>(null);
   const [copied, setCopied] = useState(false);
 
   const { result, error, pending } = useOperation(meta, input, params);
@@ -44,6 +46,7 @@ export function Workbench({ lang }: WorkbenchProps) {
     setParams((prev) => ({ ...prev, [name]: value }));
   }
 
+  const hints = encodingHints(input).filter((id) => id !== opId);
   const report = result?.kind === 'report' ? result.report : null;
   const display = result ? formatResult(result) : null;
 
@@ -79,6 +82,24 @@ export function Workbench({ lang }: WorkbenchProps) {
           <p className="wf-panel__meta">
             {t('app.chars', { n: input.length })}
           </p>
+          {hints.length > 0 && (
+            <>
+              <p className="wf-panel__meta">{t('app.encodingHint')}</p>
+              {hints.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="wf-button"
+                  onClick={() => {
+                    selectOperation(id);
+                    operationSelect.current?.focus();
+                  }}
+                >
+                  {t(`op.${id}.label`)}
+                </button>
+              ))}
+            </>
+          )}
         </section>
 
         {/* Operazione + Output */}
@@ -88,6 +109,7 @@ export function Workbench({ lang }: WorkbenchProps) {
           </label>
           <select
             id="wf-op"
+            ref={operationSelect}
             className="wf-select"
             value={opId}
             onChange={(event) => selectOperation(event.target.value)}
