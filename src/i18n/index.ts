@@ -55,6 +55,7 @@ const it: Catalog = {
   'recipe.err.invalid': 'Ricetta non valida.',
   'recipe.err.unknown-op':
     'La ricetta usa un’operazione sconosciuta: rifiutata.',
+  'recipe.err.too-large': 'Ricetta troppo grande: rifiutata.',
 
   // --- flusso "contesto XSS" ---
   'tab.context': 'Contesto XSS',
@@ -572,6 +573,7 @@ const en: Catalog = {
   'recipe.err.corrupt': 'Corrupt link or JSON.',
   'recipe.err.invalid': 'Invalid recipe.',
   'recipe.err.unknown-op': 'The recipe uses an unknown operation: rejected.',
+  'recipe.err.too-large': 'Recipe too large: rejected.',
 
   'tab.context': 'XSS context',
   'xss.title': 'Understand an XSS context',
