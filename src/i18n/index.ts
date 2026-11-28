@@ -69,6 +69,13 @@ const it: Catalog = {
   'report.jwt.claimExpired': '{raw} — {date} (scaduto)',
   'report.jwt.sigPresent': 'presente (non verificata)',
   'report.jwt.sigAbsent': 'assente',
+  'report.http.method': 'metodo',
+  'report.http.target': 'risorsa',
+  'report.http.version': 'versione',
+  'report.http.hostMissing': 'assente (HTTP/1.1 richiede Host)',
+  'report.http.hostDuplicate': 'duplicato (ambiguità di instradamento)',
+  'report.http.clTe':
+    'Content-Length e Transfer-Encoding insieme: interpretazione ambigua (request smuggling)',
 
   // --- flusso "contesto XSS" ---
   'tab.context': 'Contesto XSS',
@@ -504,6 +511,18 @@ const it: Catalog = {
   'defense.csp-analyze.defense':
     "Evita unsafe-inline/unsafe-eval (usa nonce o hash), imposta default-src e object-src 'none', restringi le sorgenti ed evita i jolly.",
 
+  'op.http-inspect.label': 'Richiesta HTTP — ispeziona',
+  'op.http-inspect.description':
+    'Scompone una richiesta HTTP testuale (metodo, risorsa, versione, header) ed evidenzia le ambiguità di interpretazione. Nessun traffico inviato.',
+  'defense.http-inspect.what':
+    'Analizza la request-line e gli header di una richiesta incollata e segnala Host assente/duplicato e la compresenza di Content-Length e Transfer-Encoding.',
+  'defense.http-inspect.where':
+    'Revisione di richieste catturate in test autorizzati: capire cosa vede davvero il server o il proxy a monte.',
+  'defense.http-inspect.notProve':
+    'L’analisi è sintattica e locale: un header ambiguo non prova uno smuggling reale, che dipende dalla catena proxy/applicazione specifica.',
+  'defense.http-inspect.defense':
+    'Rifiuta le richieste con Host duplicato o con Content-Length e Transfer-Encoding insieme; normalizza a monte e assicurati che proxy e applicazione interpretino la richiesta allo stesso modo.',
+
   'op.param.all': 'Escape di tutti i caratteri (anche ASCII)',
   'op.unicode-escape.label': 'Unicode escape',
   'op.unicode-escape.description':
@@ -600,6 +619,13 @@ const en: Catalog = {
   'report.jwt.claimExpired': '{raw} — {date} (expired)',
   'report.jwt.sigPresent': 'present (not verified)',
   'report.jwt.sigAbsent': 'absent',
+  'report.http.method': 'method',
+  'report.http.target': 'target',
+  'report.http.version': 'version',
+  'report.http.hostMissing': 'missing (HTTP/1.1 requires Host)',
+  'report.http.hostDuplicate': 'duplicate (routing ambiguity)',
+  'report.http.clTe':
+    'Content-Length and Transfer-Encoding together: ambiguous interpretation (request smuggling)',
 
   'tab.context': 'XSS context',
   'xss.title': 'Understand an XSS context',
@@ -1020,6 +1046,18 @@ const en: Catalog = {
     'CSP is an additional defense: a present policy does not replace contextual output encoding.',
   'defense.csp-analyze.defense':
     "Avoid unsafe-inline/unsafe-eval (use nonces or hashes), set default-src and object-src 'none', restrict sources and avoid wildcards.",
+
+  'op.http-inspect.label': 'HTTP request — inspect',
+  'op.http-inspect.description':
+    'Breaks a textual HTTP request down (method, target, version, headers) and flags interpretation ambiguities. No traffic is sent.',
+  'defense.http-inspect.what':
+    'Parses the request line and headers of a pasted request and flags a missing/duplicate Host and Content-Length together with Transfer-Encoding.',
+  'defense.http-inspect.where':
+    'Reviewing requests captured during authorised testing: understanding what the server or an upstream proxy actually sees.',
+  'defense.http-inspect.notProve':
+    'The analysis is syntactic and local: an ambiguous header does not prove real smuggling, which depends on the specific proxy/application chain.',
+  'defense.http-inspect.defense':
+    'Reject requests with a duplicate Host or with both Content-Length and Transfer-Encoding; normalise upstream and make sure proxy and application interpret the request the same way.',
 
   'op.param.all': 'Escape all characters (including ASCII)',
   'op.unicode-escape.label': 'Unicode escape',

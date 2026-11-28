@@ -7,6 +7,7 @@ import { sha1Op, sha256Op, sha384Op, sha512Op } from '../lib/hash.ts';
 import { jwtInspectOp } from '../lib/jwt.ts';
 import { cookieInspectOp } from '../lib/cookie.ts';
 import { cspAnalyzeOp } from '../lib/csp.ts';
+import { httpInspectOp } from '../lib/http.ts';
 import { asAnyOperation, type OperationMeta } from './types.ts';
 
 const urlSafeParam = {
@@ -162,6 +163,14 @@ export const OPERATIONS: readonly OperationMeta[] = [
     op: asAnyOperation(cspAnalyzeOp),
     booleanParams: [],
     defense: { cwe: 'CWE-693', owasp: 'A05:2021' },
+  },
+  {
+    id: 'http-inspect',
+    category: 'analyze',
+    i18nBase: 'http-inspect',
+    op: asAnyOperation(httpInspectOp),
+    booleanParams: [],
+    defense: { cwe: 'CWE-444', owasp: 'A05:2021' },
   },
 ];
 
