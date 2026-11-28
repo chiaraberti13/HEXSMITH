@@ -8,9 +8,25 @@ Use this section only for changes already merged into `main` but not yet include
 
 ### Added
 
+- Local HTTP request inspector (`http-inspect`): parses a pasted textual request (method, target, version, headers) client-side, with no traffic, and flags interpretation ambiguities (missing/duplicate `Host`, `Content-Length` with `Transfer-Encoding` → request smuggling, CWE-444).
+- Ispettore locale di richieste HTTP (`http-inspect`): analizza una richiesta testuale incollata (metodo, risorsa, versione, header) lato client, senza traffico, ed evidenzia ambiguità di interpretazione (`Host` assente/duplicato, `Content-Length` con `Transfer-Encoding` → request smuggling, CWE-444).
+- MD5 hash operation (compatibility only), implemented dependency-free on the text/byte contract and verified against the RFC 1321 test vectors; its Defense panel states the algorithm is broken (CWE-327).
+- Operazione di hash MD5 (solo compatibilità), implementata senza dipendenze sul contratto testo/byte e verificata sui vettori RFC 1321; il pannello Difesa ne dichiara la rottura (CWE-327).
 - Repository scaffolding and GitHub-facing governance aligned with the account template: bilingual `README.md` / `README.it.md` with the shared banner and badge row, `LICENSE` (GPL-3.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, this changelog, `descrizione.md`, `.github` templates (CODEOWNERS, issue/PR templates, labels, `security-exceptions.yml`), and the baseline tooling configuration.
 - Scaffolding e governance GitHub-facing allineati al template dell'account: `README.md` / `README.it.md` bilingui con banner e riga di badge condivisi, `LICENSE` (GPL-3.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, questo changelog, `descrizione.md`, i template `.github` (CODEOWNERS, template issue/PR, label, `security-exceptions.yml`) e la configurazione di tooling di base.
 - Project setup and roadmap document (`docs/ROADMAP.md`, v3.0): context → transformation → defense model, text/byte data contract, phased feasibility-first roadmap and KPIs.
 - Documento di impostazione e roadmap (`docs/ROADMAP.md`, v3.0): modello contesto → trasformazione → difesa, contratto dati testo/byte, roadmap a fasi feasibility-first e KPI.
 - Phase 0 application foundations: text/byte data contract (`src/core`), Base64 sample operation with tests, Vite + React 19 shell, inline Web Worker, PWA and single-file build variants with a build-time Content-Security-Policy.
 - Fondamenta applicative di Fase 0: contratto dati testo/byte (`src/core`), operazione campione Base64 con test, impalcatura Vite + React 19, Web Worker inline, varianti di build PWA e single-file con Content-Security-Policy iniettata a build-time.
+
+### Changed
+
+- Analyze reports (CSP, Set-Cookie, JWT) are now fully localized: value phrases follow the selected language instead of mixing Italian and English in the same text.
+- I report di analisi (CSP, Set-Cookie, JWT) sono ora pienamente localizzati: le frasi dei valori seguono la lingua selezionata invece di mescolare italiano e inglese nello stesso testo.
+- Updated `dompurify` from 3.2.6 to 3.5.0 to close the moderate XSS-bypass advisories affecting the sanitizer behind the Defense Playground.
+- Aggiornata `dompurify` da 3.2.6 a 3.5.0 per chiudere gli advisory XSS moderati che toccavano il sanitizer del Defense Playground.
+
+### Security
+
+- Recipe import now bounds resource use before decompression, parsing and validation (compressed-hash cap, decompressed/imported JSON cap, per-parameter string and parameter-count limits), rejecting decompression bombs and oversized inputs with a `too-large` outcome.
+- L'import delle ricette ora limita le risorse prima di decomprimere, parsare e validare (tetto sulla hash compressa, tetto sul JSON decompresso/importato, limiti su lunghezza parametro e numero di parametri), rifiutando bombe di decompressione e input sovradimensionati con l'esito `too-large`.

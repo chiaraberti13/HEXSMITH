@@ -380,6 +380,17 @@ const it: Catalog = {
     'Converte esadecimale in byte; tollera spazi, richiede lunghezza pari.',
   'op.sha-256.label': 'SHA-256',
   'op.sha-256.description': 'Digest SHA-256 dei byte dell’input (hex).',
+  'op.md5.label': 'MD5',
+  'op.md5.description':
+    'Digest MD5 dei byte dell’input (hex). Solo per compatibilità: algoritmo rotto.',
+  'defense.md5.what':
+    'Calcola un digest a 128 bit, deterministico e a senso unico, dei byte dell’input (RFC 1321).',
+  'defense.md5.where':
+    'Compatibilità con sistemi legacy, checksum non di sicurezza, fingerprint non antagonistici.',
+  'defense.md5.notProve':
+    'MD5 è crittograficamente rotto: esistono collisioni pratiche. Un digest uguale non prova integrità contro un avversario.',
+  'defense.md5.defense':
+    'Non usare MD5 per firme, integrità o password. Preferisci SHA-256+; per le password un KDF lento con sale (argon2/bcrypt).',
   'op.sha-1.label': 'SHA-1',
   'op.sha-1.description':
     'Digest SHA-1 dei byte dell’input (hex). Algoritmo deprecato.',
@@ -918,6 +929,17 @@ const en: Catalog = {
     'Converts hexadecimal to bytes; tolerates spaces, requires even length.',
   'op.sha-256.label': 'SHA-256',
   'op.sha-256.description': 'SHA-256 digest of the input bytes (hex).',
+  'op.md5.label': 'MD5',
+  'op.md5.description':
+    'MD5 digest of the input bytes (hex). Compatibility only: broken algorithm.',
+  'defense.md5.what':
+    'Computes a deterministic, one-way 128-bit digest of the input bytes (RFC 1321).',
+  'defense.md5.where':
+    'Legacy compatibility, non-security checksums, non-adversarial fingerprints.',
+  'defense.md5.notProve':
+    'MD5 is cryptographically broken: practical collisions exist. A matching digest does not prove integrity against an adversary.',
+  'defense.md5.defense':
+    'Do not use MD5 for signatures, integrity or passwords. Prefer SHA-256+; for passwords use a slow salted KDF (argon2/bcrypt).',
   'op.sha-1.label': 'SHA-1',
   'op.sha-1.description':
     'SHA-1 digest of the input bytes (hex). Deprecated algorithm.',
