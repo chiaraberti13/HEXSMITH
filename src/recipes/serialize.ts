@@ -16,6 +16,20 @@ import { recipeSchema, type Recipe } from './types.ts';
 export const MAX_URL_RECIPE_CHARS = 1800;
 export const RECIPE_HASH_KEY = 'recipe';
 
+/**
+ * Limiti di risorse all'INGRESSO (anti-DoS), prima di decomprimere/parsare/validare.
+ * Una ricetta legittima emessa da WebFang sta entro `MAX_URL_RECIPE_CHARS` (1800
+ * caratteri encoded) e genera pochi KB di JSON. Questi tetti, molto più alti,
+ * lasciano margine ai link storici ma fermano input ostili:
+ *  - `MAX_ENCODED_RECIPE_CHARS`: cap sulla stringa compressa prima di decomprimere
+ *    (evita di dare in pasto megabyte al decompressore).
+ *  - `MAX_RECIPE_JSON_CHARS`: cap sul JSON (decompresso o importato) prima di
+ *    `JSON.parse`/validazione, così una "decompression bomb" (stringa minuscola →
+ *    JSON enorme) o un import gigante non esauriscono memoria o CPU della validazione.
+ */
+export const MAX_ENCODED_RECIPE_CHARS = 16 * 1024; // 16 KB
+export const MAX_RECIPE_JSON_CHARS = 128 * 1024; // 128 KB
+
 export function serializeRecipe(recipe: Recipe): string {
   return LZString.compressToEncodedURIComponent(JSON.stringify(recipe));
 }
@@ -26,16 +40,13 @@ export function fitsInUrl(encoded: string): boolean {
 
 export type DeserializeOutcome =
   | { ok: true; recipe: Recipe }
-  | { ok: false; reason: 'corrupt' | 'invalid' | 'unknown-op' };
+  | { ok: false; reason: 'corrupt' | 'invalid' | 'unknown-op' | 'too-large' };
 
-export function deserializeRecipe(encoded: string): DeserializeOutcome {
-  let json: string | null = null;
-  try {
-    json = LZString.decompressFromEncodedURIComponent(encoded);
-  } catch {
-    return { ok: false, reason: 'corrupt' };
+/** Valida un JSON (già delimitato) contro lo schema ricetta + allowlist operazioni. */
+function validateRecipeJson(json: string): DeserializeOutcome {
+  if (json.length > MAX_RECIPE_JSON_CHARS) {
+    return { ok: false, reason: 'too-large' };
   }
-  if (!json) return { ok: false, reason: 'corrupt' };
 
   let raw: unknown;
   try {
@@ -55,6 +66,22 @@ export function deserializeRecipe(encoded: string): DeserializeOutcome {
   return { ok: true, recipe: parsed.data };
 }
 
+export function deserializeRecipe(encoded: string): DeserializeOutcome {
+  if (encoded.length > MAX_ENCODED_RECIPE_CHARS) {
+    return { ok: false, reason: 'too-large' };
+  }
+
+  let json: string | null = null;
+  try {
+    json = LZString.decompressFromEncodedURIComponent(encoded);
+  } catch {
+    return { ok: false, reason: 'corrupt' };
+  }
+  if (!json) return { ok: false, reason: 'corrupt' };
+
+  return validateRecipeJson(json);
+}
+
 /** Serializza la ricetta in JSON leggibile (export). */
 export function recipeToJson(recipe: Recipe): string {
   return JSON.stringify(recipe, null, 2);
@@ -62,20 +89,7 @@ export function recipeToJson(recipe: Recipe): string {
 
 /** Valida e carica una ricetta da JSON (import), con allowlist delle operazioni. */
 export function recipeFromJson(input: string): DeserializeOutcome {
-  let raw: unknown;
-  try {
-    raw = JSON.parse(input);
-  } catch {
-    return { ok: false, reason: 'corrupt' };
-  }
-  const parsed = recipeSchema.safeParse(migrateRecipe(raw));
-  if (!parsed.success) return { ok: false, reason: 'invalid' };
-  for (const step of parsed.data.steps) {
-    if (!OPERATION_BY_ID.has(step.opId)) {
-      return { ok: false, reason: 'unknown-op' };
-    }
-  }
-  return { ok: true, recipe: parsed.data };
+  return validateRecipeJson(input);
 }
 
 /** Estrae e valida una ricetta dal fragment `#…recipe=…`; null se assente. */

@@ -10,11 +10,19 @@ import {
 import { runRecipe } from './engine.ts';
 import {
   deserializeRecipe,
+  MAX_ENCODED_RECIPE_CHARS,
+  MAX_RECIPE_JSON_CHARS,
   readRecipeFromHash,
+  recipeFromJson,
   recipeHash,
   serializeRecipe,
 } from './serialize.ts';
-import { RECIPE_FORMAT, type Recipe } from './types.ts';
+import {
+  MAX_PARAM_STRING_CHARS,
+  MAX_PARAMS_PER_STEP,
+  RECIPE_FORMAT,
+  type Recipe,
+} from './types.ts';
 
 const ctx: RunContext = {
   signal: new AbortController().signal,
@@ -131,5 +139,76 @@ describe('recipe serialization', () => {
 
   it('returns null when the hash has no recipe', () => {
     expect(readRecipeFromHash('#foo=bar')).toBeNull();
+  });
+});
+
+describe('recipe import resource limits (SEC-01)', () => {
+  const okRecipe = recipe([
+    { opId: 'base64-encode', params: { urlSafe: true } },
+  ]);
+
+  it('still loads a legitimate recipe within the limits', () => {
+    expect(deserializeRecipe(serializeRecipe(okRecipe)).ok).toBe(true);
+    expect(recipeFromJson(JSON.stringify(okRecipe)).ok).toBe(true);
+  });
+
+  it('rejects an over-long encoded hash before decompressing', () => {
+    const encoded = 'A'.repeat(MAX_ENCODED_RECIPE_CHARS + 1);
+    expect(deserializeRecipe(encoded)).toEqual({
+      ok: false,
+      reason: 'too-large',
+    });
+  });
+
+  it('rejects a decompression bomb (tiny link → oversized JSON)', () => {
+    const huge = JSON.stringify({
+      recipeFormat: RECIPE_FORMAT,
+      steps: [],
+      padding: 'x'.repeat(MAX_RECIPE_JSON_CHARS + 1),
+    });
+    const encoded = LZString.compressToEncodedURIComponent(huge);
+    // The compressed payload is small enough to pass the encoded-length guard…
+    expect(encoded.length).toBeLessThanOrEqual(MAX_ENCODED_RECIPE_CHARS);
+    // …but the decompressed JSON exceeds the JSON guard and is rejected.
+    expect(deserializeRecipe(encoded)).toEqual({
+      ok: false,
+      reason: 'too-large',
+    });
+  });
+
+  it('rejects an oversized JSON import before parsing', () => {
+    const huge = `{"padding":"${'x'.repeat(MAX_RECIPE_JSON_CHARS + 1)}"}`;
+    expect(recipeFromJson(huge)).toEqual({ ok: false, reason: 'too-large' });
+  });
+
+  it('rejects a parameter string longer than the per-string limit', () => {
+    const encoded = LZString.compressToEncodedURIComponent(
+      JSON.stringify({
+        recipeFormat: RECIPE_FORMAT,
+        steps: [
+          {
+            opId: 'base64-encode',
+            params: { note: 'x'.repeat(MAX_PARAM_STRING_CHARS + 1) },
+          },
+        ],
+      }),
+    );
+    expect(deserializeRecipe(encoded)).toEqual({
+      ok: false,
+      reason: 'invalid',
+    });
+  });
+
+  it('rejects a step with too many parameters', () => {
+    const params: Record<string, number> = {};
+    for (let i = 0; i <= MAX_PARAMS_PER_STEP; i += 1) params[`p${i}`] = i;
+    expect(
+      recipeFromJson(
+        JSON.stringify({
+          recipeFormat: RECIPE_FORMAT,
+          steps: [{ opId: 'base64-encode', params }],
+        }),
+      ),
+    ).toEqual({ ok: false, reason: 'invalid' });
   });
 });

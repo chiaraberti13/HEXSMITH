@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { inspectJwt, jwtReport } from './jwt.ts';
 import { base64Encode } from './base64.ts';
 import { isWfError, textToBytes } from '../core/index.ts';
+import { translate } from '../i18n/index.ts';
 
 const SAMPLE =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9' +
@@ -36,7 +37,13 @@ describe('jwt inspect', () => {
     const report = jwtReport(inspectJwt(token));
     const exp = report.fields.find((f) => f.label === 'exp');
     expect(exp?.severity).toBe('warn');
-    expect(exp?.value).toMatch(/scaduto|expired/);
+    expect(exp?.valueKey).toBe('report.jwt.claimExpired');
+    expect(translate('it', exp!.valueKey!, exp!.valueParams)).toMatch(
+      /scaduto\)$/,
+    );
+    expect(translate('en', exp!.valueKey!, exp!.valueParams)).toMatch(
+      /expired\)$/,
+    );
   });
 
   it('rejects a malformed token with a structured error', () => {

@@ -33,12 +33,13 @@ function formatClaim(key: string, value: unknown): ReportField {
     typeof value === 'number'
   ) {
     const date = new Date(value * 1000).toISOString();
-    if (key === 'exp') {
-      const expired = value * 1000 < Date.now();
+    if (key === 'exp' && value * 1000 < Date.now()) {
       return {
         label: key,
-        value: `${value} — ${date}${expired ? ' (scaduto / expired)' : ''}`,
-        severity: expired ? 'warn' : 'info',
+        value: `${value} — ${date} (expired)`,
+        valueKey: 'report.jwt.claimExpired',
+        valueParams: { raw: value, date },
+        severity: 'warn',
       };
     }
     return { label: key, value: `${value} — ${date}` };
@@ -80,13 +81,21 @@ export function jwtReport(inspection: JwtInspection): Report {
   for (const [key, value] of Object.entries(inspection.payload)) {
     fields.push(formatClaim(key, value));
   }
-  fields.push({
-    label: 'signature',
-    value: inspection.signaturePresent
-      ? 'present (non verificata / not verified)'
-      : 'assente / absent',
-    severity: inspection.signaturePresent ? 'info' : 'warn',
-  });
+  fields.push(
+    inspection.signaturePresent
+      ? {
+          label: 'signature',
+          value: 'present (not verified)',
+          valueKey: 'report.jwt.sigPresent',
+          severity: 'info',
+        }
+      : {
+          label: 'signature',
+          value: 'absent',
+          valueKey: 'report.jwt.sigAbsent',
+          severity: 'warn',
+        },
+  );
 
   return { title: 'JWT', fields };
 }

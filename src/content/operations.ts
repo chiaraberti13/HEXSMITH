@@ -4,9 +4,11 @@ import { htmlDecodeOp, htmlEncodeOp } from '../lib/html-entities.ts';
 import { hexDecodeOp, hexEncodeOp } from '../lib/hex.ts';
 import { unicodeEscapeOp, unicodeUnescapeOp } from '../lib/unicode.ts';
 import { sha1Op, sha256Op, sha384Op, sha512Op } from '../lib/hash.ts';
+import { md5Op } from '../lib/md5.ts';
 import { jwtInspectOp } from '../lib/jwt.ts';
 import { cookieInspectOp } from '../lib/cookie.ts';
 import { cspAnalyzeOp } from '../lib/csp.ts';
+import { httpInspectOp } from '../lib/http.ts';
 import { asAnyOperation, type OperationMeta } from './types.ts';
 
 const urlSafeParam = {
@@ -108,6 +110,14 @@ export const OPERATIONS: readonly OperationMeta[] = [
     defense: { cwe: 'CWE-20', owasp: 'A03:2021' },
   },
   {
+    id: 'md5',
+    category: 'hash',
+    i18nBase: 'md5',
+    op: asAnyOperation(md5Op),
+    booleanParams: [],
+    defense: { cwe: 'CWE-327', owasp: 'A02:2021' },
+  },
+  {
     id: 'sha-1',
     category: 'hash',
     i18nBase: 'sha-1',
@@ -162,6 +172,14 @@ export const OPERATIONS: readonly OperationMeta[] = [
     op: asAnyOperation(cspAnalyzeOp),
     booleanParams: [],
     defense: { cwe: 'CWE-693', owasp: 'A05:2021' },
+  },
+  {
+    id: 'http-inspect',
+    category: 'analyze',
+    i18nBase: 'http-inspect',
+    op: asAnyOperation(httpInspectOp),
+    booleanParams: [],
+    defense: { cwe: 'CWE-444', owasp: 'A05:2021' },
   },
 ];
 

@@ -49,10 +49,14 @@ describe('Workbench', () => {
     expect(screen.getByText(/John Doe/)).toBeInTheDocument();
   });
 
-  it('shows the defense panel next to the operation', () => {
+  it('shows the defense panel next to the operation', async () => {
     render(<Workbench lang="it" />);
+    // `findBy*` è asincrono: lascia defluire l'effetto di useOperation dentro
+    // act(), evitando il warning "update was not wrapped in act(...)".
     expect(
-      screen.getByRole('region', { name: translate('it', 'defense.title') }),
+      await screen.findByRole('region', {
+        name: translate('it', 'defense.title'),
+      }),
     ).toBeInTheDocument();
   });
 });

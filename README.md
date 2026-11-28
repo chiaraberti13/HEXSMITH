@@ -59,7 +59,7 @@ correct fix into their stack. A beginner uses the guided mode and the
 
 - **Transformations** between text and bytes, including Base64, URL encoding, HTML entities, hex, Unicode escapes, and hashing.
 - **Composable recipes** with undo/redo and import and export in WebFang format.
-- **Local inspection** of JWTs and the `Set-Cookie` and `Content-Security-Policy` headers.
+- **Local inspection** of JWTs, the `Set-Cookie` and `Content-Security-Policy` headers, and raw HTTP requests (no traffic is sent).
 - **Guided workflows** with defense panels, a sanitized HTML preview, and a regular expression tester.
 
 ## 🗺️ Architecture Diagram

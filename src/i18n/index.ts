@@ -55,6 +55,27 @@ const it: Catalog = {
   'recipe.err.invalid': 'Ricetta non valida.',
   'recipe.err.unknown-op':
     'La ricetta usa un’operazione sconosciuta: rifiutata.',
+  'recipe.err.too-large': 'Ricetta troppo grande: rifiutata.',
+
+  // --- report (famiglia analyze): frasi localizzate ---
+  'report.common.present': 'presente',
+  'report.common.missing': 'assente',
+  'report.cookie.name': 'nome',
+  'report.cookie.value': 'valore',
+  'report.csp.ignored': 'ignorata',
+  'report.csp.ignoredWith': 'ignorata: {sources}',
+  'report.csp.noSources': '(nessuna sorgente)',
+  'report.csp.missingRecommendNone': 'assente (consigliato ’none’)',
+  'report.jwt.claimExpired': '{raw} — {date} (scaduto)',
+  'report.jwt.sigPresent': 'presente (non verificata)',
+  'report.jwt.sigAbsent': 'assente',
+  'report.http.method': 'metodo',
+  'report.http.target': 'risorsa',
+  'report.http.version': 'versione',
+  'report.http.hostMissing': 'assente (HTTP/1.1 richiede Host)',
+  'report.http.hostDuplicate': 'duplicato (ambiguità di instradamento)',
+  'report.http.clTe':
+    'Content-Length e Transfer-Encoding insieme: interpretazione ambigua (request smuggling)',
 
   // --- flusso "contesto XSS" ---
   'tab.context': 'Contesto XSS',
@@ -359,6 +380,17 @@ const it: Catalog = {
     'Converte esadecimale in byte; tollera spazi, richiede lunghezza pari.',
   'op.sha-256.label': 'SHA-256',
   'op.sha-256.description': 'Digest SHA-256 dei byte dell’input (hex).',
+  'op.md5.label': 'MD5',
+  'op.md5.description':
+    'Digest MD5 dei byte dell’input (hex). Solo per compatibilità: algoritmo rotto.',
+  'defense.md5.what':
+    'Calcola un digest a 128 bit, deterministico e a senso unico, dei byte dell’input (RFC 1321).',
+  'defense.md5.where':
+    'Compatibilità con sistemi legacy, checksum non di sicurezza, fingerprint non antagonistici.',
+  'defense.md5.notProve':
+    'MD5 è crittograficamente rotto: esistono collisioni pratiche. Un digest uguale non prova integrità contro un avversario.',
+  'defense.md5.defense':
+    'Non usare MD5 per firme, integrità o password. Preferisci SHA-256+; per le password un KDF lento con sale (argon2/bcrypt).',
   'op.sha-1.label': 'SHA-1',
   'op.sha-1.description':
     'Digest SHA-1 dei byte dell’input (hex). Algoritmo deprecato.',
@@ -490,6 +522,18 @@ const it: Catalog = {
   'defense.csp-analyze.defense':
     "Evita unsafe-inline/unsafe-eval (usa nonce o hash), imposta default-src e object-src 'none', restringi le sorgenti ed evita i jolly.",
 
+  'op.http-inspect.label': 'Richiesta HTTP — ispeziona',
+  'op.http-inspect.description':
+    'Scompone una richiesta HTTP testuale (metodo, risorsa, versione, header) ed evidenzia le ambiguità di interpretazione. Nessun traffico inviato.',
+  'defense.http-inspect.what':
+    'Analizza la request-line e gli header di una richiesta incollata e segnala Host assente/duplicato e la compresenza di Content-Length e Transfer-Encoding.',
+  'defense.http-inspect.where':
+    'Revisione di richieste catturate in test autorizzati: capire cosa vede davvero il server o il proxy a monte.',
+  'defense.http-inspect.notProve':
+    'L’analisi è sintattica e locale: un header ambiguo non prova uno smuggling reale, che dipende dalla catena proxy/applicazione specifica.',
+  'defense.http-inspect.defense':
+    'Rifiuta le richieste con Host duplicato o con Content-Length e Transfer-Encoding insieme; normalizza a monte e assicurati che proxy e applicazione interpretino la richiesta allo stesso modo.',
+
   'op.param.all': 'Escape di tutti i caratteri (anche ASCII)',
   'op.unicode-escape.label': 'Unicode escape',
   'op.unicode-escape.description':
@@ -572,6 +616,27 @@ const en: Catalog = {
   'recipe.err.corrupt': 'Corrupt link or JSON.',
   'recipe.err.invalid': 'Invalid recipe.',
   'recipe.err.unknown-op': 'The recipe uses an unknown operation: rejected.',
+  'recipe.err.too-large': 'Recipe too large: rejected.',
+
+  // --- report (analyze family): localized phrases ---
+  'report.common.present': 'present',
+  'report.common.missing': 'missing',
+  'report.cookie.name': 'name',
+  'report.cookie.value': 'value',
+  'report.csp.ignored': 'ignored',
+  'report.csp.ignoredWith': 'ignored: {sources}',
+  'report.csp.noSources': '(no sources)',
+  'report.csp.missingRecommendNone': "missing (recommended 'none')",
+  'report.jwt.claimExpired': '{raw} — {date} (expired)',
+  'report.jwt.sigPresent': 'present (not verified)',
+  'report.jwt.sigAbsent': 'absent',
+  'report.http.method': 'method',
+  'report.http.target': 'target',
+  'report.http.version': 'version',
+  'report.http.hostMissing': 'missing (HTTP/1.1 requires Host)',
+  'report.http.hostDuplicate': 'duplicate (routing ambiguity)',
+  'report.http.clTe':
+    'Content-Length and Transfer-Encoding together: ambiguous interpretation (request smuggling)',
 
   'tab.context': 'XSS context',
   'xss.title': 'Understand an XSS context',
@@ -864,6 +929,17 @@ const en: Catalog = {
     'Converts hexadecimal to bytes; tolerates spaces, requires even length.',
   'op.sha-256.label': 'SHA-256',
   'op.sha-256.description': 'SHA-256 digest of the input bytes (hex).',
+  'op.md5.label': 'MD5',
+  'op.md5.description':
+    'MD5 digest of the input bytes (hex). Compatibility only: broken algorithm.',
+  'defense.md5.what':
+    'Computes a deterministic, one-way 128-bit digest of the input bytes (RFC 1321).',
+  'defense.md5.where':
+    'Legacy compatibility, non-security checksums, non-adversarial fingerprints.',
+  'defense.md5.notProve':
+    'MD5 is cryptographically broken: practical collisions exist. A matching digest does not prove integrity against an adversary.',
+  'defense.md5.defense':
+    'Do not use MD5 for signatures, integrity or passwords. Prefer SHA-256+; for passwords use a slow salted KDF (argon2/bcrypt).',
   'op.sha-1.label': 'SHA-1',
   'op.sha-1.description':
     'SHA-1 digest of the input bytes (hex). Deprecated algorithm.',
@@ -992,6 +1068,18 @@ const en: Catalog = {
     'CSP is an additional defense: a present policy does not replace contextual output encoding.',
   'defense.csp-analyze.defense':
     "Avoid unsafe-inline/unsafe-eval (use nonces or hashes), set default-src and object-src 'none', restrict sources and avoid wildcards.",
+
+  'op.http-inspect.label': 'HTTP request — inspect',
+  'op.http-inspect.description':
+    'Breaks a textual HTTP request down (method, target, version, headers) and flags interpretation ambiguities. No traffic is sent.',
+  'defense.http-inspect.what':
+    'Parses the request line and headers of a pasted request and flags a missing/duplicate Host and Content-Length together with Transfer-Encoding.',
+  'defense.http-inspect.where':
+    'Reviewing requests captured during authorised testing: understanding what the server or an upstream proxy actually sees.',
+  'defense.http-inspect.notProve':
+    'The analysis is syntactic and local: an ambiguous header does not prove real smuggling, which depends on the specific proxy/application chain.',
+  'defense.http-inspect.defense':
+    'Reject requests with a duplicate Host or with both Content-Length and Transfer-Encoding; normalise upstream and make sure proxy and application interpret the request the same way.',
 
   'op.param.all': 'Escape all characters (including ASCII)',
   'op.unicode-escape.label': 'Unicode escape',

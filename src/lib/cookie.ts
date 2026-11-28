@@ -42,31 +42,36 @@ export function parseSetCookie(header: string): ParsedCookie {
   return { name, value, attributes };
 }
 
+/** Campo "flag presente/assente", con frase risolta dalla UI nella lingua corrente. */
+function presenceField(label: string, present: boolean): ReportField {
+  return {
+    label,
+    value: present ? 'present' : 'missing',
+    valueKey: present ? 'report.common.present' : 'report.common.missing',
+    severity: present ? 'info' : 'warn',
+  };
+}
+
 export function cookieReport(cookie: ParsedCookie): Report {
   const fields: ReportField[] = [
-    { label: 'name', value: cookie.name },
-    { label: 'value', value: cookie.value },
+    { label: 'name', labelKey: 'report.cookie.name', value: cookie.name },
+    { label: 'value', labelKey: 'report.cookie.value', value: cookie.value },
   ];
 
-  const httpOnly = 'httponly' in cookie.attributes;
-  const secure = 'secure' in cookie.attributes;
   const sameSite = cookie.attributes['samesite'];
 
-  fields.push({
-    label: 'HttpOnly',
-    value: httpOnly ? 'present' : 'assente / missing',
-    severity: httpOnly ? 'info' : 'warn',
-  });
-  fields.push({
-    label: 'Secure',
-    value: secure ? 'present' : 'assente / missing',
-    severity: secure ? 'info' : 'warn',
-  });
-  fields.push({
-    label: 'SameSite',
-    value: typeof sameSite === 'string' ? sameSite : 'assente / missing',
-    severity: typeof sameSite === 'string' ? 'info' : 'warn',
-  });
+  fields.push(presenceField('HttpOnly', 'httponly' in cookie.attributes));
+  fields.push(presenceField('Secure', 'secure' in cookie.attributes));
+  if (typeof sameSite === 'string') {
+    fields.push({ label: 'SameSite', value: sameSite, severity: 'info' });
+  } else {
+    fields.push({
+      label: 'SameSite',
+      value: 'missing',
+      valueKey: 'report.common.missing',
+      severity: 'warn',
+    });
+  }
 
   for (const key of ['domain', 'path', 'expires', 'max-age']) {
     const attr = cookie.attributes[key];
