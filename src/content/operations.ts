@@ -5,6 +5,7 @@ import { hexDecodeOp, hexEncodeOp } from '../lib/hex.ts';
 import { unicodeEscapeOp, unicodeUnescapeOp } from '../lib/unicode.ts';
 import { sha1Op, sha256Op, sha384Op, sha512Op } from '../lib/hash.ts';
 import { md5Op } from '../lib/md5.ts';
+import { hmacOp } from '../lib/hmac.ts';
 import { jwtInspectOp } from '../lib/jwt.ts';
 import { cookieInspectOp } from '../lib/cookie.ts';
 import { cspAnalyzeOp } from '../lib/csp.ts';
@@ -148,6 +149,23 @@ export const OPERATIONS: readonly OperationMeta[] = [
     op: asAnyOperation(sha512Op),
     booleanParams: [],
     defense: { cwe: 'CWE-916', owasp: 'A02:2021' },
+  },
+  {
+    id: 'hmac',
+    category: 'hash',
+    i18nBase: 'hmac',
+    op: asAnyOperation(hmacOp),
+    booleanParams: [],
+    selectParams: [
+      {
+        name: 'algorithm',
+        labelKey: 'op.param.hmacAlgorithm',
+        options: ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'],
+        default: 'SHA-256',
+      },
+    ],
+    secretParams: [{ name: 'key', labelKey: 'op.param.hmacKey', default: '' }],
+    defense: { cwe: 'CWE-327', owasp: 'A02:2021' },
   },
   {
     id: 'jwt-inspect',

@@ -57,6 +57,10 @@ export function Workbench({ lang }: WorkbenchProps) {
     setParams((prev) => ({ ...prev, [name]: value }));
   }
 
+  function setParam(name: string, value: string) {
+    setParams((prev) => ({ ...prev, [name]: value }));
+  }
+
   const report = result?.kind === 'report' ? result.report : null;
   const display = result ? formatResult(result) : null;
 
@@ -177,6 +181,37 @@ export function Workbench({ lang }: WorkbenchProps) {
                 }
               />
               {t(param.labelKey)}
+            </label>
+          ))}
+
+          {meta?.selectParams?.map((param) => (
+            <label key={param.name} className="wf-field">
+              <span className="wf-field__label">{t(param.labelKey)}</span>
+              <select
+                className="wf-select wf-select--compact"
+                value={String(params[param.name] ?? param.default)}
+                onChange={(event) => setParam(param.name, event.target.value)}
+              >
+                {param.options.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+
+          {meta?.secretParams?.map((param) => (
+            <label key={param.name} className="wf-field">
+              <span className="wf-field__label">{t(param.labelKey)}</span>
+              <input
+                type="password"
+                className="wf-input-text"
+                autoComplete="off"
+                spellCheck={false}
+                value={String(params[param.name] ?? '')}
+                onChange={(event) => setParam(param.name, event.target.value)}
+              />
             </label>
           ))}
 

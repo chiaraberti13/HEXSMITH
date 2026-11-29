@@ -57,7 +57,7 @@ guidata e il wizard "non so cosa mi serve".
 
 ## Cosa esiste oggi?
 
-- **Trasformazioni** tra testo e byte, tra cui Base64, URL, entità HTML, esadecimale, escape Unicode e hashing.
+- **Trasformazioni** tra testo e byte, tra cui Base64, URL, entità HTML, esadecimale, escape Unicode, hashing (MD5, SHA-1/256/384/512) e HMAC.
 - **Ricette** componibili con annulla/ripristina e importazione ed esportazione nel formato WebFang, più l'import di ricette CyberChef per le trasformazioni supportate.
 - **Ispezione locale** di JWT, delle intestazioni `Set-Cookie` e `Content-Security-Policy` e di richieste HTTP testuali (nessun traffico inviato).
 - **Auto-detect del formato** che suggerisce la decodifica probabile, applicata solo su conferma manuale.

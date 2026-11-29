@@ -1,7 +1,26 @@
 import LZString from 'lz-string';
 import { OPERATION_BY_ID } from '../content/operations.ts';
+import { secretParamNames } from '../content/types.ts';
 import { migrateRecipe } from './migrate.ts';
 import { recipeSchema, type Recipe } from './types.ts';
+
+/**
+ * Rimuove i parametri SEGRETI (es. chiavi HMAC) da ogni passo prima di
+ * esternalizzare la ricetta (URL, JSON esportato): i segreti non lasciano mai
+ * il browser (promessa di privacy). Non muta l'input.
+ */
+function stripSecrets(recipe: Recipe): Recipe {
+  return {
+    ...recipe,
+    steps: recipe.steps.map((step) => {
+      const secrets = secretParamNames(OPERATION_BY_ID.get(step.opId));
+      if (secrets.length === 0) return step;
+      const params = { ...step.params };
+      for (const name of secrets) delete params[name];
+      return { ...step, params };
+    }),
+  };
+}
 
 /**
  * Serializzazione della ricetta nel fragment URL (`#recipe=…`).
@@ -31,7 +50,9 @@ export const MAX_ENCODED_RECIPE_CHARS = 16 * 1024; // 16 KB
 export const MAX_RECIPE_JSON_CHARS = 128 * 1024; // 128 KB
 
 export function serializeRecipe(recipe: Recipe): string {
-  return LZString.compressToEncodedURIComponent(JSON.stringify(recipe));
+  return LZString.compressToEncodedURIComponent(
+    JSON.stringify(stripSecrets(recipe)),
+  );
 }
 
 export function fitsInUrl(encoded: string): boolean {
@@ -82,9 +103,9 @@ export function deserializeRecipe(encoded: string): DeserializeOutcome {
   return validateRecipeJson(json);
 }
 
-/** Serializza la ricetta in JSON leggibile (export). */
+/** Serializza la ricetta in JSON leggibile (export), senza parametri segreti. */
 export function recipeToJson(recipe: Recipe): string {
-  return JSON.stringify(recipe, null, 2);
+  return JSON.stringify(stripSecrets(recipe), null, 2);
 }
 
 /** Valida e carica una ricetta da JSON (import), con allowlist delle operazioni. */

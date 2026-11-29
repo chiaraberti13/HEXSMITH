@@ -60,6 +60,21 @@ describe('Workbench', () => {
     ).toBeInTheDocument();
   });
 
+  it('computes an HMAC from a secret key entered in the workbench', async () => {
+    render(<Workbench lang="it" />);
+    selectOperation('hmac');
+    setInput('The quick brown fox jumps over the lazy dog');
+    const key = screen.getByLabelText(
+      translate('it', 'op.param.hmacKey'),
+    ) as HTMLInputElement;
+    fireEvent.change(key, { target: { value: 'key' } });
+    expect(
+      await screen.findByText(
+        'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8',
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('shows the request-interpretation diagram only for the HTTP inspector', async () => {
     render(<Workbench lang="it" />);
     // Il nome accessibile dell'SVG combina titolo e descrizione: match per sottostringa.

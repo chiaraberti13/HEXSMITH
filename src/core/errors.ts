@@ -16,7 +16,8 @@ export type WfErrorCode =
   | 'INVALID_PARAMS'
   | 'UNSUPPORTED_INPUT_KIND'
   | 'UNKNOWN_OPERATION'
-  | 'INVALID_INPUT';
+  | 'INVALID_INPUT'
+  | 'MISSING_KEY';
 
 /** Parametri interpolabili nel messaggio tradotto (solo valori primitivi). */
 export type WfErrorParams = Record<string, string | number>;

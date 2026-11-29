@@ -54,6 +54,24 @@ export interface BooleanParam {
   default: boolean;
 }
 
+/** Parametro a scelta fra più valori (es. algoritmo HMAC). */
+export interface SelectParam {
+  name: string;
+  labelKey: string;
+  options: readonly string[];
+  default: string;
+}
+
+/**
+ * Parametro SEGRETO (es. una chiave HMAC): si inserisce solo nel Workbench e NON
+ * viene mai serializzato nella ricetta/URL (vedi strip in recipes/serialize).
+ */
+export interface SecretParam {
+  name: string;
+  labelKey: string;
+  default: '';
+}
+
 export interface OperationMeta {
   /** Coincide con Operation.id. */
   id: string;
@@ -65,6 +83,10 @@ export interface OperationMeta {
   op: AnyOperation;
   /** Parametri booleani esposti nella UI; i default compongono i params iniziali. */
   booleanParams: BooleanParam[];
+  /** Parametri a scelta (opzionali). */
+  selectParams?: SelectParam[];
+  /** Parametri segreti (opzionali): esclusi dalla serializzazione della ricetta. */
+  secretParams?: SecretParam[];
   defense: DefenseRef;
 }
 
@@ -73,9 +95,16 @@ export function asAnyOperation<P>(op: Operation<P>): AnyOperation {
   return op as unknown as AnyOperation;
 }
 
-/** Params iniziali di un'operazione dai default dei suoi parametri booleani. */
+/** Params iniziali di un'operazione dai default dei suoi parametri. */
 export function defaultParams(meta: OperationMeta): Record<string, unknown> {
   const params: Record<string, unknown> = {};
   for (const p of meta.booleanParams) params[p.name] = p.default;
+  for (const p of meta.selectParams ?? []) params[p.name] = p.default;
+  for (const p of meta.secretParams ?? []) params[p.name] = p.default;
   return params;
+}
+
+/** Nomi dei parametri segreti di un'operazione (da escludere dalla serializzazione). */
+export function secretParamNames(meta: OperationMeta | undefined): string[] {
+  return (meta?.secretParams ?? []).map((p) => p.name);
 }

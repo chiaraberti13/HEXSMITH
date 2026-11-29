@@ -398,6 +398,19 @@ const it: Catalog = {
 
   'op.param.double': 'Doppia codifica (due passaggi)',
   'op.param.spaced': 'Byte separati da spazio',
+  'op.param.hmacAlgorithm': 'Algoritmo hash',
+  'op.param.hmacKey': 'Chiave (segreta, non condivisa nel link)',
+  'op.hmac.label': 'HMAC',
+  'op.hmac.description':
+    'Autentica i byte dell’input con una chiave segreta e un hash SHA (hex).',
+  'defense.hmac.what':
+    'Calcola un codice di autenticazione (RFC 2104) dai byte dell’input usando una chiave segreta e uno SHA scelto.',
+  'defense.hmac.where':
+    'Verifica di integrità e autenticità di messaggi, webhook e token quando mittente e destinatario condividono una chiave.',
+  'defense.hmac.notProve':
+    'L’HMAC vale quanto la chiave e il suo trattamento: una chiave debole o esposta annulla la garanzia. La chiave resta nel browser e non è mai inclusa nel link.',
+  'defense.hmac.defense':
+    'Usa chiavi lunghe e casuali, confronto a tempo costante lato server, SHA-256+ e rotazione delle chiavi; non riusare la stessa chiave per scopi diversi.',
 
   'op.url-encode.label': 'URL-encode',
   'op.url-encode.description':
@@ -608,6 +621,7 @@ const it: Catalog = {
     'Tipo di input non supportato (atteso {expected}, ricevuto {got}).',
   'err.UNKNOWN_OPERATION': 'Operazione sconosciuta.',
   'err.INVALID_INPUT': 'Input non valido.',
+  'err.MISSING_KEY': 'Inserisci una chiave per calcolare l’HMAC.',
   'err.unknown': 'Si è verificato un errore imprevisto.',
 };
 
@@ -983,6 +997,19 @@ const en: Catalog = {
 
   'op.param.double': 'Double encoding (two passes)',
   'op.param.spaced': 'Bytes separated by spaces',
+  'op.param.hmacAlgorithm': 'Hash algorithm',
+  'op.param.hmacKey': 'Key (secret, not shared in the link)',
+  'op.hmac.label': 'HMAC',
+  'op.hmac.description':
+    'Authenticates the input bytes with a secret key and a SHA hash (hex).',
+  'defense.hmac.what':
+    'Computes a message authentication code (RFC 2104) over the input bytes using a secret key and the chosen SHA.',
+  'defense.hmac.where':
+    'Integrity and authenticity of messages, webhooks and tokens when sender and receiver share a key.',
+  'defense.hmac.notProve':
+    'An HMAC is only as good as its key and handling: a weak or exposed key voids the guarantee. The key stays in the browser and is never included in the link.',
+  'defense.hmac.defense':
+    'Use long random keys, constant-time comparison on the server, SHA-256+ and key rotation; never reuse one key across purposes.',
 
   'op.url-encode.label': 'URL-encode',
   'op.url-encode.description':
@@ -1190,6 +1217,7 @@ const en: Catalog = {
     'Unsupported input kind (expected {expected}, got {got}).',
   'err.UNKNOWN_OPERATION': 'Unknown operation.',
   'err.INVALID_INPUT': 'Invalid input.',
+  'err.MISSING_KEY': 'Enter a key to compute the HMAC.',
   'err.unknown': 'An unexpected error occurred.',
 };
 
