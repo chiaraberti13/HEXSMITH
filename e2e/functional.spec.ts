@@ -93,3 +93,65 @@ test('dialogs take focus and restore it when dismissed with Escape', async ({
     await expect(trigger).toBeFocused();
   }
 });
+
+test('explains HTTP request interpretation in both languages', async ({
+  page,
+}) => {
+  await page
+    .getByRole('combobox', { name: 'Operazione' })
+    .selectOption('http-inspect');
+  await page
+    .getByText('Come cambia il percorso tra client e applicazione')
+    .click();
+  await expect(
+    page.getByText('Il client chiede la pagina /help.'),
+  ).toBeVisible();
+  await page.getByRole('combobox', { name: 'Lingua' }).selectOption('en');
+  await expect(
+    page.getByText('The client requests the /help page.'),
+  ).toBeVisible();
+});
+
+test('suggests decoding without automatically changing the selected operation', async ({
+  page,
+}) => {
+  const input = page.getByRole('textbox', { name: 'Input', exact: true });
+  const operation = page.getByRole('combobox', { name: 'Operazione' });
+  await input.fill('SGk=');
+  await expect(operation).toHaveValue('base64-encode');
+  await page.getByRole('button', { name: 'Base64 — decodifica' }).click();
+  await expect(operation).toHaveValue('base64-decode');
+  await expect(operation).toBeFocused();
+});
+
+test('imports a supported CyberChef recipe through the recipe board', async ({
+  page,
+}) => {
+  await page.getByRole('tab', { name: 'Componi' }).click();
+  await page.getByRole('button', { name: 'Importa JSON' }).click();
+  await page
+    .getByRole('textbox', { name: 'Importa JSON' })
+    .fill('[{"op":"To Base64","args":["A-Za-z0-9+/="]}]');
+  await page.getByRole('button', { name: 'Carica', exact: true }).click();
+  await expect(page.getByText('V2ViRmFuZw==').last()).toBeVisible();
+});
+
+test('computes an HMAC and clears the key when leaving the operation', async ({
+  page,
+}) => {
+  const operation = page.getByRole('combobox', { name: 'Operazione' });
+  await operation.selectOption('hmac-sha-256');
+  await page
+    .getByRole('textbox', { name: 'Input', exact: true })
+    .fill('what do ya want for nothing?');
+  const key = page.getByLabel('Chiave (testo UTF-8)');
+  await key.fill('Jefe');
+  await expect(
+    page.getByText(
+      '5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843',
+    ),
+  ).toBeVisible();
+  await operation.selectOption('base64-encode');
+  await operation.selectOption('hmac-sha-256');
+  await expect(key).toHaveValue('');
+});

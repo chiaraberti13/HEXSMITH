@@ -24,11 +24,12 @@ export function useOperation(
   meta: OperationMeta | undefined,
   input: string,
   params: Record<string, unknown>,
+  allowEmptyInput = false,
 ): OperationState {
   const [state, setState] = useState<OperationState>(IDLE);
 
   useEffect(() => {
-    if (!meta || input === '') {
+    if (!meta || (input === '' && !allowEmptyInput)) {
       setState(IDLE);
       return;
     }
@@ -51,7 +52,7 @@ export function useOperation(
       active = false;
       controller.abort();
     };
-  }, [meta, input, params]);
+  }, [meta, input, params, allowEmptyInput]);
 
   return state;
 }

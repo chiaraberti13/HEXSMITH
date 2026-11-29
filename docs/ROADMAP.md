@@ -38,6 +38,20 @@ Sessione di potenziamento 2026-11-28 (branch `claude/ecstatic-feynman-68o2j8`): 
 | Toolkit HTTP — CSP analyzer | FEATURE_DONE | `41592e8` |
 | Trasformazioni Unicode escape/unescape | FEATURE_DONE | `df7c0de`, catalogo operazioni e test dedicati |
 
+### Ripresa da main
+
+Baseline `22847db`, [CI del merge #2 verde](https://github.com/chiaraberti13/WEBFANG/actions/runs/46181498314). Nessuna voce READY_TO_CLOSE nella tabella operativa. Chiuse UX-01 e DEP-02 con 133 test unitari e di componente, 17 E2E Chromium, lint, typecheck, formattazione, entrambe le build e smoke offline da `file://`. Verifica qualitativa della guida inclusa nelle prove con utenti di QA-01.
+
+Avanzamento operativo: 13 voci FEATURE_DONE su 18 ID unici nella tabella, rispetto a 11 su 18 in partenza. Percentuale riferita alla chiusura funzionale, con verifiche finali ancora aperte.
+
+Tranche UX-02: 136 test unitari e di componente e 18 E2E Chromium. Corretto anche il decoder esadecimale, che ora rifiuta coppie con un carattere non valido. Avanzamento operativo aggiornato: 14 attività FEATURE_DONE su 18 ID unici.
+
+Tranche RECIPE-01: import locale per tre trasformazioni generiche con opzioni documentate nei due README. Avanzamento operativo: 15 attività FEATURE_DONE su 18 ID unici.
+
+Tranche HASH-01: HMAC-SHA-256 disponibile nel workbench. Avanzamento operativo: 16 attività FEATURE_DONE su 18 ID unici. Restano QA-01 e REL-01.
+
+Punto di ripresa: Eseguire Firefox e WebKit su un runner che possa installare i browser Playwright, poi Lighthouse e prove d'uso, inclusa la comprensione della guida HTTP. REL-01 richiede l'identificazione del deployment Vercel associato al commit candidato e una prova di rollback.
+
 ### Valutazione evolutiva
 
 | Area | Evidenza | Decisione e compromesso |
