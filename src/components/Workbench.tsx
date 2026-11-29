@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { OPERATIONS, OPERATION_BY_ID } from '../content/operations.ts';
+import { detectFormats, type Detection } from '../content/detect.ts';
 import { defaultParams } from '../content/types.ts';
 import { formatResult } from '../content/result.ts';
 import { translateError } from '../content/format.ts';
@@ -30,6 +31,7 @@ export function Workbench({ lang }: WorkbenchProps) {
     meta ? defaultParams(meta) : {},
   );
   const [copied, setCopied] = useState(false);
+  const [hints, setHints] = useState<Detection[] | null>(null);
 
   const { result, error, pending } = useOperation(meta, input, params);
 
@@ -38,6 +40,16 @@ export function Workbench({ lang }: WorkbenchProps) {
     const next = OPERATION_BY_ID.get(id);
     setParams(next ? defaultParams(next) : {});
     setCopied(false);
+  }
+
+  function changeInput(value: string) {
+    setInput(value);
+    setHints(null); // le ipotesi si riferiscono all'input precedente
+  }
+
+  function applyHint(id: string) {
+    selectOperation(id);
+    setHints(null);
   }
 
   function toggleParam(name: string, value: boolean) {
@@ -73,12 +85,61 @@ export function Workbench({ lang }: WorkbenchProps) {
             spellCheck={false}
             autoComplete="off"
             placeholder={t('app.inputPlaceholder')}
-            onChange={(event) => setInput(event.target.value)}
+            onChange={(event) => changeInput(event.target.value)}
             rows={6}
           />
-          <p className="wf-panel__meta">
-            {t('app.chars', { n: input.length })}
-          </p>
+          <div className="wf-panel__meta wf-detect__bar">
+            <span>{t('app.chars', { n: input.length })}</span>
+            <button
+              type="button"
+              className="wf-button wf-button--compact"
+              onClick={() => setHints(detectFormats(input))}
+              disabled={input.trim() === ''}
+            >
+              {t('detect.button')}
+            </button>
+          </div>
+
+          {hints !== null &&
+            (hints.length === 0 ? (
+              <p className="wf-detect__empty" role="status">
+                {t('detect.none')}
+              </p>
+            ) : (
+              <div
+                className="wf-detect"
+                role="group"
+                aria-label={t('detect.title')}
+              >
+                <p className="wf-detect__hint">{t('detect.title')}</p>
+                <ul className="wf-detect__list">
+                  {hints.map((h) => (
+                    <li key={h.opId} className="wf-detect__item">
+                      <span
+                        className={`wf-detect__badge wf-detect__badge--${h.confidence}`}
+                      >
+                        {t(`detect.confidence.${h.confidence}`)}
+                      </span>
+                      <span className="wf-detect__op">
+                        {t(
+                          `op.${OPERATION_BY_ID.get(h.opId)?.i18nBase ?? h.opId}.label`,
+                        )}
+                      </span>
+                      <span className="wf-detect__reason">
+                        {t(h.reasonKey)}
+                      </span>
+                      <button
+                        type="button"
+                        className="wf-button wf-button--compact"
+                        onClick={() => applyHint(h.opId)}
+                      >
+                        {t('detect.apply')}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
         </section>
 
         {/* Operazione + Output */}

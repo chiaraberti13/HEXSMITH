@@ -77,6 +77,27 @@ const it: Catalog = {
   'report.http.clTe':
     'Content-Length e Transfer-Encoding insieme: interpretazione ambigua (request smuggling)',
 
+  // --- auto-detect ("Magic") ---
+  'detect.button': 'Rileva formato',
+  'detect.title': 'Ipotesi — confermi tu quale applicare',
+  'detect.none': 'Nessun formato riconosciuto con sicurezza.',
+  'detect.apply': 'Applica',
+  'detect.confidence.high': 'alta',
+  'detect.confidence.medium': 'media',
+  'detect.confidence.low': 'bassa',
+  'detect.reason.jwt':
+    'Tre segmenti Base64URL con un header JSON: sembra un JWT.',
+  'detect.reason.url':
+    'Presenza di sequenze %XX: sembra percent-encoding (URL).',
+  'detect.reason.html':
+    'Presenza di entità &nome;/&#NN;: sembra testo con entità HTML.',
+  'detect.reason.unicode':
+    'Presenza di sequenze \\uXXXX: sembra Unicode escape.',
+  'detect.reason.hex':
+    'Solo cifre esadecimali, lunghezza pari: potrebbe essere hex.',
+  'detect.reason.base64':
+    'Alfabeto Base64 e lunghezza multiplo di 4: potrebbe essere Base64.',
+
   // --- flusso "contesto XSS" ---
   'tab.context': 'Contesto XSS',
   'xss.title': 'Capire un contesto XSS',
@@ -637,6 +658,26 @@ const en: Catalog = {
   'report.http.hostDuplicate': 'duplicate (routing ambiguity)',
   'report.http.clTe':
     'Content-Length and Transfer-Encoding together: ambiguous interpretation (request smuggling)',
+
+  // --- auto-detect ("Magic") ---
+  'detect.button': 'Detect format',
+  'detect.title': 'Hypotheses — you choose which to apply',
+  'detect.none': 'No format recognised with confidence.',
+  'detect.apply': 'Apply',
+  'detect.confidence.high': 'high',
+  'detect.confidence.medium': 'medium',
+  'detect.confidence.low': 'low',
+  'detect.reason.jwt':
+    'Three Base64URL segments with a JSON header: looks like a JWT.',
+  'detect.reason.url':
+    'Contains %XX sequences: looks like percent-encoding (URL).',
+  'detect.reason.html':
+    'Contains &name;/&#NN; entities: looks like HTML-entity text.',
+  'detect.reason.unicode':
+    'Contains \\uXXXX sequences: looks like Unicode escape.',
+  'detect.reason.hex': 'Only hex digits, even length: could be hex.',
+  'detect.reason.base64':
+    'Base64 alphabet and length a multiple of 4: could be Base64.',
 
   'tab.context': 'XSS context',
   'xss.title': 'Understand an XSS context',

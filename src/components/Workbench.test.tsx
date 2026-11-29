@@ -59,4 +59,27 @@ describe('Workbench', () => {
       }),
     ).toBeInTheDocument();
   });
+
+  it('auto-detects a format and applies it only on confirmation', async () => {
+    render(<Workbench lang="it" />);
+    setInput('%3Cscript%3E');
+    fireEvent.click(
+      screen.getByRole('button', { name: translate('it', 'detect.button') }),
+    );
+    // L'ipotesi è mostrata ma non ancora applicata.
+    const hypotheses = screen.getByRole('group', {
+      name: translate('it', 'detect.title'),
+    });
+    expect(hypotheses).toBeInTheDocument();
+    const select = screen.getByLabelText(
+      translate('it', 'app.operationLabel'),
+    ) as HTMLSelectElement;
+    expect(select.value).not.toBe('url-decode');
+    // Conferma manuale → applica l'operazione suggerita.
+    fireEvent.click(
+      screen.getByRole('button', { name: translate('it', 'detect.apply') }),
+    );
+    expect(select.value).toBe('url-decode');
+    expect(await screen.findByText('<script>')).toBeInTheDocument();
+  });
 });

@@ -253,6 +253,89 @@ body {
   cursor: not-allowed;
 }
 
+.wf-button--compact {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+/* ---- Auto-detect ("Magic") ---- */
+.wf-detect__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wf-detect {
+  margin-top: 0.75rem;
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-radius);
+  padding: 0.6rem 0.8rem;
+}
+
+.wf-detect__hint,
+.wf-detect__empty {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--wf-muted);
+}
+
+.wf-detect__empty {
+  margin: 0.5rem 0 0;
+}
+
+.wf-detect__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.wf-detect__item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wf-detect__badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--wf-border);
+  border-left-width: 4px;
+  color: var(--wf-fg);
+  background: var(--wf-surface-2);
+}
+
+.wf-detect__badge--high {
+  border-left-color: var(--wf-ok);
+}
+
+.wf-detect__badge--medium {
+  border-left-color: var(--wf-amber);
+}
+
+.wf-detect__badge--low {
+  border-left-color: var(--wf-muted);
+}
+
+.wf-detect__op {
+  font-weight: 600;
+}
+
+.wf-detect__reason {
+  flex: 1 1 14rem;
+  font-size: 0.82rem;
+  color: var(--wf-muted);
+}
+
 /* ---- Defense panel ---- */
 .wf-defense {
   background: var(--wf-surface);
