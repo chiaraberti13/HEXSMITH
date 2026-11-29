@@ -25,6 +25,8 @@ Use this section only for changes already merged into `main` but not yet include
 - I report di analisi (CSP, Set-Cookie, JWT) sono ora pienamente localizzati: le frasi dei valori seguono la lingua selezionata invece di mescolare italiano e inglese nello stesso testo.
 - Updated `dompurify` from 3.2.6 to 3.5.0 to close the moderate XSS-bypass advisories affecting the sanitizer behind the Defense Playground.
 - Aggiornata `dompurify` da 3.2.6 a 3.5.0 per chiudere gli advisory XSS moderati che toccavano il sanitizer del Defense Playground.
+- Migrated `zod` from 3.24.1 to 4.6.7 to close the remaining high-severity memory-exhaustion advisory; `pnpm audit --prod` now reports no known vulnerabilities.
+- Migrata `zod` da 3.24.1 a 4.6.7 per chiudere l'ultimo advisory high di esaurimento memoria; `pnpm audit --prod` non riporta più vulnerabilità note.
 
 ### Fixed
 

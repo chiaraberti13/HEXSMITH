@@ -1,4 +1,4 @@
-import type { ZodType, ZodTypeDef } from 'zod';
+import type { ZodType } from 'zod';
 
 /**
  * Contratto dati testo/byte di WebFang (vedi roadmap: "Modello dati").
@@ -92,8 +92,9 @@ export interface Operation<P = Record<string, unknown>> {
   /**
    * Schema validato dei parametri (Zod). Input fuori schema → errore strutturato.
    * L'input dello schema è `unknown` (i parametri arrivano non fidati da URL/JSON
-   * e vengono convalidati); l'output tipizzato è `P`.
+   * e vengono convalidati); l'output tipizzato è `P`. In Zod 4 `ZodType` ha due
+   * generici: `ZodType<Output, Input>`.
    */
-  paramsSchema: ZodType<P, ZodTypeDef, unknown>;
+  paramsSchema: ZodType<P, unknown>;
   run(input: WfValue, params: P, ctx: RunContext): Promise<WfResult> | WfResult;
 }
