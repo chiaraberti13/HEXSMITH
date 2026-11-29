@@ -58,8 +58,9 @@ correct fix into their stack. A beginner uses the guided mode and the
 ## What exists today?
 
 - **Transformations** between text and bytes, including Base64, URL encoding, HTML entities, hex, Unicode escapes, and hashing.
-- **Composable recipes** with undo/redo and import and export in WebFang format.
+- **Composable recipes** with undo/redo and import and export in WebFang format, plus CyberChef recipe import for the supported transforms.
 - **Local inspection** of JWTs, the `Set-Cookie` and `Content-Security-Policy` headers, and raw HTTP requests (no traffic is sent).
+- **Format auto-detect** that suggests the likely decoding, applied only on manual confirmation.
 - **Guided workflows** with defense panels, a sanitized HTML preview, and a regular expression tester.
 
 ## 🗺️ Architecture Diagram

@@ -48,9 +48,15 @@ const it: Catalog = {
     'Ricetta troppo lunga per un link condivisibile: usa Esporta JSON.',
   'recipe.export': 'Esporta JSON',
   'recipe.import': 'Importa JSON',
-  'recipe.importPlaceholder': 'Incolla qui il JSON della ricetta…',
+  'recipe.importPlaceholder':
+    'Incolla qui il JSON della ricetta (WebFang o CyberChef)…',
   'recipe.load': 'Carica',
   'recipe.loadedFromUrl': 'Ricetta caricata dal link condiviso.',
+  'recipe.cyberChefOk': 'Ricetta CyberChef importata.',
+  'recipe.cyberChefSkipped':
+    'Ricetta CyberChef importata. Operazioni non supportate ignorate: {ops}.',
+  'recipe.cyberChefEmpty':
+    'Nessuna operazione CyberChef supportata. Ignorate: {ops}.',
   'recipe.err.corrupt': 'Link o JSON corrotto.',
   'recipe.err.invalid': 'Ricetta non valida.',
   'recipe.err.unknown-op':
@@ -631,9 +637,14 @@ const en: Catalog = {
     'Recipe too long for a shareable link: use Export JSON.',
   'recipe.export': 'Export JSON',
   'recipe.import': 'Import JSON',
-  'recipe.importPlaceholder': 'Paste the recipe JSON here…',
+  'recipe.importPlaceholder':
+    'Paste the recipe JSON here (WebFang or CyberChef)…',
   'recipe.load': 'Load',
   'recipe.loadedFromUrl': 'Recipe loaded from the shared link.',
+  'recipe.cyberChefOk': 'CyberChef recipe imported.',
+  'recipe.cyberChefSkipped':
+    'CyberChef recipe imported. Unsupported operations skipped: {ops}.',
+  'recipe.cyberChefEmpty': 'No supported CyberChef operation. Skipped: {ops}.',
   'recipe.err.corrupt': 'Corrupt link or JSON.',
   'recipe.err.invalid': 'Invalid recipe.',
   'recipe.err.unknown-op': 'The recipe uses an unknown operation: rejected.',

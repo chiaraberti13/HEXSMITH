@@ -35,4 +35,23 @@ describe('RecipeBoard', () => {
       screen.getByRole('region', { name: translate('it', 'defense.title') }),
     ).toBeInTheDocument();
   });
+
+  it('imports a CyberChef recipe and reports unsupported operations', async () => {
+    render(<RecipeBoard lang="it" />);
+    fireEvent.click(screen.getByRole('button', { name: t('recipe.import') }));
+    const textarea = screen.getByPlaceholderText(t('recipe.importPlaceholder'));
+    fireEvent.change(textarea, {
+      target: {
+        value: JSON.stringify([
+          { op: 'From Base64', args: [] },
+          { op: 'AES Decrypt', args: [] },
+        ]),
+      },
+    });
+    fireEvent.click(screen.getByRole('button', { name: t('recipe.load') }));
+    // L'operazione non supportata è segnalata (findBy attende l'effetto async)…
+    expect(await screen.findByText(/AES Decrypt/)).toBeInTheDocument();
+    // …e un passo supportato è stato caricato (stato non più vuoto).
+    expect(screen.queryByText(t('recipe.empty'))).not.toBeInTheDocument();
+  });
 });
