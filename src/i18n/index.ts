@@ -66,9 +66,15 @@ const it: Catalog = {
     'Ricetta troppo lunga per un link condivisibile: usa Esporta JSON.',
   'recipe.export': 'Esporta JSON',
   'recipe.import': 'Importa JSON',
-  'recipe.importPlaceholder': 'Incolla il JSON di WebFang o di CyberChef…',
+  'recipe.importPlaceholder':
+    'Incolla qui il JSON della ricetta (WebFang o CyberChef)…',
   'recipe.load': 'Carica',
   'recipe.loadedFromUrl': 'Ricetta caricata dal link condiviso.',
+  'recipe.cyberChefOk': 'Ricetta CyberChef importata.',
+  'recipe.cyberChefSkipped':
+    'Ricetta CyberChef importata. Operazioni non supportate ignorate: {ops}.',
+  'recipe.cyberChefEmpty':
+    'Nessuna operazione CyberChef supportata. Ignorate: {ops}.',
   'recipe.err.corrupt': 'Link o JSON corrotto.',
   'recipe.err.invalid': 'Ricetta non valida.',
   'recipe.err.unknown-op':
@@ -94,6 +100,38 @@ const it: Catalog = {
   'report.http.hostDuplicate': 'duplicato (ambiguità di instradamento)',
   'report.http.clTe':
     'Content-Length e Transfer-Encoding insieme: interpretazione ambigua (request smuggling)',
+
+  // --- auto-detect ("Magic") ---
+  'detect.button': 'Rileva formato',
+  'detect.title': 'Ipotesi — confermi tu quale applicare',
+  'detect.none': 'Nessun formato riconosciuto con sicurezza.',
+  'detect.apply': 'Applica',
+  'detect.confidence.high': 'alta',
+  'detect.confidence.medium': 'media',
+  'detect.confidence.low': 'bassa',
+  'detect.reason.jwt':
+    'Tre segmenti Base64URL con un header JSON: sembra un JWT.',
+  'detect.reason.url':
+    'Presenza di sequenze %XX: sembra percent-encoding (URL).',
+  'detect.reason.html':
+    'Presenza di entità &nome;/&#NN;: sembra testo con entità HTML.',
+  'detect.reason.unicode':
+    'Presenza di sequenze \\uXXXX: sembra Unicode escape.',
+  'detect.reason.hex':
+    'Solo cifre esadecimali, lunghezza pari: potrebbe essere hex.',
+  'detect.reason.base64':
+    'Alfabeto Base64 e lunghezza multiplo di 4: potrebbe essere Base64.',
+
+  // --- diagramma "interpretazione della richiesta" (UX-01) ---
+  'diagram.reqint.title': 'Interpretazione della richiesta',
+  'diagram.reqint.desc':
+    'Flusso dall’alto in basso: richiesta in arrivo, proxy che interpreta e inoltra, applicazione che ricava metodo e percorso, controlli sul percorso effettivamente servito.',
+  'diagram.reqint.caption':
+    'Un proxy può riscrivere il percorso (es. /help → /guida): proxy e applicazione possono vedere risorse diverse. Verifica che i controlli di accesso valgano sulla risorsa effettivamente servita.',
+  'diagram.reqint.node.request': 'Richiesta in arrivo',
+  'diagram.reqint.node.proxy': 'Proxy: interpreta e inoltra',
+  'diagram.reqint.node.app': 'App: metodo e percorso',
+  'diagram.reqint.node.served': 'Controlli sul percorso servito',
 
   // --- flusso "contesto XSS" ---
   'tab.context': 'Contesto XSS',
@@ -378,6 +416,19 @@ const it: Catalog = {
 
   'op.param.double': 'Doppia codifica (due passaggi)',
   'op.param.spaced': 'Byte separati da spazio',
+  'op.param.hmacAlgorithm': 'Algoritmo hash',
+  'op.param.hmacKey': 'Chiave (segreta, non condivisa nel link)',
+  'op.hmac.label': 'HMAC',
+  'op.hmac.description':
+    'Autentica i byte dell’input con una chiave segreta e un hash SHA (hex).',
+  'defense.hmac.what':
+    'Calcola un codice di autenticazione (RFC 2104) dai byte dell’input usando una chiave segreta e uno SHA scelto.',
+  'defense.hmac.where':
+    'Verifica di integrità e autenticità di messaggi, webhook e token quando mittente e destinatario condividono una chiave.',
+  'defense.hmac.notProve':
+    'L’HMAC vale quanto la chiave e il suo trattamento: una chiave debole o esposta annulla la garanzia. La chiave resta nel browser e non è mai inclusa nel link.',
+  'defense.hmac.defense':
+    'Usa chiavi lunghe e casuali, confronto a tempo costante lato server, SHA-256+ e rotazione delle chiavi; non riusare la stessa chiave per scopi diversi.',
 
   'op.url-encode.label': 'URL-encode',
   'op.url-encode.description':
@@ -595,6 +646,7 @@ const it: Catalog = {
     'Tipo di input non supportato (atteso {expected}, ricevuto {got}).',
   'err.UNKNOWN_OPERATION': 'Operazione sconosciuta.',
   'err.INVALID_INPUT': 'Input non valido.',
+  'err.MISSING_KEY': 'Inserisci una chiave per calcolare l’HMAC.',
   'err.unknown': 'Si è verificato un errore imprevisto.',
 };
 
@@ -652,9 +704,14 @@ const en: Catalog = {
     'Recipe too long for a shareable link: use Export JSON.',
   'recipe.export': 'Export JSON',
   'recipe.import': 'Import JSON',
-  'recipe.importPlaceholder': 'Paste WebFang or CyberChef recipe JSON…',
+  'recipe.importPlaceholder':
+    'Paste the recipe JSON here (WebFang or CyberChef)…',
   'recipe.load': 'Load',
   'recipe.loadedFromUrl': 'Recipe loaded from the shared link.',
+  'recipe.cyberChefOk': 'CyberChef recipe imported.',
+  'recipe.cyberChefSkipped':
+    'CyberChef recipe imported. Unsupported operations skipped: {ops}.',
+  'recipe.cyberChefEmpty': 'No supported CyberChef operation. Skipped: {ops}.',
   'recipe.err.corrupt': 'Corrupt link or JSON.',
   'recipe.err.invalid': 'Invalid recipe.',
   'recipe.err.unknown-op': 'The recipe uses an unknown operation: rejected.',
@@ -679,6 +736,37 @@ const en: Catalog = {
   'report.http.hostDuplicate': 'duplicate (routing ambiguity)',
   'report.http.clTe':
     'Content-Length and Transfer-Encoding together: ambiguous interpretation (request smuggling)',
+
+  // --- auto-detect ("Magic") ---
+  'detect.button': 'Detect format',
+  'detect.title': 'Hypotheses — you choose which to apply',
+  'detect.none': 'No format recognised with confidence.',
+  'detect.apply': 'Apply',
+  'detect.confidence.high': 'high',
+  'detect.confidence.medium': 'medium',
+  'detect.confidence.low': 'low',
+  'detect.reason.jwt':
+    'Three Base64URL segments with a JSON header: looks like a JWT.',
+  'detect.reason.url':
+    'Contains %XX sequences: looks like percent-encoding (URL).',
+  'detect.reason.html':
+    'Contains &name;/&#NN; entities: looks like HTML-entity text.',
+  'detect.reason.unicode':
+    'Contains \\uXXXX sequences: looks like Unicode escape.',
+  'detect.reason.hex': 'Only hex digits, even length: could be hex.',
+  'detect.reason.base64':
+    'Base64 alphabet and length a multiple of 4: could be Base64.',
+
+  // --- "request interpretation" diagram (UX-01) ---
+  'diagram.reqint.title': 'Request interpretation',
+  'diagram.reqint.desc':
+    'Top-to-bottom flow: incoming request, proxy that parses and forwards, application that reads method and path, checks on the path actually served.',
+  'diagram.reqint.caption':
+    'A proxy may rewrite the path (e.g. /help → /guida): proxy and application can see different resources. Make sure access checks apply to the resource actually served.',
+  'diagram.reqint.node.request': 'Incoming request',
+  'diagram.reqint.node.proxy': 'Proxy: parses and forwards',
+  'diagram.reqint.node.app': 'App: method and path',
+  'diagram.reqint.node.served': 'Checks on the served path',
 
   'tab.context': 'XSS context',
   'xss.title': 'Understand an XSS context',
@@ -951,6 +1039,19 @@ const en: Catalog = {
 
   'op.param.double': 'Double encoding (two passes)',
   'op.param.spaced': 'Bytes separated by spaces',
+  'op.param.hmacAlgorithm': 'Hash algorithm',
+  'op.param.hmacKey': 'Key (secret, not shared in the link)',
+  'op.hmac.label': 'HMAC',
+  'op.hmac.description':
+    'Authenticates the input bytes with a secret key and a SHA hash (hex).',
+  'defense.hmac.what':
+    'Computes a message authentication code (RFC 2104) over the input bytes using a secret key and the chosen SHA.',
+  'defense.hmac.where':
+    'Integrity and authenticity of messages, webhooks and tokens when sender and receiver share a key.',
+  'defense.hmac.notProve':
+    'An HMAC is only as good as its key and handling: a weak or exposed key voids the guarantee. The key stays in the browser and is never included in the link.',
+  'defense.hmac.defense':
+    'Use long random keys, constant-time comparison on the server, SHA-256+ and key rotation; never reuse one key across purposes.',
 
   'op.url-encode.label': 'URL-encode',
   'op.url-encode.description':
@@ -1165,6 +1266,7 @@ const en: Catalog = {
     'Unsupported input kind (expected {expected}, got {got}).',
   'err.UNKNOWN_OPERATION': 'Unknown operation.',
   'err.INVALID_INPUT': 'Invalid input.',
+  'err.MISSING_KEY': 'Enter a key to compute the HMAC.',
   'err.unknown': 'An unexpected error occurred.',
 };
 

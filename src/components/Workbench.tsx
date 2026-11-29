@@ -1,11 +1,8 @@
 import { encodingHints } from '../lib/encoding-hints.ts';
 import { useRef, useState } from 'react';
 import { OPERATIONS, OPERATION_BY_ID } from '../content/operations.ts';
-import {
-  asAnyOperation,
-  defaultParams,
-  type OperationMeta,
-} from '../content/types.ts';
+import { detectFormats, type Detection } from '../content/detect.ts';
+import { defaultParams } from '../content/types.ts';
 import { formatResult } from '../content/result.ts';
 import { translateError } from '../content/format.ts';
 import { translate, type Lang } from '../i18n/index.ts';
@@ -13,6 +10,7 @@ import { hmacSha256Op } from '../lib/hmac.ts';
 import { useOperation } from './useOperation.ts';
 import { DefensePanel } from './DefensePanel.tsx';
 import { ReportView } from './ReportView.tsx';
+import { RequestInterpretation } from './RequestInterpretation.tsx';
 
 const FIRST_OP_ID = OPERATIONS[0]?.id ?? '';
 
@@ -49,6 +47,7 @@ export function Workbench({ lang }: WorkbenchProps) {
   );
   const operationSelect = useRef<HTMLSelectElement>(null);
   const [copied, setCopied] = useState(false);
+  const [hints, setHints] = useState<Detection[] | null>(null);
 
   const { result, error, pending } = useOperation(
     isHmac && !params.key ? undefined : meta,
@@ -64,11 +63,24 @@ export function Workbench({ lang }: WorkbenchProps) {
     setCopied(false);
   }
 
+  function changeInput(value: string) {
+    setInput(value);
+    setHints(null); // le ipotesi si riferiscono all'input precedente
+  }
+
+  function applyHint(id: string) {
+    selectOperation(id);
+    setHints(null);
+  }
+
   function toggleParam(name: string, value: boolean) {
     setParams((prev) => ({ ...prev, [name]: value }));
   }
 
-  const hints = encodingHints(input).filter((id) => id !== opId);
+  function setParam(name: string, value: string) {
+    setParams((prev) => ({ ...prev, [name]: value }));
+  }
+
   const report = result?.kind === 'report' ? result.report : null;
   const display = result ? formatResult(result) : null;
 
@@ -98,30 +110,61 @@ export function Workbench({ lang }: WorkbenchProps) {
             spellCheck={false}
             autoComplete="off"
             placeholder={t('app.inputPlaceholder')}
-            onChange={(event) => setInput(event.target.value)}
+            onChange={(event) => changeInput(event.target.value)}
             rows={6}
           />
-          <p className="wf-panel__meta">
-            {t('app.chars', { n: input.length })}
-          </p>
-          {hints.length > 0 && (
-            <>
-              <p className="wf-panel__meta">{t('app.encodingHint')}</p>
-              {hints.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  className="wf-button"
-                  onClick={() => {
-                    selectOperation(id);
-                    operationSelect.current?.focus();
-                  }}
-                >
-                  {t(`op.${id}.label`)}
-                </button>
-              ))}
-            </>
-          )}
+          <div className="wf-panel__meta wf-detect__bar">
+            <span>{t('app.chars', { n: input.length })}</span>
+            <button
+              type="button"
+              className="wf-button wf-button--compact"
+              onClick={() => setHints(detectFormats(input))}
+              disabled={input.trim() === ''}
+            >
+              {t('detect.button')}
+            </button>
+          </div>
+
+          {hints !== null &&
+            (hints.length === 0 ? (
+              <p className="wf-detect__empty" role="status">
+                {t('detect.none')}
+              </p>
+            ) : (
+              <div
+                className="wf-detect"
+                role="group"
+                aria-label={t('detect.title')}
+              >
+                <p className="wf-detect__hint">{t('detect.title')}</p>
+                <ul className="wf-detect__list">
+                  {hints.map((h) => (
+                    <li key={h.opId} className="wf-detect__item">
+                      <span
+                        className={`wf-detect__badge wf-detect__badge--${h.confidence}`}
+                      >
+                        {t(`detect.confidence.${h.confidence}`)}
+                      </span>
+                      <span className="wf-detect__op">
+                        {t(
+                          `op.${OPERATION_BY_ID.get(h.opId)?.i18nBase ?? h.opId}.label`,
+                        )}
+                      </span>
+                      <span className="wf-detect__reason">
+                        {t(h.reasonKey)}
+                      </span>
+                      <button
+                        type="button"
+                        className="wf-button wf-button--compact"
+                        onClick={() => applyHint(h.opId)}
+                      >
+                        {t('detect.apply')}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
         </section>
 
         {/* Operazione + Output */}
@@ -162,22 +205,36 @@ export function Workbench({ lang }: WorkbenchProps) {
             </label>
           ))}
 
-          {isHmac && (
-            <label className="wf-field">
-              <span>{t('hmac.key')}</span>
+          {meta?.selectParams?.map((param) => (
+            <label key={param.name} className="wf-field">
+              <span className="wf-field__label">{t(param.labelKey)}</span>
+              <select
+                className="wf-select wf-select--compact"
+                value={String(params[param.name] ?? param.default)}
+                onChange={(event) => setParam(param.name, event.target.value)}
+              >
+                {param.options.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+
+          {meta?.secretParams?.map((param) => (
+            <label key={param.name} className="wf-field">
+              <span className="wf-field__label">{t(param.labelKey)}</span>
               <input
                 type="password"
-                className="wf-select"
+                className="wf-input-text"
                 autoComplete="off"
-                maxLength={4096}
-                value={String(params.key ?? '')}
-                onChange={(event) => {
-                  setCopied(false);
-                  setParams({ key: event.target.value });
-                }}
+                spellCheck={false}
+                value={String(params[param.name] ?? '')}
+                onChange={(event) => setParam(param.name, event.target.value)}
               />
             </label>
-          )}
+          ))}
 
           <div className="wf-output-head">
             <span className="wf-panel__label">{t('app.outputLabel')}</span>
@@ -229,6 +286,9 @@ export function Workbench({ lang }: WorkbenchProps) {
 
       {/* Difesa: sempre accanto al passaggio selezionato */}
       {meta && <DefensePanel subject={meta} lang={lang} />}
+
+      {/* Diagramma contestuale: interpretazione della richiesta, per lo strumento HTTP */}
+      {meta?.id === 'http-inspect' && <RequestInterpretation lang={lang} />}
     </div>
   );
 }

@@ -57,12 +57,10 @@ correct fix into their stack. A beginner uses the guided mode and the
 
 ## What exists today?
 
-- **Transformations** between text and bytes, including Base64, URL encoding, HTML entities, hex, Unicode escapes, and hashing.
-- The workbench can suggest decoding for hex and standard Base64. Select a suggestion to change the operation.
-- **HMAC-SHA-256** computes a hexadecimal tag in the workbench with a UTF-8 key held in memory. Changing the operation clears the key. HMAC is unavailable in recipes.
-- **Composable recipes** with undo/redo and import and export in WebFang format.
-  In Compose, paste CyberChef recipe JSON with standard To Base64, To Hex (None or Space, no wrapping), or From Hex (None). WebFang rejects the whole import if a step or its settings are unsupported.
-- **Local inspection** of JWTs, the `Set-Cookie` and `Content-Security-Policy` headers, and raw HTTP requests (no traffic is sent). The HTTP inspector includes a short guide to how a proxy and an application can see different paths.
+- **Transformations** between text and bytes, including Base64, URL encoding, HTML entities, hex, Unicode escapes, hashing (MD5, SHA-1/256/384/512) and HMAC.
+- **Composable recipes** with undo/redo and import and export in WebFang format, plus CyberChef recipe import for the supported transforms.
+- **Local inspection** of JWTs, the `Set-Cookie` and `Content-Security-Policy` headers, and raw HTTP requests (no traffic is sent).
+- **Format auto-detect** that suggests the likely decoding, applied only on manual confirmation.
 - **Guided workflows** with defense panels, a sanitized HTML preview, and a regular expression tester.
 
 ## 🗺️ Architecture Diagram

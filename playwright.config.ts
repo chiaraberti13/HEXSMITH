@@ -1,8 +1,31 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices, type Project } from '@playwright/test';
 
 // In locale si usa il Chromium preinstallato puntando WEBFANG_CHROMIUM_PATH al
-// binario; in CI Playwright usa il browser installato da `playwright install`.
+// binario; in CI Playwright usa i browser installati da `playwright install`.
 const executablePath = process.env.WEBFANG_CHROMIUM_PATH;
+
+// Chromium è sempre attivo (anche in locale/sandbox). Firefox e WebKit entrano
+// nella matrice solo in CI, dove i browser sono installati con --with-deps:
+// la baseline cross-browser di QA-01 gira lì, senza rompere il flusso locale.
+const projects: Project[] = [
+  {
+    name: 'chromium',
+    use: {
+      ...devices['Desktop Chrome'],
+      launchOptions: {
+        args: ['--no-sandbox'],
+        ...(executablePath ? { executablePath } : {}),
+      },
+    },
+  },
+];
+
+if (process.env.CI) {
+  projects.push(
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  );
+}
 
 export default defineConfig({
   testDir: './e2e',
@@ -14,12 +37,8 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',
-    launchOptions: {
-      args: ['--no-sandbox'],
-      ...(executablePath ? { executablePath } : {}),
-    },
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects,
   webServer: {
     command:
       'pnpm build && pnpm preview --port 4173 --strictPort --host 127.0.0.1',

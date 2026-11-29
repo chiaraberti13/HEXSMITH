@@ -17,6 +17,10 @@ import {
   recipeToJson,
   serializeRecipe,
 } from '../recipes/serialize.ts';
+import {
+  importCyberChefJson,
+  isCyberChefRecipe,
+} from '../recipes/cyberchef.ts';
 import type { StepOutcome } from '../recipes/engine.ts';
 import { DefensePanel } from './DefensePanel.tsx';
 import { useRecipeOutcomes } from './useRecipeOutcomes.ts';
@@ -82,6 +86,36 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
   }
 
   function loadImport() {
+    // Il JSON può essere una ricetta nativa WebFang o una ricetta CyberChef:
+    // si riconosce la forma e si converte, segnalando le operazioni non supportate.
+    let parsed: unknown = null;
+    try {
+      parsed = JSON.parse(importText);
+    } catch {
+      parsed = null;
+    }
+
+    if (isCyberChefRecipe(parsed)) {
+      const cc = importCyberChefJson(importText);
+      if (cc.ok && cc.recipe) {
+        dispatch({ type: 'load', recipe: cc.recipe });
+        setImportOpen(false);
+        setImportText('');
+        announce(
+          cc.skipped && cc.skipped.length > 0
+            ? t('recipe.cyberChefSkipped', { ops: cc.skipped.join(', ') })
+            : t('recipe.cyberChefOk'),
+        );
+      } else if (cc.reason === 'empty') {
+        announce(
+          t('recipe.cyberChefEmpty', { ops: (cc.skipped ?? []).join(', ') }),
+        );
+      } else {
+        announce(t(`recipe.err.${cc.reason}`));
+      }
+      return;
+    }
+
     const outcome = recipeFromJson(importText);
     if (outcome.ok) {
       dispatch({ type: 'load', recipe: outcome.recipe });

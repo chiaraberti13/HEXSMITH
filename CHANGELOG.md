@@ -12,6 +12,14 @@ Use this section only for changes already merged into `main` but not yet include
 - Ispettore locale di richieste HTTP (`http-inspect`): analizza una richiesta testuale incollata (metodo, risorsa, versione, header) lato client, senza traffico, ed evidenzia ambiguità di interpretazione (`Host` assente/duplicato, `Content-Length` con `Transfer-Encoding` → request smuggling, CWE-444).
 - MD5 hash operation (compatibility only), implemented dependency-free on the text/byte contract and verified against the RFC 1321 test vectors; its Defense panel states the algorithm is broken (CWE-327).
 - Operazione di hash MD5 (solo compatibilità), implementata senza dipendenze sul contratto testo/byte e verificata sui vettori RFC 1321; il pannello Difesa ne dichiara la rottura (CWE-327).
+- HMAC operation (SHA-1/256/384/512, RFC 2104 via WebCrypto). The secret key is a "secret parameter": entered only in the workbench and never serialized into the shared recipe URL or exported JSON.
+- Operazione HMAC (SHA-1/256/384/512, RFC 2104 via WebCrypto). La chiave segreta è un "parametro segreto": si inserisce solo nel workbench e non viene mai serializzata nel link condiviso né nel JSON esportato.
+- Format auto-detect ("Magic"): suggests the likely decoding operations (JWT, percent-encoding, HTML entities, Unicode escapes, hex, Base64) with a confidence level and a bilingual rationale, applied only after manual confirmation.
+- Auto-detect del formato ("Magic"): propone le operazioni di decodifica probabili (JWT, percent-encoding, entità HTML, Unicode escape, hex, Base64) con livello di confidenza e spiegazione bilingue, applicate solo dopo conferma manuale.
+- CyberChef recipe import (JSON format): maps the supported generic transforms (Base64/URL/HTML/Hex encode-decode, MD5, SHA1, SHA2, JWT Decode) into a WebFang recipe and reports any unsupported operations; wired into the recipe import with automatic format recognition.
+- Import di ricette CyberChef (formato JSON): mappa le trasformazioni generiche supportate (Base64/URL/HTML/Hex encode-decode, MD5, SHA1, SHA2, JWT Decode) in una ricetta WebFang e segnala le operazioni non supportate; integrato nell'import con riconoscimento automatico del formato.
+- In-app "request interpretation" diagram: an accessible, bilingual inline SVG shown next to the HTTP inspector, illustrating how a proxy rewrite can make proxy and application see different paths.
+- Diagramma "interpretazione della richiesta" in-app: un SVG inline accessibile e bilingue mostrato accanto all'ispettore HTTP, che illustra come una riscrittura del proxy possa far vedere percorsi diversi a proxy e applicazione.
 - Repository scaffolding and GitHub-facing governance aligned with the account template: bilingual `README.md` / `README.it.md` with the shared banner and badge row, `LICENSE` (GPL-3.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, this changelog, `descrizione.md`, `.github` templates (CODEOWNERS, issue/PR templates, labels, `security-exceptions.yml`), and the baseline tooling configuration.
 - Scaffolding e governance GitHub-facing allineati al template dell'account: `README.md` / `README.it.md` bilingui con banner e riga di badge condivisi, `LICENSE` (GPL-3.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, questo changelog, `descrizione.md`, i template `.github` (CODEOWNERS, template issue/PR, label, `security-exceptions.yml`) e la configurazione di tooling di base.
 - Project setup and roadmap document (`docs/ROADMAP.md`, v3.0): context → transformation → defense model, text/byte data contract, phased feasibility-first roadmap and KPIs.
@@ -25,6 +33,8 @@ Use this section only for changes already merged into `main` but not yet include
 - I report di analisi (CSP, Set-Cookie, JWT) sono ora pienamente localizzati: le frasi dei valori seguono la lingua selezionata invece di mescolare italiano e inglese nello stesso testo.
 - Updated `dompurify` from 3.2.6 to 3.5.0 to close the moderate XSS-bypass advisories affecting the sanitizer behind the Defense Playground.
 - Aggiornata `dompurify` da 3.2.6 a 3.5.0 per chiudere gli advisory XSS moderati che toccavano il sanitizer del Defense Playground.
+- Migrated `zod` from 3.24.1 to 4.6.7 to close the remaining high-severity memory-exhaustion advisory; `pnpm audit --prod` now reports no known vulnerabilities.
+- Migrata `zod` da 3.24.1 a 4.6.7 per chiudere l'ultimo advisory high di esaurimento memoria; `pnpm audit --prod` non riporta più vulnerabilità note.
 
 ### Fixed
 

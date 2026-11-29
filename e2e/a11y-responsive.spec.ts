@@ -37,6 +37,23 @@ test.describe('responsive + theme a11y (DESIGN-01)', () => {
     }
   });
 
+  test('HTTP inspector view with the request-interpretation diagram', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await skipOnboarding(page);
+    await page.getByLabel('Operazione').selectOption('http-inspect');
+    await page
+      .getByLabel('Input')
+      .fill('GET / HTTP/1.1\nHost: example.com\nContent-Length: 5');
+    await page.getByRole('img', { name: /Interpretazione della richiesta/ });
+    await scan(page, 'http-inspect/dark');
+    // anche nel tema chiaro e su viewport stretta
+    await page.getByRole('button', { name: 'Cambia tema' }).click();
+    await page.setViewportSize({ width: 320, height: 800 });
+    await scan(page, 'http-inspect/light-320');
+  });
+
   test('light theme at desktop and 320px', async ({ page }) => {
     await page.goto('/');
     await skipOnboarding(page);

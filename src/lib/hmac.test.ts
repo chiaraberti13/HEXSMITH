@@ -1,29 +1,31 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_LIMITS, text } from '../core/index.ts';
-import { recipeFromJson } from '../recipes/serialize.ts';
-import { hmacSha256Op } from './hmac.ts';
+import { hmacHex } from './hmac.ts';
+import { isWfError, textToBytes } from '../core/index.ts';
 
-describe('HMAC-SHA-256', () => {
-  it('matches the RFC 4231 Jefe vector', async () => {
+const mac = (key: string, msg: string, alg: Parameters<typeof hmacHex>[0]) =>
+  hmacHex(alg, textToBytes(key), textToBytes(msg));
+
+describe('HMAC (RFC 2104 / known vectors)', () => {
+  it('matches the well-known HMAC-SHA256 vector', async () => {
     expect(
-      await hmacSha256Op.run(
-        text('what do ya want for nothing?'),
-        {
-          key: 'Jefe',
-        },
-        { signal: new AbortController().signal, limits: DEFAULT_LIMITS },
+      await mac(
+        'key',
+        'The quick brown fox jumps over the lazy dog',
+        'SHA-256',
       ),
-    ).toEqual(
-      text('5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843'),
-    );
+    ).toBe('f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8');
   });
 
-  it('rejects HMAC when imported as a recipe step', () => {
-    const steps = [{ opId: hmacSha256Op.id, params: { key: 'Jefe' } }];
-    expect(recipeFromJson(JSON.stringify({ recipeFormat: 2, steps }))).toEqual({
-      ok: false,
-      reason: 'unknown-op',
-    });
+  it('supports SHA-1/384/512', async () => {
+    expect(await mac('key', 'abc', 'SHA-1')).toHaveLength(40);
+    expect(await mac('key', 'abc', 'SHA-384')).toHaveLength(96);
+    expect(await mac('key', 'abc', 'SHA-512')).toHaveLength(128);
+  });
+
+  it('rejects an empty key with a structured MISSING_KEY error', async () => {
+    await expect(mac('', 'abc', 'SHA-256')).rejects.toSatisfy(
+      (e: unknown) => isWfError(e) && e.code === 'MISSING_KEY',
+    );
   });
 });

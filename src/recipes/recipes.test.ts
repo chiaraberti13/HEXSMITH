@@ -15,6 +15,7 @@ import {
   readRecipeFromHash,
   recipeFromJson,
   recipeHash,
+  recipeToJson,
   serializeRecipe,
 } from './serialize.ts';
 import {
@@ -139,6 +140,36 @@ describe('recipe serialization', () => {
 
   it('returns null when the hash has no recipe', () => {
     expect(readRecipeFromHash('#foo=bar')).toBeNull();
+  });
+});
+
+describe('secret parameters never leave the browser (HMAC key)', () => {
+  const withKey = recipe([
+    { opId: 'hmac', params: { algorithm: 'SHA-256', key: 'super-secret' } },
+  ]);
+
+  it('strips the secret key from the shared URL', () => {
+    const json = LZString.decompressFromEncodedURIComponent(
+      serializeRecipe(withKey),
+    );
+    expect(json).not.toMatch(/super-secret/);
+    expect(json).not.toMatch(/"key"/);
+    // il parametro non segreto resta
+    expect(json).toMatch(/SHA-256/);
+  });
+
+  it('strips the secret key from the exported JSON', () => {
+    const json = recipeToJson(withKey);
+    expect(json).not.toMatch(/super-secret/);
+    expect(json).not.toMatch(/"key"/);
+  });
+
+  it('round-trips without the key (recipient must re-enter it)', () => {
+    const outcome = deserializeRecipe(serializeRecipe(withKey));
+    expect(outcome.ok).toBe(true);
+    if (outcome.ok) {
+      expect(outcome.recipe.steps[0]?.params).not.toHaveProperty('key');
+    }
   });
 });
 
