@@ -8,6 +8,7 @@ import { translate, type Lang } from '../i18n/index.ts';
 import { useOperation } from './useOperation.ts';
 import { DefensePanel } from './DefensePanel.tsx';
 import { ReportView } from './ReportView.tsx';
+import { RequestInterpretation } from './RequestInterpretation.tsx';
 
 const FIRST_OP_ID = OPERATIONS[0]?.id ?? '';
 
@@ -215,6 +216,9 @@ export function Workbench({ lang }: WorkbenchProps) {
 
       {/* Difesa: sempre accanto al passaggio selezionato */}
       {meta && <DefensePanel subject={meta} lang={lang} />}
+
+      {/* Diagramma contestuale: interpretazione della richiesta, per lo strumento HTTP */}
+      {meta?.id === 'http-inspect' && <RequestInterpretation lang={lang} />}
     </div>
   );
 }

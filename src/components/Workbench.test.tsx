@@ -60,6 +60,18 @@ describe('Workbench', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows the request-interpretation diagram only for the HTTP inspector', async () => {
+    render(<Workbench lang="it" />);
+    // Il nome accessibile dell'SVG combina titolo e descrizione: match per sottostringa.
+    const diagramName = new RegExp(translate('it', 'diagram.reqint.title'));
+    expect(screen.queryByRole('img', { name: diagramName })).toBeNull();
+    selectOperation('http-inspect');
+    setInput('GET / HTTP/1.1\nHost: example.com');
+    expect(
+      await screen.findByRole('img', { name: diagramName }),
+    ).toBeInTheDocument();
+  });
+
   it('auto-detects a format and applies it only on confirmation', async () => {
     render(<Workbench lang="it" />);
     setInput('%3Cscript%3E');

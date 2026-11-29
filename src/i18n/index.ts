@@ -104,6 +104,17 @@ const it: Catalog = {
   'detect.reason.base64':
     'Alfabeto Base64 e lunghezza multiplo di 4: potrebbe essere Base64.',
 
+  // --- diagramma "interpretazione della richiesta" (UX-01) ---
+  'diagram.reqint.title': 'Interpretazione della richiesta',
+  'diagram.reqint.desc':
+    'Flusso dall’alto in basso: richiesta in arrivo, proxy che interpreta e inoltra, applicazione che ricava metodo e percorso, controlli sul percorso effettivamente servito.',
+  'diagram.reqint.caption':
+    'Un proxy può riscrivere il percorso (es. /help → /guida): proxy e applicazione possono vedere risorse diverse. Verifica che i controlli di accesso valgano sulla risorsa effettivamente servita.',
+  'diagram.reqint.node.request': 'Richiesta in arrivo',
+  'diagram.reqint.node.proxy': 'Proxy: interpreta e inoltra',
+  'diagram.reqint.node.app': 'App: metodo e percorso',
+  'diagram.reqint.node.served': 'Controlli sul percorso servito',
+
   // --- flusso "contesto XSS" ---
   'tab.context': 'Contesto XSS',
   'xss.title': 'Capire un contesto XSS',
@@ -689,6 +700,17 @@ const en: Catalog = {
   'detect.reason.hex': 'Only hex digits, even length: could be hex.',
   'detect.reason.base64':
     'Base64 alphabet and length a multiple of 4: could be Base64.',
+
+  // --- "request interpretation" diagram (UX-01) ---
+  'diagram.reqint.title': 'Request interpretation',
+  'diagram.reqint.desc':
+    'Top-to-bottom flow: incoming request, proxy that parses and forwards, application that reads method and path, checks on the path actually served.',
+  'diagram.reqint.caption':
+    'A proxy may rewrite the path (e.g. /help → /guida): proxy and application can see different resources. Make sure access checks apply to the resource actually served.',
+  'diagram.reqint.node.request': 'Incoming request',
+  'diagram.reqint.node.proxy': 'Proxy: parses and forwards',
+  'diagram.reqint.node.app': 'App: method and path',
+  'diagram.reqint.node.served': 'Checks on the served path',
 
   'tab.context': 'XSS context',
   'xss.title': 'Understand an XSS context',
