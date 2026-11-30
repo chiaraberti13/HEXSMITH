@@ -1,12 +1,15 @@
-import { encodingHints } from '../lib/encoding-hints.ts';
 import { useRef, useState } from 'react';
 import { OPERATIONS, OPERATION_BY_ID } from '../content/operations.ts';
 import { detectFormats, type Detection } from '../content/detect.ts';
-import { defaultParams } from '../content/types.ts';
+import {
+  asAnyOperation,
+  defaultParams,
+  type OperationMeta,
+} from '../content/types.ts';
 import { formatResult } from '../content/result.ts';
 import { translateError } from '../content/format.ts';
 import { translate, type Lang } from '../i18n/index.ts';
-import { hmacSha256Op } from '../lib/hmac.ts';
+import { hmacOp } from '../lib/hmac.ts';
 import { useOperation } from './useOperation.ts';
 import { DefensePanel } from './DefensePanel.tsx';
 import { ReportView } from './ReportView.tsx';
@@ -14,14 +17,25 @@ import { RequestInterpretation } from './RequestInterpretation.tsx';
 
 const FIRST_OP_ID = OPERATIONS[0]?.id ?? '';
 
-// Keep keyed operations outside the recipe catalog and its import allowlist.
+// HMAC è un'operazione CON CHIAVE: resta FUORI dal catalogo delle ricette e dalla
+// relativa allowlist, così una chiave segreta non può mai entrare in una ricetta
+// condivisibile (privacy). Vive solo nel Workbench, il cui stato non lascia il browser.
 const HMAC: OperationMeta = {
-  id: hmacSha256Op.id,
-  i18nBase: hmacSha256Op.id,
+  id: hmacOp.id,
+  i18nBase: 'hmac',
   category: 'hash',
-  op: asAnyOperation(hmacSha256Op),
+  op: asAnyOperation(hmacOp),
   booleanParams: [],
-  defense: {},
+  selectParams: [
+    {
+      name: 'algorithm',
+      labelKey: 'op.param.hmacAlgorithm',
+      options: ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'],
+      default: 'SHA-256',
+    },
+  ],
+  secretParams: [{ name: 'key', labelKey: 'op.param.hmacKey', default: '' }],
+  defense: { cwe: 'CWE-327', owasp: 'A02:2021' },
 };
 const WORKBENCH_OPERATIONS = [...OPERATIONS, HMAC];
 
@@ -47,7 +61,6 @@ export function Workbench({ lang }: WorkbenchProps) {
   );
   const operationSelect = useRef<HTMLSelectElement>(null);
   const [copied, setCopied] = useState(false);
-  const [hints, setHints] = useState<Detection[] | null>(null);
 
   const { result, error, pending } = useOperation(
     isHmac && !params.key ? undefined : meta,
@@ -56,21 +69,30 @@ export function Workbench({ lang }: WorkbenchProps) {
     isHmac,
   );
 
+  // Auto-detect proattivo: mentre si scrive, WebFang PROPONE le decodifiche
+  // probabili (senza applicarle da solo) e mostra l'operazione già selezionata
+  // in fondo. Guida i non esperti senza sorprese. Vedi `detectFormats`.
+  const suggestions: Detection[] =
+    input.trim() === ''
+      ? []
+      : detectFormats(input).filter((d) => d.opId !== opId);
+
   function selectOperation(id: string) {
     setOpId(id);
-    const next = OPERATION_BY_ID.get(id);
+    const next = id === HMAC.id ? HMAC : OPERATION_BY_ID.get(id);
     setParams(next ? defaultParams(next) : {});
     setCopied(false);
   }
 
   function changeInput(value: string) {
     setInput(value);
-    setHints(null); // le ipotesi si riferiscono all'input precedente
   }
 
   function applyHint(id: string) {
     selectOperation(id);
-    setHints(null);
+    // Riporta il focus al selettore: il cambio di operazione è percepibile da
+    // tastiera e screen reader (accessibilità).
+    operationSelect.current?.focus();
   }
 
   function toggleParam(name: string, value: boolean) {
@@ -113,58 +135,36 @@ export function Workbench({ lang }: WorkbenchProps) {
             onChange={(event) => changeInput(event.target.value)}
             rows={6}
           />
-          <div className="wf-panel__meta wf-detect__bar">
-            <span>{t('app.chars', { n: input.length })}</span>
-            <button
-              type="button"
-              className="wf-button wf-button--compact"
-              onClick={() => setHints(detectFormats(input))}
-              disabled={input.trim() === ''}
-            >
-              {t('detect.button')}
-            </button>
-          </div>
+          <p className="wf-panel__meta">
+            {t('app.chars', { n: input.length })}
+          </p>
 
-          {hints !== null &&
-            (hints.length === 0 ? (
-              <p className="wf-detect__empty" role="status">
-                {t('detect.none')}
-              </p>
-            ) : (
-              <div
-                className="wf-detect"
-                role="group"
-                aria-label={t('detect.title')}
-              >
-                <p className="wf-detect__hint">{t('detect.title')}</p>
-                <ul className="wf-detect__list">
-                  {hints.map((h) => (
-                    <li key={h.opId} className="wf-detect__item">
-                      <span
-                        className={`wf-detect__badge wf-detect__badge--${h.confidence}`}
-                      >
-                        {t(`detect.confidence.${h.confidence}`)}
-                      </span>
-                      <span className="wf-detect__op">
-                        {t(
-                          `op.${OPERATION_BY_ID.get(h.opId)?.i18nBase ?? h.opId}.label`,
-                        )}
-                      </span>
-                      <span className="wf-detect__reason">
-                        {t(h.reasonKey)}
-                      </span>
-                      <button
-                        type="button"
-                        className="wf-button wf-button--compact"
-                        onClick={() => applyHint(h.opId)}
-                      >
-                        {t('detect.apply')}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          {suggestions.length > 0 && (
+            <div
+              className="wf-detect"
+              role="group"
+              aria-label={t('detect.title')}
+            >
+              <p className="wf-detect__hint">{t('detect.suggest')}</p>
+              <ul className="wf-detect__list">
+                {suggestions.map((s) => (
+                  <li key={s.opId} className="wf-detect__item">
+                    <button
+                      type="button"
+                      className="wf-button wf-button--compact"
+                      title={t(s.reasonKey)}
+                      onClick={() => applyHint(s.opId)}
+                    >
+                      {t(
+                        `op.${OPERATION_BY_ID.get(s.opId)?.i18nBase ?? s.opId}.label`,
+                      )}
+                    </button>
+                    <span className="wf-detect__reason">{t(s.reasonKey)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         {/* Operazione + Output */}

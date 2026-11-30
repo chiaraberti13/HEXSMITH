@@ -140,11 +140,11 @@ test('computes an HMAC and clears the key when leaving the operation', async ({
   page,
 }) => {
   const operation = page.getByRole('combobox', { name: 'Operazione' });
-  await operation.selectOption('hmac-sha-256');
+  await operation.selectOption('hmac');
   await page
     .getByRole('textbox', { name: 'Input', exact: true })
     .fill('what do ya want for nothing?');
-  const key = page.getByLabel('Chiave (testo UTF-8)');
+  const key = page.getByLabel('Chiave (segreta, non condivisa nel link)');
   await key.fill('Jefe');
   await expect(
     page.getByText(
@@ -152,6 +152,6 @@ test('computes an HMAC and clears the key when leaving the operation', async ({
     ),
   ).toBeVisible();
   await operation.selectOption('base64-encode');
-  await operation.selectOption('hmac-sha-256');
+  await operation.selectOption('hmac');
   await expect(key).toHaveValue('');
 });

@@ -81,15 +81,16 @@ export function detectFormats(input: string): Detection[] {
     add('hex-decode', 'detect.reason.hex', 'medium');
   }
 
-  // Base64 standard: alfabeto base64, lunghezza multiplo di 4 ≥ 8. Il padding `=`
-  // o i simboli `+`/`/` alzano la confidenza perché difficilmente casuali.
-  if (
-    value.length >= 8 &&
-    value.length % 4 === 0 &&
-    BASE64_STD_RE.test(value)
-  ) {
+  // Base64 standard: alfabeto base64, lunghezza multiplo di 4. Un marcatore forte
+  // (`+`/`/`/`=`) rende l'ipotesi affidabile anche su stringhe corte (es. `SGk=`);
+  // senza marcatore si richiede una lunghezza ≥ 8 per non confondere parole comuni.
+  if (value.length % 4 === 0 && BASE64_STD_RE.test(value)) {
     const strong = /[+/=]/.test(value);
-    add('base64-decode', 'detect.reason.base64', strong ? 'high' : 'low');
+    if (strong) {
+      add('base64-decode', 'detect.reason.base64', 'high');
+    } else if (value.length >= 8) {
+      add('base64-decode', 'detect.reason.base64', 'low');
+    }
   }
 
   return detections.sort((a, b) => RANK[a.confidence] - RANK[b.confidence]);

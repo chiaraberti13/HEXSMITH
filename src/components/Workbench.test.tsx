@@ -87,26 +87,21 @@ describe('Workbench', () => {
     ).toBeInTheDocument();
   });
 
-  it('auto-detects a format and applies it only on confirmation', async () => {
+  it('proactively suggests a decoding and applies it only on click', async () => {
     render(<Workbench lang="it" />);
     setInput('%3Cscript%3E');
-    fireEvent.click(
-      screen.getByRole('button', { name: translate('it', 'detect.button') }),
-    );
-    // L'ipotesi è mostrata ma non ancora applicata.
-    const hypotheses = screen.getByRole('group', {
-      name: translate('it', 'detect.title'),
-    });
-    expect(hypotheses).toBeInTheDocument();
     const select = screen.getByLabelText(
       translate('it', 'app.operationLabel'),
     ) as HTMLSelectElement;
+    // Il suggerimento compare da solo, ma l'operazione NON è ancora cambiata.
+    const suggestion = await screen.findByRole('button', {
+      name: translate('it', 'op.url-decode.label'),
+    });
     expect(select.value).not.toBe('url-decode');
-    // Conferma manuale → applica l'operazione suggerita.
-    fireEvent.click(
-      screen.getByRole('button', { name: translate('it', 'detect.apply') }),
-    );
+    // Clic sul suggerimento → applica l'operazione e sposta il focus al selettore.
+    fireEvent.click(suggestion);
     expect(select.value).toBe('url-decode');
+    expect(select).toHaveFocus();
     expect(await screen.findByText('<script>')).toBeInTheDocument();
   });
 });

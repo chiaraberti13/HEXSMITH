@@ -1,32 +1,7 @@
 import LZString from 'lz-string';
 import { OPERATION_BY_ID } from '../content/operations.ts';
-import { secretParamNames } from '../content/types.ts';
 import { migrateRecipe } from './migrate.ts';
-import {
-  MAX_RECIPE_STEPS,
-  RECIPE_FORMAT,
-  recipeSchema,
-  type Recipe,
-  type RecipeStep,
-} from './types.ts';
-
-/**
- * Rimuove i parametri SEGRETI (es. chiavi HMAC) da ogni passo prima di
- * esternalizzare la ricetta (URL, JSON esportato): i segreti non lasciano mai
- * il browser (promessa di privacy). Non muta l'input.
- */
-function stripSecrets(recipe: Recipe): Recipe {
-  return {
-    ...recipe,
-    steps: recipe.steps.map((step) => {
-      const secrets = secretParamNames(OPERATION_BY_ID.get(step.opId));
-      if (secrets.length === 0) return step;
-      const params = { ...step.params };
-      for (const name of secrets) delete params[name];
-      return { ...step, params };
-    }),
-  };
-}
+import { recipeSchema, type Recipe } from './types.ts';
 
 /**
  * Serializzazione della ricetta nel fragment URL (`#recipe=…`).
@@ -56,9 +31,7 @@ export const MAX_ENCODED_RECIPE_CHARS = 16 * 1024; // 16 KB
 export const MAX_RECIPE_JSON_CHARS = 128 * 1024; // 128 KB
 
 export function serializeRecipe(recipe: Recipe): string {
-  return LZString.compressToEncodedURIComponent(
-    JSON.stringify(stripSecrets(recipe)),
-  );
+  return LZString.compressToEncodedURIComponent(JSON.stringify(recipe));
 }
 
 export function fitsInUrl(encoded: string): boolean {
@@ -67,58 +40,10 @@ export function fitsInUrl(encoded: string): boolean {
 
 export type DeserializeOutcome =
   | { ok: true; recipe: Recipe }
-  | {
-      ok: false;
-      reason:
-        | 'corrupt'
-        | 'invalid'
-        | 'unknown-op'
-        | 'too-large'
-        | 'unsupported-import';
-    };
-
-function importCyberChefStep(raw: unknown): RecipeStep | null {
-  if (!raw || typeof raw !== 'object' || !('op' in raw) || !('args' in raw)) {
-    return null;
-  }
-  const { op, args } = raw;
-  if (!Array.isArray(args)) return null;
-
-  if (op === 'To Base64' && args.length === 1 && args[0] === 'A-Za-z0-9+/=') {
-    return { opId: 'base64-encode', params: { urlSafe: false } };
-  }
-
-  if (op === 'To Hex' && args.length === 2 && args[1] === 0) {
-    if (args[0] === 'Space' || args[0] === 'None') {
-      return { opId: 'hex-encode', params: { spaced: args[0] === 'Space' } };
-    }
-  }
-
-  if (op === 'From Hex' && args.length === 1 && args[0] === 'None') {
-    return { opId: 'hex-decode', params: {} };
-  }
-
-  return null;
-}
-
-function convertCyberChef(raw: unknown[]): DeserializeOutcome {
-  if (raw.length > MAX_RECIPE_STEPS) return { ok: false, reason: 'too-large' };
-  if (raw.length === 0) return { ok: false, reason: 'invalid' };
-
-  const steps: RecipeStep[] = [];
-  for (const entry of raw) {
-    const step = importCyberChefStep(entry);
-    if (!step) return { ok: false, reason: 'unsupported-import' };
-    steps.push(step);
-  }
-  return { ok: true, recipe: { recipeFormat: RECIPE_FORMAT, steps } };
-}
+  | { ok: false; reason: 'corrupt' | 'invalid' | 'unknown-op' | 'too-large' };
 
 /** Valida un JSON (già delimitato) contro lo schema ricetta + allowlist operazioni. */
-function validateRecipeJson(
-  json: string,
-  allowCyberChef = false,
-): DeserializeOutcome {
+function validateRecipeJson(json: string): DeserializeOutcome {
   if (json.length > MAX_RECIPE_JSON_CHARS) {
     return { ok: false, reason: 'too-large' };
   }
@@ -129,8 +54,6 @@ function validateRecipeJson(
   } catch {
     return { ok: false, reason: 'corrupt' };
   }
-
-  if (allowCyberChef && Array.isArray(raw)) return convertCyberChef(raw);
 
   const parsed = recipeSchema.safeParse(migrateRecipe(raw));
   if (!parsed.success) return { ok: false, reason: 'invalid' };
@@ -159,14 +82,14 @@ export function deserializeRecipe(encoded: string): DeserializeOutcome {
   return validateRecipeJson(json);
 }
 
-/** Serializza la ricetta in JSON leggibile (export), senza parametri segreti. */
+/** Serializza la ricetta in JSON leggibile (export). */
 export function recipeToJson(recipe: Recipe): string {
-  return JSON.stringify(stripSecrets(recipe), null, 2);
+  return JSON.stringify(recipe, null, 2);
 }
 
 /** Valida e carica una ricetta da JSON (import), con allowlist delle operazioni. */
 export function recipeFromJson(input: string): DeserializeOutcome {
-  return validateRecipeJson(input, true);
+  return validateRecipeJson(input);
 }
 
 /** Estrae e valida una ricetta dal fragment `#…recipe=…`; null se assente. */
