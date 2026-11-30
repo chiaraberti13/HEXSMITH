@@ -192,7 +192,37 @@ export default function App() {
             tabIndex={0}
             hidden={tab !== id}
           >
-            {id === 'transform' && <Workbench lang={lang} />}
+            {id === 'transform' && (
+              <>
+                {mode === 'guided' && (
+                  <section className="wf-intro" aria-label={t('intro.lead')}>
+                    <p className="wf-intro__lead">{t('intro.lead')}</p>
+                    <ul className="wf-intro__points">
+                      <li>
+                        <strong>{t('intro.local.title')}</strong>
+                        <span>{t('intro.local.desc')}</span>
+                      </li>
+                      <li>
+                        <strong>{t('intro.defense.title')}</strong>
+                        <span>{t('intro.defense.desc')}</span>
+                      </li>
+                      <li>
+                        <strong>{t('intro.beginner.title')}</strong>
+                        <span>{t('intro.beginner.desc')}</span>
+                      </li>
+                    </ul>
+                    <button
+                      type="button"
+                      className="wf-button wf-button--compact"
+                      onClick={() => setOnboardingOpen(true)}
+                    >
+                      {t('intro.cta')}
+                    </button>
+                  </section>
+                )}
+                <Workbench lang={lang} />
+              </>
+            )}
             {id === 'compose' && composeVisited && <RecipeBoard lang={lang} />}
             {id === 'context' && tab === id && (
               <XssExplorer

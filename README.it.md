@@ -27,6 +27,10 @@
 > WebFang è in sviluppo. Per conoscere lo stato delle funzionalità e delle
 > verifiche per la prima release stabile, consulta la [roadmap](docs/ROADMAP.md).
 
+<p align="center">
+  <img src="assets/screenshot.it.png" alt="WebFang nel browser: un'introduzione in linguaggio semplice, il banco Trasforma che codifica una stringa in Base64 e il pannello contesto-e-difesa" width="100%">
+</p>
+
 ## Navigazione rapida
 
 - [Diagramma dell’architettura](#-diagramma-dellarchitettura)

@@ -27,6 +27,10 @@
 > WebFang is in development. See the [roadmap](docs/ROADMAP.md) for feature
 > status and the checks planned for the first stable release.
 
+<p align="center">
+  <img src="assets/screenshot.png" alt="WebFang running in the browser: a plain-language intro, the Transform workbench encoding a string to Base64, and the context-and-defense panel" width="100%">
+</p>
+
 ## Quick navigation
 
 - [Architecture Diagram](#-architecture-diagram)

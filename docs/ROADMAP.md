@@ -13,11 +13,19 @@
 
 ---
 
+## 🎯 Obiettivi e target
+
+**Cosa è e perché.** WebFang è un toolkit di sicurezza web offensiva che gira **interamente nel browser**: decodifica, trasforma e spiega stringhe e token del web, legando ogni tecnica al suo contesto d'uso e alla sua **difesa**. **Problema risolto:** capire *cosa* cambia in una stringa, *dove* è pertinente e *come* ci si difende, senza inviare input, token o chiavi a un server. **Target:** professionisti di security (bug bounty, pentest), sviluppatori non specialisti e **principianti**, con modalità guidata, esempi pronti e un wizard. È anche un progetto da **portfolio**: deve risultare chiaro e curato al primo sguardo per utenti e valutatori/recruiter. Questi obiettivi sono il filtro con cui si accetta o si scarta ogni proposta.
+
+---
+
 ## ✅ Stato di avanzamento (implementazione) — aggiornato 2026-11-28
 
 Riferimento pre-intervento: `main` al commit `8304b5e`, con [CI verde](https://github.com/chiaraberti13/WEBFANG/actions/runs/46153483426) per lint, tipi, formattazione, unit test, build PWA e HTML autonomo ed E2E Chromium con axe e controlli di rete. Il prodotto è funzionante e in consolidamento. Le competenze applicate sono definite in [COMPETENZE.md](COMPETENZE.md).
 
 Sessione di potenziamento 2026-11-28 (branch `claude/ecstatic-feynman-68o2j8`): chiuse SEC-01, I18N-01, HTTP-01, DESIGN-01 e il bump di sicurezza DOMPurify; HASH-01 portata a PARTIAL (MD5). Verifiche locali sul branch: lint, typecheck, formattazione, **133 unit/component test**, **16 E2E Chromium** (axe WCAG AA su tema scuro e chiaro e a 320 px, più il controllo "nessuna rete inattesa"), coverage logica oltre soglia (lib 93,86% righe), build PWA e HTML autonomo. Commit chiave: `18579ff` (SEC-01), `0373212` (DOMPurify), `93a9f43` (I18N-01), `0bfddbd` (HTTP-01), `ad9dbef` (MD5), `af02d96` (DESIGN-01).
+
+Sessione 2026-11-30 (dopo il merge in `main` della PR #3): **riconciliato un merge rotto** che aveva lasciato `main` non compilabile (due implementazioni parallele di HMAC e di import CyberChef, import pendenti, modulo `encoding-hints` duplicato). Scelta una sola implementazione coerente — HMAC solo nel Workbench, fuori dal catalogo ricette (chiave segreta mai condivisibile); `recipes/cyberchef.ts` come unico importer; auto-detect reso **proattivo** (suggerimenti mentre si scrive, con focus sul selettore). Obiettivo didattica/portfolio: aggiunta un'**intro in linguaggio semplice** al primo sguardo (DID-01) e **screenshot reali** dell'app nei README IT/EN (DID-02). Verde: typecheck, lint, formato, **157 unit test**, **21 E2E Chromium**, build PWA+single-file, 0 vulnerabilità di produzione. Commit chiave: `eb0d041` (riconciliazione), `b737ee0` (intro DID-01).
 
 | Area / Fase | Stato | Evidenza (commit) |
 | --- | --- | --- |
