@@ -599,6 +599,66 @@ body {
   font-size: 0.9rem;
 }
 
+/* ---- Intro didattica (modalità guidata, prima schermata) ---- */
+.wf-intro {
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-left: 4px solid var(--wf-amber);
+  border-radius: var(--wf-radius);
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.wf-intro__lead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--wf-fg);
+  max-width: 70ch;
+}
+
+.wf-intro__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.wf-intro__points li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.7rem;
+  background: var(--wf-surface-2);
+  border: 1px solid var(--wf-border);
+  border-radius: 8px;
+}
+
+.wf-intro__points strong {
+  font-size: 0.9rem;
+  color: var(--wf-fg);
+}
+
+.wf-intro__points span {
+  font-size: 0.82rem;
+  color: var(--wf-muted);
+  line-height: 1.4;
+}
+
+.wf-intro .wf-button {
+  align-self: flex-start;
+}
+
+@media (max-width: 640px) {
+  .wf-intro__points {
+    grid-template-columns: 1fr;
+  }
+}
+
 .wf-modal {
   margin: auto;
   width: min(30rem, calc(100% - 2rem));

@@ -14,6 +14,18 @@ const it: Catalog = {
     'Inserisci una chiave per calcolare il codice di autenticazione.',
   // --- chrome ---
   'app.tagline': 'Offensive Web Toolkit — contesto → trasformazione → difesa',
+  'intro.lead':
+    'Decodifica, trasforma e capisci le stringhe e i token del web — tutto nel tuo browser. Ogni tecnica è spiegata e accompagnata dalla sua difesa.',
+  'intro.local.title': 'Tutto in locale',
+  'intro.local.desc':
+    'Input, token e chiavi restano nel browser: nulla viene inviato a un server.',
+  'intro.defense.title': 'Attacco ⇄ Difesa',
+  'intro.defense.desc':
+    'Ogni trasformazione mostra a cosa serve, cosa non prova e come ci si difende.',
+  'intro.beginner.title': 'Anche per chi inizia',
+  'intro.beginner.desc':
+    'Modalità guidata, esempi pronti e un wizard “non so cosa mi serve”.',
+  'intro.cta': 'Nuovo qui? Apri la guida introduttiva',
   'app.inputLabel': 'Input',
   'app.inputPlaceholder': 'Incolla o scrivi qui il testo da trasformare…',
   'app.outputLabel': 'Output',
@@ -632,6 +644,18 @@ const it: Catalog = {
 const en: Catalog = {
   'hmac.enterKey': 'Enter a key to compute the authentication code.',
   'app.tagline': 'Offensive Web Toolkit — context → transformation → defense',
+  'intro.lead':
+    'Decode, transform and understand web strings and tokens — all in your browser. Every technique comes with a plain explanation and its defense.',
+  'intro.local.title': 'Fully local',
+  'intro.local.desc':
+    'Input, tokens and keys stay in your browser: nothing is sent to a server.',
+  'intro.defense.title': 'Attack ⇄ Defense',
+  'intro.defense.desc':
+    'Every transformation shows what it is for, what it does not prove and how to defend.',
+  'intro.beginner.title': 'Beginner-friendly',
+  'intro.beginner.desc':
+    'Guided mode, ready-made examples and an “I don’t know what I need” wizard.',
+  'intro.cta': 'New here? Open the quick guide',
   'app.inputLabel': 'Input',
   'app.inputPlaceholder': 'Paste or type the text to transform…',
   'app.outputLabel': 'Output',
