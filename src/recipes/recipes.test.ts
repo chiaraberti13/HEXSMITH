@@ -15,9 +15,9 @@ import {
   readRecipeFromHash,
   recipeFromJson,
   recipeHash,
-  recipeToJson,
   serializeRecipe,
 } from './serialize.ts';
+import { OPERATION_BY_ID } from '../content/operations.ts';
 import {
   MAX_PARAM_STRING_CHARS,
   MAX_PARAMS_PER_STEP,
@@ -143,33 +143,15 @@ describe('recipe serialization', () => {
   });
 });
 
-describe('secret parameters never leave the browser (HMAC key)', () => {
-  const withKey = recipe([
-    { opId: 'hmac', params: { algorithm: 'SHA-256', key: 'super-secret' } },
-  ]);
-
-  it('strips the secret key from the shared URL', () => {
-    const json = LZString.decompressFromEncodedURIComponent(
-      serializeRecipe(withKey),
+describe('keyed operations never enter a shareable recipe (HMAC)', () => {
+  it('HMAC is not a recipe operation, so a key cannot be composed in', () => {
+    // HMAC vive solo nel Workbench, fuori dal catalogo/allowlist delle ricette:
+    // una chiave segreta non può quindi finire in una ricetta condivisibile.
+    expect(OPERATION_BY_ID.has('hmac')).toBe(false);
+    const outcome = deserializeRecipe(
+      serializeRecipe(recipe([{ opId: 'hmac', params: { key: 'secret' } }])),
     );
-    expect(json).not.toMatch(/super-secret/);
-    expect(json).not.toMatch(/"key"/);
-    // il parametro non segreto resta
-    expect(json).toMatch(/SHA-256/);
-  });
-
-  it('strips the secret key from the exported JSON', () => {
-    const json = recipeToJson(withKey);
-    expect(json).not.toMatch(/super-secret/);
-    expect(json).not.toMatch(/"key"/);
-  });
-
-  it('round-trips without the key (recipient must re-enter it)', () => {
-    const outcome = deserializeRecipe(serializeRecipe(withKey));
-    expect(outcome.ok).toBe(true);
-    if (outcome.ok) {
-      expect(outcome.recipe.steps[0]?.params).not.toHaveProperty('key');
-    }
+    expect(outcome).toEqual({ ok: false, reason: 'unknown-op' });
   });
 });
 

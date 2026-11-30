@@ -103,8 +103,3 @@ export function defaultParams(meta: OperationMeta): Record<string, unknown> {
   for (const p of meta.secretParams ?? []) params[p.name] = p.default;
   return params;
 }
-
-/** Nomi dei parametri segreti di un'operazione (da escludere dalla serializzazione). */
-export function secretParamNames(meta: OperationMeta | undefined): string[] {
-  return (meta?.secretParams ?? []).map((p) => p.name);
-}

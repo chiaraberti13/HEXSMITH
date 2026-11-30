@@ -10,24 +10,8 @@ export type TranslateParams = Record<string, string | number>;
 type Catalog = Record<string, string>;
 
 const it: Catalog = {
-  'op.hmac-sha-256.label': 'HMAC-SHA-256',
-  'hmac.key': 'Chiave (testo UTF-8)',
   'hmac.enterKey':
     'Inserisci una chiave per calcolare il codice di autenticazione.',
-  'op.hmac-sha-256.description':
-    'Calcola il codice di autenticazione del messaggio in esadecimale, nel browser.',
-  'defense.hmac-sha-256.what':
-    'Combina il messaggio e una chiave condivisa con HMAC-SHA-256.',
-  'defense.hmac-sha-256.where':
-    'Verifica autenticità e integrità quando mittente e destinatario condividono una chiave segreta.',
-  'defense.hmac-sha-256.notProve':
-    'Il codice non cifra il messaggio e non identifica chi possiede la chiave.',
-  'defense.hmac-sha-256.defense':
-    'Usa una chiave casuale dedicata e verifica il codice con un confronto a tempo costante.',
-  'recipe.err.unsupported-import':
-    'La ricetta CyberChef contiene un passaggio o parametri incompatibili.',
-  'app.encodingHint':
-    'Il testo corrisponde al formato di questa codifica. Seleziona per provare a decodificarlo.',
   // --- chrome ---
   'app.tagline': 'Offensive Web Toolkit — contesto → trasformazione → difesa',
   'app.inputLabel': 'Input',
@@ -102,13 +86,8 @@ const it: Catalog = {
     'Content-Length e Transfer-Encoding insieme: interpretazione ambigua (request smuggling)',
 
   // --- auto-detect ("Magic") ---
-  'detect.button': 'Rileva formato',
-  'detect.title': 'Ipotesi — confermi tu quale applicare',
-  'detect.none': 'Nessun formato riconosciuto con sicurezza.',
-  'detect.apply': 'Applica',
-  'detect.confidence.high': 'alta',
-  'detect.confidence.medium': 'media',
-  'detect.confidence.low': 'bassa',
+  'detect.title': 'Suggerimenti di decodifica',
+  'detect.suggest': 'Forse vuoi decodificare con:',
   'detect.reason.jwt':
     'Tre segmenti Base64URL con un header JSON: sembra un JWT.',
   'detect.reason.url':
@@ -651,23 +630,7 @@ const it: Catalog = {
 };
 
 const en: Catalog = {
-  'op.hmac-sha-256.label': 'HMAC-SHA-256',
-  'hmac.key': 'Key (UTF-8 text)',
   'hmac.enterKey': 'Enter a key to compute the authentication code.',
-  'op.hmac-sha-256.description':
-    'Compute the message authentication code in hexadecimal, in the browser.',
-  'defense.hmac-sha-256.what':
-    'Combine the message and a shared key with HMAC-SHA-256.',
-  'defense.hmac-sha-256.where':
-    'Check authenticity and integrity when sender and recipient share a secret key.',
-  'defense.hmac-sha-256.notProve':
-    'The code does not encrypt the message or identify who holds the key.',
-  'defense.hmac-sha-256.defense':
-    'Use a dedicated random key and verify the code with a constant-time comparison.',
-  'recipe.err.unsupported-import':
-    'The CyberChef recipe contains an unsupported step or unsupported settings.',
-  'app.encodingHint':
-    'The text matches this encoding format. Select it to try decoding.',
   'app.tagline': 'Offensive Web Toolkit — context → transformation → defense',
   'app.inputLabel': 'Input',
   'app.inputPlaceholder': 'Paste or type the text to transform…',
@@ -738,13 +701,8 @@ const en: Catalog = {
     'Content-Length and Transfer-Encoding together: ambiguous interpretation (request smuggling)',
 
   // --- auto-detect ("Magic") ---
-  'detect.button': 'Detect format',
-  'detect.title': 'Hypotheses — you choose which to apply',
-  'detect.none': 'No format recognised with confidence.',
-  'detect.apply': 'Apply',
-  'detect.confidence.high': 'high',
-  'detect.confidence.medium': 'medium',
-  'detect.confidence.low': 'low',
+  'detect.title': 'Decoding suggestions',
+  'detect.suggest': 'You may want to decode with:',
   'detect.reason.jwt':
     'Three Base64URL segments with a JSON header: looks like a JWT.',
   'detect.reason.url':
