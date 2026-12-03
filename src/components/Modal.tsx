@@ -4,9 +4,16 @@ interface ModalProps {
   titleId: string;
   onClose: () => void;
   children: ReactNode;
+  /** Se true, un clic sul backdrop (fuori dalla card) chiude la modale. */
+  closeOnBackdrop?: boolean;
 }
 
-export function Modal({ titleId, onClose, children }: ModalProps) {
+export function Modal({
+  titleId,
+  onClose,
+  children,
+  closeOnBackdrop = false,
+}: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useLayoutEffect(() => {
@@ -25,6 +32,15 @@ export function Modal({ titleId, onClose, children }: ModalProps) {
         event.preventDefault();
         onClose();
       }}
+      onClick={
+        closeOnBackdrop
+          ? (event) => {
+              // chiude solo se il clic è sul backdrop (l'elemento dialog stesso),
+              // non su un figlio (la card e i suoi controlli)
+              if (event.target === ref.current) onClose();
+            }
+          : undefined
+      }
     >
       <div className="wf-modal__card">{children}</div>
     </dialog>

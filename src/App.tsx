@@ -9,6 +9,7 @@ import { XssExplorer } from './components/XssExplorer.tsx';
 import { PayloadExplorer } from './components/PayloadExplorer.tsx';
 import { DefensePlayground } from './components/DefensePlayground.tsx';
 import { RegexTester } from './components/RegexTester.tsx';
+import { SimulationExplorer } from './components/SimulationExplorer.tsx';
 import { Wizard } from './components/Wizard.tsx';
 import { Onboarding } from './components/Onboarding.tsx';
 
@@ -19,6 +20,7 @@ const TABS = [
   'payloads',
   'playground',
   'regex',
+  'simulations',
 ] as const;
 type Tab = (typeof TABS)[number];
 
@@ -242,6 +244,9 @@ export default function App() {
               <DefensePlayground lang={lang} />
             )}
             {id === 'regex' && tab === id && <RegexTester lang={lang} />}
+            {id === 'simulations' && tab === id && (
+              <SimulationExplorer lang={lang} />
+            )}
           </section>
         ))}
       </main>

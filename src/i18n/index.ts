@@ -639,6 +639,155 @@ const it: Catalog = {
   'err.INVALID_INPUT': 'Input non valido.',
   'err.MISSING_KEY': 'Inserisci una chiave per calcolare l’HMAC.',
   'err.unknown': 'Si è verificato un errore imprevisto.',
+
+  // --- simulazioni pratiche ---
+  'tab.simulations': 'Simulazioni',
+  'guide.simulations':
+    'Scegli uno scenario e un caso: provi lo strumento reale e la nota spiega cosa puoi e cosa non puoi concludere.',
+  'sim.title': 'Simulazioni pratiche',
+  'sim.intro':
+    'Casi realistici con dati solo sintetici. Prova lo strumento, osserva l’output reale e apri la spiegazione: cosa significa e cosa NON puoi concludere.',
+  'sim.scenario': 'Scenario',
+  'sim.filter.difficulty': 'Difficoltà',
+  'sim.filter.verdict': 'Tipo di caso',
+  'sim.filter.all': 'Tutti',
+  'sim.difficulty.intro': 'Base',
+  'sim.difficulty.practitioner': 'Intermedio',
+  'sim.difficulty.advanced': 'Avanzato',
+  'sim.verdict.correct': 'Corretto',
+  'sim.verdict.dangerous': 'Pericoloso',
+  'sim.verdict.ambiguous': 'Ambiguo',
+  'sim.input': 'Dato sintetico',
+  'sim.output': 'Output reale',
+  'sim.explain': 'Spiega',
+  'sim.close': 'Chiudi',
+  'sim.empty': 'Nessun caso con questi filtri.',
+  'sim.simulatedNote':
+    'Tutto è simulato e locale: i payload non vengono eseguiti, i link non si aprono, nessuna richiesta di rete. Gli output provengono dalle operazioni reali di WebFang sui dati sintetici.',
+  'sim.observe': 'Cosa si osserva',
+  'sim.meaning': 'Cosa significa',
+  'sim.cannot': 'Cosa NON si può concludere',
+  'sim.action': 'Azione consigliata',
+
+  'sim.jwt.label': 'Ispezione di un JWT',
+  'sim.jwt.intro':
+    'Decodifica header e claim di token JWT sintetici. Decodificare non è verificare.',
+  'sim.jwt.standard.title': 'Token leggibile e non scaduto',
+  'sim.jwt.standard.observe':
+    'Header con alg HS256 e claim iss/sub/exp decodificati; firma presente ma non verificata.',
+  'sim.jwt.standard.meaning':
+    'Il token è ben formato e, in base a exp, non è scaduto; i claim sono leggibili da chiunque.',
+  'sim.jwt.standard.cannot':
+    'Non puoi concludere che sia valido o autentico: la firma non è stata verificata con la chiave.',
+  'sim.jwt.standard.action':
+    'Verifica la firma lato server con l’algoritmo atteso, poi valida iss, aud e scadenza.',
+  'sim.jwt.algNone.title': 'Algoritmo “none”',
+  'sim.jwt.algNone.observe':
+    'L’header dichiara alg: none e non è presente alcuna firma.',
+  'sim.jwt.algNone.meaning':
+    'È il classico tentativo di bypass: un server che accetta “none” si fida di un token non firmato.',
+  'sim.jwt.algNone.cannot':
+    'Non prova che il server reale sia vulnerabile: dipende da come verifica il token.',
+  'sim.jwt.algNone.action':
+    'Rifiuta “none” lato server con una allowlist di algoritmi; non dedurre l’algoritmo dal token.',
+  'sim.jwt.expired.title': 'Token scaduto',
+  'sim.jwt.expired.observe': 'Il claim exp è nel passato (2001).',
+  'sim.jwt.expired.meaning': 'In base a exp il token risulterebbe scaduto.',
+  'sim.jwt.expired.cannot':
+    'Non puoi concludere che venga rifiutato: tolleranza di clock, policy e verifica reale sono qui ignote.',
+  'sim.jwt.expired.action':
+    'Controlla la gestione di exp/nbf lato server e la tolleranza di clock; verifica con la chiave.',
+
+  'sim.cookie.label': 'Flag di un cookie',
+  'sim.cookie.intro':
+    'Leggi gli attributi di sicurezza di un header Set-Cookie sintetico.',
+  'sim.cookie.hardened.title': 'Cookie di sessione irrobustito',
+  'sim.cookie.hardened.observe':
+    'Prefisso __Host-, con Secure, HttpOnly e SameSite=Strict presenti.',
+  'sim.cookie.hardened.meaning':
+    'I flag di sicurezza principali ci sono: niente accesso da JavaScript, solo HTTPS, nessun invio cross-site.',
+  'sim.cookie.hardened.cannot':
+    'Non prova che la sessione sia sicura: il valore potrebbe essere prevedibile o la scadenza errata.',
+  'sim.cookie.hardened.action':
+    'Verifica che il valore sia casuale e abbastanza lungo e che la scadenza sia adeguata.',
+  'sim.cookie.insecure.title': 'Cookie senza flag',
+  'sim.cookie.insecure.observe': 'Mancano HttpOnly, Secure e SameSite.',
+  'sim.cookie.insecure.meaning':
+    'Il cookie è leggibile da JavaScript, inviabile in chiaro e in richieste cross-site.',
+  'sim.cookie.insecure.cannot':
+    'Non prova un furto in atto: indica una configurazione a rischio, non un exploit.',
+  'sim.cookie.insecure.action':
+    'Aggiungi HttpOnly, Secure e SameSite (Lax/Strict) ai cookie sensibili.',
+  'sim.cookie.samesiteNone.title': 'SameSite=None',
+  'sim.cookie.samesiteNone.observe':
+    'SameSite=None con Secure, sul dominio app.example.',
+  'sim.cookie.samesiteNone.meaning':
+    'Il cookie viaggia anche cross-site: scelta legittima per alcuni flussi, ma amplia la superficie CSRF.',
+  'sim.cookie.samesiteNone.cannot':
+    'Non puoi dire se è un errore: dipende dal fatto che il flusso cross-site serva davvero.',
+  'sim.cookie.samesiteNone.action':
+    'Conferma che il caso d’uso richieda None; altrimenti usa Lax e proteggi con token anti-CSRF.',
+
+  'sim.csp.label': 'Analisi di una CSP',
+  'sim.csp.intro':
+    'Valuta le direttive di una Content-Security-Policy sintetica.',
+  'sim.csp.strict.title': 'Policy restrittiva',
+  'sim.csp.strict.observe':
+    'default-src ’self’, object-src ’none’, base-uri ’none’.',
+  'sim.csp.strict.meaning':
+    'Base solida: niente plugin, base-uri bloccata, sorgenti ristrette all’origine.',
+  'sim.csp.strict.cannot':
+    'Non prova l’assenza di XSS: la CSP è una difesa aggiuntiva, non sostituisce l’output encoding.',
+  'sim.csp.strict.action':
+    'Mantieni l’encoding contestuale e, per gli script, usa nonce o hash invece di sorgenti ampie.',
+  'sim.csp.unsafeInline.title': 'script-src con unsafe-inline',
+  'sim.csp.unsafeInline.observe':
+    'La direttiva script-src include ’unsafe-inline’.',
+  'sim.csp.unsafeInline.meaning':
+    'Gli script inline sono permessi: la CSP non ferma l’XSS inline.',
+  'sim.csp.unsafeInline.cannot':
+    'Non prova che il sito sia sfruttabile: serve comunque un punto di iniezione.',
+  'sim.csp.unsafeInline.action':
+    'Rimuovi unsafe-inline e adotta nonce o hash per gli script legittimi.',
+  'sim.csp.wildcardImg.title': 'img-src con jolly',
+  'sim.csp.wildcardImg.observe': 'img-src *: immagini da qualsiasi origine.',
+  'sim.csp.wildcardImg.meaning':
+    'Spesso accettabile, ma può diventare un canale di tracciamento o esfiltrazione via URL di immagini.',
+  'sim.csp.wildcardImg.cannot':
+    'Non puoi dire se è un problema: dipende dai dati che possono finire negli URL delle immagini.',
+  'sim.csp.wildcardImg.action':
+    'Restringi img-src alle origini necessarie se gli URL possono includere dati sensibili.',
+
+  'sim.encoding.label': 'Catene di codifica',
+  'sim.encoding.intro':
+    'Decodifica stringhe e capisci che la codifica non è protezione.',
+  'sim.encoding.base64Benign.title': 'Base64 di testo benigno',
+  'sim.encoding.base64Benign.observe':
+    'La decodifica restituisce “ciao da WebFang”.',
+  'sim.encoding.base64Benign.meaning':
+    'Era solo una rappresentazione: Base64 è codifica reversibile, non cifratura.',
+  'sim.encoding.base64Benign.cannot':
+    'Non prova nulla sulla sicurezza: chiunque può decodificare lo stesso valore.',
+  'sim.encoding.base64Benign.action':
+    'Non usare Base64 per proteggere segreti; valida comunque i dati decodificati.',
+  'sim.encoding.doubleUrl.title': 'Doppio URL-encoding',
+  'sim.encoding.doubleUrl.observe':
+    'Due decodifiche trasformano l’input in ../../etc/passwd.',
+  'sim.encoding.doubleUrl.meaning':
+    'Mostra un bypass da doppio decode: proxy e backend possono decodificare un numero diverso di volte.',
+  'sim.encoding.doubleUrl.cannot':
+    'Non prova una vulnerabilità: qui è solo una stringa, non un accesso a file reale.',
+  'sim.encoding.doubleUrl.action':
+    'Decodifica una sola volta in un punto definito e valida la forma canonica prima dei controlli.',
+  'sim.encoding.hexAmbiguous.title': 'Hex che sembra testo',
+  'sim.encoding.hexAmbiguous.observe':
+    'La decodifica esadecimale dà i caratteri stampabili “deadbeef”.',
+  'sim.encoding.hexAmbiguous.meaning':
+    'I byte coincidono con una parola ASCII: potrebbe essere testo o un marcatore binario.',
+  'sim.encoding.hexAmbiguous.cannot':
+    'Non puoi dedurre il significato senza contesto: formato e intento non derivano dalla sola stringa.',
+  'sim.encoding.hexAmbiguous.action':
+    'Verifica l’origine e il formato atteso del dato prima di interpretarlo.',
 };
 
 const en: Catalog = {
@@ -1250,6 +1399,154 @@ const en: Catalog = {
   'err.INVALID_INPUT': 'Invalid input.',
   'err.MISSING_KEY': 'Enter a key to compute the HMAC.',
   'err.unknown': 'An unexpected error occurred.',
+
+  // --- practical simulations ---
+  'tab.simulations': 'Simulations',
+  'guide.simulations':
+    'Pick a scenario and a case: you try the real tool and the note explains what you can and cannot conclude.',
+  'sim.title': 'Practical simulations',
+  'sim.intro':
+    'Realistic cases with synthetic data only. Try the tool, watch the real output and open the explanation: what it means and what you can NOT conclude.',
+  'sim.scenario': 'Scenario',
+  'sim.filter.difficulty': 'Difficulty',
+  'sim.filter.verdict': 'Case type',
+  'sim.filter.all': 'All',
+  'sim.difficulty.intro': 'Basic',
+  'sim.difficulty.practitioner': 'Intermediate',
+  'sim.difficulty.advanced': 'Advanced',
+  'sim.verdict.correct': 'Correct',
+  'sim.verdict.dangerous': 'Dangerous',
+  'sim.verdict.ambiguous': 'Ambiguous',
+  'sim.input': 'Synthetic data',
+  'sim.output': 'Real output',
+  'sim.explain': 'Explain',
+  'sim.close': 'Close',
+  'sim.empty': 'No case matches these filters.',
+  'sim.simulatedNote':
+    'Everything is simulated and local: payloads are not executed, links do not open, no network request is made. Outputs come from WebFang real operations on synthetic data.',
+  'sim.observe': 'What you observe',
+  'sim.meaning': 'What it means',
+  'sim.cannot': 'What you can NOT conclude',
+  'sim.action': 'Recommended action',
+
+  'sim.jwt.label': 'JWT inspection',
+  'sim.jwt.intro':
+    'Decode the header and claims of synthetic JWT tokens. Decoding is not verifying.',
+  'sim.jwt.standard.title': 'Readable, not expired token',
+  'sim.jwt.standard.observe':
+    'Header with alg HS256 and iss/sub/exp claims decoded; a signature is present but not verified.',
+  'sim.jwt.standard.meaning':
+    'The token is well formed and, based on exp, not expired; the claims are readable by anyone.',
+  'sim.jwt.standard.cannot':
+    'You cannot conclude it is valid or authentic: the signature was not verified with the key.',
+  'sim.jwt.standard.action':
+    'Verify the signature server-side with the expected algorithm, then validate iss, aud and expiry.',
+  'sim.jwt.algNone.title': 'Algorithm “none”',
+  'sim.jwt.algNone.observe':
+    'The header declares alg: none and there is no signature.',
+  'sim.jwt.algNone.meaning':
+    'It is the classic bypass attempt: a server that accepts “none” trusts an unsigned token.',
+  'sim.jwt.algNone.cannot':
+    'It does not prove the real server is vulnerable: that depends on how it verifies the token.',
+  'sim.jwt.algNone.action':
+    'Reject “none” server-side with an algorithm allowlist; do not derive the algorithm from the token.',
+  'sim.jwt.expired.title': 'Expired token',
+  'sim.jwt.expired.observe': 'The exp claim is in the past (2001).',
+  'sim.jwt.expired.meaning': 'Based on exp the token would be expired.',
+  'sim.jwt.expired.cannot':
+    'You cannot conclude it is rejected: clock skew, policy and the real check are unknown here.',
+  'sim.jwt.expired.action':
+    'Check exp/nbf handling and clock skew server-side; verify with the key.',
+
+  'sim.cookie.label': 'Cookie flags',
+  'sim.cookie.intro':
+    'Read the security attributes of a synthetic Set-Cookie header.',
+  'sim.cookie.hardened.title': 'Hardened session cookie',
+  'sim.cookie.hardened.observe':
+    '__Host- prefix, with Secure, HttpOnly and SameSite=Strict present.',
+  'sim.cookie.hardened.meaning':
+    'The main security flags are there: no JavaScript access, HTTPS only, no cross-site sending.',
+  'sim.cookie.hardened.cannot':
+    'It does not prove the session is safe: the value could be predictable or the expiry wrong.',
+  'sim.cookie.hardened.action':
+    'Check that the value is random and long enough and that the expiry is appropriate.',
+  'sim.cookie.insecure.title': 'Cookie without flags',
+  'sim.cookie.insecure.observe': 'HttpOnly, Secure and SameSite are missing.',
+  'sim.cookie.insecure.meaning':
+    'The cookie is readable by JavaScript, sent in clear text and on cross-site requests.',
+  'sim.cookie.insecure.cannot':
+    'It does not prove a theft in progress: it indicates a risky configuration, not an exploit.',
+  'sim.cookie.insecure.action':
+    'Add HttpOnly, Secure and SameSite (Lax/Strict) to sensitive cookies.',
+  'sim.cookie.samesiteNone.title': 'SameSite=None',
+  'sim.cookie.samesiteNone.observe':
+    'SameSite=None with Secure, on the app.example domain.',
+  'sim.cookie.samesiteNone.meaning':
+    'The cookie travels cross-site too: legitimate for some flows, but it widens the CSRF surface.',
+  'sim.cookie.samesiteNone.cannot':
+    'You cannot say it is a mistake: it depends on whether the cross-site flow is actually needed.',
+  'sim.cookie.samesiteNone.action':
+    'Confirm the use case needs None; otherwise use Lax and protect with anti-CSRF tokens.',
+
+  'sim.csp.label': 'CSP analysis',
+  'sim.csp.intro':
+    'Assess the directives of a synthetic Content-Security-Policy.',
+  'sim.csp.strict.title': 'Restrictive policy',
+  'sim.csp.strict.observe':
+    'default-src ’self’, object-src ’none’, base-uri ’none’.',
+  'sim.csp.strict.meaning':
+    'A solid base: no plugins, base-uri blocked, sources restricted to the origin.',
+  'sim.csp.strict.cannot':
+    'It does not prove the absence of XSS: CSP is an additional defense, not a replacement for output encoding.',
+  'sim.csp.strict.action':
+    'Keep contextual encoding and, for scripts, use nonces or hashes instead of broad sources.',
+  'sim.csp.unsafeInline.title': 'script-src with unsafe-inline',
+  'sim.csp.unsafeInline.observe':
+    'The script-src directive includes ’unsafe-inline’.',
+  'sim.csp.unsafeInline.meaning':
+    'Inline scripts are allowed: CSP does not stop inline XSS.',
+  'sim.csp.unsafeInline.cannot':
+    'It does not prove the site is exploitable: an injection point is still required.',
+  'sim.csp.unsafeInline.action':
+    'Remove unsafe-inline and adopt nonces or hashes for legitimate scripts.',
+  'sim.csp.wildcardImg.title': 'img-src with wildcard',
+  'sim.csp.wildcardImg.observe': 'img-src *: images from any origin.',
+  'sim.csp.wildcardImg.meaning':
+    'Often acceptable, but it can become a tracking or exfiltration channel via image URLs.',
+  'sim.csp.wildcardImg.cannot':
+    'You cannot say it is a problem: it depends on the data that may end up in image URLs.',
+  'sim.csp.wildcardImg.action':
+    'Restrict img-src to the needed origins if URLs can include sensitive data.',
+
+  'sim.encoding.label': 'Encoding chains',
+  'sim.encoding.intro':
+    'Decode strings and understand that encoding is not protection.',
+  'sim.encoding.base64Benign.title': 'Base64 of benign text',
+  'sim.encoding.base64Benign.observe': 'Decoding returns “ciao da WebFang”.',
+  'sim.encoding.base64Benign.meaning':
+    'It was only a representation: Base64 is reversible encoding, not encryption.',
+  'sim.encoding.base64Benign.cannot':
+    'It proves nothing about security: anyone can decode the same value.',
+  'sim.encoding.base64Benign.action':
+    'Do not use Base64 to protect secrets; still validate the decoded data.',
+  'sim.encoding.doubleUrl.title': 'Double URL-encoding',
+  'sim.encoding.doubleUrl.observe':
+    'Two decodes turn the input into ../../etc/passwd.',
+  'sim.encoding.doubleUrl.meaning':
+    'It shows a double-decode bypass: proxy and backend may decode a different number of times.',
+  'sim.encoding.doubleUrl.cannot':
+    'It does not prove a vulnerability: here it is just a string, not access to a real file.',
+  'sim.encoding.doubleUrl.action':
+    'Decode exactly once at a defined point and validate the canonical form before checks.',
+  'sim.encoding.hexAmbiguous.title': 'Hex that looks like text',
+  'sim.encoding.hexAmbiguous.observe':
+    'Hexadecimal decoding yields the printable characters “deadbeef”.',
+  'sim.encoding.hexAmbiguous.meaning':
+    'The bytes match an ASCII word: it could be text or a binary marker.',
+  'sim.encoding.hexAmbiguous.cannot':
+    'You cannot infer the meaning without context: format and intent do not come from the string alone.',
+  'sim.encoding.hexAmbiguous.action':
+    'Check the origin and the expected format of the data before interpreting it.',
 };
 
 const catalogs: Record<Lang, Catalog> = { it, en };

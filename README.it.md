@@ -66,6 +66,7 @@ guidata e il wizard "non so cosa mi serve".
 - **Ispezione locale** di JWT, delle intestazioni `Set-Cookie` e `Content-Security-Policy` e di richieste HTTP testuali (nessun traffico inviato).
 - **Auto-detect del formato** che suggerisce la decodifica probabile, applicata solo su conferma manuale.
 - **Percorsi guidati** con pannelli di difesa, anteprima HTML sanificata e tester di espressioni regolari.
+- **Simulazioni pratiche**: scenari guidati (JWT, cookie, CSP, codifiche) su dati esclusivamente sintetici, dove ogni caso esegue lo strumento reale e spiega cosa osservi, cosa significa e — soprattutto — cosa non puoi concludere.
 
 ## 🗺️ Diagramma dell’architettura
 

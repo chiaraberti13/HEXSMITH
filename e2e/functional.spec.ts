@@ -38,7 +38,7 @@ test('the regex tester runs in a worker and shows matches', async ({
 test('supports keyboard navigation between tool tabs', async ({ page }) => {
   const transform = page.getByRole('tab', { name: 'Trasforma' });
   const compose = page.getByRole('tab', { name: 'Componi' });
-  const regex = page.getByRole('tab', { name: 'Regex' });
+  const last = page.getByRole('tab', { name: 'Simulazioni' });
 
   await transform.focus();
   await page.keyboard.press('ArrowRight');
@@ -47,11 +47,11 @@ test('supports keyboard navigation between tool tabs', async ({ page }) => {
   await expect(transform).toHaveAttribute('tabindex', '-1');
 
   await page.keyboard.press('End');
-  await expect(regex).toBeFocused();
+  await expect(last).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await expect(transform).toBeFocused();
   await page.keyboard.press('ArrowLeft');
-  await expect(regex).toBeFocused();
+  await expect(last).toBeFocused();
   await page.keyboard.press('Home');
   await expect(transform).toBeFocused();
   await page.keyboard.press('Tab');
@@ -154,4 +154,18 @@ test('computes an HMAC and clears the key when leaving the operation', async ({
   await operation.selectOption('base64-encode');
   await operation.selectOption('hmac');
   await expect(key).toHaveValue('');
+});
+
+test('runs a guided simulation and opens its explanation note', async ({
+  page,
+}) => {
+  await page.getByRole('tab', { name: 'Simulazioni' }).click();
+  // first scenario (JWT) runs jwt-inspect on the synthetic token: the report shows HS256
+  await expect(page.getByText('HS256').first()).toBeVisible();
+  // open the explanation note for the first case and read the "cannot conclude" guidance
+  await page.getByRole('button', { name: 'Spiega' }).first().click();
+  await expect(page.getByText('Cosa NON si può concludere')).toBeVisible();
+  // the note closes with Escape
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('Cosa NON si può concludere')).toHaveCount(0);
 });
