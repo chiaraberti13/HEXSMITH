@@ -37,6 +37,10 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',
+    // Onora prefers-reduced-motion (già gestito in index.css): disattiva le
+    // transizioni così le scansioni axe valutano lo stato stabilizzato e non
+    // un fotogramma intermedio del cambio tema (contrasto deterministico).
+    reducedMotion: 'reduce',
   },
   projects,
   webServer: {
