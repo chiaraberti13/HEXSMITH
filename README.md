@@ -66,7 +66,8 @@ correct fix into their stack. A beginner uses the guided mode and the
 - **Local inspection** of JWTs, the `Set-Cookie` and `Content-Security-Policy` headers, and raw HTTP requests (no traffic is sent).
 - **Format auto-detect** that suggests the likely decoding, applied only on manual confirmation.
 - **Guided workflows** with defense panels, a sanitized HTML preview, and a regular expression tester.
-- **Practical simulations**: guided scenarios (JWT, cookies, CSP, encoding) on synthetic-only data, where each case runs the real tool and explains what you observe, what it means and — above all — what you cannot conclude.
+- **Interactive tool mockups**: guided scenarios (JWT, cookies, CSP, encoding) on synthetic-only data. Pick a preset case or edit the input and parameters, read the inert simulated command line, and launch a simulated execution that runs the real tool locally and explains what you observe, what it means and — above all — what you cannot conclude. No commands, network or file access.
+- **Multi-level study guide** (`Studio` tab): Base/Advanced tracks per module, operational checklists (including "what not to infer"), an inline glossary, and two-way links to the matching simulation.
 
 ## 🗺️ Architecture Diagram
 

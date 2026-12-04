@@ -66,7 +66,8 @@ guidata e il wizard "non so cosa mi serve".
 - **Ispezione locale** di JWT, delle intestazioni `Set-Cookie` e `Content-Security-Policy` e di richieste HTTP testuali (nessun traffico inviato).
 - **Auto-detect del formato** che suggerisce la decodifica probabile, applicata solo su conferma manuale.
 - **Percorsi guidati** con pannelli di difesa, anteprima HTML sanificata e tester di espressioni regolari.
-- **Simulazioni pratiche**: scenari guidati (JWT, cookie, CSP, codifiche) su dati esclusivamente sintetici, dove ogni caso esegue lo strumento reale e spiega cosa osservi, cosa significa e — soprattutto — cosa non puoi concludere.
+- **Mockup interattivi degli strumenti**: scenari guidati (JWT, cookie, CSP, codifiche) su dati esclusivamente sintetici. Scegli un caso preimpostato oppure modifica input e parametri, leggi la riga di comando simulata inerte e lancia un'esecuzione simulata che esegue lo strumento reale in locale e spiega cosa osservi, cosa significa e — soprattutto — cosa non puoi concludere. Nessun comando, nessuna rete, nessun accesso ai file.
+- **Guida allo studio multi-livello** (scheda `Studio`): tracce Base/Avanzato per modulo, checklist operative (inclusa "cosa non inferire"), glossario inline e collegamenti bidirezionali alla simulazione corrispondente.
 
 ## 🗺️ Diagramma dell’architettura
 
