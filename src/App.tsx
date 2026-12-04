@@ -16,22 +16,30 @@ import { STUDY_MODULES, STUDY_BY_SIMULATION } from './content/study.ts';
 import { Wizard } from './components/Wizard.tsx';
 import { Onboarding } from './components/Onboarding.tsx';
 
-/** Logomark: due zanne ("fang") in un distintivo arrotondato. Decorativo. */
+/** Logomark: due zanne ("fang") in un distintivo arrotondato. Decorativo.
+ *  Monocromatico (currentColor): eredita l'accento primario e si adatta al tema. */
 function FangMark() {
   return (
     <svg viewBox="0 0 32 32" role="presentation" aria-hidden="true">
       <rect
-        x="2.5"
-        y="2.5"
-        width="27"
-        height="27"
+        x="2.25"
+        y="2.25"
+        width="27.5"
+        height="27.5"
         rx="8"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.8"
+        opacity="0.55"
       />
-      <path d="M10 9 h5 l-2.5 12 Z" fill="currentColor" />
-      <path d="M17 9 h5 l-2.5 12 Z" fill="currentColor" />
+      <path
+        d="M9 11 Q9 8 12 8 Q15 8 15 11 L12.8 23 Q12 24.5 11.2 23 Z"
+        fill="currentColor"
+      />
+      <path
+        d="M23 11 Q23 8 20 8 Q17 8 17 11 L19.2 23 Q20 24.5 20.8 23 Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }

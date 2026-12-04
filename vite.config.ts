@@ -90,8 +90,8 @@ export default defineConfig({
               short_name: 'WebFang',
               description:
                 'Trasforma una stringa, capisci cosa cambia e quale difesa serve. 100% client-side.',
-              theme_color: '#1a1512',
-              background_color: '#1a1512',
+              theme_color: '#0b0f17',
+              background_color: '#0b0f17',
               display: 'standalone',
               start_url: './',
               scope: './',

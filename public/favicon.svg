@@ -1,13 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WebFang">
   <defs>
-    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#56ccf2"/>
+    <linearGradient id="wf-badge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18223a"/>
+      <stop offset="1" stop-color="#0b0f17"/>
+    </linearGradient>
+    <linearGradient id="wf-fang" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fd3f6"/>
       <stop offset="1" stop-color="#2f9fd6"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0b0f17"/>
-  <path d="M14 18 Q32 10 50 18 L46 34 Q42 54 32 60 Q22 54 18 34 Z"
-        fill="none" stroke="url(#a)" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M26 60 Q29 44 26 32" fill="none" stroke="url(#a)" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M38 60 Q35 44 38 32" fill="none" stroke="url(#a)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15"
+        fill="url(#wf-badge)" stroke="#45c2ef" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- Le due "zanne" (fang): cuspidi arrotondate che convergono verso punte nette. -->
+  <path d="M18 22 Q18 16 24 16 Q30 16 30 22 L25.6 46 Q24 49 22.4 46 Z" fill="url(#wf-fang)"/>
+  <path d="M46 22 Q46 16 40 16 Q34 16 34 22 L38.4 46 Q40 49 41.6 46 Z" fill="url(#wf-fang)"/>
 </svg>
