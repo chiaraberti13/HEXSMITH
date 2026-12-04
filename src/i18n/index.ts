@@ -3,6 +3,8 @@
  * `translate` risolve la chiave e interpola i parametri `{nome}` — usato anche per
  * rendere gli errori strutturati ({ code, params }) in testo leggibile.
  */
+import { studyIt, studyEn } from './study.ts';
+
 export type Lang = 'it' | 'en';
 
 export type TranslateParams = Record<string, string | number>;
@@ -1549,7 +1551,12 @@ const en: Catalog = {
     'Check the origin and the expected format of the data before interpreting it.',
 };
 
-const catalogs: Record<Lang, Catalog> = { it, en };
+// La Guida allo Studio e il Glossario vivono in un catalogo dedicato (`study.ts`)
+// e vengono uniti qui: la parità di chiavi IT/EN resta coperta dal test.
+const catalogs: Record<Lang, Catalog> = {
+  it: { ...it, ...studyIt },
+  en: { ...en, ...studyEn },
+};
 
 /** Chiavi di ogni catalogo (utile ai test di parità IT/EN). */
 export function catalogKeys(lang: Lang): string[] {
