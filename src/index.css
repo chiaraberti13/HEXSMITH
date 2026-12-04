@@ -1,38 +1,84 @@
 @import 'tailwindcss';
 
-/* ---- Design token (tema "forgia": ambra/bronzo). Dark di default, light via
-   [data-theme='light']; vedi roadmap §Design. Contrasto verificato per AA. ---- */
+/* ============================================================================
+   WebFang — Design system "cyber-slate"
+   Identità: tecnologica, professionale, sobria. Neutrali slate freddi, accento
+   primario azzurro (il "Fang") e secondario violetto per le etichette.
+   Dark di default, light via [data-theme='light']. Tutti i colori usati come
+   TESTO sono verificati ≥ 4.5:1 (WCAG 2.2 AA) sulle superfici pertinenti:
+   vedi e2e/a11y.spec.ts ed e2e/a11y-responsive.spec.ts.
+   Nessun font remoto: solo stack di sistema (promessa di privacy, SECURITY.md).
+   ========================================================================== */
 :root {
   color-scheme: dark light;
-  --wf-bg: #1a1512;
-  --wf-surface: #241c16;
-  --wf-surface-2: #2e241c;
-  --wf-border: rgba(247, 185, 85, 0.22);
-  --wf-fg: #f5efe8;
-  --wf-muted: #c3b3a2;
-  --wf-amber: #f7b955;
-  --wf-bronze: #c97b2b;
-  --wf-danger: #ff8a7a;
-  --wf-ok: #7bd88f;
-  --wf-radius: 12px;
+
+  /* Neutrali */
+  --wf-bg: #0b0f17;
+  --wf-surface: #121826;
+  --wf-surface-2: #1b2435;
+  --wf-surface-3: #243049;
+  --wf-border: rgba(148, 163, 184, 0.18);
+  --wf-border-strong: rgba(148, 163, 184, 0.34);
+  --wf-fg: #e8edf4;
+  --wf-muted: #9fb0c3;
+
+  /* Accenti e semantica (nomi storici mantenuti per compatibilità dei selettori:
+     --wf-amber = primario, --wf-bronze = secondario) */
+  --wf-amber: #45c2ef;
+  --wf-amber-weak: rgba(69, 194, 239, 0.14);
+  --wf-bronze: #bca9ff;
+  --wf-danger: #ff8a7f;
+  --wf-danger-weak: rgba(255, 138, 127, 0.14);
+  --wf-ok: #5bd68c;
+  --wf-ok-weak: rgba(91, 214, 140, 0.14);
+  --wf-on-primary: #07131d;
+
+  /* Alone ambientale (molto tenue, dietro i contenuti) */
+  --wf-glow-1: rgba(69, 194, 239, 0.08);
+  --wf-glow-2: rgba(188, 169, 255, 0.07);
+
+  /* Forma e profondità */
+  --wf-radius: 14px;
+  --wf-radius-sm: 9px;
+  --wf-radius-pill: 999px;
+  --wf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --wf-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.75);
+  --wf-ring: var(--wf-amber);
+  --wf-transition: 140ms ease;
+
+  /* Tipografia */
+  --wf-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
   --wf-mono:
-    'SFMono-Regular', ui-monospace, 'Cascadia Code', Consolas, monospace;
+    'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Code',
+    'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
 }
 
 :root[data-theme='light'] {
-  --wf-bg: #f7f2ea;
-  --wf-surface: #fffdf9;
-  --wf-surface-2: #f1e7d8;
-  --wf-border: rgba(120, 80, 30, 0.28);
-  --wf-fg: #2a2016;
-  --wf-muted: #6a5a48;
-  /* Ambra/bronzo scuriti per il tema chiaro: usati come COLORE DI TESTO (link,
-     brand, output, pulsanti attivi, etichette) devono reggere 4.5:1 anche sulla
-     superficie più chiara. Verificato in e2e/a11y-responsive.spec.ts. */
-  --wf-amber: #8a5212;
-  --wf-bronze: #7e4a12;
-  --wf-danger: #b4232a;
-  --wf-ok: #1f7a3a;
+  --wf-bg: #f4f6fb;
+  --wf-surface: #ffffff;
+  --wf-surface-2: #eef2f8;
+  --wf-surface-3: #e2e9f3;
+  --wf-border: rgba(30, 58, 95, 0.16);
+  --wf-border-strong: rgba(30, 58, 95, 0.3);
+  --wf-fg: #0f1b2d;
+  --wf-muted: #4e5d75;
+
+  --wf-amber: #0b6bb0;
+  --wf-amber-weak: rgba(11, 107, 176, 0.1);
+  --wf-bronze: #6d28d9;
+  --wf-danger: #c0152a;
+  --wf-danger-weak: rgba(192, 21, 42, 0.09);
+  --wf-ok: #137a3a;
+  --wf-ok-weak: rgba(19, 122, 58, 0.09);
+  --wf-on-primary: #ffffff;
+
+  --wf-glow-1: rgba(11, 107, 176, 0.06);
+  --wf-glow-2: rgba(109, 40, 217, 0.05);
+
+  --wf-shadow-sm: 0 1px 2px rgba(15, 27, 45, 0.08);
+  --wf-shadow: 0 20px 44px -22px rgba(15, 27, 45, 0.28);
 }
 
 html,
@@ -43,15 +89,21 @@ body,
 
 body {
   margin: 0;
-  background: var(--wf-bg);
+  background-color: var(--wf-bg);
+  background-image:
+    radial-gradient(
+      1100px 480px at 100% -10%,
+      var(--wf-glow-1),
+      transparent 60%
+    ),
+    radial-gradient(900px 420px at -10% 110%, var(--wf-glow-2), transparent 55%);
+  background-attachment: fixed;
   color: var(--wf-fg);
-  font-family:
-    'Segoe UI',
-    system-ui,
-    -apple-system,
-    Arial,
-    sans-serif;
-  line-height: 1.5;
+  font-family: var(--wf-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 .wf-visually-hidden {
@@ -69,38 +121,72 @@ body {
 :where(a) {
   color: var(--wf-amber);
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-:where(button, select, textarea, input, a):focus-visible {
-  outline: 2px solid var(--wf-amber);
+:where(a):hover {
+  text-decoration-thickness: 2px;
+}
+
+:where(button, select, textarea, input, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--wf-ring);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
 /* ---- App shell ---- */
 .wf-app {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1rem, 3vw, 1.5rem) 3rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(1.1rem, 2.5vw, 1.6rem);
   min-height: 100%;
 }
 
 .wf-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1rem 1.25rem;
   flex-wrap: wrap;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--wf-border);
+}
+
+/* ---- Brand ---- */
+.wf-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.wf-brand__mark {
+  flex: none;
+  display: inline-flex;
+  color: var(--wf-amber);
+}
+
+.wf-brand__mark svg {
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
 }
 
 .wf-brand__name {
   margin: 0;
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 1.95rem);
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
 .wf-brand__fang {
@@ -108,15 +194,18 @@ body {
 }
 
 .wf-brand__tagline {
-  margin: 0.15rem 0 0;
+  margin: 0.2rem 0 0;
   color: var(--wf-muted);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
 }
 
 .wf-header__controls {
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .wf-main {
@@ -157,17 +246,18 @@ body {
   background: var(--wf-surface);
   border: 1px solid var(--wf-border);
   border-radius: var(--wf-radius);
-  padding: 1rem;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  box-shadow: var(--wf-shadow-sm);
 }
 
 .wf-panel__label {
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--wf-muted);
 }
 
@@ -185,11 +275,23 @@ body {
   background: var(--wf-bg);
   color: var(--wf-fg);
   border: 1px solid var(--wf-border);
-  border-radius: 8px;
+  border-radius: var(--wf-radius-sm);
   padding: 0.6rem 0.7rem;
   font-family: var(--wf-mono);
   font-size: 0.9rem;
   box-sizing: border-box;
+  transition:
+    border-color var(--wf-transition),
+    box-shadow var(--wf-transition);
+}
+
+.wf-select {
+  cursor: pointer;
+}
+
+.wf-textarea:hover,
+.wf-select:hover {
+  border-color: var(--wf-border-strong);
 }
 
 .wf-textarea {
@@ -245,18 +347,32 @@ body {
   color: var(--wf-danger);
 }
 
+/* ---- Buttons (sistema unificato) ---- */
 .wf-button {
   background: var(--wf-surface-2);
   color: var(--wf-fg);
   border: 1px solid var(--wf-border);
-  border-radius: 8px;
-  padding: 0.45rem 0.8rem;
+  border-radius: var(--wf-radius-sm);
+  padding: 0.48rem 0.9rem;
+  font-family: inherit;
   font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
+  transition:
+    background var(--wf-transition),
+    border-color var(--wf-transition),
+    color var(--wf-transition),
+    transform var(--wf-transition);
 }
 
 .wf-button:hover:not(:disabled) {
-  border-color: var(--wf-amber);
+  background: var(--wf-surface-3);
+  border-color: var(--wf-border-strong);
+}
+
+.wf-button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .wf-button:disabled {
@@ -264,9 +380,35 @@ body {
   cursor: not-allowed;
 }
 
+.wf-button--primary {
+  background: var(--wf-amber);
+  color: var(--wf-on-primary);
+  border-color: transparent;
+}
+
+.wf-button--primary:hover:not(:disabled) {
+  background: var(--wf-amber);
+  filter: brightness(1.08);
+  border-color: transparent;
+}
+
 .wf-button--compact {
-  padding: 0.3rem 0.6rem;
+  padding: 0.32rem 0.65rem;
   font-size: 0.8rem;
+}
+
+.wf-button--icon {
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-button--icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 .wf-field {
@@ -285,14 +427,14 @@ body {
   background: var(--wf-surface-2);
   color: var(--wf-fg);
   border: 1px solid var(--wf-border);
-  border-radius: 8px;
+  border-radius: var(--wf-radius-sm);
   padding: 0.4rem 0.6rem;
   font-family: var(--wf-mono);
   font-size: 0.85rem;
 }
 
 .wf-input-text:focus-visible {
-  outline: 2px solid var(--wf-amber);
+  outline: 2px solid var(--wf-ring);
   outline-offset: 1px;
 }
 
@@ -302,7 +444,8 @@ body {
   background: var(--wf-surface);
   border: 1px solid var(--wf-border);
   border-radius: var(--wf-radius);
-  padding: 0.6rem 0.8rem;
+  padding: 0.7rem 0.9rem;
+  box-shadow: var(--wf-shadow-sm);
 }
 
 .wf-detect__hint {
@@ -340,6 +483,7 @@ body {
   border: 1px solid var(--wf-border);
   border-radius: var(--wf-radius);
   padding: 1rem 1.2rem;
+  box-shadow: var(--wf-shadow-sm);
 }
 
 .wf-diagram__title {
@@ -357,7 +501,7 @@ body {
 
 .wf-diagram__box {
   fill: var(--wf-surface-2);
-  stroke: var(--wf-border);
+  stroke: var(--wf-border-strong);
   stroke-width: 1;
 }
 
@@ -390,7 +534,8 @@ body {
   border: 1px solid var(--wf-border);
   border-left: 4px solid var(--wf-amber);
   border-radius: var(--wf-radius);
-  padding: 1rem 1.2rem;
+  padding: 1.1rem 1.3rem;
+  box-shadow: var(--wf-shadow-sm);
 }
 
 .wf-defense__title {
@@ -413,9 +558,9 @@ body {
 
 .wf-defense__part dt {
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.07em;
   color: var(--wf-bronze);
   margin-bottom: 0.2rem;
 }
@@ -451,26 +596,39 @@ body {
 /* ---- Tabs ---- */
 .wf-tabs {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.15rem;
   border-bottom: 1px solid var(--wf-border);
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .wf-tab {
   background: transparent;
   color: var(--wf-muted);
-  border: 1px solid transparent;
-  border-bottom: none;
-  border-radius: 8px 8px 0 0;
-  padding: 0.55rem 1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--wf-radius-sm) var(--wf-radius-sm) 0 0;
+  padding: 0.6rem 0.9rem;
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
+  transition:
+    color var(--wf-transition),
+    background var(--wf-transition),
+    border-color var(--wf-transition);
+}
+
+.wf-tab:hover {
+  color: var(--wf-fg);
+  background: var(--wf-amber-weak);
 }
 
 .wf-tab--active {
-  color: var(--wf-fg);
-  background: var(--wf-surface);
-  border-color: var(--wf-border);
+  color: var(--wf-amber);
+  border-bottom-color: var(--wf-amber);
+  background: transparent;
 }
 
 /* ---- Recipe board ---- */
@@ -522,15 +680,19 @@ body {
   background: var(--wf-surface-2);
   color: var(--wf-fg);
   border: 1px solid var(--wf-border);
-  border-radius: 6px;
+  border-radius: var(--wf-radius-sm);
   width: 2rem;
   height: 2rem;
   font-size: 0.9rem;
   cursor: pointer;
+  transition:
+    background var(--wf-transition),
+    border-color var(--wf-transition);
 }
 
 .wf-icon-button:hover:not(:disabled) {
-  border-color: var(--wf-amber);
+  background: var(--wf-surface-3);
+  border-color: var(--wf-border-strong);
 }
 
 .wf-icon-button:disabled {
@@ -570,7 +732,7 @@ body {
   justify-content: space-between;
   background: var(--wf-bg);
   border: 1px solid var(--wf-border);
-  border-radius: 8px;
+  border-radius: var(--wf-radius-sm);
   padding: 0.5rem 0.6rem;
 }
 
@@ -578,12 +740,38 @@ body {
   flex: 1;
 }
 
-/* ---- Mode / guide / modal ---- */
+/* ---- Segmented control (modalità, lingua) ---- */
 .wf-segmented {
   display: inline-flex;
   gap: 2px;
+  background: var(--wf-surface-2);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-radius-pill);
+  padding: 3px;
 }
 
+.wf-segmented .wf-button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--wf-radius-pill);
+  color: var(--wf-muted);
+  padding: 0.36rem 0.85rem;
+}
+
+.wf-segmented .wf-button:hover:not(:disabled) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--wf-fg);
+}
+
+.wf-segmented .wf-button--active,
+.wf-segmented .wf-button--active:hover {
+  background: var(--wf-amber);
+  color: var(--wf-on-primary);
+  border-color: transparent;
+}
+
+/* Variante generica (fuori dal segmented) */
 .wf-button--active {
   border-color: var(--wf-amber);
   color: var(--wf-amber);
@@ -591,11 +779,12 @@ body {
 
 .wf-guide {
   margin: 0;
-  padding: 0.6rem 0.8rem;
-  background: var(--wf-surface);
-  border: 1px dashed var(--wf-border);
-  border-radius: 8px;
-  color: var(--wf-muted);
+  padding: 0.65rem 0.85rem;
+  background: var(--wf-amber-weak);
+  border: 1px solid var(--wf-border);
+  border-left: 3px solid var(--wf-amber);
+  border-radius: var(--wf-radius-sm);
+  color: var(--wf-fg);
   font-size: 0.9rem;
 }
 
@@ -605,10 +794,11 @@ body {
   border: 1px solid var(--wf-border);
   border-left: 4px solid var(--wf-amber);
   border-radius: var(--wf-radius);
-  padding: 1rem 1.2rem;
+  padding: 1.1rem 1.3rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  box-shadow: var(--wf-shadow-sm);
 }
 
 .wf-intro__lead {
@@ -632,10 +822,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  padding: 0.6rem 0.7rem;
+  padding: 0.7rem 0.8rem;
   background: var(--wf-surface-2);
   border: 1px solid var(--wf-border);
-  border-radius: 8px;
+  border-radius: var(--wf-radius-sm);
 }
 
 .wf-intro__points strong {
@@ -659,16 +849,21 @@ body {
   }
 }
 
+/* ---- Modal ---- */
 .wf-modal {
   margin: auto;
   width: min(30rem, calc(100% - 2rem));
   border-radius: var(--wf-radius);
   max-height: calc(100dvh - 2rem);
   color: var(--wf-fg);
+  border: none;
+  background: transparent;
+  padding: 0;
 }
 
 .wf-modal::backdrop {
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(5, 8, 13, 0.6);
+  backdrop-filter: blur(3px);
 }
 
 .wf-modal__card {
@@ -681,6 +876,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  box-shadow: var(--wf-shadow);
 }
 
 .wf-modal__actions {
@@ -719,8 +915,8 @@ body {
   padding: 0.3rem 0.45rem;
   border-radius: 6px;
   /* La severità è indicata dal bordo sinistro, non da una tinta di sfondo: così
-     il testo resta sul fondo scuro e il contrasto del testo bronzo resta ≥ 4.5:1
-     (una tinta chiara abbassava il contrasto sotto la soglia WCAG AA). */
+     il testo (chiave in colore secondario) resta sul fondo di superficie e il
+     contrasto resta ≥ 4.5:1 (una tinta abbassava il contrasto sotto AA). */
   border-left: 3px solid transparent;
 }
 
@@ -770,7 +966,7 @@ body {
   margin: 0;
   background: var(--wf-bg);
   border: 1px solid var(--wf-border);
-  border-radius: 8px;
+  border-radius: var(--wf-radius-sm);
   padding: 0.6rem 0.7rem;
   overflow-x: auto;
 }
@@ -790,20 +986,29 @@ body {
 }
 
 .wf-verdict {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--wf-radius-pill);
 }
 
 .wf-verdict--ok {
   color: var(--wf-ok);
   border: 1px solid var(--wf-ok);
+  background: var(--wf-ok-weak);
 }
 
 .wf-verdict--danger {
   color: var(--wf-danger);
   border: 1px solid var(--wf-danger);
+  background: var(--wf-danger-weak);
+}
+
+.wf-verdict--warn {
+  color: var(--wf-amber);
+  border: 1px solid var(--wf-amber);
+  background: var(--wf-amber-weak);
 }
 
 /* ---- Regex tester ---- */
@@ -825,11 +1030,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-}
-
-.wf-verdict--warn {
-  color: var(--wf-amber);
-  border: 1px solid var(--wf-amber);
 }
 
 /* ---- Simulations ---- */
@@ -873,9 +1073,10 @@ body {
 
 .wf-chip {
   font-size: 0.75rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--wf-radius-pill);
   border: 1px solid var(--wf-border);
+  background: var(--wf-surface-2);
   color: var(--wf-muted);
 }
 
@@ -899,9 +1100,9 @@ body {
 
 .wf-sim__explain dt {
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--wf-bronze);
 }
 

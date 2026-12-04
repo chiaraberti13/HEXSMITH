@@ -106,7 +106,10 @@ test('explains HTTP request interpretation in both languages', async ({
   await expect(
     page.getByText('Il client chiede la pagina /help.'),
   ).toBeVisible();
-  await page.getByRole('combobox', { name: 'Lingua' }).selectOption('en');
+  await page
+    .getByRole('group', { name: 'Lingua' })
+    .getByRole('button', { name: 'EN', exact: true })
+    .click();
   await expect(
     page.getByText('The client requests the /help page.'),
   ).toBeVisible();

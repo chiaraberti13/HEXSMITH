@@ -1,6 +1,6 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { useAppStore } from './store.ts';
-import { translate, type Lang } from './i18n/index.ts';
+import { translate } from './i18n/index.ts';
 import { XSS_CONTEXTS } from './content/xss.ts';
 import { PAYLOAD_PACKS } from './content/payloads.ts';
 import { Workbench } from './components/Workbench.tsx';
@@ -12,6 +12,52 @@ import { RegexTester } from './components/RegexTester.tsx';
 import { SimulationExplorer } from './components/SimulationExplorer.tsx';
 import { Wizard } from './components/Wizard.tsx';
 import { Onboarding } from './components/Onboarding.tsx';
+
+/** Logomark: due zanne ("fang") in un distintivo arrotondato. Decorativo. */
+function FangMark() {
+  return (
+    <svg viewBox="0 0 32 32" role="presentation" aria-hidden="true">
+      <rect
+        x="2.5"
+        y="2.5"
+        width="27"
+        height="27"
+        rx="8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path d="M10 9 h5 l-2.5 12 Z" fill="currentColor" />
+      <path d="M17 9 h5 l-2.5 12 Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Sole = tema chiaro. */
+function SunIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
+    </svg>
+  );
+}
+
+/** Luna = tema notte. */
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.5 14.3A8.2 8.2 0 0 1 9.7 3.5a0.9 0.9 0 0 0-1.2-1.1A9.8 9.8 0 1 0 21.6 15.5a0.9 0.9 0 0 0-1.1-1.2Z" />
+    </svg>
+  );
+}
 
 const TABS = [
   'transform',
@@ -102,10 +148,15 @@ export default function App() {
     <div className="wf-app">
       <header className="wf-header">
         <div className="wf-brand">
-          <h1 className="wf-brand__name">
-            Web<span className="wf-brand__fang">Fang</span>
-          </h1>
-          <p className="wf-brand__tagline">{t('app.tagline')}</p>
+          <span className="wf-brand__mark">
+            <FangMark />
+          </span>
+          <div className="wf-brand__text">
+            <h1 className="wf-brand__name">
+              Web<span className="wf-brand__fang">Fang</span>
+            </h1>
+            <p className="wf-brand__tagline">{t('app.tagline')}</p>
+          </div>
         </div>
         <div className="wf-header__controls">
           <div
@@ -134,31 +185,36 @@ export default function App() {
           </button>
           <button
             type="button"
-            className="wf-button"
+            className="wf-button wf-button--icon"
             onClick={() => setOnboardingOpen(true)}
             aria-label={t('help.open')}
           >
             ?
           </button>
-          <label className="wf-field">
-            <span className="wf-visually-hidden">{t('lang.switch')}</span>
-            <select
-              aria-label={t('lang.switch')}
-              value={lang}
-              onChange={(event) => setLang(event.target.value as Lang)}
-              className="wf-select wf-select--compact"
-            >
-              <option value="it">IT</option>
-              <option value="en">EN</option>
-            </select>
-          </label>
+          <div
+            className="wf-segmented"
+            role="group"
+            aria-label={t('lang.switch')}
+          >
+            {(['it', 'en'] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                className={`wf-button ${lang === l ? 'wf-button--active' : ''}`}
+                aria-pressed={lang === l}
+                onClick={() => setLang(l)}
+              >
+                {l.toUpperCase()}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
-            className="wf-button"
+            className="wf-button wf-button--icon"
             onClick={toggleTheme}
             aria-label={t('theme.toggle')}
           >
-            {theme === 'dark' ? '☀' : '☾'}
+            {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
           </button>
         </div>
       </header>
@@ -215,7 +271,7 @@ export default function App() {
                     </ul>
                     <button
                       type="button"
-                      className="wf-button wf-button--compact"
+                      className="wf-button wf-button--primary wf-button--compact"
                       onClick={() => setOnboardingOpen(true)}
                     >
                       {t('intro.cta')}
