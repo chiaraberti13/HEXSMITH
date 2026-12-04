@@ -766,5 +766,5 @@ Checklist completa per **non dimenticare nessuna dimensione del lavoro**. Se lav
 | DS-01 | FEATURE_DONE | P0 | — | Presentazione allineata al design system Studio (token, tipografia, header/brand, tab, segmented lingua/tema, pulsanti, focus), Day/Night uniformi, responsive fino a 320 px, WCAG 2.2 AA, i18n IT/EN invariata; nessuna modifica a contenuti, logica, strumenti o meccanismi di sicurezza. | Unit 178/178; e2e 26/26 (Chromium, axe AA a 320 px Day/Night e gate privacy inclusi); `tsc`, `eslint`, `prettier --check` verdi. Dettagli in `docs/DESIGN_SYSTEM.md`. |
 | DS-02 | TODO | P2 | DS-01 | Verifica finale differita: Lighthouse/performance su build di produzione, revisione contestuale madrelingua dei nuovi `aria-label`, prova con tecnologie assistive reali, stampa e `forced-colors`, controllo visivo sul deploy Vercel pubblico dopo il merge su main. | Non eseguita: richiede deploy pubblico e revisori umani. |
 
-Stato di pubblicazione: lavoro committato sul branch `claude/sharp-faraday-dzgjha`; la promozione su `main` dipende dai permessi di push (vedi resoconto di sessione).
+Stato di pubblicazione: DS-01 pubblicato su `main` il 2026-12-04 (fast-forward dal branch `claude/sharp-faraday-dzgjha`, nessun force push). L'esito del deploy Vercel non è stato verificato da questa sessione (DS-02).
 
