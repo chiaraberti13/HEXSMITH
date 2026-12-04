@@ -9,6 +9,7 @@ const TABS = [
   'Playground',
   'Regex',
   'Simulazioni',
+  'Studio',
 ];
 
 test.beforeEach(async ({ page }) => {

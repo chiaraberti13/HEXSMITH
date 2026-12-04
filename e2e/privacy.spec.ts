@@ -33,6 +33,7 @@ test('makes no unexpected network requests while in use', async ({ page }) => {
   await page.getByRole('tab', { name: 'Playground' }).click();
   await page.getByRole('tab', { name: 'Regex' }).click();
   await page.getByRole('tab', { name: 'Simulazioni' }).click();
+  await page.getByRole('tab', { name: 'Studio' }).click();
   await page.getByRole('tab', { name: 'Trasforma' }).click();
   await page.waitForTimeout(500);
 

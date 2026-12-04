@@ -1,13 +1,24 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { SimulationExplorer } from './SimulationExplorer.tsx';
 import { translate } from '../i18n/index.ts';
 
 const t = (key: string) => translate('it', key);
 
+function renderSim(overrides: Partial<Record<string, unknown>> = {}) {
+  const props = {
+    lang: 'it' as const,
+    scenarioId: 'jwt',
+    onScenarioChange: vi.fn(),
+    onOpenStudy: vi.fn(),
+    ...overrides,
+  };
+  return { props, ...render(<SimulationExplorer {...props} />) };
+}
+
 describe('SimulationExplorer', () => {
   it('runs the real operation and shows the output of the first scenario', async () => {
-    render(<SimulationExplorer lang="it" />);
+    renderSim();
     expect(screen.getByText(t('sim.jwt.standard.title'))).toBeInTheDocument();
     // jwt-inspect decodes the synthetic tokens → the report shows the HS256 alg
     // (both the standard and the expired case use HS256)
@@ -15,7 +26,7 @@ describe('SimulationExplorer', () => {
   });
 
   it('opens an explanation note with the "cannot conclude" guidance and closes it', () => {
-    render(<SimulationExplorer lang="it" />);
+    renderSim();
     fireEvent.click(
       screen.getAllByRole('button', { name: t('sim.explain') })[0]!,
     );
@@ -26,11 +37,17 @@ describe('SimulationExplorer', () => {
   });
 
   it('filters cases by verdict', () => {
-    render(<SimulationExplorer lang="it" />);
+    renderSim();
     fireEvent.click(
       screen.getByRole('button', { name: t('sim.verdict.dangerous') }),
     );
     expect(screen.queryByText(t('sim.jwt.standard.title'))).toBeNull();
     expect(screen.getByText(t('sim.jwt.algNone.title'))).toBeInTheDocument();
+  });
+
+  it('links to the related study module', () => {
+    const { props } = renderSim();
+    fireEvent.click(screen.getByRole('button', { name: t('sim.openStudy') }));
+    expect(props.onOpenStudy).toHaveBeenCalledWith('jwt');
   });
 });

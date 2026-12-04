@@ -38,7 +38,7 @@ test('the regex tester runs in a worker and shows matches', async ({
 test('supports keyboard navigation between tool tabs', async ({ page }) => {
   const transform = page.getByRole('tab', { name: 'Trasforma' });
   const compose = page.getByRole('tab', { name: 'Componi' });
-  const last = page.getByRole('tab', { name: 'Simulazioni' });
+  const last = page.getByRole('tab', { name: 'Studio' });
 
   await transform.focus();
   await page.keyboard.press('ArrowRight');
@@ -171,4 +171,42 @@ test('runs a guided simulation and opens its explanation note', async ({
   // the note closes with Escape
   await page.keyboard.press('Escape');
   await expect(page.getByText('Cosa NON si può concludere')).toHaveCount(0);
+});
+
+test('study guide: switches level, uses the glossary and links to practice', async ({
+  page,
+}) => {
+  await page.getByRole('tab', { name: 'Studio' }).click();
+  // base level is shown first
+  await expect(page.getByText('Obiettivi di apprendimento')).toBeVisible();
+  await expect(page.getByText('Meccanismi interni')).toHaveCount(0);
+
+  // switch to the advanced track
+  await page.getByRole('button', { name: 'Avanzato' }).click();
+  await expect(page.getByText('Meccanismi interni')).toBeVisible();
+
+  // open a glossary term and read its definition, then close with Escape
+  const def =
+    'Token compatto con header, payload e firma, usato per trasportare claim verificabili.';
+  await page
+    .getByRole('button', { name: 'JWT (JSON Web Token)', exact: true })
+    .click();
+  await expect(page.getByText(def)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByText(def)).toHaveCount(0);
+
+  // theory → practice
+  await page.getByRole('button', { name: 'Prova la simulazione' }).click();
+  await expect(page.getByRole('tab', { name: 'Simulazioni' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByText('HS256').first()).toBeVisible();
+
+  // practice → theory
+  await page.getByRole('button', { name: 'Apri la guida allo studio' }).click();
+  await expect(page.getByRole('tab', { name: 'Studio' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
 });

@@ -1110,6 +1110,132 @@ body {
   margin: 0.15rem 0 0;
 }
 
+/* ---- Study guide ---- */
+.wf-study {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wf-study__controls {
+  gap: 0.7rem;
+}
+
+.wf-study__meta {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wf-study__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.wf-study__content {
+  gap: 1rem;
+}
+
+.wf-study__section + .wf-study__section {
+  margin-top: 0.2rem;
+}
+
+.wf-study__h {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+  color: var(--wf-fg);
+}
+
+.wf-study__h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wf-bronze);
+}
+
+.wf-study__content p,
+.wf-study__section p,
+.wf-study__def-body {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--wf-fg);
+}
+
+.wf-study__list {
+  margin: 0.1rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 72ch;
+}
+
+.wf-study__checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1.4rem;
+}
+
+@media (max-width: 640px) {
+  .wf-study__checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wf-study__glossary {
+  gap: 0.5rem;
+}
+
+.wf-study__terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.wf-chip--button {
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    border-color var(--wf-transition),
+    color var(--wf-transition);
+}
+
+.wf-chip--button:hover {
+  border-color: var(--wf-border-strong);
+  color: var(--wf-fg);
+}
+
+.wf-chip--active {
+  border-color: var(--wf-amber);
+  color: var(--wf-amber);
+}
+
+.wf-study__def {
+  margin-top: 0.2rem;
+  background: var(--wf-surface-2);
+  border: 1px solid var(--wf-border);
+  border-left: 3px solid var(--wf-amber);
+  border-radius: var(--wf-radius-sm);
+  padding: 0.7rem 0.85rem;
+}
+
+.wf-study__def-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.wf-sim__study-link {
+  align-self: flex-start;
+}
+
 /* ---- Footer ---- */
 .wf-footer {
   border-top: 1px solid var(--wf-border);

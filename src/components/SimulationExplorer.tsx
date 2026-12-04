@@ -17,7 +17,6 @@ import { useOperation } from './useOperation.ts';
 import { ReportView } from './ReportView.tsx';
 import { Modal } from './Modal.tsx';
 
-const FIRST_SCENARIO_ID = SIMULATIONS[0]?.id ?? '';
 const VERDICT_SEVERITY: Record<SimVerdict, 'ok' | 'danger' | 'warn'> = {
   correct: 'ok',
   dangerous: 'danger',
@@ -26,6 +25,10 @@ const VERDICT_SEVERITY: Record<SimVerdict, 'ok' | 'danger' | 'warn'> = {
 
 interface SimulationExplorerProps {
   lang: Lang;
+  scenarioId: string;
+  onScenarioChange: (id: string) => void;
+  /** Vai al modulo di Guida collegato (pratica → teoria). */
+  onOpenStudy: (simulationId: string) => void;
 }
 
 function CaseCard({
@@ -95,9 +98,13 @@ function CaseCard({
  * apre una nota che spiega cosa si osserva, cosa significa, cosa NON si può
  * concludere e l'azione consigliata. Nessun pericolo reale è eseguito.
  */
-export function SimulationExplorer({ lang }: SimulationExplorerProps) {
+export function SimulationExplorer({
+  lang,
+  scenarioId,
+  onScenarioChange,
+  onOpenStudy,
+}: SimulationExplorerProps) {
   const t = (key: string) => translate(lang, key);
-  const [scenarioId, setScenarioId] = useState(FIRST_SCENARIO_ID);
   const [difficulty, setDifficulty] = useState<SimDifficulty | 'all'>('all');
   const [verdict, setVerdict] = useState<SimVerdict | 'all'>('all');
   const [openCase, setOpenCase] = useState<SimulationCase | null>(null);
@@ -121,7 +128,7 @@ export function SimulationExplorer({ lang }: SimulationExplorerProps) {
           id="wf-sim-scenario"
           className="wf-select"
           value={scenarioId}
-          onChange={(event) => setScenarioId(event.target.value)}
+          onChange={(event) => onScenarioChange(event.target.value)}
         >
           {SIMULATIONS.map((entry) => (
             <option key={entry.id} value={entry.id}>
@@ -133,6 +140,15 @@ export function SimulationExplorer({ lang }: SimulationExplorerProps) {
           <p className="wf-op__description">
             {translate(lang, `${scenario.i18nBase}.intro`)}
           </p>
+        )}
+        {scenario && (
+          <button
+            type="button"
+            className="wf-button wf-button--compact wf-sim__study-link"
+            onClick={() => onOpenStudy(scenario.id)}
+          >
+            {t('sim.openStudy')}
+          </button>
         )}
 
         <div

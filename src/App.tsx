@@ -10,6 +10,9 @@ import { PayloadExplorer } from './components/PayloadExplorer.tsx';
 import { DefensePlayground } from './components/DefensePlayground.tsx';
 import { RegexTester } from './components/RegexTester.tsx';
 import { SimulationExplorer } from './components/SimulationExplorer.tsx';
+import { StudyGuide } from './components/StudyGuide.tsx';
+import { SIMULATIONS } from './content/simulations.ts';
+import { STUDY_MODULES, STUDY_BY_SIMULATION } from './content/study.ts';
 import { Wizard } from './components/Wizard.tsx';
 import { Onboarding } from './components/Onboarding.tsx';
 
@@ -67,11 +70,14 @@ const TABS = [
   'playground',
   'regex',
   'simulations',
+  'study',
 ] as const;
 type Tab = (typeof TABS)[number];
 
 const FIRST_CONTEXT_ID = XSS_CONTEXTS[0]?.id ?? '';
 const FIRST_PACK_ID = PAYLOAD_PACKS[0]?.id ?? '';
+const FIRST_SCENARIO_ID = SIMULATIONS[0]?.id ?? '';
+const FIRST_MODULE_ID = STUDY_MODULES[0]?.id ?? '';
 
 export default function App() {
   const {
@@ -96,6 +102,20 @@ export default function App() {
   const [onboardingOpen, setOnboardingOpen] = useState(!onboardingSeen);
   const [xssContextId, setXssContextId] = useState(FIRST_CONTEXT_ID);
   const [packId, setPackId] = useState(FIRST_PACK_ID);
+  const [simScenarioId, setSimScenarioId] = useState(FIRST_SCENARIO_ID);
+  const [studyModuleId, setStudyModuleId] = useState(FIRST_MODULE_ID);
+
+  // Navigazione bidirezionale pratica ↔ teoria.
+  function openStudyFor(simulationId: string) {
+    const module = STUDY_BY_SIMULATION.get(simulationId);
+    if (module) setStudyModuleId(module.id);
+    setTab('study');
+  }
+
+  function openSimulationFor(simulationId: string) {
+    setSimScenarioId(simulationId);
+    setTab('simulations');
+  }
 
   const t = (key: string) => translate(lang, key);
 
@@ -301,7 +321,20 @@ export default function App() {
             )}
             {id === 'regex' && tab === id && <RegexTester lang={lang} />}
             {id === 'simulations' && tab === id && (
-              <SimulationExplorer lang={lang} />
+              <SimulationExplorer
+                lang={lang}
+                scenarioId={simScenarioId}
+                onScenarioChange={setSimScenarioId}
+                onOpenStudy={openStudyFor}
+              />
+            )}
+            {id === 'study' && tab === id && (
+              <StudyGuide
+                lang={lang}
+                moduleId={studyModuleId}
+                onModuleChange={setStudyModuleId}
+                onOpenSimulation={openSimulationFor}
+              />
             )}
           </section>
         ))}
