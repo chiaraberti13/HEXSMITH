@@ -1236,6 +1236,118 @@ body {
   align-self: flex-start;
 }
 
+/* ---- Simulation mockup bench ---- */
+.wf-sim__bench {
+  gap: 0.9rem;
+}
+
+.wf-sim__presets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.wf-sim__preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.wf-sim__preset-list .wf-chip--button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wf-sim__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.3rem;
+}
+
+@media (max-width: 760px) {
+  .wf-sim__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wf-sim__editor-col,
+.wf-sim__run-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.wf-sim__editor {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: var(--wf-mono);
+  font-size: 0.85rem;
+  color: var(--wf-fg);
+  background: var(--wf-surface-2);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--wf-radius-sm);
+  padding: 0.6rem 0.7rem;
+  line-height: 1.5;
+}
+
+.wf-sim__editor:focus-visible {
+  outline: 2px solid var(--wf-amber);
+  outline-offset: 1px;
+}
+
+.wf-sim__params {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.wf-sim__param {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.wf-sim__command {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: var(--wf-mono);
+  font-size: 0.82rem;
+  color: var(--wf-fg);
+  background: var(--wf-surface-2);
+  border: 1px solid var(--wf-border);
+  border-left: 3px solid var(--wf-bronze);
+  border-radius: var(--wf-radius-sm);
+  padding: 0.6rem 0.7rem;
+}
+
+.wf-sim__runbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.wf-sim__dirty {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--wf-bronze);
+}
+
+.wf-sim__edited {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  color: var(--wf-muted);
+  background: var(--wf-surface-2);
+  border-left: 3px solid var(--wf-bronze);
+  border-radius: var(--wf-radius-sm);
+  padding: 0.5rem 0.7rem;
+}
+
 /* ---- Footer ---- */
 .wf-footer {
   border-top: 1px solid var(--wf-border);

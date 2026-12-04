@@ -50,4 +50,21 @@ describe('SimulationExplorer', () => {
     fireEvent.click(screen.getByRole('button', { name: t('sim.openStudy') }));
     expect(props.onOpenStudy).toHaveBeenCalledWith('jwt');
   });
+
+  it('runs edited synthetic input only when the run button is pressed', async () => {
+    renderSim({ scenarioId: 'encoding' });
+    // the first preset decodes a benign Base64 string
+    expect(await screen.findByText('ciao da WebFang')).toBeInTheDocument();
+
+    // editing the input shows the "unrun changes" hint but does not re-run yet
+    const input = screen.getByLabelText(t('sim.input'));
+    fireEvent.change(input, { target: { value: 'aGVsbG8=' } });
+    expect(screen.getByText(t('sim.dirty'))).toBeInTheDocument();
+    expect(screen.queryByText('hello')).toBeNull();
+
+    // launching the simulated execution runs the real operation on the new input
+    fireEvent.click(screen.getByRole('button', { name: t('sim.run') }));
+    expect(await screen.findByText('hello')).toBeInTheDocument();
+    expect(screen.queryByText(t('sim.dirty'))).toBeNull();
+  });
 });

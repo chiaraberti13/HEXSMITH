@@ -670,6 +670,20 @@ const it: Catalog = {
   'sim.meaning': 'Cosa significa',
   'sim.cannot': 'Cosa NON si può concludere',
   'sim.action': 'Azione consigliata',
+  'sim.bench': 'Banco di prova',
+  'sim.presets': 'Casi preimpostati',
+  'sim.params': 'Parametri',
+  'sim.noParams':
+    'Questo strumento non ha parametri: modifica l’input e premi «Esegui».',
+  'sim.command': 'Comando simulato',
+  'sim.commandHint':
+    'Rappresentazione inerte dell’invocazione: nessun comando viene eseguito sul sistema.',
+  'sim.run': 'Esegui (simulato)',
+  'sim.reset': 'Ripristina il caso',
+  'sim.dirty':
+    'Modifiche non eseguite: premi «Esegui» per aggiornare l’output.',
+  'sim.editedNote':
+    'La spiegazione si riferisce ai valori del caso preimpostato; hai eseguito dati modificati.',
 
   'sim.jwt.label': 'Ispezione di un JWT',
   'sim.jwt.intro':
@@ -1430,6 +1444,19 @@ const en: Catalog = {
   'sim.meaning': 'What it means',
   'sim.cannot': 'What you can NOT conclude',
   'sim.action': 'Recommended action',
+  'sim.bench': 'Test bench',
+  'sim.presets': 'Preset cases',
+  'sim.params': 'Parameters',
+  'sim.noParams':
+    'This tool has no parameters: edit the input and press “Run”.',
+  'sim.command': 'Simulated command',
+  'sim.commandHint':
+    'Inert representation of the invocation: no command is run on the system.',
+  'sim.run': 'Run (simulated)',
+  'sim.reset': 'Reset the case',
+  'sim.dirty': 'Unrun changes: press “Run” to refresh the output.',
+  'sim.editedNote':
+    'The explanation refers to the preset case values; you ran modified data.',
 
   'sim.jwt.label': 'JWT inspection',
   'sim.jwt.intro':

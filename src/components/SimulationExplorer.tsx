@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   SIMULATION_BY_ID,
   SIMULATIONS,
@@ -9,7 +9,7 @@ import {
   type SimVerdict,
 } from '../content/simulations.ts';
 import { OPERATION_BY_ID } from '../content/operations.ts';
-import { defaultParams } from '../content/types.ts';
+import { defaultParams, type OperationMeta } from '../content/types.ts';
 import { formatResult } from '../content/result.ts';
 import { translateError } from '../content/format.ts';
 import { translate, type Lang } from '../i18n/index.ts';
@@ -31,72 +31,53 @@ interface SimulationExplorerProps {
   onOpenStudy: (simulationId: string) => void;
 }
 
-function CaseCard({
-  simCase,
-  lang,
-  onExplain,
-}: {
-  simCase: SimulationCase;
-  lang: Lang;
-  onExplain: () => void;
-}) {
-  const t = (key: string) => translate(lang, key);
+/** `urlSafe` → `url-safe`, per comporre i flag della riga di comando simulata. */
+function kebab(name: string): string {
+  return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+}
+
+/** Parametri iniziali del caso: default dell'operazione + override espliciti. */
+function caseParams(simCase: SimulationCase): Record<string, unknown> {
   const meta = OPERATION_BY_ID.get(simCase.opId);
-  // Riferimento stabile: altrimenti l'effetto di useOperation si ri-eseguirebbe
-  // a ogni render (params nuovo ogni volta) in un ciclo infinito.
-  const params = useMemo(
-    () => simCase.params ?? (meta ? defaultParams(meta) : {}),
-    [simCase, meta],
-  );
-  const { result, error } = useOperation(meta, simCase.input, params);
-  const report = result?.kind === 'report' ? result.report : null;
-  const display =
-    result && result.kind !== 'report' ? formatResult(result) : null;
-
-  return (
-    <li className="wf-panel wf-sim__case">
-      <div className="wf-sim__case-head">
-        <h3 className="wf-sim__case-title">{t(`${simCase.i18nBase}.title`)}</h3>
-        <span className="wf-sim__badges">
-          <span className="wf-chip">
-            {t(`sim.difficulty.${simCase.difficulty}`)}
-          </span>
-          <span
-            className={`wf-verdict wf-verdict--${VERDICT_SEVERITY[simCase.verdict]}`}
-          >
-            {t(`sim.verdict.${simCase.verdict}`)}
-          </span>
-        </span>
-      </div>
-
-      <span className="wf-panel__label">{t('sim.input')}</span>
-      <pre className="wf-output__value wf-sim__input">{simCase.input}</pre>
-
-      <span className="wf-panel__label">{t('sim.output')}</span>
-      <div className="wf-output" aria-live="polite">
-        {error ? (
-          <span className="wf-output__error" role="alert">
-            {translateError(lang, error)}
-          </span>
-        ) : report ? (
-          <ReportView report={report} lang={lang} />
-        ) : display ? (
-          <pre className="wf-output__value">{display.text}</pre>
-        ) : null}
-      </div>
-
-      <button type="button" className="wf-button" onClick={onExplain}>
-        {t('sim.explain')}
-      </button>
-    </li>
-  );
+  const base = meta ? defaultParams(meta) : {};
+  return simCase.params ? { ...base, ...simCase.params } : base;
 }
 
 /**
- * Esploratore delle simulazioni pratiche: scelto lo scenario e filtrati i casi per
- * difficoltà ed esito, ogni caso esegue l'operazione reale sul dato sintetico e
- * apre una nota che spiega cosa si osserva, cosa significa, cosa NON si può
- * concludere e l'azione consigliata. Nessun pericolo reale è eseguito.
+ * Riga di comando simulata INERTE: una rappresentazione leggibile dell'invocazione
+ * (`webfang <op> [flag] <<< 'input'`), mai eseguita sul sistema. L'input è troncato
+ * per leggibilità.
+ */
+function buildCommand(
+  meta: OperationMeta | undefined,
+  params: Record<string, unknown>,
+  input: string,
+): string {
+  if (!meta) return '';
+  const parts = ['webfang', meta.id];
+  for (const p of meta.booleanParams) {
+    if (params[p.name]) parts.push(`--${kebab(p.name)}`);
+  }
+  for (const p of meta.selectParams ?? []) {
+    const value = params[p.name];
+    if (value != null && value !== '')
+      parts.push(`--${kebab(p.name)} ${String(value)}`);
+  }
+  const firstLine = input.split('\n')[0] ?? '';
+  const shown =
+    firstLine.length > 54 ? `${firstLine.slice(0, 54)}…` : firstLine;
+  return `${parts.join(' ')} <<< '${shown}'`;
+}
+
+/**
+ * Mockup interattivo degli strumenti reali di WebFang.
+ *
+ * L'utente sceglie un caso preimpostato (dati SOLO sintetici), oppure modifica
+ * l'input e i parametri, compone la riga di comando simulata e lancia
+ * un'esecuzione simulata: l'operazione reale del catalogo gira sul dato locale e
+ * produce un output strutturato. Niente rete, niente file, nessun link apribile,
+ * nessun comando eseguito sul sistema. La spiegazione guidata (cosa si osserva /
+ * significa / NON si può concludere / azione) è legata al caso preimpostato.
  */
 export function SimulationExplorer({
   lang,
@@ -107,14 +88,91 @@ export function SimulationExplorer({
   const t = (key: string) => translate(lang, key);
   const [difficulty, setDifficulty] = useState<SimDifficulty | 'all'>('all');
   const [verdict, setVerdict] = useState<SimVerdict | 'all'>('all');
-  const [openCase, setOpenCase] = useState<SimulationCase | null>(null);
+  const [explainOpen, setExplainOpen] = useState(false);
 
   const scenario = SIMULATION_BY_ID.get(scenarioId);
-  const cases = (scenario?.cases ?? []).filter(
-    (c) =>
-      (difficulty === 'all' || c.difficulty === difficulty) &&
-      (verdict === 'all' || c.verdict === verdict),
+  const initialCase = scenario?.cases[0];
+
+  // Caso attivo + stato modificabile (draft) e snapshot eseguito (run).
+  const [activeCaseId, setActiveCaseId] = useState(initialCase?.id ?? '');
+  const [draftInput, setDraftInput] = useState(initialCase?.input ?? '');
+  const [draftParams, setDraftParams] = useState<Record<string, unknown>>(() =>
+    initialCase ? caseParams(initialCase) : {},
   );
+  const [runInput, setRunInput] = useState(initialCase?.input ?? '');
+  const [runParams, setRunParams] = useState<Record<string, unknown>>(() =>
+    initialCase ? caseParams(initialCase) : {},
+  );
+
+  // Carica un caso: aggiorna sia il draft modificabile sia lo snapshot eseguito.
+  const applyCase = useCallback((simCase: SimulationCase) => {
+    const params = caseParams(simCase);
+    setActiveCaseId(simCase.id);
+    setDraftInput(simCase.input);
+    setDraftParams(params);
+    setRunInput(simCase.input);
+    setRunParams(params);
+  }, []);
+
+  // Cambiando scenario, carica il primo caso del nuovo scenario.
+  useEffect(() => {
+    const first = SIMULATION_BY_ID.get(scenarioId)?.cases[0];
+    if (first) applyCase(first);
+  }, [scenarioId, applyCase]);
+
+  const activeCase =
+    scenario?.cases.find((c) => c.id === activeCaseId) ?? scenario?.cases[0];
+  const meta = activeCase ? OPERATION_BY_ID.get(activeCase.opId) : undefined;
+
+  const filtered = useMemo(
+    () =>
+      (scenario?.cases ?? []).filter(
+        (c) =>
+          (difficulty === 'all' || c.difficulty === difficulty) &&
+          (verdict === 'all' || c.verdict === verdict),
+      ),
+    [scenario, difficulty, verdict],
+  );
+
+  // Se i filtri nascondono il caso attivo, carica il primo caso visibile.
+  useEffect(() => {
+    if (filtered.length > 0 && !filtered.some((c) => c.id === activeCaseId)) {
+      const first = filtered[0];
+      if (first) applyCase(first);
+    }
+  }, [filtered, activeCaseId, applyCase]);
+
+  const { result, error, pending } = useOperation(meta, runInput, runParams);
+  const report = result?.kind === 'report' ? result.report : null;
+  const display =
+    result && result.kind !== 'report' ? formatResult(result) : null;
+
+  const command = buildCommand(meta, draftParams, draftInput);
+  const dirty =
+    draftInput !== runInput ||
+    JSON.stringify(draftParams) !== JSON.stringify(runParams);
+  // La spiegazione guidata vale solo se l'output eseguito è quello del preset.
+  const executedPreset =
+    !!activeCase &&
+    runInput === activeCase.input &&
+    JSON.stringify(runParams) === JSON.stringify(caseParams(activeCase));
+
+  function runSimulated() {
+    setRunInput(draftInput);
+    setRunParams(draftParams);
+  }
+
+  function setBool(name: string, value: boolean) {
+    setDraftParams((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function setChoice(name: string, value: string) {
+    setDraftParams((prev) => ({ ...prev, [name]: value }));
+  }
+
+  const hasParams =
+    !!meta &&
+    (meta.booleanParams.length > 0 || (meta.selectParams?.length ?? 0) > 0);
 
   return (
     <div className="wf-sim">
@@ -191,38 +249,165 @@ export function SimulationExplorer({
         </div>
       </section>
 
-      {cases.length === 0 ? (
-        <p className="wf-output__hint">{t('sim.empty')}</p>
-      ) : (
-        <ul className="wf-sim__cases">
-          {cases.map((simCase) => (
-            <CaseCard
-              key={simCase.id}
-              simCase={simCase}
-              lang={lang}
-              onExplain={() => setOpenCase(simCase)}
+      <section className="wf-panel wf-sim__bench" aria-label={t('sim.bench')}>
+        <div className="wf-sim__presets">
+          <span className="wf-panel__label">{t('sim.presets')}</span>
+          {filtered.length === 0 ? (
+            <p className="wf-output__hint">{t('sim.empty')}</p>
+          ) : (
+            <div className="wf-sim__preset-list">
+              {filtered.map((simCase) => (
+                <button
+                  key={simCase.id}
+                  type="button"
+                  className={`wf-chip wf-chip--button ${activeCaseId === simCase.id ? 'wf-chip--active' : ''}`}
+                  aria-pressed={activeCaseId === simCase.id}
+                  onClick={() => applyCase(simCase)}
+                >
+                  <span>{t(`${simCase.i18nBase}.title`)}</span>
+                  <span
+                    className={`wf-verdict wf-verdict--${VERDICT_SEVERITY[simCase.verdict]}`}
+                  >
+                    {t(`sim.verdict.${simCase.verdict}`)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="wf-sim__grid">
+          <div className="wf-sim__editor-col">
+            <label className="wf-panel__label" htmlFor="wf-sim-input">
+              {t('sim.input')}
+            </label>
+            <textarea
+              id="wf-sim-input"
+              className="wf-sim__editor"
+              rows={4}
+              spellCheck={false}
+              value={draftInput}
+              onChange={(event) => setDraftInput(event.target.value)}
             />
-          ))}
-        </ul>
-      )}
+
+            <span className="wf-panel__label">{t('sim.params')}</span>
+            {hasParams ? (
+              <div className="wf-sim__params">
+                {meta?.booleanParams.map((p) => (
+                  <label key={p.name} className="wf-sim__param">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(draftParams[p.name])}
+                      onChange={(event) =>
+                        setBool(p.name, event.target.checked)
+                      }
+                    />
+                    <span>{t(p.labelKey)}</span>
+                  </label>
+                ))}
+                {meta?.selectParams?.map((p) => (
+                  <label key={p.name} className="wf-sim__param">
+                    <span>{t(p.labelKey)}</span>
+                    <select
+                      className="wf-select"
+                      value={String(draftParams[p.name] ?? p.default)}
+                      onChange={(event) =>
+                        setChoice(p.name, event.target.value)
+                      }
+                    >
+                      {p.options.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </div>
+            ) : (
+              <p className="wf-output__hint">{t('sim.noParams')}</p>
+            )}
+          </div>
+
+          <div className="wf-sim__run-col">
+            <span className="wf-panel__label">{t('sim.command')}</span>
+            <pre className="wf-sim__command" aria-label={t('sim.command')}>
+              {command}
+            </pre>
+            <p className="wf-sim__note">{t('sim.commandHint')}</p>
+
+            <div className="wf-sim__runbar">
+              <button
+                type="button"
+                className="wf-button wf-button--primary"
+                onClick={runSimulated}
+              >
+                {t('sim.run')}
+              </button>
+              {activeCase && (
+                <button
+                  type="button"
+                  className="wf-button wf-button--compact"
+                  onClick={() => applyCase(activeCase)}
+                >
+                  {t('sim.reset')}
+                </button>
+              )}
+            </div>
+            {dirty && (
+              <p className="wf-sim__dirty" role="status">
+                {t('sim.dirty')}
+              </p>
+            )}
+
+            <span className="wf-panel__label">{t('sim.output')}</span>
+            <div className="wf-output" aria-live="polite" aria-busy={pending}>
+              {error ? (
+                <span className="wf-output__error" role="alert">
+                  {translateError(lang, error)}
+                </span>
+              ) : report ? (
+                <ReportView report={report} lang={lang} />
+              ) : display ? (
+                <pre className="wf-output__value">{display.text}</pre>
+              ) : null}
+            </div>
+
+            {activeCase && (
+              <button
+                type="button"
+                className="wf-button"
+                onClick={() => setExplainOpen(true)}
+              >
+                {t('sim.explain')}
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
 
       <p className="wf-sim__note" role="note">
         {t('sim.simulatedNote')}
       </p>
 
-      {openCase && (
+      {explainOpen && activeCase && (
         <Modal
           titleId="wf-sim-explain-title"
-          onClose={() => setOpenCase(null)}
+          onClose={() => setExplainOpen(false)}
           closeOnBackdrop
         >
-          <h2 id="wf-sim-explain-title">{t(`${openCase.i18nBase}.title`)}</h2>
+          <h2 id="wf-sim-explain-title">{t(`${activeCase.i18nBase}.title`)}</h2>
+          {!executedPreset && (
+            <p className="wf-sim__edited" role="note">
+              {t('sim.editedNote')}
+            </p>
+          )}
           <dl className="wf-sim__explain">
             {(['observe', 'meaning', 'cannot', 'action'] as const).map(
               (field) => (
                 <div key={field}>
                   <dt>{t(`sim.${field}`)}</dt>
-                  <dd>{t(`${openCase.i18nBase}.${field}`)}</dd>
+                  <dd>{t(`${activeCase.i18nBase}.${field}`)}</dd>
                 </div>
               ),
             )}
@@ -230,7 +415,7 @@ export function SimulationExplorer({
           <button
             type="button"
             className="wf-button"
-            onClick={() => setOpenCase(null)}
+            onClick={() => setExplainOpen(false)}
           >
             {t('sim.close')}
           </button>

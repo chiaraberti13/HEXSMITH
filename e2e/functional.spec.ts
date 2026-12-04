@@ -210,3 +210,24 @@ test('study guide: switches level, uses the glossary and links to practice', asy
     'true',
   );
 });
+
+test('the simulation mockup runs edited synthetic input on demand', async ({
+  page,
+}) => {
+  await page.getByRole('tab', { name: 'Simulazioni' }).click();
+  await page
+    .getByRole('combobox', { name: 'Scenario' })
+    .selectOption('encoding');
+  // the first preset decodes a benign synthetic Base64 string
+  await expect(page.getByText('ciao da WebFang')).toBeVisible();
+
+  // editing the input shows the "unrun changes" hint but does not re-run yet
+  const input = page.getByRole('textbox', { name: 'Dato sintetico' });
+  await input.fill('aGVsbG8=');
+  await expect(page.getByText(/Modifiche non eseguite/)).toBeVisible();
+
+  // launching the simulated execution runs the real operation on the new input
+  await page.getByRole('button', { name: 'Esegui (simulato)' }).click();
+  await expect(page.getByText(/Modifiche non eseguite/)).toHaveCount(0);
+  await expect(page.locator('.wf-output').getByText('hello')).toBeVisible();
+});
