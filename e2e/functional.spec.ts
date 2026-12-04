@@ -54,8 +54,14 @@ test('supports keyboard navigation between tool tabs', async ({ page }) => {
   await expect(last).toBeFocused();
   await page.keyboard.press('Home');
   await expect(transform).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('tabpanel', { name: 'Trasforma' })).toBeFocused();
+  // The header utilities (mode, wizard, help, language, theme) sit between the tab list
+  // and the panel; the panel must stay reachable by Tab, and Tab must leave the tablist.
+  const panel = page.getByRole('tabpanel', { name: 'Trasforma' });
+  for (let i = 0; i < 12; i += 1) {
+    await page.keyboard.press('Tab');
+    if (await panel.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(panel).toBeFocused();
 });
 
 test('keeps the workbench and recipe in memory when switching tabs', async ({

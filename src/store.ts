@@ -12,6 +12,7 @@ interface AppState {
   onboardingSeen: boolean;
   setLang: (lang: Lang) => void;
   toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
   setMode: (mode: Mode) => void;
   dismissOnboarding: () => void;
 }
@@ -30,6 +31,7 @@ export const useAppStore = create<AppState>()(
       setLang: (lang) => set({ lang }),
       toggleTheme: () =>
         set((state) => ({ theme: state.theme === 'dark' ? 'light' : 'dark' })),
+      setTheme: (theme) => set({ theme }),
       setMode: (mode) => set({ mode }),
       dismissOnboarding: () => set({ onboardingSeen: true }),
     }),

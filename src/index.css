@@ -1,84 +1,47 @@
 @import 'tailwindcss';
+@import './design-system.css';
 
 /* ============================================================================
-   Hexsmith — Design system "cyber-slate"
-   Identità: tecnologica, professionale, sobria. Neutrali slate freddi, accento
-   primario azzurro (il "Fang") e secondario violetto per le etichette.
-   Dark di default, light via [data-theme='light']. Tutti i colori usati come
-   TESTO sono verificati ≥ 4.5:1 (WCAG 2.2 AA) sulle superfici pertinenti:
-   vedi e2e/a11y.spec.ts ed e2e/a11y-responsive.spec.ts.
-   Nessun font remoto: solo stack di sistema (promessa di privacy, SECURITY.md).
+   Hexsmith — identità nel Studio Design System condiviso (src/design-system.css).
+   I nomi storici --wf-* restano come alias dei token condivisi, così i selettori
+   esistenti non cambiano: --wf-amber = accento primario (testo/link), --wf-primary
+   = riempimento dei pulsanti primari, --wf-bronze = viola di profondità.
+   Night è il tema di riferimento, Day l'inverso (data-theme="light").
+   Tutti i colori usati come TESTO sono verificati ≥ 4.5:1 (WCAG 2.2 AA) sulle
+   superfici pertinenti: vedi e2e/a11y.spec.ts ed e2e/a11y-responsive.spec.ts.
+   Font solo bundled (Inter / JetBrains Mono, nessuna richiesta a terzi).
    ========================================================================== */
 :root {
-  color-scheme: dark light;
+  --wf-bg: var(--ds-canvas);
+  --wf-surface: var(--ds-surface);
+  --wf-surface-2: var(--ds-surface-subtle);
+  --wf-surface-3: var(--ds-surface-raised);
+  --wf-border: var(--ds-stroke);
+  --wf-border-strong: var(--ds-stroke-strong);
+  --wf-fg: var(--ds-ink);
+  --wf-muted: var(--ds-ink-muted);
 
-  /* Neutrali */
-  --wf-bg: #0b0f17;
-  --wf-surface: #121826;
-  --wf-surface-2: #1b2435;
-  --wf-surface-3: #243049;
-  --wf-border: rgba(148, 163, 184, 0.18);
-  --wf-border-strong: rgba(148, 163, 184, 0.34);
-  --wf-fg: #e8edf4;
-  --wf-muted: #9fb0c3;
+  --wf-amber: var(--ds-accent);
+  --wf-amber-weak: var(--ds-accent-soft);
+  --wf-primary: var(--ds-primary);
+  --wf-primary-hover: var(--ds-primary-hover);
+  --wf-bronze: var(--ds-violet);
+  --wf-danger: var(--ds-danger);
+  --wf-danger-weak: var(--ds-danger-soft);
+  --wf-ok: var(--ds-success);
+  --wf-ok-weak: var(--ds-success-soft);
+  --wf-on-primary: var(--ds-on-primary);
 
-  /* Accenti e semantica (nomi storici mantenuti per compatibilità dei selettori:
-     --wf-amber = primario, --wf-bronze = secondario) */
-  --wf-amber: #45c2ef;
-  --wf-amber-weak: rgba(69, 194, 239, 0.14);
-  --wf-bronze: #bca9ff;
-  --wf-danger: #ff8a7f;
-  --wf-danger-weak: rgba(255, 138, 127, 0.14);
-  --wf-ok: #5bd68c;
-  --wf-ok-weak: rgba(91, 214, 140, 0.14);
-  --wf-on-primary: #07131d;
+  --wf-radius: var(--ds-radius-card);
+  --wf-radius-sm: var(--ds-radius-control);
+  --wf-radius-pill: var(--ds-radius-pill);
+  --wf-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.25);
+  --wf-shadow: var(--ds-shadow-card);
+  --wf-ring: var(--ds-focus);
+  --wf-transition: 150ms ease;
 
-  /* Alone ambientale (molto tenue, dietro i contenuti) */
-  --wf-glow-1: rgba(69, 194, 239, 0.08);
-  --wf-glow-2: rgba(188, 169, 255, 0.07);
-
-  /* Forma e profondità */
-  --wf-radius: 14px;
-  --wf-radius-sm: 9px;
-  --wf-radius-pill: 999px;
-  --wf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --wf-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.75);
-  --wf-ring: var(--wf-amber);
-  --wf-transition: 140ms ease;
-
-  /* Tipografia */
-  --wf-sans:
-    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
-  --wf-mono:
-    'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Code',
-    'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
-}
-
-:root[data-theme='light'] {
-  --wf-bg: #f4f6fb;
-  --wf-surface: #ffffff;
-  --wf-surface-2: #eef2f8;
-  --wf-surface-3: #e2e9f3;
-  --wf-border: rgba(30, 58, 95, 0.16);
-  --wf-border-strong: rgba(30, 58, 95, 0.3);
-  --wf-fg: #0f1b2d;
-  --wf-muted: #4e5d75;
-
-  --wf-amber: #0b6bb0;
-  --wf-amber-weak: rgba(11, 107, 176, 0.1);
-  --wf-bronze: #6d28d9;
-  --wf-danger: #c0152a;
-  --wf-danger-weak: rgba(192, 21, 42, 0.09);
-  --wf-ok: #137a3a;
-  --wf-ok-weak: rgba(19, 122, 58, 0.09);
-  --wf-on-primary: #ffffff;
-
-  --wf-glow-1: rgba(11, 107, 176, 0.06);
-  --wf-glow-2: rgba(109, 40, 217, 0.05);
-
-  --wf-shadow-sm: 0 1px 2px rgba(15, 27, 45, 0.08);
-  --wf-shadow: 0 20px 44px -22px rgba(15, 27, 45, 0.28);
+  --wf-sans: var(--ds-font-sans);
+  --wf-mono: var(--ds-font-mono);
 }
 
 html,
@@ -90,14 +53,6 @@ body,
 body {
   margin: 0;
   background-color: var(--wf-bg);
-  background-image:
-    radial-gradient(
-      1100px 480px at 100% -10%,
-      var(--wf-glow-1),
-      transparent 60%
-    ),
-    radial-gradient(900px 420px at -10% 110%, var(--wf-glow-2), transparent 55%);
-  background-attachment: fixed;
   color: var(--wf-fg);
   font-family: var(--wf-sans);
   font-size: 16px;
@@ -149,63 +104,6 @@ body {
   flex-direction: column;
   gap: clamp(1.1rem, 2.5vw, 1.6rem);
   min-height: 100%;
-}
-
-.wf-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.25rem;
-  flex-wrap: wrap;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--wf-border);
-}
-
-/* ---- Brand ---- */
-.wf-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.wf-brand__mark {
-  flex: none;
-  display: inline-flex;
-  color: var(--wf-amber);
-}
-
-.wf-brand__mark svg {
-  display: block;
-  width: 2.1rem;
-  height: 2.1rem;
-}
-
-.wf-brand__name {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 1.95rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
-.wf-brand__fang {
-  color: var(--wf-amber);
-}
-
-.wf-brand__tagline {
-  margin: 0.2rem 0 0;
-  color: var(--wf-muted);
-  font-size: 0.9rem;
-  line-height: 1.35;
-}
-
-.wf-header__controls {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-end;
 }
 
 .wf-main {
@@ -349,9 +247,9 @@ body {
 
 /* ---- Buttons (sistema unificato) ---- */
 .wf-button {
-  background: var(--wf-surface-2);
+  background: var(--wf-surface);
   color: var(--wf-fg);
-  border: 1px solid var(--wf-border);
+  border: 1px solid var(--wf-border-strong);
   border-radius: var(--wf-radius-sm);
   padding: 0.48rem 0.9rem;
   font-family: inherit;
@@ -381,14 +279,13 @@ body {
 }
 
 .wf-button--primary {
-  background: var(--wf-amber);
+  background: var(--wf-primary);
   color: var(--wf-on-primary);
   border-color: transparent;
 }
 
 .wf-button--primary:hover:not(:disabled) {
-  background: var(--wf-amber);
-  filter: brightness(1.08);
+  background: var(--wf-primary-hover);
   border-color: transparent;
 }
 
@@ -594,43 +491,6 @@ body {
 }
 
 /* ---- Tabs ---- */
-.wf-tabs {
-  display: flex;
-  gap: 0.15rem;
-  border-bottom: 1px solid var(--wf-border);
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.wf-tab {
-  background: transparent;
-  color: var(--wf-muted);
-  border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: var(--wf-radius-sm) var(--wf-radius-sm) 0 0;
-  padding: 0.6rem 0.9rem;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    color var(--wf-transition),
-    background var(--wf-transition),
-    border-color var(--wf-transition);
-}
-
-.wf-tab:hover {
-  color: var(--wf-fg);
-  background: var(--wf-amber-weak);
-}
-
-.wf-tab--active {
-  color: var(--wf-amber);
-  border-bottom-color: var(--wf-amber);
-  background: transparent;
-}
-
 /* ---- Recipe board ---- */
 .wf-recipe {
   display: flex;
@@ -766,7 +626,7 @@ body {
 
 .wf-segmented .wf-button--active,
 .wf-segmented .wf-button--active:hover {
-  background: var(--wf-amber);
+  background: var(--wf-primary);
   color: var(--wf-on-primary);
   border-color: transparent;
 }

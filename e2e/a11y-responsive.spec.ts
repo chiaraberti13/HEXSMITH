@@ -49,7 +49,7 @@ test.describe('responsive + theme a11y (DESIGN-01)', () => {
     await page.getByRole('img', { name: /Interpretazione della richiesta/ });
     await scan(page, 'http-inspect/dark');
     // anche nel tema chiaro e su viewport stretta
-    await page.getByRole('button', { name: 'Cambia tema' }).click();
+    await page.getByRole('button', { name: 'Modalità giorno' }).click();
     await page.setViewportSize({ width: 320, height: 800 });
     await scan(page, 'http-inspect/light-320');
   });
@@ -57,7 +57,7 @@ test.describe('responsive + theme a11y (DESIGN-01)', () => {
   test('light theme at desktop and 320px', async ({ page }) => {
     await page.goto('/');
     await skipOnboarding(page);
-    await page.getByRole('button', { name: 'Cambia tema' }).click();
+    await page.getByRole('button', { name: 'Modalità giorno' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
     for (const tab of TABS) {
