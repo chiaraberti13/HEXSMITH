@@ -127,6 +127,8 @@ Leggi [ambito di sicurezza e segnalazione](SECURITY.md).
 
 Il documento di progetto e il piano a fasi sono in [`docs/ROADMAP.md`](docs/ROADMAP.md);
 una descrizione bilingue, orientata al CV, è in [`descrizione.md`](descrizione.md).
+Lo standard di interfaccia condiviso (token, header, temi Light/Dark) è in
+[`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 
 La documentazione pubblica è disponibile in inglese e italiano. La UI a runtime è
 bilingue IT/EN by design; il documento di roadmap è scritto in italiano.

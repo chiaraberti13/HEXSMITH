@@ -11,6 +11,7 @@ import {
 } from '../content/study.ts';
 import { OPERATION_BY_ID } from '../content/operations.ts';
 import { translate, type Lang } from '../i18n/index.ts';
+import { ICONS, Icon } from '../ds';
 
 interface StudyGuideProps {
   lang: Lang;
@@ -195,7 +196,7 @@ export function StudyGuide({
                 aria-label={t('study.close')}
                 onClick={() => setOpenTerm(null)}
               >
-                ✕
+                <Icon icon={ICONS.close} size="sm" />
               </button>
             </div>
             <p className="wf-study__def-body">

@@ -3,6 +3,7 @@ import { OPERATIONS, OPERATION_BY_ID } from '../content/operations.ts';
 import { formatResult } from '../content/result.ts';
 import { translateError } from '../content/format.ts';
 import { translate, type Lang } from '../i18n/index.ts';
+import { ICONS, Icon } from '../ds';
 import {
   canRedo,
   canUndo,
@@ -260,7 +261,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
                       aria-label={`${t('recipe.remove')} — ${t('recipe.step', { n: index + 1 })}`}
                       onClick={() => dispatch({ type: 'remove', index })}
                     >
-                      ✕
+                      <Icon icon={ICONS.close} size="sm" />
                     </button>
                   </div>
                 </div>
@@ -309,7 +310,9 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
                       {translateError(lang, outcome.error)}
                     </span>
                   ) : display ? (
-                    <pre className="wf-output__value">{display.text}</pre>
+                    <pre tabIndex={0} className="wf-output__value">
+                      {display.text}
+                    </pre>
                   ) : null}
                 </output>
               </li>
@@ -321,7 +324,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
       {lastOutcome && !lastOutcome.error && lastOutcome.result && (
         <section className="wf-panel wf-recipe__final">
           <span className="wf-panel__label">{t('recipe.finalOutput')}</span>
-          <pre className="wf-output__value">
+          <pre tabIndex={0} className="wf-output__value">
             {formatResult(lastOutcome.result).text}
           </pre>
         </section>

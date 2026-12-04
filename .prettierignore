@@ -12,3 +12,9 @@ pnpm-lock.yaml
 # e JSON; l'impaginazione e le tabelle di questi documenti sono curate a mano,
 # quindi Prettier non deve combatterne gli autori.
 *.md
+
+# Shared design system kit: byte-identical copy across the ecosystem
+src/ds/
+public/ds-theme-init.js
+scripts/ds-sync.mjs
+scripts/ds-contrast.mjs

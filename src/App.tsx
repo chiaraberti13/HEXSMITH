@@ -1,4 +1,6 @@
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { Compass } from 'lucide-react';
+import { AppHeader, ICONS, Icon, type NavItem } from './ds';
 import { useAppStore } from './store.ts';
 import { translate } from './i18n/index.ts';
 import { XSS_CONTEXTS } from './content/xss.ts';
@@ -34,32 +36,6 @@ function FangMark() {
   );
 }
 
-/** Sole = tema chiaro. */
-function SunIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="4.2" />
-      <path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
-    </svg>
-  );
-}
-
-/** Luna = tema notte. */
-function MoonIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.5 14.3A8.2 8.2 0 0 1 9.7 3.5a0.9 0.9 0 0 0-1.2-1.1A9.8 9.8 0 1 0 21.6 15.5a0.9 0.9 0 0 0-1.1-1.2Z" />
-    </svg>
-  );
-}
-
 const TABS = [
   'transform',
   'compose',
@@ -78,21 +54,12 @@ const FIRST_SCENARIO_ID = SIMULATIONS[0]?.id ?? '';
 const FIRST_MODULE_ID = STUDY_MODULES[0]?.id ?? '';
 
 export default function App() {
-  const {
-    lang,
-    setLang,
-    theme,
-    setTheme,
-    mode,
-    setMode,
-    onboardingSeen,
-    dismissOnboarding,
-  } = useAppStore();
+  const { lang, setLang, mode, setMode, onboardingSeen, dismissOnboarding } =
+    useAppStore();
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
-  }, [theme, lang]);
+  }, [lang]);
 
   const [tab, setTab] = useState<Tab>('transform');
   const [composeVisited, setComposeVisited] = useState(false);
@@ -122,35 +89,6 @@ export default function App() {
     if (id === 'compose') setComposeVisited(true);
   }
 
-  function handleTabKey(
-    event: KeyboardEvent<HTMLButtonElement>,
-    index: number,
-  ) {
-    let nextIndex: number;
-    switch (event.key) {
-      case 'ArrowLeft':
-        nextIndex = (index + TABS.length - 1) % TABS.length;
-        break;
-      case 'ArrowRight':
-        nextIndex = (index + 1) % TABS.length;
-        break;
-      case 'Home':
-        nextIndex = 0;
-        break;
-      case 'End':
-        nextIndex = TABS.length - 1;
-        break;
-      default:
-        return;
-    }
-
-    const nextTab = TABS[nextIndex];
-    if (!nextTab) return;
-    event.preventDefault();
-    selectTab(nextTab);
-    document.getElementById(`wf-tab-${nextTab}`)?.focus();
-  }
-
   function pickFromWizard(contextId: string) {
     setXssContextId(contextId);
     setTab('context');
@@ -162,107 +100,72 @@ export default function App() {
     dismissOnboarding();
   }
 
+  const navItems: NavItem[] = TABS.map((id) => ({
+    id,
+    label: t(`tab.${id}`),
+    current: tab === id,
+    tabId: `wf-tab-${id}`,
+    panelId: `wf-panel-${id}`,
+    onSelect: () => selectTab(id),
+  }));
+
+  // After choosing a section from the drawer, move focus to the section's content.
+  function focusActivePanel() {
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])')
+        ?.focus(),
+    );
+  }
+
   return (
     <>
-      <header className="ds-header">
-        <div className="ds-header-inner">
-          <div className="ds-brand">
-            <span className="ds-brand-mark">
-              <FangMark />
-            </span>
-            <div className="ds-brand-text">
-              <h1 className="ds-brand-title">Hexsmith</h1>
-              <p className="ds-brand-sub">{t('app.tagline')}</p>
-            </div>
-          </div>
-
-          <nav className="ds-header-nav" aria-label="Hexsmith">
-            <div className="ds-tabs" role="tablist" aria-label="Hexsmith">
-              {TABS.map((id, index) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  id={`wf-tab-${id}`}
-                  aria-selected={tab === id}
-                  aria-controls={`wf-panel-${id}`}
-                  className="ds-tab"
-                  tabIndex={tab === id ? 0 : -1}
-                  onClick={() => selectTab(id)}
-                  onKeyDown={(event) => handleTabKey(event, index)}
-                >
-                  {t(`tab.${id}`)}
-                </button>
-              ))}
-            </div>
-          </nav>
-
-          <div className="ds-header-utilities wf-header__controls">
-            <div className="ds-seg" role="group" aria-label={t('mode.label')}>
-              {(['guided', 'expert'] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  aria-pressed={mode === m}
-                  onClick={() => setMode(m)}
-                >
-                  {t(`mode.${m}`)}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className="ds-btn"
-              onClick={() => setWizardOpen(true)}
-            >
-              {t('wizard.open')}
-            </button>
-            <button
-              type="button"
-              className="ds-btn"
-              style={{ minWidth: 'var(--ds-control-min)', padding: 0 }}
-              onClick={() => setOnboardingOpen(true)}
-              aria-label={t('help.open')}
-            >
-              ?
-            </button>
-            <div className="ds-seg" role="group" aria-label={t('lang.switch')}>
-              {(['it', 'en'] as const).map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  aria-pressed={lang === l}
-                  onClick={() => setLang(l)}
-                >
-                  {l.toUpperCase()}
-                </button>
-              ))}
-            </div>
-            <div className="ds-seg" role="group" aria-label={t('theme.label')}>
-              <button
-                type="button"
-                aria-pressed={theme === 'light'}
-                aria-label={t('theme.day')}
-                title={t('theme.day')}
-                onClick={() => setTheme('light')}
-              >
-                <SunIcon />
-              </button>
-              <button
-                type="button"
-                aria-pressed={theme === 'dark'}
-                aria-label={t('theme.night')}
-                title={t('theme.night')}
-                onClick={() => setTheme('dark')}
-              >
-                <MoonIcon />
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <AppHeader
+        lang={lang}
+        onLangChange={setLang}
+        brand={{
+          mark: <FangMark />,
+          title: 'Hexsmith',
+        }}
+        items={navItems}
+        navVariant="tabs"
+        navLabel="Hexsmith"
+        collapse="xl"
+        onNavigate={focusActivePanel}
+      />
 
       <div className="wf-app">
+        <div className="wf-toolbar">
+          <p className="wf-toolbar__tagline">{t('app.tagline')}</p>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => setWizardOpen(true)}
+          >
+            <Icon icon={Compass} />
+            <span>{t('wizard.open')}</span>
+          </button>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => setOnboardingOpen(true)}
+          >
+            <Icon icon={ICONS.help} />
+            <span>{t('help.open')}</span>
+          </button>
+          <div className="ds-seg" role="group" aria-label={t('mode.label')}>
+            {(['guided', 'expert'] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={mode === m}
+                onClick={() => setMode(m)}
+              >
+                {t(`mode.${m}`)}
+              </button>
+            ))}
+          </div>
+        </div>
         {mode === 'guided' && <p className="wf-guide">{t(`guide.${tab}`)}</p>}
 
         <main className="wf-main">

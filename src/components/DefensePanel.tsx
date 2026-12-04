@@ -81,7 +81,7 @@ export function DefensePanel({ subject, lang }: DefensePanelProps) {
               </button>
             </div>
           </div>
-          <pre className="wf-fix__code">
+          <pre className="wf-fix__code" tabIndex={0}>
             <code>{current.code}</code>
           </pre>
         </div>

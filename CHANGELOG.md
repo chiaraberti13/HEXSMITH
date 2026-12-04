@@ -8,6 +8,8 @@ Use this section only for changes already merged into `main` but not yet include
 
 ### Changed
 
+- Adopted the ecosystem design system v2.0.0 (single header with right-hand hamburger drawer, shared IT|EN and sun|moon selectors, `ds-theme` storage key with migration of the previous preference); replaced `src/design-system.css` with the shared kit.
+- Adottato il design system v2.0.0 dell'ecosistema (header unico con drawer hamburger a destra, selettori IT|EN e sole|luna condivisi, chiave `ds-theme` con migrazione della preferenza precedente); `src/design-system.css` sostituito dal kit condiviso.
 - Renamed the project from **WebFang** to **Hexsmith** across the UI wordmark, window/PWA title and manifest, logomark and favicon, banners and documentation (README EN/IT, roadmap), the `package.json` name and the simulated command shown in the mockups (`hexsmith <op> …`). Internal CSS tokens keep the `--wf-*` prefix; the public demo URL moves to `https://hexsmith.vercel.app/` with the Vercel project rename.
 - Rinominato il progetto da **WebFang** a **Hexsmith** in tutta la UI (wordmark), nel titolo della finestra/PWA e nel manifest, nel logomark e nella favicon, nei banner e nella documentazione (README EN/IT, roadmap), nel nome in `package.json` e nel comando simulato mostrato nei mockup (`hexsmith <op> …`). I token CSS interni mantengono il prefisso `--wf-*`; l'URL della demo pubblica diventa `https://hexsmith.vercel.app/` con la rinominazione del progetto Vercel.
 

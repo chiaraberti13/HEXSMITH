@@ -40,10 +40,6 @@ const it: Catalog = {
   'app.chars': '{n} caratteri',
   'app.binaryNote': 'output binario, mostrato in esadecimale',
   'lang.switch': 'Lingua',
-  'theme.toggle': 'Cambia tema',
-  'theme.label': 'Tema',
-  'theme.day': 'Modalità giorno',
-  'theme.night': 'Modalità notte',
   'app.builtBy': 'Costruito da Chiara Berti',
   'app.footerDisclaimer':
     'Payload inerti, per test autorizzati, CTF e studio. L’uso non autorizzato è illegale e a responsabilità dell’utente.',
@@ -836,10 +832,6 @@ const en: Catalog = {
   'app.chars': '{n} characters',
   'app.binaryNote': 'binary output, shown in hexadecimal',
   'lang.switch': 'Language',
-  'theme.toggle': 'Toggle theme',
-  'theme.label': 'Theme',
-  'theme.day': 'Day mode',
-  'theme.night': 'Night mode',
   'app.builtBy': 'Built by Chiara Berti',
   'app.footerDisclaimer':
     'Inert payloads, for authorized testing, CTF and study. Unauthorized use is illegal and the user’s responsibility.',

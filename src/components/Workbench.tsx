@@ -261,7 +261,9 @@ export function Workbench({ lang }: WorkbenchProps) {
               <ReportView report={report} lang={lang} />
             ) : display ? (
               <>
-                <pre className="wf-output__value">{display.text}</pre>
+                <pre tabIndex={0} className="wf-output__value">
+                  {display.text}
+                </pre>
                 <p className="wf-panel__meta">
                   {t('app.bytes', { n: display.byteLength })}
                   {display.binary ? ` · ${t('app.binaryNote')}` : ''}

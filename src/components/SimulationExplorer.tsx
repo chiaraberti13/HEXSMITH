@@ -331,7 +331,11 @@ export function SimulationExplorer({
 
           <div className="wf-sim__run-col">
             <span className="wf-panel__label">{t('sim.command')}</span>
-            <pre className="wf-sim__command" aria-label={t('sim.command')}>
+            <pre
+              tabIndex={0}
+              className="wf-sim__command"
+              aria-label={t('sim.command')}
+            >
               {command}
             </pre>
             <p className="wf-sim__note">{t('sim.commandHint')}</p>
@@ -369,7 +373,9 @@ export function SimulationExplorer({
               ) : report ? (
                 <ReportView report={report} lang={lang} />
               ) : display ? (
-                <pre className="wf-output__value">{display.text}</pre>
+                <pre tabIndex={0} className="wf-output__value">
+                  {display.text}
+                </pre>
               ) : null}
             </div>
 

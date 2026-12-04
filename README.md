@@ -126,6 +126,8 @@ test. Read [security scope and reporting](SECURITY.md).
 
 The project document and phased plan live in [`docs/ROADMAP.md`](docs/ROADMAP.md);
 a bilingual, CV-oriented description is in [`descrizione.md`](descrizione.md).
+The shared interface standard (tokens, header, Light/Dark themes) is in
+[`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 
 Public documentation is available in English and Italian. The runtime UI is
 bilingual IT/EN by design; the roadmap document is authored in Italian.

@@ -13,6 +13,19 @@ async function skipOnboarding(page: Page) {
   if (await skip.isVisible().catch(() => false)) await skip.click();
 }
 
+/** Below 1280px the sections live in the hamburger drawer (design-system contract). */
+async function openTab(page: Page, name: string) {
+  const tab = page.getByRole('tab', { name, exact: true });
+  if (await tab.isVisible()) {
+    await tab.click();
+    return;
+  }
+  await page.locator('[data-ds="menu-button"]').click();
+  const drawer = page.getByRole('dialog');
+  await drawer.getByRole('button', { name, exact: true }).click();
+  await expect(drawer).toBeHidden();
+}
+
 async function scan(page: Page, label: string) {
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa'])
@@ -32,7 +45,7 @@ test.describe('responsive + theme a11y (DESIGN-01)', () => {
     await page.goto('/');
     await skipOnboarding(page);
     for (const tab of TABS) {
-      await page.getByRole('tab', { name: tab }).click();
+      await openTab(page, tab);
       await scan(page, `320/dark/${tab}`);
     }
   });
@@ -49,7 +62,7 @@ test.describe('responsive + theme a11y (DESIGN-01)', () => {
     await page.getByRole('img', { name: /Interpretazione della richiesta/ });
     await scan(page, 'http-inspect/dark');
     // anche nel tema chiaro e su viewport stretta
-    await page.getByRole('button', { name: 'Modalità giorno' }).click();
+    await page.getByRole('button', { name: 'Modalità chiara' }).click();
     await page.setViewportSize({ width: 320, height: 800 });
     await scan(page, 'http-inspect/light-320');
   });
@@ -57,17 +70,17 @@ test.describe('responsive + theme a11y (DESIGN-01)', () => {
   test('light theme at desktop and 320px', async ({ page }) => {
     await page.goto('/');
     await skipOnboarding(page);
-    await page.getByRole('button', { name: 'Modalità giorno' }).click();
+    await page.getByRole('button', { name: 'Modalità chiara' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
     for (const tab of TABS) {
-      await page.getByRole('tab', { name: tab }).click();
+      await openTab(page, tab);
       await scan(page, `1280/light/${tab}`);
     }
 
     await page.setViewportSize({ width: 320, height: 800 });
     for (const tab of TABS) {
-      await page.getByRole('tab', { name: tab }).click();
+      await openTab(page, tab);
       await scan(page, `320/light/${tab}`);
     }
   });

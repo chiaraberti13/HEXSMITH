@@ -114,7 +114,7 @@ test('explains HTTP request interpretation in both languages', async ({
   ).toBeVisible();
   await page
     .getByRole('group', { name: 'Lingua' })
-    .getByRole('button', { name: 'EN', exact: true })
+    .getByRole('button', { name: /^EN · English/ })
     .click();
   await expect(
     page.getByText('The client requests the /help page.'),
@@ -236,4 +236,38 @@ test('the simulation mockup runs edited synthetic input on demand', async ({
   await page.getByRole('button', { name: 'Esegui (simulato)' }).click();
   await expect(page.getByText(/Modifiche non eseguite/)).toHaveCount(0);
   await expect(page.locator('.wf-output').getByText('hello')).toBeVisible();
+});
+
+test('below 1280px the sections move into the hamburger drawer', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.locator('[data-ds="menu-button"]');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await menu.click();
+  const drawer = page.getByRole('dialog');
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole('button', { name: 'Regex', exact: true }).click();
+  await expect(drawer).toBeHidden();
+  await expect(page.getByRole('tabpanel', { name: 'Regex' })).toBeFocused();
+  await menu.click();
+  await expect(
+    drawer.getByRole('button', { name: 'Chiudi il menu' }),
+  ).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+});
+
+test('the theme selector persists the choice under the shared key', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Modalità chiara' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  expect(await page.evaluate(() => localStorage.getItem('ds-theme'))).toBe(
+    'light',
+  );
 });

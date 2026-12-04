@@ -1,8 +1,9 @@
 @import 'tailwindcss';
-@import './design-system.css';
+@import './ds/tokens.css';
+@import './ds/components.css' layer(components);
 
 /* ============================================================================
-   Hexsmith — identità nel Studio Design System condiviso (src/design-system.css).
+   Hexsmith — identità nel Studio Design System condiviso (src/ds/).
    I nomi storici --wf-* restano come alias dei token condivisi, così i selettori
    esistenti non cambiano: --wf-amber = accento primario (testo/link), --wf-primary
    = riempimento dei pulsanti primari, --wf-bronze = viola di profondità.
@@ -73,20 +74,24 @@ body {
   border: 0;
 }
 
-:where(a) {
-  color: var(--wf-amber);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
+/* Element defaults live in the base layer so the shared design-system components
+   (layer "components") are never overridden by them. */
+@layer base {
+  :where(a) {
+    color: var(--wf-amber);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 
-:where(a):hover {
-  text-decoration-thickness: 2px;
-}
+  :where(a):hover {
+    text-decoration-thickness: 2px;
+  }
 
-:where(button, select, textarea, input, a, [tabindex]):focus-visible {
-  outline: 2px solid var(--wf-ring);
-  outline-offset: 2px;
-  border-radius: 6px;
+  :where(button, select, textarea, input, a, [tabindex]):focus-visible {
+    outline: 2px solid var(--wf-ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -108,6 +113,22 @@ body {
 
 .wf-main {
   flex: 1;
+}
+
+/* Page-level toolbar above the tools: wizard, help and Guided / Expert mode. */
+.wf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+}
+
+.wf-toolbar__tagline {
+  flex: 1 1 16rem;
+  margin: 0;
+  color: var(--wf-muted);
+  font-size: 0.875rem;
 }
 
 .wf-http-flow summary {

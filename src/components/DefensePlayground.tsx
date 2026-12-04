@@ -72,7 +72,9 @@ export function DefensePlayground({ lang }: DefensePlaygroundProps) {
               : t('playground.neutralized')}
           </span>
         </div>
-        <pre className="wf-output__value">{result.output}</pre>
+        <pre tabIndex={0} className="wf-output__value">
+          {result.output}
+        </pre>
         <p className="wf-defense__disclaimer">{t('playground.note')}</p>
       </section>
     </div>
