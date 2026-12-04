@@ -199,7 +199,7 @@ export default function App() {
                       </ul>
                       <button
                         type="button"
-                        className="wf-button wf-button--primary wf-button--compact"
+                        className="ds-btn ds-btn-primary ds-btn--sm"
                         onClick={() => setOnboardingOpen(true)}
                       >
                         {t('intro.cta')}

@@ -149,14 +149,14 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
       <div className="wf-recipe__toolbar" role="toolbar" aria-label="recipe">
         <button
           type="button"
-          className="wf-button"
+          className="ds-btn"
           onClick={() => dispatch({ type: 'add', opId: FIRST_OP_ID })}
         >
           + {t('recipe.addStep')}
         </button>
         <button
           type="button"
-          className="wf-button"
+          className="ds-btn"
           onClick={() => dispatch({ type: 'undo' })}
           disabled={!canUndo(history)}
         >
@@ -164,7 +164,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
         </button>
         <button
           type="button"
-          className="wf-button"
+          className="ds-btn"
           onClick={() => dispatch({ type: 'redo' })}
           disabled={!canRedo(history)}
         >
@@ -173,7 +173,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
         <span className="wf-recipe__spacer" />
         <button
           type="button"
-          className="wf-button"
+          className="ds-btn"
           onClick={copyLink}
           disabled={recipe.steps.length === 0}
         >
@@ -181,7 +181,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
         </button>
         <button
           type="button"
-          className="wf-button"
+          className="ds-btn"
           onClick={exportJson}
           disabled={recipe.steps.length === 0}
         >
@@ -189,7 +189,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
         </button>
         <button
           type="button"
-          className="wf-button"
+          className="ds-btn"
           onClick={() => setImportOpen((open) => !open)}
           aria-expanded={importOpen}
         >
@@ -214,7 +214,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
             placeholder={t('recipe.importPlaceholder')}
             rows={4}
           />
-          <button type="button" className="wf-button" onClick={loadImport}>
+          <button type="button" className="ds-btn" onClick={loadImport}>
             {t('recipe.load')}
           </button>
         </section>
@@ -239,7 +239,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
                   <div className="wf-step__actions">
                     <button
                       type="button"
-                      className="wf-icon-button"
+                      className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
                       aria-label={`${t('recipe.moveUp')} — ${t('recipe.step', { n: index + 1 })}`}
                       onClick={() => dispatch({ type: 'move', index, dir: -1 })}
                       disabled={index === 0}
@@ -248,7 +248,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
                     </button>
                     <button
                       type="button"
-                      className="wf-icon-button"
+                      className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
                       aria-label={`${t('recipe.moveDown')} — ${t('recipe.step', { n: index + 1 })}`}
                       onClick={() => dispatch({ type: 'move', index, dir: 1 })}
                       disabled={index === recipe.steps.length - 1}
@@ -257,7 +257,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
                     </button>
                     <button
                       type="button"
-                      className="wf-icon-button"
+                      className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
                       aria-label={`${t('recipe.remove')} — ${t('recipe.step', { n: index + 1 })}`}
                       onClick={() => dispatch({ type: 'remove', index })}
                     >

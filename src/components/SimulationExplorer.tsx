@@ -202,7 +202,7 @@ export function SimulationExplorer({
         {scenario && (
           <button
             type="button"
-            className="wf-button wf-button--compact wf-sim__study-link"
+            className="ds-btn ds-btn--sm wf-sim__study-link"
             onClick={() => onOpenStudy(scenario.id)}
           >
             {t('sim.openStudy')}
@@ -218,7 +218,7 @@ export function SimulationExplorer({
             <button
               key={value}
               type="button"
-              className={`wf-button ${difficulty === value ? 'wf-button--active' : ''}`}
+              className="ds-btn ds-btn--sm"
               aria-pressed={difficulty === value}
               onClick={() => setDifficulty(value)}
             >
@@ -237,7 +237,7 @@ export function SimulationExplorer({
             <button
               key={value}
               type="button"
-              className={`wf-button ${verdict === value ? 'wf-button--active' : ''}`}
+              className="ds-btn ds-btn--sm"
               aria-pressed={verdict === value}
               onClick={() => setVerdict(value)}
             >
@@ -260,7 +260,7 @@ export function SimulationExplorer({
                 <button
                   key={simCase.id}
                   type="button"
-                  className={`wf-chip wf-chip--button ${activeCaseId === simCase.id ? 'wf-chip--active' : ''}`}
+                  className="ds-btn ds-btn--sm"
                   aria-pressed={activeCaseId === simCase.id}
                   onClick={() => applyCase(simCase)}
                 >
@@ -343,7 +343,7 @@ export function SimulationExplorer({
             <div className="wf-sim__runbar">
               <button
                 type="button"
-                className="wf-button wf-button--primary"
+                className="ds-btn ds-btn-primary"
                 onClick={runSimulated}
               >
                 {t('sim.run')}
@@ -351,7 +351,7 @@ export function SimulationExplorer({
               {activeCase && (
                 <button
                   type="button"
-                  className="wf-button wf-button--compact"
+                  className="ds-btn ds-btn--sm"
                   onClick={() => applyCase(activeCase)}
                 >
                   {t('sim.reset')}
@@ -382,7 +382,7 @@ export function SimulationExplorer({
             {activeCase && (
               <button
                 type="button"
-                className="wf-button"
+                className="ds-btn"
                 onClick={() => setExplainOpen(true)}
               >
                 {t('sim.explain')}
@@ -420,7 +420,7 @@ export function SimulationExplorer({
           </dl>
           <button
             type="button"
-            className="wf-button"
+            className="ds-btn"
             onClick={() => setExplainOpen(false)}
           >
             {t('sim.close')}

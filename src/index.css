@@ -267,68 +267,6 @@ body {
 }
 
 /* ---- Buttons (sistema unificato) ---- */
-.wf-button {
-  background: var(--wf-surface);
-  color: var(--wf-fg);
-  border: 1px solid var(--wf-border-strong);
-  border-radius: var(--wf-radius-sm);
-  padding: 0.48rem 0.9rem;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.2;
-  cursor: pointer;
-  transition:
-    background var(--wf-transition),
-    border-color var(--wf-transition),
-    color var(--wf-transition),
-    transform var(--wf-transition);
-}
-
-.wf-button:hover:not(:disabled) {
-  background: var(--wf-surface-3);
-  border-color: var(--wf-border-strong);
-}
-
-.wf-button:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.wf-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.wf-button--primary {
-  background: var(--wf-primary);
-  color: var(--wf-on-primary);
-  border-color: transparent;
-}
-
-.wf-button--primary:hover:not(:disabled) {
-  background: var(--wf-primary-hover);
-  border-color: transparent;
-}
-
-.wf-button--compact {
-  padding: 0.32rem 0.65rem;
-  font-size: 0.8rem;
-}
-
-.wf-button--icon {
-  width: 2.3rem;
-  height: 2.3rem;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.wf-button--icon svg {
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
 .wf-field {
   display: flex;
   flex-direction: column;
@@ -557,30 +495,6 @@ body {
   gap: 0.25rem;
 }
 
-.wf-icon-button {
-  background: var(--wf-surface-2);
-  color: var(--wf-fg);
-  border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-sm);
-  width: 2rem;
-  height: 2rem;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition:
-    background var(--wf-transition),
-    border-color var(--wf-transition);
-}
-
-.wf-icon-button:hover:not(:disabled) {
-  background: var(--wf-surface-3);
-  border-color: var(--wf-border-strong);
-}
-
-.wf-icon-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 .wf-recipe__final {
   border-left: 4px solid var(--wf-amber);
 }
@@ -621,43 +535,14 @@ body {
   flex: 1;
 }
 
-/* ---- Segmented control (modalità, lingua) ---- */
+/* ---- Button group (filters): the buttons themselves are the shared kit's .ds-btn ---- */
 .wf-segmented {
   display: inline-flex;
-  gap: 2px;
-  background: var(--wf-surface-2);
-  border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-pill);
-  padding: 3px;
-}
-
-.wf-segmented .wf-button {
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--wf-radius-pill);
-  color: var(--wf-muted);
-  padding: 0.36rem 0.85rem;
-}
-
-.wf-segmented .wf-button:hover:not(:disabled) {
-  background: transparent;
-  border-color: transparent;
-  color: var(--wf-fg);
-}
-
-.wf-segmented .wf-button--active,
-.wf-segmented .wf-button--active:hover {
-  background: var(--wf-primary);
-  color: var(--wf-on-primary);
-  border-color: transparent;
+  flex-wrap: wrap;
+  gap: 0.375rem;
 }
 
 /* Variante generica (fuori dal segmented) */
-.wf-button--active {
-  border-color: var(--wf-amber);
-  color: var(--wf-amber);
-}
-
 .wf-guide {
   margin: 0;
   padding: 0.65rem 0.85rem;
@@ -720,7 +605,7 @@ body {
   line-height: 1.4;
 }
 
-.wf-intro .wf-button {
+.wf-intro .ds-btn {
   align-self: flex-start;
 }
 
@@ -776,7 +661,7 @@ body {
   gap: 0.4rem;
 }
 
-.wf-wizard__options .wf-button {
+.wf-wizard__options .ds-btn {
   width: 100%;
   text-align: left;
 }
@@ -1078,24 +963,6 @@ body {
   gap: 0.4rem;
 }
 
-.wf-chip--button {
-  cursor: pointer;
-  font-family: inherit;
-  transition:
-    border-color var(--wf-transition),
-    color var(--wf-transition);
-}
-
-.wf-chip--button:hover {
-  border-color: var(--wf-border-strong);
-  color: var(--wf-fg);
-}
-
-.wf-chip--active {
-  border-color: var(--wf-amber);
-  color: var(--wf-amber);
-}
-
 .wf-study__def {
   margin-top: 0.2rem;
   background: var(--wf-surface-2);
@@ -1131,12 +998,6 @@ body {
 .wf-sim__preset-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.wf-sim__preset-list .wf-chip--button {
-  display: inline-flex;
-  align-items: center;
   gap: 0.45rem;
 }
 

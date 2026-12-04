@@ -151,7 +151,7 @@ export function Workbench({ lang }: WorkbenchProps) {
                   <li key={s.opId} className="wf-detect__item">
                     <button
                       type="button"
-                      className="wf-button wf-button--compact"
+                      className="ds-btn ds-btn--sm"
                       title={t(s.reasonKey)}
                       onClick={() => applyHint(s.opId)}
                     >
@@ -240,7 +240,7 @@ export function Workbench({ lang }: WorkbenchProps) {
             <span className="wf-panel__label">{t('app.outputLabel')}</span>
             <button
               type="button"
-              className="wf-button"
+              className="ds-btn"
               onClick={copyOutput}
               disabled={!display || (isHmac && !params.key)}
             >

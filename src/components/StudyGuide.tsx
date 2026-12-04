@@ -116,7 +116,7 @@ export function StudyGuide({
               <button
                 key={value}
                 type="button"
-                className={`wf-button ${level === value ? 'wf-button--active' : ''}`}
+                className="ds-btn ds-btn--sm"
                 aria-pressed={level === value}
                 onClick={() => setLevel(value)}
               >
@@ -126,7 +126,7 @@ export function StudyGuide({
           </div>
           <button
             type="button"
-            className="wf-button wf-button--primary"
+            className="ds-btn ds-btn-primary"
             onClick={() => onOpenSimulation(module.simulationId)}
           >
             {t('study.openSim')}
@@ -178,7 +178,7 @@ export function StudyGuide({
             <button
               key={id}
               type="button"
-              className={`wf-chip wf-chip--button ${openTerm === id ? 'wf-chip--active' : ''}`}
+              className="ds-btn ds-btn--sm"
               aria-expanded={openTerm === id}
               onClick={() => setOpenTerm((prev) => (prev === id ? null : id))}
             >
@@ -192,7 +192,7 @@ export function StudyGuide({
               <strong>{t(`glossary.${openTerm}.term`)}</strong>
               <button
                 type="button"
-                className="wf-icon-button"
+                className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
                 aria-label={t('study.close')}
                 onClick={() => setOpenTerm(null)}
               >

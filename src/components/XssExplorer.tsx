@@ -76,7 +76,7 @@ export function XssExplorer({
                 <code className="wf-output__value">{payload}</code>
                 <button
                   type="button"
-                  className="wf-button"
+                  className="ds-btn"
                   onClick={() => copyPayload(payload, index)}
                 >
                   {copied === index ? t('app.copied') : t('xss.copy')}

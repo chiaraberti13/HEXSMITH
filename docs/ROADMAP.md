@@ -778,6 +778,7 @@ sole|luna identico, chiave `ds-theme` con migrazione del tema precedente, icone 
 | DS-03 | PARTIAL | P1 | DS-01 | Matrice responsive estesa (320/375/390/430/768/1024/1440/1920, landscape, zoom 200%, text scaling) senza overflow e con target ≥ 44 px | Coperti dagli e2e e dall'audit axe i viewport del repository (almeno 320 e 1280/1440 in Light e Dark); mancano 375/430, landscape, zoom e text scaling su tutte le viste |
 | DS-04 | TODO | P2 | DS-03 | Regressione visiva con baseline Light/Dark × IT/EN | Non eseguita: nessuna baseline di screenshot nel repository |
 | DS-05 | TODO | P2 | DS-03 | Cross-browser (Firefox/WebKit), Lighthouse su build di produzione, revisione madrelingua dei nuovi `aria-label`, prova con tecnologie assistive reali, stampa e `forced-colors` | Non eseguita: in questo ambiente solo Chromium; servono revisori umani |
+| DS-06 | FEATURE_DONE | P0 | DS-03 | Tutti i controlli di azione sono `ds-btn` (varianti default/primary/ghost/danger/success/link, `--sm`, `--icon`, `--block`) con stessa geometria computata (44 px, raggio 8 px, 14 px/600 o 12 px/600 per `--sm`, bordo 1 px) in Light e Dark; stili di pulsante propri delle app rimossi; eccezioni documentate | Audit su 213 pulsanti × Light/Dark: `wf-button*`, `wf-icon-button`, `wf-chip--button` sostituiti da `ds-btn`; vitest 178/178; e2e 28/28 |
 
 Pubblicazione: vedi il registro dei commit su `main`; l'esito del deploy Vercel non è verificato (DS-02).
 

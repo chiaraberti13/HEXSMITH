@@ -25,7 +25,7 @@ export function Wizard({ lang, onPick, onClose }: WizardProps) {
           <li key={context.id}>
             <button
               type="button"
-              className="wf-button"
+              className="ds-btn"
               onClick={() => onPick(context.id)}
             >
               {translate(lang, `${context.i18nBase}.label`)}
@@ -33,7 +33,7 @@ export function Wizard({ lang, onPick, onClose }: WizardProps) {
           </li>
         ))}
       </ul>
-      <button type="button" className="wf-button" onClick={onClose}>
+      <button type="button" className="ds-btn" onClick={onClose}>
         {t('wizard.close')}
       </button>
     </Modal>

@@ -76,7 +76,7 @@ export function DefensePanel({ subject, lang }: DefensePanelProps) {
                   </option>
                 ))}
               </select>
-              <button type="button" className="wf-button" onClick={copyFix}>
+              <button type="button" className="ds-btn" onClick={copyFix}>
                 {copied ? t('app.copied') : t('xss.copy')}
               </button>
             </div>
