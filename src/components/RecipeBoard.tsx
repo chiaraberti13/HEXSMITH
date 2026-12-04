@@ -45,7 +45,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
 
   const [history, dispatch] = useReducer(recipeReducer, undefined, initHistory);
   const recipe = history.present;
-  const [input, setInput] = useState('WebFang');
+  const [input, setInput] = useState('Hexsmith');
   const [notice, setNotice] = useState('');
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState('');
@@ -80,13 +80,13 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'webfang-recipe.json';
+    anchor.download = 'hexsmith-recipe.json';
     anchor.click();
     URL.revokeObjectURL(url);
   }
 
   function loadImport() {
-    // Il JSON può essere una ricetta nativa WebFang o una ricetta CyberChef:
+    // Il JSON può essere una ricetta nativa Hexsmith o una ricetta CyberChef:
     // si riconosce la forma e si converte, segnalando le operazioni non supportate.
     let parsed: unknown = null;
     try {

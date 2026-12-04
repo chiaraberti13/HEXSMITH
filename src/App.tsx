@@ -181,7 +181,7 @@ export default function App() {
           </span>
           <div className="wf-brand__text">
             <h1 className="wf-brand__name">
-              Web<span className="wf-brand__fang">Fang</span>
+              Hex<span className="wf-brand__fang">smith</span>
             </h1>
             <p className="wf-brand__tagline">{t('app.tagline')}</p>
           </div>
@@ -247,7 +247,7 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="wf-tabs" role="tablist" aria-label="WebFang">
+      <nav className="wf-tabs" role="tablist" aria-label="Hexsmith">
         {TABS.map((id, index) => (
           <button
             key={id}
@@ -353,7 +353,7 @@ export default function App() {
         <p className="wf-footer__author">
           {t('app.builtBy')} ·{' '}
           <a
-            href="https://github.com/chiaraberti13/WEBFANG"
+            href="https://github.com/chiaraberti13/hexsmith"
             target="_blank"
             rel="noreferrer"
           >

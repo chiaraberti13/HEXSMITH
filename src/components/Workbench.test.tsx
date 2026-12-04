@@ -18,7 +18,7 @@ function selectOperation(id: string) {
 describe('Workbench', () => {
   it('encodes the default input to Base64 end-to-end', async () => {
     render(<Workbench lang="it" />);
-    expect(await screen.findByText('V2ViRmFuZw==')).toBeInTheDocument();
+    expect(await screen.findByText('SGV4c21pdGg=')).toBeInTheDocument();
   });
 
   it('decodes a valid Base64 string back to text', async () => {

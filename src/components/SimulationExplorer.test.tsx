@@ -54,7 +54,7 @@ describe('SimulationExplorer', () => {
   it('runs edited synthetic input only when the run button is pressed', async () => {
     renderSim({ scenarioId: 'encoding' });
     // the first preset decodes a benign Base64 string
-    expect(await screen.findByText('ciao da WebFang')).toBeInTheDocument();
+    expect(await screen.findByText('ciao da Hexsmith')).toBeInTheDocument();
 
     // editing the input shows the "unrun changes" hint but does not re-run yet
     const input = screen.getByLabelText(t('sim.input'));

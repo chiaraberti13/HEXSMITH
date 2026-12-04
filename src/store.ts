@@ -33,6 +33,6 @@ export const useAppStore = create<AppState>()(
       setMode: (mode) => set({ mode }),
       dismissOnboarding: () => set({ onboardingSeen: true }),
     }),
-    { name: 'webfang-preferences' },
+    { name: 'hexsmith-preferences' },
   ),
 );

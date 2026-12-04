@@ -14,8 +14,8 @@ describe('RecipeBoard', () => {
   it('adds a step and runs the chain end-to-end', async () => {
     render(<RecipeBoard lang="it" />);
     fireEvent.click(screen.getByRole('button', { name: /Aggiungi passaggio/ }));
-    // default input "WebFang" + base64-encode → V2ViRmFuZw==
-    expect(await screen.findAllByText('V2ViRmFuZw==')).not.toHaveLength(0);
+    // default input "Hexsmith" + base64-encode → SGV4c21pdGg=
+    expect(await screen.findAllByText('SGV4c21pdGg=')).not.toHaveLength(0);
     expect(screen.getByText(t('recipe.finalOutput'))).toBeInTheDocument();
   });
 
@@ -30,7 +30,7 @@ describe('RecipeBoard', () => {
   it('shows the defense panel for the last step', async () => {
     render(<RecipeBoard lang="it" />);
     fireEvent.click(screen.getByRole('button', { name: /Aggiungi passaggio/ }));
-    await screen.findAllByText('V2ViRmFuZw==');
+    await screen.findAllByText('SGV4c21pdGg=');
     expect(
       screen.getByRole('region', { name: translate('it', 'defense.title') }),
     ).toBeInTheDocument();

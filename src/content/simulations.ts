@@ -4,7 +4,7 @@ import { textToBytes } from '../core/index.ts';
 /**
  * Simulazioni pratiche guidate: casi realistici con dati SOLO sintetici (domini
  * riservati `.example`, IP RFC 5737) su cui l'utente prova gli strumenti reali di
- * WebFang e impara cosa osservare, cosa significa, cosa NON può concludere e quale
+ * Hexsmith e impara cosa osservare, cosa significa, cosa NON può concludere e quale
  * azione intraprendere. Ogni caso ESEGUE un'operazione vera del catalogo
  * (`opId`) sull'input: niente rete, niente file, niente link aperti.
  *
@@ -190,7 +190,7 @@ export const SIMULATIONS: readonly Simulation[] = [
         verdict: 'correct',
         opId: 'base64-decode',
         params: { urlSafe: false },
-        input: 'Y2lhbyBkYSBXZWJGYW5n',
+        input: 'Y2lhbyBkYSBIZXhzbWl0aA==',
       },
       {
         id: 'encoding-double-url',

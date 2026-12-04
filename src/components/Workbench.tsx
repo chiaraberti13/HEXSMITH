@@ -52,7 +52,7 @@ export function Workbench({ lang }: WorkbenchProps) {
   const t = (key: string, params?: Record<string, string | number>) =>
     translate(lang, key, params);
 
-  const [input, setInput] = useState('WebFang');
+  const [input, setInput] = useState('Hexsmith');
   const [opId, setOpId] = useState(FIRST_OP_ID);
   const isHmac = opId === HMAC.id;
   const meta = isHmac ? HMAC : OPERATION_BY_ID.get(opId);
@@ -69,7 +69,7 @@ export function Workbench({ lang }: WorkbenchProps) {
     isHmac,
   );
 
-  // Auto-detect proattivo: mentre si scrive, WebFang PROPONE le decodifiche
+  // Auto-detect proattivo: mentre si scrive, Hexsmith PROPONE le decodifiche
   // probabili (senza applicarle da solo) e mostra l'operazione già selezionata
   // in fondo. Guida i non esperti senza sorprese. Vedi `detectFormats`.
   const suggestions: Detection[] =

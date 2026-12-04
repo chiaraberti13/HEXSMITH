@@ -1,11 +1,11 @@
 <p align="center"><sub>Progetto · documento di impostazione e roadmap · v3.0 · 2026-10-30</sub></p>
 
-# 🦷 WebFang — Offensive Web Toolkit
+# 🦷 Hexsmith — Offensive Web Toolkit
 
 > **Trasforma una stringa, capisci cosa cambia e impara quale difesa serve nel contesto giusto.**
 > *Transform a string, understand what changes, and learn which defense fits the right context.*
 
-**Nome:** `WebFang` — nome proprio e indipendente, non legato all'ecosistema Olympus. Evoca "il morso sul web": corto, aggressivo, memorabile. Disponibilità: non risultano tool di sicurezza affermati con questo nome (solo un piccolo toolkit OSINT omonimo e non confermato, in ambito diverso). Resta modificabile.
+**Nome:** `Hexsmith` — nome proprio e indipendente, non legato all'ecosistema Olympus. Evoca "il morso sul web": corto, aggressivo, memorabile. Disponibilità: non risultano tool di sicurezza affermati con questo nome (solo un piccolo toolkit OSINT omonimo e non confermato, in ambito diverso). Resta modificabile.
 
 > 🧭 **In una riga:** un "coltellino svizzero" per la sicurezza offensiva del web, **nel browser** (elaborazione locale), con **ogni trasformazione legata al suo contesto e alla sua difesa**, bello e usabile **anche da chi non è esperto**.
 
@@ -15,13 +15,13 @@
 
 ## 🎯 Obiettivi e target
 
-**Cosa è e perché.** WebFang è un toolkit di sicurezza web offensiva che gira **interamente nel browser**: decodifica, trasforma e spiega stringhe e token del web, legando ogni tecnica al suo contesto d'uso e alla sua **difesa**. **Problema risolto:** capire *cosa* cambia in una stringa, *dove* è pertinente e *come* ci si difende, senza inviare input, token o chiavi a un server. **Target:** professionisti di security (bug bounty, pentest), sviluppatori non specialisti e **principianti**, con modalità guidata, esempi pronti e un wizard. È anche un progetto da **portfolio**: deve risultare chiaro e curato al primo sguardo per utenti e valutatori/recruiter. Questi obiettivi sono il filtro con cui si accetta o si scarta ogni proposta.
+**Cosa è e perché.** Hexsmith è un toolkit di sicurezza web offensiva che gira **interamente nel browser**: decodifica, trasforma e spiega stringhe e token del web, legando ogni tecnica al suo contesto d'uso e alla sua **difesa**. **Problema risolto:** capire *cosa* cambia in una stringa, *dove* è pertinente e *come* ci si difende, senza inviare input, token o chiavi a un server. **Target:** professionisti di security (bug bounty, pentest), sviluppatori non specialisti e **principianti**, con modalità guidata, esempi pronti e un wizard. È anche un progetto da **portfolio**: deve risultare chiaro e curato al primo sguardo per utenti e valutatori/recruiter. Questi obiettivi sono il filtro con cui si accetta o si scarta ogni proposta.
 
 ---
 
 ## ✅ Stato di avanzamento (implementazione) — aggiornato 2026-11-28
 
-Riferimento pre-intervento: `main` al commit `8304b5e`, con [CI verde](https://github.com/chiaraberti13/WEBFANG/actions/runs/46153483426) per lint, tipi, formattazione, unit test, build PWA e HTML autonomo ed E2E Chromium con axe e controlli di rete. Il prodotto è funzionante e in consolidamento. Le competenze applicate sono definite in [COMPETENZE.md](COMPETENZE.md).
+Riferimento pre-intervento: `main` al commit `8304b5e`, con [CI verde](https://github.com/chiaraberti13/hexsmith/actions/runs/46153483426) per lint, tipi, formattazione, unit test, build PWA e HTML autonomo ed E2E Chromium con axe e controlli di rete. Il prodotto è funzionante e in consolidamento. Le competenze applicate sono definite in [COMPETENZE.md](COMPETENZE.md).
 
 Sessione di potenziamento 2026-11-28 (branch `claude/ecstatic-feynman-68o2j8`): chiuse SEC-01, I18N-01, HTTP-01, DESIGN-01 e il bump di sicurezza DOMPurify; HASH-01 portata a PARTIAL (MD5). Verifiche locali sul branch: lint, typecheck, formattazione, **133 unit/component test**, **16 E2E Chromium** (axe WCAG AA su tema scuro e chiaro e a 320 px, più il controllo "nessuna rete inattesa"), coverage logica oltre soglia (lib 93,86% righe), build PWA e HTML autonomo. Commit chiave: `18579ff` (SEC-01), `0373212` (DOMPurify), `93a9f43` (I18N-01), `0bfddbd` (HTTP-01), `ad9dbef` (MD5), `af02d96` (DESIGN-01).
 
@@ -48,7 +48,7 @@ Sessione 2026-11-30 (dopo il merge in `main` della PR #3): **riconciliato un mer
 
 ### Ripresa da main
 
-Baseline `22847db`, [CI del merge #2 verde](https://github.com/chiaraberti13/WEBFANG/actions/runs/46181498314). Nessuna voce READY_TO_CLOSE nella tabella operativa. Chiuse UX-01 e DEP-02 con 133 test unitari e di componente, 17 E2E Chromium, lint, typecheck, formattazione, entrambe le build e smoke offline da `file://`. Verifica qualitativa della guida inclusa nelle prove con utenti di QA-01.
+Baseline `22847db`, [CI del merge #2 verde](https://github.com/chiaraberti13/hexsmith/actions/runs/46181498314). Nessuna voce READY_TO_CLOSE nella tabella operativa. Chiuse UX-01 e DEP-02 con 133 test unitari e di componente, 17 E2E Chromium, lint, typecheck, formattazione, entrambe le build e smoke offline da `file://`. Verifica qualitativa della guida inclusa nelle prove con utenti di QA-01.
 
 Avanzamento operativo: 13 voci FEATURE_DONE su 18 ID unici nella tabella, rispetto a 11 su 18 in partenza. Percentuale riferita alla chiusura funzionale, con verifiche finali ancora aperte.
 
@@ -68,7 +68,7 @@ Punto di ripresa: Eseguire Firefox e WebKit su un runner che possa installare i 
 | --- | --- | --- |
 | Architettura e stack | Motore testo/byte, catalogo e ricette separati dalla UI React. Vite genera PWA e HTML autonomo. | Evolvere i contratti esistenti. Un backend introdurrebbe trasferimento dati, gestione infrastrutturale e perdita di portabilità offline. |
 | Funzionalità e prodotto | Il catalogo raccoglie trasformazioni, ispezioni locali e spiegazioni contestuali. | Dare priorità all'ispezione HTTP locale e alla chiarezza dei report. Posticipare auto-detect e import di terze parti finché accuratezza e compatibilità sono misurabili. |
-| Sicurezza e privacy | Le ricette da URL vengono decompresse prima della validazione. L'input di lavoro non appartiene al modello serializzato. | Limitare import e decompressione all'ingresso, preservando i link emessi da WebFang. Verificare offline, assenza di rete inattesa e configurazione distribuita. |
+| Sicurezza e privacy | Le ricette da URL vengono decompresse prima della validazione. L'input di lavoro non appartiene al modello serializzato. | Limitare import e decompressione all'ingresso, preservando i link emessi da Hexsmith. Verificare offline, assenza di rete inattesa e configurazione distribuita. |
 | Prestazioni e scalabilità | Le regex hanno un worker. Il workbench e le ricette sono eseguiti nel browser. | Misurare latenza e reattività con più dimensioni d'input prima di assegnare altre operazioni a worker. Verificare anche memoria e peso dell'HTML autonomo. |
 | Design, UX e accessibilità | Identità cromatica condivisa, modalità guidata, temi e baseline axe. Review delle schede e finestre in `App.tsx`, `Wizard.tsx` e `Onboarding.tsx`. | Correggere navigazione e perdita di lavoro. Provare i flussi su viewport stretta, zoom e tastiera prima di decidere ritocchi a densità e gerarchia. |
 | Bilinguismo, codice e documentazione | Catalogo IT/EN centralizzato, report con alcune etichette bilingui combinate e link alla demo nei README. | Rendere i report coerenti con la lingua selezionata, automatizzare il controllo di parità delle chiavi e mantenere un solo backlog operativo. |
@@ -82,7 +82,7 @@ La tabella seguente governa il lavoro corrente. Le fasi W1–W12 e le stime orig
 | ID | Stato | Priorità / stima | Dipendenze | Criterio ed evidenza |
 | --- | --- | --- | --- | --- |
 | DOC-01 | FEATURE_DONE | P1 / bassa | — | README IT/EN allineati al catalogo e all'architettura in `src/`, con link reciproci e licenza GPL-3.0. |
-| CSP-01 | FEATURE_DONE | P1 / bassa | — | La prima direttiva CSP resta effettiva, le copie sono segnalate come ignorate e la capitalizzazione delle parole chiave non cambia l'esito. Regressioni in `src/lib/csp.test.ts` superate sul commit `2ad6576` ([CI](https://github.com/chiaraberti13/WEBFANG/actions/runs/46153142301)). |
+| CSP-01 | FEATURE_DONE | P1 / bassa | — | La prima direttiva CSP resta effettiva, le copie sono segnalate come ignorate e la capitalizzazione delle parole chiave non cambia l'esito. Regressioni in `src/lib/csp.test.ts` superate sul commit `2ad6576` ([CI](https://github.com/chiaraberti13/hexsmith/actions/runs/46153142301)). |
 | A11Y-01 | FEATURE_DONE | P1 / bassa | — | Navigazione schede con frecce, Home/End, focus e pannelli associati. Verifica Playwright del percorso da tastiera. |
 | UX-03 | FEATURE_DONE | P1 / bassa | A11Y-01 | Trasformazioni e ricetta conservate in memoria tra schede. Test di continuità e reset dell'input al ricaricamento. |
 | REGEX-01 | FEATURE_DONE | P1 / bassa | — | Segnalare il troncamento solo se un risultato è omesso. Test al limite esatto e oltre il limite. |
@@ -98,13 +98,13 @@ La tabella seguente governa il lavoro corrente. Le fasi W1–W12 e le stime orig
 | UX-02 | FEATURE_DONE | P3 / media | — | Auto-detect "Magic" (`src/content/detect.ts`): rilevatore puro che propone le operazioni di decodifica probabili (JWT, percent-encoding, entità HTML, Unicode escape, hex, Base64) con confidenza e spiegazione bilingue dell'ipotesi; **applica solo su conferma manuale** dal Workbench. Euristiche conservative con controllo dei falsi positivi (testo semplice → nessun suggerimento) e casi ambigui ordinati (es. `deadbeef` → hex + Base64). Test in `src/content/detect.test.ts` (9) e flusso UI in `Workbench.test.tsx`. |
 | SIM-01 | FEATURE_DONE | P2 / media | — | Simulazioni pratiche guidate (nuovo tab, `src/content/simulations.ts` + `src/components/SimulationExplorer.tsx`): 4 scenari (JWT, Cookie, CSP, Encoding) × 3 casi (corretto/pericoloso/ambiguo) con dati **solo sintetici** (domini `.example`, token JWT sintetici). Ogni caso **esegue l'operazione reale** del catalogo sull'input e apre una nota (cosa si osserva / cosa significa / cosa NON si può concludere / azione), chiudibile con Esc o clic fuori (`Modal` esteso con `closeOnBackdrop`); filtri per difficoltà ed esito, selettore di scenario. Nessun payload eseguito, nessuna rete, output reso come testo. i18n IT/EN con parità delle chiavi. Test: `src/content/simulations.test.ts` (parità, dati sintetici, conteggi, opId del catalogo) e `SimulationExplorer.test.tsx`; a11y axe del tab, flusso e2e e gate privacy estesi. Verde: 166 unit/componente, 23 E2E Chromium, lint/typecheck/formato, build PWA e single-file. |
 | STUDY-01 | FEATURE_DONE | P2 / media | SIM-01 | Guida allo Studio multi-livello collegata alle simulazioni. **Dati e UI pubblicati.** Modello dati (`src/content/study.ts`, 4 moduli JWT/Cookie/CSP/Encoding con livelli Base/Avanzato, checklist e riferimenti ai termini) + glossario (`src/content/glossary.ts`, 18 termini) + catalogo bilingue dedicato (`src/i18n/study.ts`, unito ai cataloghi in `index.ts`). UI (`src/components/StudyGuide.tsx`, nuovo tab `Studio`): switch **Base/Avanzato**, sezioni per livello (obiettivi, come funziona, errori comuni / meccanismi interni, standard, edge, correlazione, limiti), checklist pre/durante/post + "cosa NON inferire", **glossario a pannello inline** che si chiude con **Esc o clic fuori**. Collegamento **bidirezionale** modulo ↔ scenario (`STUDY_BY_SIMULATION`): la guida apre la simulazione collegata e viceversa; stato di navigazione in `App.tsx`. Contenuti con riferimenti reali verificati (RFC 7519/7515/2104/6265(bis)/4648/3986, CSP Level 3, CWE/OWASP), nessun URL inventato, solo dati sintetici. Test `src/content/study.test.ts` (7) + `src/components/StudyGuide.test.tsx` (3: switch livello, glossario apri/chiudi con Esc, link alla simulazione) + e2e (`study guide: switches level, uses the glossary and links to practice`) e gate axe del tab `Studio`. |
-| MOCK-01 | FEATURE_DONE | P2 / media | SIM-01, STUDY-01 | Simulazioni evolute in **mockup interattivi fedeli** allo strumento (`src/components/SimulationExplorer.tsx`): selettore di **casi preimpostati** (chip con badge verdetto, filtrabili per difficoltà/esito), **editor di input** modificabile, **parametri regolabili** derivati dai metadati dell'operazione (flag booleani, select — gli encoder espongono i flag, gli inspector solo l'input), **riga di comando simulata inerte** in monospace (`webfang <op> [flag] <<< 'input'`) con avviso esplicito, e **esecuzione simulata** su richiesta («Esegui»): l'operazione reale del catalogo gira sul dato locale e produce output strutturato. Distinzione **draft modificabile ↔ snapshot eseguito** (avviso "modifiche non eseguite") e nota guidata legata al caso preimpostato (avvisa quando si eseguono dati modificati). Nessun comando sul sistema, nessuna rete, nessun file, nessun link apribile. Test: unit del flusso modifica→Esegui (`SimulationExplorer.test.tsx`) + e2e (`the simulation mockup runs edited synthetic input on demand`); a11y axe 390/1280 px nei due temi, build pulita. |
+| MOCK-01 | FEATURE_DONE | P2 / media | SIM-01, STUDY-01 | Simulazioni evolute in **mockup interattivi fedeli** allo strumento (`src/components/SimulationExplorer.tsx`): selettore di **casi preimpostati** (chip con badge verdetto, filtrabili per difficoltà/esito), **editor di input** modificabile, **parametri regolabili** derivati dai metadati dell'operazione (flag booleani, select — gli encoder espongono i flag, gli inspector solo l'input), **riga di comando simulata inerte** in monospace (`hexsmith <op> [flag] <<< 'input'`) con avviso esplicito, e **esecuzione simulata** su richiesta («Esegui»): l'operazione reale del catalogo gira sul dato locale e produce output strutturato. Distinzione **draft modificabile ↔ snapshot eseguito** (avviso "modifiche non eseguite") e nota guidata legata al caso preimpostato (avvisa quando si eseguono dati modificati). Nessun comando sul sistema, nessuna rete, nessun file, nessun link apribile. Test: unit del flusso modifica→Esegui (`SimulationExplorer.test.tsx`) + e2e (`the simulation mockup runs edited synthetic input on demand`); a11y axe 390/1280 px nei due temi, build pulita. |
 | QA-01 | PARTIAL | P1 / alta | Funzionalità previste per v1.0 | Coverage logica oltre soglia (lib 93,86% righe, complessivo 93,87% stmts / 86,21% branch via `pnpm test:coverage`, soglie 80% superate). Parità chiavi/segnaposto IT-EN automatizzata. **Lighthouse** sul preview di produzione (Chromium headless, singola esecuzione): Performance **99**, Accessibilità **100**, Best Practices **96** — KPI ≥ 90 soddisfatto. `pnpm audit --prod`: **nessuna vulnerabilità nota**. **Cross-browser: cablato in CI.** `playwright.config.ts` aggiunge Firefox e WebKit alla matrice sotto `CI`, il job e2e installa i tre browser con `--with-deps`; matrice confermata in locale con `--list` (17 test × 3 browser = 51 run). L'**esecuzione reale** avviene al primo run CI su `main` (push/PR): non innescabile dalla sandbox (dispatch API negato `actions:write`, download browser bloccato dalla rete). **Restano a verifica umana/CI:** esito del primo run cross-browser, usabilità con utenti, screen reader/zoom 200% manuali, configurazione di produzione e rollback sul commit candidato. |
 | DEP-01 | FEATURE_DONE | P1 / bassa | — | `dompurify` aggiornata da 3.2.6 a 3.5.0: chiusi tutti gli advisory XSS moderati che toccavano la dipendenza di produzione cardine del Defense Playground. `pnpm audit --prod` non riporta più alcuna segnalazione su DOMPurify; `src/lib/sanitize.test.ts` e `DefensePlayground.test.tsx` superati. |
 | DEP-02 | FEATURE_DONE | P2 / media | — | Migrazione `zod` 3.24.1 → 4.6.7 completata: `z.record(z.string(), …)`, tipo `ZodType<P, unknown>` in `core/types.ts`. `pnpm audit --prod` ora riporta **"No known vulnerabilities found"** (chiuso l'advisory DoS da memoria). 133 unit test e 16 E2E verdi, typecheck/lint/build (PWA + single-file) ok. Costo: bundle JS ~407 → ~457 kB (gzip ~122 → ~141 kB), accettabile per uno strumento cache/offline a fronte di zero vulnerabilità note. |
 | REL-01 | TODO | P1 / media | QA-01 | Verificare deployment e rollback, protezioni finali di main e versione nel changelog. Pubblicare il tag stabile e verificarne il commit. |
 
-La licenza effettiva è GPL-3.0. I riferimenti ad Apache-2.0 nelle sezioni storiche riportano una proposta iniziale. La [demo pubblica su Vercel](https://webfang.vercel.app/) è stata aperta e verificata nel browser il 28 novembre 2026. Restano da verificare la corrispondenza con il commit candidato alla release e il rollback.
+La licenza effettiva è GPL-3.0. I riferimenti ad Apache-2.0 nelle sezioni storiche riportano una proposta iniziale. La demo pubblica su Vercel era stata aperta e verificata nel browser il 28 novembre 2026 sotto il nome precedente (WebFang); con la rinominazione del progetto l'URL diventa `https://hexsmith.vercel.app/` e va ri-verificato dopo il deploy. Restano da verificare la corrispondenza con il commit candidato alla release e il rollback.
 
 Il dettaglio tecnico e i criteri di ciascuna fase restano nelle sezioni sottostanti.
 
@@ -153,11 +153,11 @@ Il dettaglio tecnico e i criteri di ciascuna fase restano nelle sezioni sottosta
 
 ## 🎯 TL;DR
 
-WebFang è un **coltellino svizzero per la sicurezza offensiva del web**, con elaborazione **client-side** (gira nel browser; input, token e chiavi non vengono trasmessi a servizi remoti). Un bug bounty hunter o un pentester costruisce una **catena di trasformazioni** (encode/decode, hashing, generazione di payload didattici), **la salva in un URL condivisibile** e la riusa ogni giorno. Rispetto a tutto ciò che esiste oggi, l'identità sta in **un** punto, non in venti:
+Hexsmith è un **coltellino svizzero per la sicurezza offensiva del web**, con elaborazione **client-side** (gira nel browser; input, token e chiavi non vengono trasmessi a servizi remoti). Un bug bounty hunter o un pentester costruisce una **catena di trasformazioni** (encode/decode, hashing, generazione di payload didattici), **la salva in un URL condivisibile** e la riusa ogni giorno. Rispetto a tutto ciò che esiste oggi, l'identità sta in **un** punto, non in venti:
 
 > **Ogni trasformazione è legata al suo contesto d'uso e alla sua contromisura difensiva.** Non "fa tante cose": fa *capire* cosa cambia in una stringa e *come ci si difende* nel contesto giusto.
 
-Questo significa, concretamente, che per ogni passaggio WebFang mostra sempre **quattro cose**:
+Questo significa, concretamente, che per ogni passaggio Hexsmith mostra sempre **quattro cose**:
 
 1. **Cosa fa** la trasformazione.
 2. **Dove è pertinente** e quali prerequisiti richiede.
@@ -175,7 +175,7 @@ Il secondo tratto distintivo: è pensato per essere **usato anche da non esperti
 
 Dati raccolti il 2026-10-30:
 
-- **Gli strumenti client-side "da browser" sono quelli che fanno più numeri e fidelizzano.** CyberChef (GCHQ) è intorno alle **~35k stelle** ed è arrivato **#1 in GitHub Trending**. I motivi citati sono i tre pilastri su cui WebFang si innesta: **elaborazione locale** (nulla inviato al server), **ampiezza** (300+ operazioni componibili), **zero installazione** (compilabile in un unico file HTML, condivisibile e usabile offline). Fonti: [CyberChef su GitHub](https://github.com/gchq/CyberChef), [i-programmer](https://www.i-programmer.info/news/90/13117.html), [ossinsight](https://ossinsight.io/analyze/gchq/CyberChef).
+- **Gli strumenti client-side "da browser" sono quelli che fanno più numeri e fidelizzano.** CyberChef (GCHQ) è intorno alle **~35k stelle** ed è arrivato **#1 in GitHub Trending**. I motivi citati sono i tre pilastri su cui Hexsmith si innesta: **elaborazione locale** (nulla inviato al server), **ampiezza** (300+ operazioni componibili), **zero installazione** (compilabile in un unico file HTML, condivisibile e usabile offline). Fonti: [CyberChef su GitHub](https://github.com/gchq/CyberChef), [i-programmer](https://www.i-programmer.info/news/90/13117.html), [ossinsight](https://ossinsight.io/analyze/gchq/CyberChef).
 - **Spazio di posizionamento libero.** CyberChef è *generalista*. Un toolkit **focalizzato sull'offensive web security** con payload contestuali, cheat-sheet interattivi **e una modalità per non esperti** è una nicchia scoperta e molto cercata.
 - **Cosa premia la community:** progetti che mostrano **ragionamento, non solo uso di tool**, con **finding → impatto → remediation**, documentazione e condivisione pubblica. Fonti: [TryHackMe – building a portfolio](https://tryhackme.com/resources/blog/how-to-build-a-cyber-security-portfolio-that-gets-you-hired-in-2027), [Pentest portfolio projects](https://codelabsacademy.com/en/blog/pentest-portfolio-ethical-hacking-projects-2026).
 
@@ -183,7 +183,7 @@ Dati raccolti il 2026-10-30:
 
 ## 👥 Pubblico, personas e casi d'uso
 
-**Persona A — "Marco, bug bounty hunter".** Vuole velocità: costruisce varianti di payload, le prova, salva la ricetta. Usa WebFang in modalità esperto, da tastiera.
+**Persona A — "Marco, bug bounty hunter".** Vuole velocità: costruisce varianti di payload, le prova, salva la ricetta. Usa Hexsmith in modalità esperto, da tastiera.
 
 **Persona B — "Sara, studentessa di web security".** Sta imparando: le serve capire *perché* un payload funziona, *in quale contesto* e *come* ci si difende. Usa la modalità guidata, il wizard e i pannelli "Difesa".
 
@@ -288,7 +288,7 @@ Più le funzioni trasversali indispensabili: **ricetta condivisibile via URL** (
 
 ## 🛡️ Il cuore del prodotto: Attacco ⇄ Difesa
 
-Il binomio attacco/difesa è l'elemento che stacca WebFang da CyberChef. Va reso **concreto e interattivo**, non teorico. Il pannello Difesa è parte dell'esperienza principale: compare accanto a ogni trasformazione/payload, non in una scheda nascosta.
+Il binomio attacco/difesa è l'elemento che stacca Hexsmith da CyberChef. Va reso **concreto e interattivo**, non teorico. Il pannello Difesa è parte dell'esperienza principale: compare accanto a ogni trasformazione/payload, non in una scheda nascosta.
 
 ### A. Snippet di remediation multi-linguaggio ("Copy-Paste Fix")
 
@@ -319,7 +319,7 @@ Una tab in cui l'utente inserisce il payload generato dentro una simulazione di 
 
 ### Cosa un payload *non* dimostra
 
-Regola didattica presente ovunque nel prodotto: **un payload generato non prova una vulnerabilità**. WebFang genera esempi inerti per capire contesto e difesa, non conferme di exploit.
+Regola didattica presente ovunque nel prodotto: **un payload generato non prova una vulnerabilità**. Hexsmith genera esempi inerti per capire contesto e difesa, non conferme di exploit.
 
 ---
 
@@ -376,7 +376,7 @@ Questi punti vanno affrontati **in Fase 0 come prova di fattibilità**, non lasc
 ### 1. Serializzazione dello stato nell'URL (`#recipe=…`)
 Una ricetta a più passaggi genera URL enormi; browser, proxy e chat (Slack/Discord) troncano o rompono i link lunghi.
 - **Pipeline di compressione:** `Recipe JSON → (MessagePack/CBOR opzionale) → Deflate/lz-string → Base64URL`.
-- **Fallback locale:** se l'URL supera **~1.800 caratteri**, WebFang non genera un link rotto: avvisa l'utente e propone **export JSON** o **copia negli appunti**.
+- **Fallback locale:** se l'URL supera **~1.800 caratteri**, Hexsmith non genera un link rotto: avvisa l'utente e propone **export JSON** o **copia negli appunti**.
 - **Nota privacy:** il fragment `#recipe=` normalmente non viaggia nella richiesta HTTP, ma finisce in cronologia, clipboard, screenshot, messaggi. Vedi [Privacy](#-privacy-promessa-precisa-e-verificabile): per default si serializzano **solo operazioni e parametri non sensibili**.
 
 ### 2. Web Workers + build single-file HTML
@@ -428,13 +428,13 @@ I pentester incollano dump esadecimali da 10 MB o liste enormi; React va in cris
 
 ## 🧑‍🎓 Usabilità per utenti non esperti
 
-Requisito esplicito: WebFang deve essere **utilizzabile anche da chi non è esperto**.
+Requisito esplicito: Hexsmith deve essere **utilizzabile anche da chi non è esperto**.
 
 - **Due modalità.** *Guidata* (default al primo accesso) e *Esperto* (toggle persistente). In guidata ogni operazione mostra "cosa fa" in linguaggio semplice.
 - **Wizard "Non so cosa mi serve"** (decision tree per principianti). Esempio di flusso:
   1. *"Dove viene riflesso il tuo dato?"* → [body HTML] / [attributo `href`] / [script JS inline].
   2. *"Ci sono filtri evidenti?"* → [blocca le virgolette `"`] / [rimuove `<script>`].
-  3. *Risultato:* WebFang compone la ricetta corretta, mostra il payload didattico pertinente **e spiega il perché** — con la difesa accanto.
+  3. *Risultato:* Hexsmith compone la ricetta corretta, mostra il payload didattico pertinente **e spiega il perché** — con la difesa accanto.
 - **Onboarding** di 3 schermate + tour contestuale richiamabile.
 - **Esempi precaricati** ("Prova: decodifica una stringa", "Prova: costruisci una catena") → risultato in un clic.
 - **Spiegazioni a scomparsa:** ogni passaggio ha un "ℹ️ Perché?"; i dettagli tecnici si espandono su richiesta.
@@ -537,7 +537,7 @@ Prima dei test, un piccolo **threat model**: *cosa proteggiamo, da chi, attraver
 
 ## ▲ Hosting e deploy (Vercel)
 
-**Scelta consigliata: [Vercel](https://vercel.com/docs)** — ideale per una SPA statica come WebFang:
+**Scelta consigliata: [Vercel](https://vercel.com/docs)** — ideale per una SPA statica come Hexsmith:
 
 - **Production su `main`:** ogni merge fa un deploy atomico (rollback immediato).
 - **Preview deploy per ogni PR:** URL di anteprima → si valida UX/design/accessibilità *prima* del merge.
@@ -594,7 +594,7 @@ In sessioni **volontarie**, senza raccogliere gli input degli utenti:
 
 ## 🧑‍🤝‍🧑 Il team: 3 cappelli realistici
 
-Se a realizzare WebFang è una persona sola o un piccolo team (2–3 persone), i ~20 ruoli "ideali" diventano dispersivi. Nel lavoro reale sono **tre cappelli** che si indossano a rotazione. L'elenco completo per disciplina resta in [appendice](#-appendice-il-team-ideale-per-disciplina) come checklist "per non dimenticare nessuna dimensione".
+Se a realizzare Hexsmith è una persona sola o un piccolo team (2–3 persone), i ~20 ruoli "ideali" diventano dispersivi. Nel lavoro reale sono **tre cappelli** che si indossano a rotazione. L'elenco completo per disciplina resta in [appendice](#-appendice-il-team-ideale-per-disciplina) come checklist "per non dimenticare nessuna dimensione".
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
@@ -661,7 +661,7 @@ Se a realizzare WebFang è una persona sola o un piccolo team (2–3 persone), i
 **Exit gate:** i compiti chiave superati dalla maggioranza dei tester senza aiuto.
 
 ### 🟦 Fase 4 — Espansione verso v1.0 (W7–W12 · P1/P2)
-**Obiettivo:** gli incrementi che rendono WebFang uno strumento quotidiano serio.
+**Obiettivo:** gli incrementi che rendono Hexsmith uno strumento quotidiano serio.
 - [ ] **JWT Workbench** (primo incremento), con le distinzioni firma/validazione e token/chiave.
 - [ ] Hashing esteso, compressione (con limite decompresso), Toolkit HTTP, Regex tester anti-ReDoS, diff.
 - [ ] **Payload pack estesi** (SQLi/SSTI/LFI/cmd-injection/SSRF/open-redirect), inerti, con difesa e OWASP/CWE.

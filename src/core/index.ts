@@ -1,4 +1,4 @@
-// Contratto dati testo/byte di WebFang — punto di ingresso unico di `core`.
+// Contratto dati testo/byte di Hexsmith — punto di ingresso unico di `core`.
 export type {
   Encoding,
   WfValue,

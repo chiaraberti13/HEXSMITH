@@ -14,7 +14,7 @@ dependency/build supply chain.
 
 ## Threat model (summary)
 
-WebFang protects the user (input, tokens and keys must not leave the browser) and
+Hexsmith protects the user (input, tokens and keys must not leave the browser) and
 the app itself (it must not be turned against whoever opens it). Critical inputs:
 user input, imported recipes, the URL fragment, and future community content.
 Hostile recipes/URLs, malicious community content and self-XSS are in scope.

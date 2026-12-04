@@ -18,7 +18,7 @@ const urlSafeParam = {
 } as const;
 
 /**
- * Registro delle operazioni di WebFang (dati dichiarativi). Ogni voce porta: id,
+ * Registro delle operazioni di Hexsmith (dati dichiarativi). Ogni voce porta: id,
  * categoria, base i18n, operazione eseguibile, parametri esposti nella UI e
  * riferimenti di difesa (CWE/OWASP). Flusso 1 della roadmap: "capire una stringa".
  */

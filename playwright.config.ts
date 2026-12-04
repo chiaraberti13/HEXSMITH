@@ -1,8 +1,8 @@
 import { defineConfig, devices, type Project } from '@playwright/test';
 
-// In locale si usa il Chromium preinstallato puntando WEBFANG_CHROMIUM_PATH al
+// In locale si usa il Chromium preinstallato puntando HEXSMITH_CHROMIUM_PATH al
 // binario; in CI Playwright usa i browser installati da `playwright install`.
-const executablePath = process.env.WEBFANG_CHROMIUM_PATH;
+const executablePath = process.env.HEXSMITH_CHROMIUM_PATH;
 
 // Chromium è sempre attivo (anche in locale/sandbox). Firefox e WebKit entrano
 // nella matrice solo in CI, dove i browser sono installati con --with-deps:

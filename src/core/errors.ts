@@ -23,7 +23,7 @@ export type WfErrorCode =
 export type WfErrorParams = Record<string, string | number>;
 
 /**
- * Errore di dominio di WebFang. `message` porta il codice (utile nei log/test);
+ * Errore di dominio di Hexsmith. `message` porta il codice (utile nei log/test);
  * la UI mostra sempre la traduzione di `code` + `params`, mai `message` grezzo.
  */
 export class WfError extends Error {

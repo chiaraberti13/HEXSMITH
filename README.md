@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="WebFang — Offensive Web Toolkit; context → transformation → defense; in development" width="100%">
+  <img src="assets/banner.svg" alt="Hexsmith — Offensive Web Toolkit; context → transformation → defense; in development" width="100%">
 </p>
 
 <p align="center"><a href="README.md">🇬🇧 English</a> · <a href="README.it.md">🇮🇹 Italiano</a></p>
@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/licence-GPL--3.0-2EA043?style=flat-square" alt="GPL-3.0 licence">
 </p>
 
-# WebFang
+# Hexsmith
 
 > Transform a string, understand what changes, and learn which defense fits the
 > right context.
@@ -22,28 +22,28 @@
 > **context of use** and its **defensive countermeasure** — usable by experts
 > and beginners alike.
 
-<p align="center"><a href="https://webfang.vercel.app/"><strong>Live demo</strong></a> · <a href="docs/ROADMAP.md"><strong>Roadmap</strong></a> · <a href="SECURITY.md">Security</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="descrizione.md">Project description</a> · <a href="LICENSE">Licence</a> · <a href="https://github.com/chiaraberti13/WEBFANG/issues">Issues</a></p>
+<p align="center"><a href="https://hexsmith.vercel.app/"><strong>Live demo</strong></a> · <a href="docs/ROADMAP.md"><strong>Roadmap</strong></a> · <a href="SECURITY.md">Security</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="descrizione.md">Project description</a> · <a href="LICENSE">Licence</a> · <a href="https://github.com/chiaraberti13/hexsmith/issues">Issues</a></p>
 
-> WebFang is in development. See the [roadmap](docs/ROADMAP.md) for feature
+> Hexsmith is in development. See the [roadmap](docs/ROADMAP.md) for feature
 > status and the checks planned for the first stable release.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="WebFang running in the browser: a plain-language intro, the Transform workbench encoding a string to Base64, and the context-and-defense panel" width="100%">
+  <img src="assets/screenshot.png" alt="Hexsmith running in the browser: a plain-language intro, the Transform workbench encoding a string to Base64, and the context-and-defense panel" width="100%">
 </p>
 
 ## Quick navigation
 
 - [Architecture Diagram](#-architecture-diagram)
-- [What is WebFang?](#what-is-webfang)
+- [What is Hexsmith?](#what-is-hexsmith)
 - [What exists today?](#what-exists-today)
 - [Development setup](#development-setup)
 - [Security and privacy principles](#security-and-privacy-principles)
 - [Documentation and roadmap](#documentation-and-roadmap)
 - [Licence](#licence)
 
-## What is WebFang?
+## What is Hexsmith?
 
-WebFang is a "Swiss-army knife" for offensive web security that runs **entirely
+Hexsmith is a "Swiss-army knife" for offensive web security that runs **entirely
 in the browser**. Its identity is not "many operations": it is a single idea —
 **context → transformation → defense**. For every step the tool always shows
 four things:
@@ -62,7 +62,7 @@ correct fix into their stack. A beginner uses the guided mode and the
 ## What exists today?
 
 - **Transformations** between text and bytes, including Base64, URL encoding, HTML entities, hex, Unicode escapes, hashing (MD5, SHA-1/256/384/512) and HMAC.
-- **Composable recipes** with undo/redo and import and export in WebFang format, plus CyberChef recipe import for the supported transforms.
+- **Composable recipes** with undo/redo and import and export in Hexsmith format, plus CyberChef recipe import for the supported transforms.
 - **Local inspection** of JWTs, the `Set-Cookie` and `Content-Security-Policy` headers, and raw HTTP requests (no traffic is sent).
 - **Format auto-detect** that suggests the likely decoding, applied only on manual confirmation.
 - **Guided workflows** with defense panels, a sanitized HTML preview, and a regular expression tester.
@@ -91,8 +91,8 @@ Install Git, an accepted Node.js line (**22.x or 24.x**) and **pnpm 10.28.0**
 the accepted range is in [`package.json`](package.json).
 
 ```bash
-git clone https://github.com/chiaraberti13/WEBFANG.git
-cd WEBFANG
+git clone https://github.com/chiaraberti13/hexsmith.git
+cd hexsmith
 corepack enable
 pnpm install --frozen-lockfile
 pnpm typecheck
@@ -135,7 +135,7 @@ Contributions use dedicated branches and pull requests. Consult
 
 ## Licence
 
-WebFang is distributed under the **GNU GPL-3.0 License**. See [`LICENSE`](LICENSE)
+Hexsmith is distributed under the **GNU GPL-3.0 License**. See [`LICENSE`](LICENSE)
 for the full terms. Third-party dependencies remain subject to their own licences.
 
 ## Community and collaboration
@@ -144,5 +144,5 @@ for the full terms. Third-party dependencies remain subject to their own licence
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Security reports](SECURITY.md)
 - [Accessibility and verification limits](ACCESSIBILITY.md)
-- [Report a problem or propose an improvement](https://github.com/chiaraberti13/WEBFANG/issues/new/choose)
+- [Report a problem or propose an improvement](https://github.com/chiaraberti13/hexsmith/issues/new/choose)
 - [Project license](LICENSE)

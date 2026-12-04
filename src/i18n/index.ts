@@ -65,7 +65,7 @@ const it: Catalog = {
   'recipe.export': 'Esporta JSON',
   'recipe.import': 'Importa JSON',
   'recipe.importPlaceholder':
-    'Incolla qui il JSON della ricetta (WebFang o CyberChef)…',
+    'Incolla qui il JSON della ricetta (Hexsmith o CyberChef)…',
   'recipe.load': 'Carica',
   'recipe.loadedFromUrl': 'Ricetta caricata dal link condiviso.',
   'recipe.cyberChefOk': 'Ricetta CyberChef importata.',
@@ -130,7 +130,7 @@ const it: Catalog = {
   'tab.context': 'Contesto XSS',
   'xss.title': 'Capire un contesto XSS',
   'xss.intro':
-    'Scegli dove viene riflesso il tuo input: WebFang mostra payload inerti pertinenti, i prerequisiti e la difesa contestuale.',
+    'Scegli dove viene riflesso il tuo input: Hexsmith mostra payload inerti pertinenti, i prerequisiti e la difesa contestuale.',
   'xss.pickContext': 'Contesto di riflessione',
   'xss.payloads': 'Payload didattici (inerti)',
   'xss.prereqLabel': 'Prerequisiti',
@@ -147,7 +147,7 @@ const it: Catalog = {
   'wizard.hint':
     'Scegli il contesto: ti porto agli esempi inerti e alla difesa giusta.',
   'wizard.close': 'Chiudi',
-  'onboarding.title.1': 'Benvenuta in WebFang',
+  'onboarding.title.1': 'Benvenuta in Hexsmith',
   'onboarding.body.1':
     'Trasforma una stringa e, per ogni passaggio, vedi cosa fa, dove è pertinente, cosa non dimostra e come ci si difende.',
   'onboarding.title.2': 'Componi e condividi',
@@ -665,7 +665,7 @@ const it: Catalog = {
   'sim.close': 'Chiudi',
   'sim.empty': 'Nessun caso con questi filtri.',
   'sim.simulatedNote':
-    'Tutto è simulato e locale: i payload non vengono eseguiti, i link non si aprono, nessuna richiesta di rete. Gli output provengono dalle operazioni reali di WebFang sui dati sintetici.',
+    'Tutto è simulato e locale: i payload non vengono eseguiti, i link non si aprono, nessuna richiesta di rete. Gli output provengono dalle operazioni reali di Hexsmith sui dati sintetici.',
   'sim.observe': 'Cosa si osserva',
   'sim.meaning': 'Cosa significa',
   'sim.cannot': 'Cosa NON si può concludere',
@@ -779,7 +779,7 @@ const it: Catalog = {
     'Decodifica stringhe e capisci che la codifica non è protezione.',
   'sim.encoding.base64Benign.title': 'Base64 di testo benigno',
   'sim.encoding.base64Benign.observe':
-    'La decodifica restituisce “ciao da WebFang”.',
+    'La decodifica restituisce “ciao da Hexsmith”.',
   'sim.encoding.base64Benign.meaning':
     'Era solo una rappresentazione: Base64 è codifica reversibile, non cifratura.',
   'sim.encoding.base64Benign.cannot':
@@ -857,7 +857,7 @@ const en: Catalog = {
   'recipe.export': 'Export JSON',
   'recipe.import': 'Import JSON',
   'recipe.importPlaceholder':
-    'Paste the recipe JSON here (WebFang or CyberChef)…',
+    'Paste the recipe JSON here (Hexsmith or CyberChef)…',
   'recipe.load': 'Load',
   'recipe.loadedFromUrl': 'Recipe loaded from the shared link.',
   'recipe.cyberChefOk': 'CyberChef recipe imported.',
@@ -918,7 +918,7 @@ const en: Catalog = {
   'tab.context': 'XSS context',
   'xss.title': 'Understand an XSS context',
   'xss.intro':
-    'Choose where your input is reflected: WebFang shows pertinent inert payloads, the prerequisites and the contextual defense.',
+    'Choose where your input is reflected: Hexsmith shows pertinent inert payloads, the prerequisites and the contextual defense.',
   'xss.pickContext': 'Reflection context',
   'xss.payloads': 'Didactic payloads (inert)',
   'xss.prereqLabel': 'Prerequisites',
@@ -934,7 +934,7 @@ const en: Catalog = {
   'wizard.hint':
     'Pick the context: I’ll take you to the inert examples and the right defense.',
   'wizard.close': 'Close',
-  'onboarding.title.1': 'Welcome to WebFang',
+  'onboarding.title.1': 'Welcome to Hexsmith',
   'onboarding.body.1':
     'Transform a string and, for each step, see what it does, where it is relevant, what it does not prove and how to defend.',
   'onboarding.title.2': 'Compose and share',
@@ -1439,7 +1439,7 @@ const en: Catalog = {
   'sim.close': 'Close',
   'sim.empty': 'No case matches these filters.',
   'sim.simulatedNote':
-    'Everything is simulated and local: payloads are not executed, links do not open, no network request is made. Outputs come from WebFang real operations on synthetic data.',
+    'Everything is simulated and local: payloads are not executed, links do not open, no network request is made. Outputs come from Hexsmith real operations on synthetic data.',
   'sim.observe': 'What you observe',
   'sim.meaning': 'What it means',
   'sim.cannot': 'What you can NOT conclude',
@@ -1551,7 +1551,7 @@ const en: Catalog = {
   'sim.encoding.intro':
     'Decode strings and understand that encoding is not protection.',
   'sim.encoding.base64Benign.title': 'Base64 of benign text',
-  'sim.encoding.base64Benign.observe': 'Decoding returns “ciao da WebFang”.',
+  'sim.encoding.base64Benign.observe': 'Decoding returns “ciao da Hexsmith”.',
   'sim.encoding.base64Benign.meaning':
     'It was only a representation: Base64 is reversible encoding, not encryption.',
   'sim.encoding.base64Benign.cannot':

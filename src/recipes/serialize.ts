@@ -18,7 +18,7 @@ export const RECIPE_HASH_KEY = 'recipe';
 
 /**
  * Limiti di risorse all'INGRESSO (anti-DoS), prima di decomprimere/parsare/validare.
- * Una ricetta legittima emessa da WebFang sta entro `MAX_URL_RECIPE_CHARS` (1800
+ * Una ricetta legittima emessa da Hexsmith sta entro `MAX_URL_RECIPE_CHARS` (1800
  * caratteri encoded) e genera pochi KB di JSON. Questi tetti, molto più alti,
  * lasciano margine ai link storici ma fermano input ostili:
  *  - `MAX_ENCODED_RECIPE_CHARS`: cap sulla stringa compressa prima di decomprimere

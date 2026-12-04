@@ -1,4 +1,4 @@
-# Contributing to WebFang
+# Contributing to Hexsmith
 
 This repository covers a client-side offensive web security toolkit that binds
 every transformation to its context of use and its defensive countermeasure.
@@ -49,7 +49,7 @@ tests, build) must be green. Participation follows `CODE_OF_CONDUCT.md`.
 
 ## Reporting and contribution checks
 
-Use the [issue templates](https://github.com/chiaraberti13/WEBFANG/issues/new/choose) and check for duplicates first. Useful context: pnpm version, browser, transformation or data contract and synthetic input.
+Use the [issue templates](https://github.com/chiaraberti13/hexsmith/issues/new/choose) and check for duplicates first. Useful context: pnpm version, browser, transformation or data contract and synthetic input.
 
 Write community and technical documentation in English; maintain equivalent English and Italian READMEs. Preserve existing application translations. Fill in the pull request template with commands, results and checks not performed, including the reason. Use synthetic examples without secrets or personal data.
 

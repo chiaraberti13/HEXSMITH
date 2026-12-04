@@ -1,4 +1,4 @@
-# WebFang — Descrizione del progetto
+# Hexsmith — Descrizione del progetto
 
 > Documento pensato per accompagnare il curriculum. Spiega **cosa fa** l'applicazione,
 > **come è stata sviluppata** dal punto di vista tecnico e **quale è stato il mio ruolo**
@@ -8,7 +8,7 @@
 
 ## 1. In una frase
 
-**WebFang** è un "coltellino svizzero" per la **sicurezza offensiva del web** che gira
+**Hexsmith** è un "coltellino svizzero" per la **sicurezza offensiva del web** che gira
 **interamente nel browser**: trasforma stringhe (encode/decode, hashing, payload didattici)
 e, per ogni passaggio, lega la trasformazione al suo **contesto d'uso** e alla sua
 **contromisura difensiva**. Input, token e chiavi **non lasciano il browser**: nessun

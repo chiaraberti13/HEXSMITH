@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 test('encodes the default input to Base64 on the transform tab', async ({
   page,
 }) => {
-  await expect(page.getByText('V2ViRmFuZw==')).toBeVisible();
+  await expect(page.getByText('SGV4c21pdGg=')).toBeVisible();
 });
 
 test('composes a recipe and shows a final output', async ({ page }) => {
@@ -75,7 +75,7 @@ test('keeps the workbench and recipe in memory when switching tabs', async ({
   await expect(recipe.getByText('Output finale')).toBeVisible();
 
   await page.reload();
-  await expect(input).toHaveValue('WebFang');
+  await expect(input).toHaveValue('Hexsmith');
 });
 
 test('dialogs take focus and restore it when dismissed with Escape', async ({
@@ -136,7 +136,7 @@ test('imports a supported CyberChef recipe through the recipe board', async ({
     .getByRole('textbox', { name: 'Importa JSON' })
     .fill('[{"op":"To Base64","args":["A-Za-z0-9+/="]}]');
   await page.getByRole('button', { name: 'Carica', exact: true }).click();
-  await expect(page.getByText('V2ViRmFuZw==').last()).toBeVisible();
+  await expect(page.getByText('SGV4c21pdGg=').last()).toBeVisible();
 });
 
 test('computes an HMAC and clears the key when leaving the operation', async ({
@@ -219,7 +219,7 @@ test('the simulation mockup runs edited synthetic input on demand', async ({
     .getByRole('combobox', { name: 'Scenario' })
     .selectOption('encoding');
   // the first preset decodes a benign synthetic Base64 string
-  await expect(page.getByText('ciao da WebFang')).toBeVisible();
+  await expect(page.getByText('ciao da Hexsmith')).toBeVisible();
 
   // editing the input shows the "unrun changes" hint but does not re-run yet
   const input = page.getByRole('textbox', { name: 'Dato sintetico' });

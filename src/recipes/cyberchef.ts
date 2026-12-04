@@ -4,7 +4,7 @@ import { MAX_RECIPE_JSON_CHARS } from './serialize.ts';
 
 /**
  * Importazione di ricette CyberChef (formato JSON: array di `{ op, args }`) verso
- * il modello ricetta di WebFang, limitata alle trasformazioni generiche supportate.
+ * il modello ricetta di Hexsmith, limitata alle trasformazioni generiche supportate.
  * Le operazioni non mappabili non vengono eseguite: sono raccolte e segnalate, così
  * l'utente sa cosa manca invece di ottenere un risultato silenziosamente diverso.
  *
@@ -30,7 +30,7 @@ function arg(args: unknown[] | undefined, index: number): string {
   return typeof value === 'string' ? value : '';
 }
 
-/** Mappa un'operazione CyberChef in un passo WebFang, o null se non supportata. */
+/** Mappa un'operazione CyberChef in un passo Hexsmith, o null se non supportata. */
 function mapEntry(op: string, args: unknown[] | undefined): RecipeStep | null {
   switch (op) {
     case 'To Base64':

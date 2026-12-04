@@ -12,7 +12,7 @@ See the [README](README.md) for runtime requirements. Runtime support does not i
 
 ## Report a barrier
 
-Open an [accessibility issue](https://github.com/chiaraberti13/WEBFANG/issues/new?template=accessibility.yml) with the task, steps, expected result and environment, including assistive technology if used. No diagnosis or health information is required. Use examples without personal data. Follow the [security policy](SECURITY.md) for sensitive reports.
+Open an [accessibility issue](https://github.com/chiaraberti13/hexsmith/issues/new?template=accessibility.yml) with the task, steps, expected result and environment, including assistive technology if used. No diagnosis or health information is required. Use examples without personal data. Follow the [security policy](SECURITY.md) for sensitive reports.
 
 ## Contribution expectations
 

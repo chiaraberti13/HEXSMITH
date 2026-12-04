@@ -27,7 +27,7 @@ export function RegexTester({ lang }: RegexTesterProps) {
   const [pattern, setPattern] = useState('\\b\\w+@\\w+\\.\\w+\\b');
   const [flags, setFlags] = useState('g');
   const [input, setInput] = useState(
-    'scrivi a test@example.com oppure admin@webfang.dev',
+    'scrivi a test@example.com oppure admin@hexsmith.dev',
   );
   const state = useRegexWorker(pattern, flags, input);
 

@@ -1,7 +1,7 @@
 import type { ZodType } from 'zod';
 
 /**
- * Contratto dati testo/byte di WebFang (vedi roadmap: "Modello dati").
+ * Contratto dati testo/byte di Hexsmith (vedi roadmap: "Modello dati").
  *
  * Ogni valore che attraversa una ricetta è ESPLICITAMENTE testo o byte.
  * Base64, hashing e compressione lavorano sui byte: trattare tutto come

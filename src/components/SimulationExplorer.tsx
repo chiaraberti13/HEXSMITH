@@ -45,7 +45,7 @@ function caseParams(simCase: SimulationCase): Record<string, unknown> {
 
 /**
  * Riga di comando simulata INERTE: una rappresentazione leggibile dell'invocazione
- * (`webfang <op> [flag] <<< 'input'`), mai eseguita sul sistema. L'input è troncato
+ * (`hexsmith <op> [flag] <<< 'input'`), mai eseguita sul sistema. L'input è troncato
  * per leggibilità.
  */
 function buildCommand(
@@ -54,7 +54,7 @@ function buildCommand(
   input: string,
 ): string {
   if (!meta) return '';
-  const parts = ['webfang', meta.id];
+  const parts = ['hexsmith', meta.id];
   for (const p of meta.booleanParams) {
     if (params[p.name]) parts.push(`--${kebab(p.name)}`);
   }
@@ -70,7 +70,7 @@ function buildCommand(
 }
 
 /**
- * Mockup interattivo degli strumenti reali di WebFang.
+ * Mockup interattivo degli strumenti reali di Hexsmith.
  *
  * L'utente sceglie un caso preimpostato (dati SOLO sintetici), oppure modifica
  * l'input e i parametri, compone la riga di comando simulata e lancia

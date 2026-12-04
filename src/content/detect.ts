@@ -1,7 +1,7 @@
 /**
  * Auto-detect ("Magic"): dato un input, propone le operazioni di decodifica
  * probabili con una SPIEGAZIONE dell'ipotesi. È sempre un'IPOTESI da confermare
- * manualmente: WebFang non applica nulla da solo. Le euristiche sono deliberatamente
+ * manualmente: Hexsmith non applica nulla da solo. Le euristiche sono deliberatamente
  * conservative per limitare i falsi positivi, e un input ambiguo produce più
  * ipotesi ordinate per confidenza.
  */

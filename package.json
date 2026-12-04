@@ -1,9 +1,9 @@
 {
-  "name": "webfang",
+  "name": "hexsmith",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "WebFang — Offensive Web Toolkit. Contesto → trasformazione → difesa, 100% client-side.",
+  "description": "Hexsmith — Offensive Web Toolkit. Contesto → trasformazione → difesa, 100% client-side.",
   "license": "GPL-3.0-only",
   "author": "Chiara Berti",
   "packageManager": "pnpm@10.28.0",

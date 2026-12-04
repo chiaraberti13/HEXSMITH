@@ -1,6 +1,6 @@
 # Code of Conduct
 
-WebFang is maintained as a professional technical project. Be respectful,
+Hexsmith is maintained as a professional technical project. Be respectful,
 specific and constructive; critique code, evidence and ideas rather than people;
 respect privacy, intellectual property, authorization boundaries and security
 constraints.

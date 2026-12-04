@@ -15,7 +15,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
  * inline (modulepreload polyfill disabilitato), quindi la policy resta `'self'`.
  * `frame-ancestors` è servito via header HTTP (vercel.json), ignorato in <meta>.
  */
-function webfangCsp(): Plugin {
+function hexsmithCsp(): Plugin {
   const build = (scriptSrc: string): string =>
     [
       "default-src 'self'",
@@ -31,7 +31,7 @@ function webfangCsp(): Plugin {
     ].join('; ');
 
   return {
-    name: 'webfang-csp',
+    name: 'hexsmith-csp',
     // 'post': il generateBundle gira dopo l'emissione di index.html da parte di
     // Vite e dopo l'inlining di vite-plugin-singlefile, così vede l'HTML finale.
     enforce: 'post',
@@ -65,7 +65,7 @@ function webfangCsp(): Plugin {
   };
 }
 
-// WebFang ha due varianti di build (vedi roadmap, nodo tecnico #2 e #3):
+// Hexsmith ha due varianti di build (vedi roadmap, nodo tecnico #2 e #3):
 //  - normale: PWA installabile + offline (service worker separato).
 //  - single-file: un unico HTML eseguibile anche da file:// (niente PWA/SW).
 // La variante si sceglie con BUILD_TARGET=singlefile.
@@ -86,8 +86,8 @@ export default defineConfig({
             registerType: 'autoUpdate',
             includeAssets: ['favicon.svg'],
             manifest: {
-              name: 'WebFang — Offensive Web Toolkit',
-              short_name: 'WebFang',
+              name: 'Hexsmith — Offensive Web Toolkit',
+              short_name: 'Hexsmith',
               description:
                 'Trasforma una stringa, capisci cosa cambia e quale difesa serve. 100% client-side.',
               theme_color: '#0b0f17',
@@ -111,7 +111,7 @@ export default defineConfig({
           }),
         ]),
     // deve stare in fondo: il suo generateBundle gira dopo l'inlining del single-file
-    webfangCsp(),
+    hexsmithCsp(),
   ],
   build: {
     target: 'es2022',

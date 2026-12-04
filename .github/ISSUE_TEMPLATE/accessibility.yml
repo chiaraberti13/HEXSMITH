@@ -3,7 +3,7 @@ description: Report a barrier to using the project.
 body:
   - type: markdown
     attributes:
-      value: Report for WEBFANG. Do not include secrets or personal data. For vulnerabilities, follow https://github.com/chiaraberti13/WEBFANG/security/policy.
+      value: Report for WEBFANG. Do not include secrets or personal data. For vulnerabilities, follow https://github.com/chiaraberti13/hexsmith/security/policy.
   - type: textarea
     id: barrier
     attributes:

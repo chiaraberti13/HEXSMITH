@@ -11,7 +11,7 @@ import { base64Decode } from './base64.ts';
 
 /**
  * Ispezione (NON verifica) di un JWT. Decodifica header e payload e li presenta
- * come report. Distingue sempre la DECODIFICA dalla VERIFICA: WebFang non valida
+ * come report. Distingue sempre la DECODIFICA dalla VERIFICA: Hexsmith non valida
  * la firma né scadenza/issuer/audience; `alg:none` è evidenziato come caso a sé.
  *
  * Riferimento: RFC 7519 (JWT). Per verificare davvero un token servono la chiave
