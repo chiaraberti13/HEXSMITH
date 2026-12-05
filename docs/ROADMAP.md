@@ -19,6 +19,31 @@
 
 ---
 
+## Evoluzione a laboratorio specialistico (mandato CYBERSECURITY_SUITE_EVOLUTION)
+
+**Obiettivo.** Evolvere Hexsmith in un laboratorio specialistico di Web & Application Security, autonomo ma coerente con la suite: sette macrosezioni (Panoramica, Guida, Strumenti, Laboratori, Simulazioni, Glossario, Verifica), catena didattica Guida → Strumento → Laboratorio → Simulazione → Verifica → Ripasso, nessuna funzione esistente rimossa. Riferimenti in sola lettura: OSI-CYBER-EXPLORER e COMPTIA-SECURITY-SY0-701.
+
+**Baseline verificata (2026-12-05, `main` `7f3cca8`).** 31 file e 178 unit test verdi (rieseguiti oggi); 28 test e2e Chromium (functional, a11y, a11y-responsive, privacy), ultimo run completo verde nella sessione; build `tsc -b && vite build` verde. Inventario e mappa di migrazione in [COVERAGE_MATRIX.md](COVERAGE_MATRIX.md).
+
+**Priorità.** (1) navigazione a sette sezioni con alias per le schede attuali (`study`, `transform`, `compose`, `context`, `payloads`, `regex`, `playground`, `simulations`) preservando `#r=`; (2) fetta verticale sul modulo Cookie e sessioni (guida, ispettore, laboratorio, simulazione, glossario, verifica); (3) pagina Glossario A–Z e sezione Verifica; (4) moduli mancanti: rappresentazione dati, hashing/HMAC con UI, HTTP, SOP/CORS, sicurezza dell'input, XSS/injection, security assessment.
+
+**Punto di ripresa.** Prossima attività: EV-02 (shell a sette sezioni e tabella `ROUTE_ALIASES` in `src/`), poi EV-03.
+
+### Criteri di chiusura della fase 0–1
+
+| ID | Stato | Priorità | Dipendenze | Criterio di chiusura | Evidenza |
+|---|---|---|---|---|---|
+| EV-00 | FEATURE_DONE | P0 | — | Assessment, baseline e matrice AS-IS → TO-BE senza rimozioni silenziose | [COVERAGE_MATRIX.md](COVERAGE_MATRIX.md); unit test rieseguiti il 2026-12-05 |
+| EV-01 | FEATURE_DONE | P0 | EV-00 | Standard didattico e di scenario condiviso, riferimenti consultati in sola lettura | [LEARNING_MODEL.md](LEARNING_MODEL.md), [SCENARIO_STANDARD.md](SCENARIO_STANDARD.md) |
+| EV-02 | TODO | P0 | EV-01 | Navigazione a sette macrosezioni con alias `ROUTE_ALIASES`, deep link, Back/Forward e offline invariati | test di alias + e2e di regressione |
+| EV-03 | TODO | P0 | EV-02 | Fetta verticale completa (guida, strumento, laboratorio, simulazione, glossario, verifica) | test di integrità del catalogo, parità IT/EN, e2e `network-privacy` |
+| EV-04 | TODO | P1 | EV-03 | Espansione ai moduli, ai laboratori e ai casi del mandato | matrice di copertura aggiornata |
+| EV-05 | TODO | P1 | EV-04 | Consolidamento: ricerca globale, percorsi, feedback, progressi non sensibili, accessibilità | axe + prova tastiera |
+| EV-06 | TODO | P2 | EV-05 | Collegamenti tra applicazioni facoltativi (dataset fittizio CyberLab Enterprise) | nessuna dipendenza obbligatoria |
+| EV-07 | TODO | P0 | EV-06 | Audit finale e rilascio | tutte le verifiche applicabili |
+
+Verifiche differite (nessuna dichiarata superata): revisione tecnica e didattica umana dei contenuti, revisione linguistica IT/EN, prova con tecnologie assistive reali, prova su dispositivi reali.
+
 ## ✅ Stato di avanzamento (implementazione) — aggiornato 2026-11-28
 
 Riferimento pre-intervento: `main` al commit `8304b5e`, con [CI verde](https://github.com/chiaraberti13/hexsmith/actions/runs/46153483426) per lint, tipi, formattazione, unit test, build PWA e HTML autonomo ed E2E Chromium con axe e controlli di rete. Il prodotto è funzionante e in consolidamento. Le competenze applicate sono definite in [COMPETENZE.md](COMPETENZE.md).
