@@ -174,6 +174,18 @@ export const learningIt: Catalog = {
   'lab.cookie.hostPrefix': 'Prefisso __Host-',
   'lab.cookie.domain': 'Attributo Domain',
   'lab.cookie.header': 'Header Set-Cookie costruito (sintetico)',
+  'lab.cookie.dt.title': 'DevTools · Applicazione',
+  'lab.cookie.dt.sim': 'Simulazione',
+  'lab.cookie.dt.cookies': 'Cookie',
+  'lab.cookie.dt.name': 'Nome',
+  'lab.cookie.dt.value': 'Valore',
+  'lab.cookie.dt.domain': 'Dominio',
+  'lab.cookie.dt.path': 'Percorso',
+  'lab.cookie.dt.hostOnly': '(solo host)',
+  'lab.cookie.dt.rejected':
+    'Il browser ha rifiutato il cookie: nessuna voce memorizzata.',
+  'lab.cookie.dt.inert':
+    'Pannello illustrativo: nessun cookie viene memorizzato dal browser.',
   'lab.cookie.predict': 'Prevedi cosa farà il browser',
   'lab.cookie.fact.crossSitePost':
     'Il cookie viene inviato quando un altro sito invia una POST al tuo sito?',
@@ -637,6 +649,17 @@ export const learningEn: Catalog = {
   'lab.cookie.hostPrefix': '__Host- prefix',
   'lab.cookie.domain': 'Domain attribute',
   'lab.cookie.header': 'Constructed Set-Cookie header (synthetic)',
+  'lab.cookie.dt.title': 'DevTools · Application',
+  'lab.cookie.dt.sim': 'Simulation',
+  'lab.cookie.dt.cookies': 'Cookies',
+  'lab.cookie.dt.name': 'Name',
+  'lab.cookie.dt.value': 'Value',
+  'lab.cookie.dt.domain': 'Domain',
+  'lab.cookie.dt.path': 'Path',
+  'lab.cookie.dt.hostOnly': '(host-only)',
+  'lab.cookie.dt.rejected':
+    'The browser rejected the cookie: no entry stored.',
+  'lab.cookie.dt.inert': 'Illustrative panel: the browser stores no cookie.',
   'lab.cookie.predict': 'Predict what the browser will do',
   'lab.cookie.fact.crossSitePost':
     'Is the cookie sent when another site submits a POST to your site?',
