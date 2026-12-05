@@ -101,6 +101,14 @@ export const STUDY_MODULES: readonly StudyModule[] = [
     labIds: [],
   },
   {
+    id: 'cors',
+    i18nBase: 'study.cors',
+    simulationId: 'cors',
+    toolIds: ['cors-analyze'],
+    glossary: ['sop', 'cors', 'acao', 'acac', 'preflight', 'origin-reflection'],
+    labIds: [],
+  },
+  {
     id: 'encoding',
     i18nBase: 'study.encoding',
     simulationId: 'encoding',

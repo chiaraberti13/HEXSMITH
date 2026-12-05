@@ -201,6 +201,37 @@ export const studyIt: Catalog = {
   'study.csp.checklist.donts':
     'Non concludere che una CSP presente sia una CSP efficace.\nNon trattare ogni carattere jolly come critico senza considerare la direttiva.\nNon analizzare policy di terzi senza autorizzazione.',
 
+  // --- CORS / Same-Origin Policy ---
+  'study.cors.title': 'Same-Origin Policy e CORS: chi può leggere la risposta',
+  'study.cors.summary':
+    'L’analizzatore CORS mostra gli header di risposta e spiega se e a chi il browser concede la lettura cross-origin.',
+  'study.cors.base.goal':
+    'Capire la Same-Origin Policy e come CORS la allenta in modo controllato.',
+  'study.cors.base.how':
+    'La Same-Origin Policy impedisce a una pagina di leggere le risposte di un’altra origine (schema, host e porta). CORS la allenta con header di risposta: Access-Control-Allow-Origin dice quali origini possono leggere, Access-Control-Allow-Credentials se condividere cookie e token. L’analizzatore legge questi header e riporta la decisione del browser. Non invia richieste.',
+  'study.cors.base.walkthrough':
+    'Incolla gli header: l’analizzatore riconosce Origin e Access-Control-Allow-*.\nGuarda Access-Control-Allow-Origin: una sola origine, un jolly * o l’origine riflessa?\nControlla Access-Control-Allow-Credentials: se è true la risposta autenticata è condivisa.\nValuta la combinazione: riflessione più credenziali è il caso più rischioso.',
+  'study.cors.base.mistakes':
+    'Riflettere l’header Origin per “far funzionare” CORS: così ogni sito diventa autorizzato.\nUsare Access-Control-Allow-Origin: * con le credenziali: i browser la rifiutano e nulla funziona.\nConfondere l’assenza di CORS con un errore: senza CORS vale la Same-Origin Policy, che è sicura.',
+  'study.cors.advanced.internals':
+    'Il browser confronta l’Origin della richiesta con Access-Control-Allow-Origin. Con le credenziali il jolly * non è ammesso: servono l’origine esatta e Access-Control-Allow-Credentials: true. Le richieste non semplici attivano un preflight OPTIONS che negozia metodi e header prima della richiesta vera.',
+  'study.cors.advanced.standards':
+    'Riferimento reale: Fetch Standard (WHATWG) e RFC 6454 (The Web Origin Concept). Categoria di debolezza: CWE-942 (Permissive Cross-domain Policy); OWASP A05:2021.',
+  'study.cors.advanced.edge':
+    'Origine null: generata da iframe sandbox o data URI; accettarla equivale quasi a un jolly.\nVary: Origin assente con allowlist dinamica: le cache possono servire l’header sbagliato ad altre origini.\nUn’allowlist che combacia con l’origine della richiesta è indistinguibile dalla riflessione in un singolo scambio.',
+  'study.cors.advanced.correlation':
+    'Correla Access-Control-Allow-Origin con Access-Control-Allow-Credentials e con la sensibilità dell’endpoint: un jolly su dati pubblici è diverso da una riflessione su dati autenticati. Un preflight permissivo (metodi e header jolly) amplia la superficie.',
+  'study.cors.advanced.limits':
+    'L’analizzatore valuta gli header che gli fornisci, non il server reale: non sa se l’allowlist è dinamica, se Vary è impostato a valle, né quali dati restituisce l’endpoint. Non prova che un dato sia stato esfiltrato.',
+  'study.cors.checklist.pre':
+    'Analizza header di sistemi che sei autorizzato a valutare.\nChiarisci quali origini hanno un bisogno legittimo di leggere la risposta.',
+  'study.cors.checklist.during':
+    'Verifica se Access-Control-Allow-Origin è specifico, jolly o riflesso.\nControlla Access-Control-Allow-Credentials e la combinazione con l’origine.\nValuta metodi e header consentiti e la presenza del preflight.',
+  'study.cors.checklist.post':
+    'Verifica la configurazione con più origini, non con una sola.\nConferma Vary: Origin quando l’allowlist è dinamica.',
+  'study.cors.checklist.donts':
+    'Non riflettere l’origine per comodità.\nNon condividere credenziali con un jolly o con un’origine riflessa.\nNon concludere che l’assenza di CORS sia un difetto.',
+
   // --- Encoding ---
   'study.encoding.title': 'Codifiche: rappresentazione, non protezione',
   'study.encoding.summary':
@@ -275,6 +306,24 @@ export const studyIt: Catalog = {
   'glossary.default-src.term': 'default-src',
   'glossary.default-src.def':
     'Direttiva CSP di fallback usata quando manca una direttiva più specifica.',
+  'glossary.sop.term': 'Same-Origin Policy (SOP)',
+  'glossary.sop.def':
+    'Regola del browser che impedisce a una pagina di leggere risposte di un’altra origine (schema, host e porta).',
+  'glossary.cors.term': 'CORS (Cross-Origin Resource Sharing)',
+  'glossary.cors.def':
+    'Meccanismo che, tramite header di risposta, allenta in modo controllato la Same-Origin Policy per le letture cross-origin.',
+  'glossary.acao.term': 'Access-Control-Allow-Origin',
+  'glossary.acao.def':
+    'Header di risposta che indica quale origine può leggere la risposta; il jolly * vale solo senza credenziali.',
+  'glossary.acac.term': 'Access-Control-Allow-Credentials',
+  'glossary.acac.def':
+    'Header che autorizza l’invio e la lettura di credenziali (cookie, header di autorizzazione) nelle richieste cross-origin.',
+  'glossary.preflight.term': 'Preflight (OPTIONS)',
+  'glossary.preflight.def':
+    'Richiesta OPTIONS preliminare con cui il browser negozia metodi e header prima di una richiesta cross-origin non semplice.',
+  'glossary.origin-reflection.term': 'Riflessione dell’origine',
+  'glossary.origin-reflection.def':
+    'Configurazione che rimanda come consentita l’origine ricevuta: di fatto autorizza qualunque sito.',
   'glossary.base64.term': 'Base64',
   'glossary.base64.def':
     'Codifica reversibile che rappresenta byte come testo; non è cifratura.',
@@ -477,6 +526,37 @@ export const studyEn: Catalog = {
   'study.csp.checklist.donts':
     'Do not conclude a present CSP is an effective CSP.\nDo not treat every wildcard as critical without considering the directive.\nDo not analyze third-party policies without authorization.',
 
+  // --- CORS / Same-Origin Policy ---
+  'study.cors.title': 'Same-Origin Policy and CORS: who may read the response',
+  'study.cors.summary':
+    'The CORS analyzer shows the response headers and explains whether, and to whom, the browser grants a cross-origin read.',
+  'study.cors.base.goal':
+    'Understand the Same-Origin Policy and how CORS relaxes it in a controlled way.',
+  'study.cors.base.how':
+    'The Same-Origin Policy stops a page from reading responses from another origin (scheme, host and port). CORS relaxes it with response headers: Access-Control-Allow-Origin states which origins may read, Access-Control-Allow-Credentials whether to share cookies and tokens. The analyzer reads these headers and reports the browser decision. It sends no requests.',
+  'study.cors.base.walkthrough':
+    'Paste the headers: the analyzer recognises Origin and Access-Control-Allow-*.\nLook at Access-Control-Allow-Origin: a single origin, a * wildcard or the reflected origin?\nCheck Access-Control-Allow-Credentials: if it is true the authenticated response is shared.\nWeigh the combination: reflection plus credentials is the riskiest case.',
+  'study.cors.base.mistakes':
+    'Reflecting the Origin header to “make CORS work”: this authorizes every site.\nUsing Access-Control-Allow-Origin: * with credentials: browsers reject it and nothing works.\nMistaking the absence of CORS for an error: without CORS the Same-Origin Policy applies, which is safe.',
+  'study.cors.advanced.internals':
+    'The browser compares the request Origin with Access-Control-Allow-Origin. With credentials the * wildcard is not allowed: the exact origin and Access-Control-Allow-Credentials: true are required. Non-simple requests trigger an OPTIONS preflight that negotiates methods and headers before the real request.',
+  'study.cors.advanced.standards':
+    'Real reference: the Fetch Standard (WHATWG) and RFC 6454 (The Web Origin Concept). Weakness class: CWE-942 (Permissive Cross-domain Policy); OWASP A05:2021.',
+  'study.cors.advanced.edge':
+    'Null origin: produced by sandboxed iframes or data URIs; accepting it is almost a wildcard.\nMissing Vary: Origin with a dynamic allowlist: caches may serve the wrong header to other origins.\nAn allowlist that matches the request origin is indistinguishable from reflection in a single exchange.',
+  'study.cors.advanced.correlation':
+    'Correlate Access-Control-Allow-Origin with Access-Control-Allow-Credentials and with the sensitivity of the endpoint: a wildcard on public data differs from reflection on authenticated data. A permissive preflight (wildcard methods and headers) widens the surface.',
+  'study.cors.advanced.limits':
+    'The analyzer judges the headers you give it, not the real server: it does not know whether the allowlist is dynamic, whether Vary is set downstream, nor what data the endpoint returns. It does not prove that any data was exfiltrated.',
+  'study.cors.checklist.pre':
+    'Analyze headers of systems you are authorized to assess.\nClarify which origins have a legitimate need to read the response.',
+  'study.cors.checklist.during':
+    'Check whether Access-Control-Allow-Origin is specific, a wildcard or reflected.\nCheck Access-Control-Allow-Credentials and its combination with the origin.\nAssess the allowed methods and headers and the presence of a preflight.',
+  'study.cors.checklist.post':
+    'Verify the configuration with several origins, not just one.\nConfirm Vary: Origin when the allowlist is dynamic.',
+  'study.cors.checklist.donts':
+    'Do not reflect the origin for convenience.\nDo not share credentials with a wildcard or a reflected origin.\nDo not conclude that the absence of CORS is a defect.',
+
   // --- Encoding ---
   'study.encoding.title': 'Encodings: representation, not protection',
   'study.encoding.summary':
@@ -551,6 +631,24 @@ export const studyEn: Catalog = {
   'glossary.default-src.term': 'default-src',
   'glossary.default-src.def':
     'The fallback CSP directive used when a more specific directive is missing.',
+  'glossary.sop.term': 'Same-Origin Policy (SOP)',
+  'glossary.sop.def':
+    'A browser rule that stops a page from reading responses of another origin (scheme, host and port).',
+  'glossary.cors.term': 'CORS (Cross-Origin Resource Sharing)',
+  'glossary.cors.def':
+    'A mechanism that, through response headers, relaxes the Same-Origin Policy in a controlled way for cross-origin reads.',
+  'glossary.acao.term': 'Access-Control-Allow-Origin',
+  'glossary.acao.def':
+    'A response header stating which origin may read the response; the * wildcard only applies without credentials.',
+  'glossary.acac.term': 'Access-Control-Allow-Credentials',
+  'glossary.acac.def':
+    'A header that authorizes sending and reading credentials (cookies, authorization headers) in cross-origin requests.',
+  'glossary.preflight.term': 'Preflight (OPTIONS)',
+  'glossary.preflight.def':
+    'A preliminary OPTIONS request with which the browser negotiates methods and headers before a non-simple cross-origin request.',
+  'glossary.origin-reflection.term': 'Origin reflection',
+  'glossary.origin-reflection.def':
+    'A configuration that echoes the received origin as allowed: in practice it authorizes any site.',
   'glossary.base64.term': 'Base64',
   'glossary.base64.def':
     'A reversible encoding that represents bytes as text; it is not encryption.',

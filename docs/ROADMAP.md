@@ -37,7 +37,9 @@
 
 **Tranche laboratorio HMAC (2026-12-05).** Confronto HMAC-SHA-256 reale con tre fixture sintetiche, previsione, feedback e reset; collegato al modulo hashing. 225 test verdi in 44 file, typecheck, lint e build verdi. Guida HMAC autonoma, simulazioni e verifica dedicate ancora da completare. E2E differiti.
 
-**Punto di ripresa.** Guida HMAC autonoma, SOP/CORS e gli altri moduli EV-04.
+**Tranche SOP/CORS (2026-12-05).** Nuovo modulo `cors` end-to-end: motore puro `src/lib/cors.ts` (`parseCorsHeaders`/`corsReport` + operazione `cors-analyze` nel catalogo) che analizza header CORS sintetici e la decisione del browser (origine riflessa, jolly `*`, origine `null`, jolly con credenziali, metodi/header jolly); guida allo studio bilingue a due livelli con checklist; simulazione `cors` con tre casi (allowlist/correct, riflessione+credenziali/dangerous, jolly senza credenziali/ambiguous) che eseguono l'operazione reale su dati sintetici (`.example`); 6 termini di glossario nella nuova categoria `cors` (SOP, CORS, ACAO, ACAC, preflight, riflessione) e 3 esercizi di verifica (base concept/evidence, avanzato uncertainty). Verifiche: typecheck pulito, 233 unit/component test verdi in 45 file (+8 `src/lib/cors.test.ts`), lint, build e `prettier --check` verdi. E2E differiti al consolidamento (EV-05). Avviso Vite bundle >500 kB preesistente (EV-05). Riferimenti citati (Fetch Standard WHATWG, RFC 6454, CWE-942) non aperti dalla rete della sessione: da verificare in EV-07.
+
+**Punto di ripresa.** Guida HMAC autonoma, e gli altri moduli EV-04 (input validation, XSS/injection, security assessment).
 
 ### Criteri di chiusura della fase 0–1
 
