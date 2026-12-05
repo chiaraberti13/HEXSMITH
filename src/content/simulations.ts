@@ -242,6 +242,36 @@ export const SIMULATIONS: readonly Simulation[] = [
       },
     ],
   },
+  {
+    id: 'hashing',
+    i18nBase: 'sim.hashing',
+    cases: [
+      {
+        id: 'hashing-baseline',
+        i18nBase: 'sim.hashing.baseline',
+        difficulty: 'intro',
+        verdict: 'correct',
+        opId: 'sha-256',
+        input: 'invoice-demo-v1',
+      },
+      {
+        id: 'hashing-legacy',
+        i18nBase: 'sim.hashing.legacy',
+        difficulty: 'practitioner',
+        verdict: 'dangerous',
+        opId: 'md5',
+        input: 'invoice-demo-v1',
+      },
+      {
+        id: 'hashing-untrusted',
+        i18nBase: 'sim.hashing.untrusted',
+        difficulty: 'advanced',
+        verdict: 'ambiguous',
+        opId: 'sha-256',
+        input: 'invoice-demo-v2',
+      },
+    ],
+  },
 ];
 
 export const ALL_SIMULATION_CASES: readonly SimulationCase[] =

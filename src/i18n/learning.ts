@@ -7,6 +7,40 @@
 type Catalog = Record<string, string>;
 
 export const learningIt: Catalog = {
+  'lab.hashing.title': 'Hashing: integrità',
+  'lab.hashing.intro': 'Confronta SHA-256 con un riferimento sintetico noto.',
+  'lab.hashing.variant': 'Documento candidato',
+  'lab.hashing.variant0': 'Identico',
+  'lab.hashing.variant1': 'Un carattere modificato',
+  'lab.hashing.variant2': 'Spazio finale aggiunto',
+  'lab.hashing.predict': 'I digest coincideranno?',
+  'lab.hashing.busy': 'Calcolo in corso…',
+  'lab.hashing.error': 'Calcolo non disponibile in questo ambiente.',
+  'lab.hashing.reference': 'Digest di riferimento',
+  'lab.hashing.observed': 'Digest osservato',
+  'lab.hashing.equal': 'Digest coincidenti.',
+  'lab.hashing.different': 'Digest diversi: i dati non coincidono.',
+  'lab.hashing.limit':
+    'La provenienza del riferimento deve essere verificata; il digest non autentica il mittente.',
+  'hint.lab.hashing': 'Confronta SHA-256 con un riferimento sintetico noto.',
+  'glossary.cat.hashing': 'Hashing',
+  'assess.hashing-trust.q':
+    'Un digest coincide con un valore ricevuto dallo stesso mittente non verificato. È provata l’origine?',
+  'assess.hashing-trust.o0': 'Sì',
+  'assess.hashing-trust.o1': 'È provata una modifica',
+  'assess.hashing-trust.o2': 'No, dati insufficienti',
+  'assess.hashing-trust.w0': 'Il valore non autentica il mittente.',
+  'assess.hashing-trust.w1': 'La coincidenza non dimostra modifica.',
+  'assess.hashing-trust.w2': 'Verifica la provenienza del riferimento.',
+  'assess.hashing-collision.q':
+    'Quale scelta per un nuovo controllo di integrità avversariale?',
+  'assess.hashing-collision.o0': 'MD5',
+  'assess.hashing-collision.o1': 'SHA-256 con riferimento autenticato',
+  'assess.hashing-collision.o2': 'Base64',
+  'assess.hashing-collision.w0': 'MD5 ha collisioni note.',
+  'assess.hashing-collision.w1':
+    'Algoritmo e riferimento sono entrambi rilevanti.',
+  'assess.hashing-collision.w2': 'Base64 è una codifica reversibile.',
   'hint.lab.http': 'Prevedi gli avvisi Host e confrontali con il parser.',
   'lab.http.title': 'HTTP: intestazione Host',
   'lab.http.intro':
@@ -365,6 +399,39 @@ export const learningIt: Catalog = {
 };
 
 export const learningEn: Catalog = {
+  'lab.hashing.title': 'Hashing: integrity',
+  'lab.hashing.intro': 'Compare SHA-256 with a known synthetic reference.',
+  'lab.hashing.variant': 'Candidate document',
+  'lab.hashing.variant0': 'Identical',
+  'lab.hashing.variant1': 'One character changed',
+  'lab.hashing.variant2': 'Trailing space added',
+  'lab.hashing.predict': 'Will the digests match?',
+  'lab.hashing.busy': 'Calculating…',
+  'lab.hashing.error': 'Calculation unavailable in this environment.',
+  'lab.hashing.reference': 'Reference digest',
+  'lab.hashing.observed': 'Observed digest',
+  'lab.hashing.equal': 'Digests match.',
+  'lab.hashing.different': 'Different digests: the data does not match.',
+  'lab.hashing.limit':
+    'Reference provenance must be verified; a digest does not authenticate the sender.',
+  'hint.lab.hashing': 'Compare SHA-256 with a known synthetic reference.',
+  'glossary.cat.hashing': 'Hashing',
+  'assess.hashing-trust.q':
+    'A digest matches a value from the same unverified sender. Is origin proven?',
+  'assess.hashing-trust.o0': 'Yes',
+  'assess.hashing-trust.o1': 'Modification is proven',
+  'assess.hashing-trust.o2': 'No, insufficient evidence',
+  'assess.hashing-trust.w0': 'The value does not authenticate the sender.',
+  'assess.hashing-trust.w1': 'A match does not prove modification.',
+  'assess.hashing-trust.w2': 'Verify reference provenance.',
+  'assess.hashing-collision.q':
+    'Which choice for a new adversarial integrity check?',
+  'assess.hashing-collision.o0': 'MD5',
+  'assess.hashing-collision.o1': 'SHA-256 with an authenticated reference',
+  'assess.hashing-collision.o2': 'Base64',
+  'assess.hashing-collision.w0': 'MD5 has known collisions.',
+  'assess.hashing-collision.w1': 'Algorithm and reference both matter.',
+  'assess.hashing-collision.w2': 'Base64 is reversible encoding.',
   'hint.lab.http': 'Predict Host warnings and compare them with the parser.',
   'lab.http.title': 'HTTP: Host header',
   'lab.http.intro':

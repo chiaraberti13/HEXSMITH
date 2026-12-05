@@ -10,6 +10,39 @@
 type Catalog = Record<string, string>;
 
 export const studyIt: Catalog = {
+  'study.hashing.title': 'Hashing e integrità',
+  'study.hashing.summary':
+    'Confrontare digest di dati sintetici e interpretarne il valore probatorio.',
+  'study.hashing.base.goal': 'Distinguere integrità, autenticità e cifratura.',
+  'study.hashing.base.how':
+    'Un hash produce un digest deterministico di lunghezza fissa; non usa una chiave segreta.',
+  'study.hashing.base.walkthrough':
+    'Calcola SHA-256 su un testo sintetico.\nCambia un carattere e ripeti.\nConfronta il risultato con un riferimento attendibile.',
+  'study.hashing.base.mistakes':
+    'Confondere hashing e cifratura.\nUsare un digest non autenticato come prova di origine.',
+  'study.hashing.advanced.internals':
+    'La resistenza alle collisioni e alla preimmagine sono proprietà distinte. MD5 e SHA-1 non sono adatti a nuovi controlli di integrità avversariale.',
+  'study.hashing.advanced.standards':
+    'FIPS 180-4 (Secure Hash Standard); RFC 6151 (limiti di MD5).',
+  'study.hashing.advanced.edge':
+    'Spazi e terminazioni di riga modificano i byte.\nLa rappresentazione esadecimale non modifica il digest.',
+  'study.hashing.advanced.correlation':
+    'Confronta il digest con un manifest autenticato e registra algoritmo e origine.',
+  'study.hashing.advanced.limits':
+    'Un digest uguale non dimostra identità del mittente; un hash veloce non è un sistema di conservazione delle password.',
+  'study.hashing.checklist.pre': 'Identifica algoritmo e riferimento.',
+  'study.hashing.checklist.during':
+    'Confronta gli stessi byte.\nUsa SHA-256 per il confronto didattico.',
+  'study.hashing.checklist.post':
+    'Registra il risultato e la provenienza del riferimento.',
+  'study.hashing.checklist.donts':
+    'Non usare MD5 per nuovi controlli di sicurezza.',
+  'glossary.digest.term': 'Digest',
+  'glossary.digest.def':
+    'Risultato a lunghezza fissa prodotto da una funzione hash.',
+  'glossary.hash-collision.term': 'Collisione hash',
+  'glossary.hash-collision.def':
+    'Due input distinti che producono lo stesso digest.',
   'study.http.title': 'HTTP: richieste e confini di fiducia',
   'study.http.summary': 'Leggere una richiesta HTTP/1.1 senza inviarla.',
   'study.http.base.goal':
@@ -257,6 +290,37 @@ export const studyIt: Catalog = {
 };
 
 export const studyEn: Catalog = {
+  'study.hashing.title': 'Hashing and integrity',
+  'study.hashing.summary':
+    'Compare synthetic data digests and interpret their evidential value.',
+  'study.hashing.base.goal':
+    'Distinguish integrity, authenticity and encryption.',
+  'study.hashing.base.how':
+    'A hash produces a deterministic, fixed-length digest without a secret key.',
+  'study.hashing.base.walkthrough':
+    'Compute SHA-256 on synthetic text.\nChange one character and repeat.\nCompare against a trusted reference.',
+  'study.hashing.base.mistakes':
+    'Confusing hashing and encryption.\nTreating an unauthenticated digest as proof of origin.',
+  'study.hashing.advanced.internals':
+    'Collision resistance and preimage resistance are distinct properties. MD5 and SHA-1 are unsuitable for new adversarial integrity checks.',
+  'study.hashing.advanced.standards':
+    'FIPS 180-4 (Secure Hash Standard); RFC 6151 (MD5 limitations).',
+  'study.hashing.advanced.edge':
+    'Whitespace and line endings change bytes.\nHex representation does not change the digest.',
+  'study.hashing.advanced.correlation':
+    'Compare the digest with an authenticated manifest and record algorithm and provenance.',
+  'study.hashing.advanced.limits':
+    'A matching digest does not establish sender identity; a fast hash is not a password storage scheme.',
+  'study.hashing.checklist.pre': 'Identify the algorithm and reference.',
+  'study.hashing.checklist.during':
+    'Compare the same bytes.\nUse SHA-256 for the teaching comparison.',
+  'study.hashing.checklist.post': 'Record the result and reference provenance.',
+  'study.hashing.checklist.donts': 'Do not use MD5 for new security controls.',
+  'glossary.digest.term': 'Digest',
+  'glossary.digest.def': 'Fixed-length result produced by a hash function.',
+  'glossary.hash-collision.term': 'Hash collision',
+  'glossary.hash-collision.def':
+    'Two distinct inputs producing the same digest.',
   'study.http.title': 'HTTP: requests and trust boundaries',
   'study.http.summary': 'Read an HTTP/1.1 request without sending it.',
   'study.http.base.goal': 'Distinguish method, target, version and headers.',

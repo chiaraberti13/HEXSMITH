@@ -13,6 +13,27 @@ export type TranslateParams = Record<string, string | number>;
 type Catalog = Record<string, string>;
 
 const it: Catalog = {
+  'sim.hashing.label': 'Integrità dei dati',
+  'sim.hashing.intro': 'Confronta digest di documenti sintetici.',
+  'sim.hashing.baseline.title': 'Riferimento attendibile',
+  'sim.hashing.baseline.observe': 'SHA-256 produce un digest.',
+  'sim.hashing.baseline.meaning':
+    'Puoi confrontarlo con un riferimento autenticato.',
+  'sim.hashing.baseline.cannot': 'Il digest da solo non prova origine.',
+  'sim.hashing.baseline.action': 'Controlla la provenienza del riferimento.',
+  'sim.hashing.legacy.title': 'Controllo legacy',
+  'sim.hashing.legacy.observe': 'MD5 produce un digest più corto.',
+  'sim.hashing.legacy.meaning':
+    'MD5 non offre adeguata resistenza alle collisioni.',
+  'sim.hashing.legacy.cannot': 'Non hai osservato una collisione.',
+  'sim.hashing.legacy.action': 'Migra a un algoritmo appropriato.',
+  'sim.hashing.untrusted.title': 'Riferimento non verificato',
+  'sim.hashing.untrusted.observe': 'SHA-256 calcola il digest del documento.',
+  'sim.hashing.untrusted.meaning':
+    'Senza riferimento attendibile non puoi stabilire integrità.',
+  'sim.hashing.untrusted.cannot':
+    'Non puoi concludere che il documento sia alterato.',
+  'sim.hashing.untrusted.action': 'Richiedi un manifest autenticato.',
   'sim.http.label': 'Richiesta HTTP',
   'sim.http.intro': 'Confronta tre richieste sintetiche.',
   'sim.http.normal.title': 'Host singolo',
@@ -825,6 +846,26 @@ const it: Catalog = {
 };
 
 const en: Catalog = {
+  'sim.hashing.label': 'Data integrity',
+  'sim.hashing.intro': 'Compare synthetic document digests.',
+  'sim.hashing.baseline.title': 'Trusted reference',
+  'sim.hashing.baseline.observe': 'SHA-256 produces a digest.',
+  'sim.hashing.baseline.meaning':
+    'You can compare it against an authenticated reference.',
+  'sim.hashing.baseline.cannot': 'The digest alone does not prove origin.',
+  'sim.hashing.baseline.action': 'Check reference provenance.',
+  'sim.hashing.legacy.title': 'Legacy check',
+  'sim.hashing.legacy.observe': 'MD5 produces a shorter digest.',
+  'sim.hashing.legacy.meaning': 'MD5 lacks adequate collision resistance.',
+  'sim.hashing.legacy.cannot': 'No collision has been observed.',
+  'sim.hashing.legacy.action': 'Migrate to an appropriate algorithm.',
+  'sim.hashing.untrusted.title': 'Unverified reference',
+  'sim.hashing.untrusted.observe': 'SHA-256 computes the document digest.',
+  'sim.hashing.untrusted.meaning':
+    'Without a trusted reference integrity cannot be established.',
+  'sim.hashing.untrusted.cannot':
+    'You cannot conclude the document was altered.',
+  'sim.hashing.untrusted.action': 'Request an authenticated manifest.',
   'sim.http.label': 'HTTP request',
   'sim.http.intro': 'Compare three synthetic requests.',
   'sim.http.normal.title': 'Single Host',

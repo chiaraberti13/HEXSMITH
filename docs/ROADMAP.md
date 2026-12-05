@@ -33,7 +33,9 @@
 
 **Tranche laboratorio HTTP (2026-12-05).** Esperimento Host singolo/assente/duplicato con previsione, confronto mediante ispettore reale, reset e collegamenti a guida, simulazione e verifica. IT/EN; 221 test verdi (40 file), typecheck, lint e build verdi. Corretto anche il controllo TypeScript del test delle fixture HTTP precedente. E2E e verifica manuale differiti.
 
-**Punto di ripresa.** Hashing/HMAC, SOP/CORS e gli altri moduli EV-04.
+**Tranche hashing (2026-12-05).** Guida IT/EN, tre scenari, due esercizi, due termini e laboratorio SHA-256 con confronto di digest reali (testo identico, modificato, spazio finale), previsione e reset. 223 test verdi in 42 file; typecheck, lint e build verdi. Avviso non bloccante Vite sul bundle oltre 500 kB da valutare in EV-05; E2E differiti.
+
+**Punto di ripresa.** HMAC, SOP/CORS e gli altri moduli EV-04.
 
 ### Criteri di chiusura della fase 0–1
 

@@ -33,6 +33,13 @@ export const LABS: readonly LabDef[] = [
     glossary: ['http-host', 'http-framing'],
   },
   {
+    id: 'hashing',
+    i18nBase: 'lab.hashing',
+    moduleId: 'hashing',
+    toolIds: ['sha-256'],
+    glossary: ['digest', 'hash-collision'],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

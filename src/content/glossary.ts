@@ -13,6 +13,7 @@ export interface GlossaryTerm {
 }
 
 export const GLOSSARY_CATEGORIES = [
+  'hashing',
   'http',
   'token',
   'cookie',
@@ -22,6 +23,8 @@ export const GLOSSARY_CATEGORIES = [
 export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number];
 
 const CATEGORY_OF: Readonly<Record<string, GlossaryCategory>> = {
+  digest: 'hashing',
+  'hash-collision': 'hashing',
   'http-host': 'http',
   'http-framing': 'http',
   jwt: 'token',
@@ -45,6 +48,8 @@ const CATEGORY_OF: Readonly<Record<string, GlossaryCategory>> = {
 };
 
 const IDS = [
+  'digest',
+  'hash-collision',
   'http-host',
   'http-framing',
   'jwt',

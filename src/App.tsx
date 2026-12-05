@@ -25,6 +25,7 @@ import { SimulationExplorer } from './components/SimulationExplorer.tsx';
 import { StudyGuide } from './components/StudyGuide.tsx';
 import { Overview } from './components/Overview.tsx';
 import { GlossaryPage } from './components/GlossaryPage.tsx';
+import { HashLab } from './components/HashLab.tsx';
 import { HttpLab } from './components/HttpLab.tsx';
 import { CookieLab } from './components/CookieLab.tsx';
 import { AssessmentView } from './components/AssessmentView.tsx';
@@ -369,6 +370,9 @@ export default function App() {
                     )}
                     {labId === 'http' && (
                       <HttpLab lang={lang} onNavigate={navigate} />
+                    )}
+                    {labId === 'hashing' && (
+                      <HashLab lang={lang} onNavigate={navigate} />
                     )}
                     {labId === 'playground' && (
                       <DefensePlayground lang={lang} />

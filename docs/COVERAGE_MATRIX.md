@@ -37,7 +37,7 @@ Inventario: 19 operazioni del Workbench (base64/url/html/hex/unicode encode-deco
 |---|---|---|---|---|---|---|
 | 1 | Rappresentazione dati (bit, byte, ASCII, UTF-8, Unicode) | PL | P (unicode escape) | PL | — | PL |
 | 2 | Encoding e decoding | D (base+avanzato) | D | PL (Encoding Lab) | D (3 casi) | D (3 esercizi) |
-| 3 | Hashing e integrità | PL | D (MD5, SHA-*) | PL | — | PL |
+| 3 | Hashing e integrità | D (base+avanzato) | D (MD5, SHA-*) | D (SHA-256) | D (3 casi) | D (2 esercizi) |
 | 4 | HMAC | PL | P (motore `lib/hmac` presente, nessuna UI dedicata) | PL | — | PL |
 | 5 | HTTP | D (base+avanzato) | D (ispettore HTTP) | D (Host Lab) | D (3 casi) | D (2 esercizi) |
 | 6 | Cookie e sessioni | D | D | D (Cookie Lab) | D (3 casi) | D (4 esercizi) |
@@ -48,7 +48,7 @@ Inventario: 19 operazioni del Workbench (base64/url/html/hex/unicode encode-deco
 | 11 | Regex / ReDoS | PL | D (worker con timeout) | PL | — | PL |
 | 12 | Security assessment | PL | P (ReportView) | — | PL | PL |
 
-Ambienti di simulazione (§6 del mandato): DevTools · HTTP Security Inspector · portale aziendale simulato · Secure Code Review — **tutti PL**. Obiettivo indicativo del mandato (12 moduli, ~10 laboratori, 4 ambienti, ≥ 24 casi) subordinato alla copertura effettiva: oggi 5 moduli con guida D, 3 laboratori D (Defense Playground, Cookie Lab, Host Lab), 0 ambienti, 15 casi, 15 esercizi di verifica.
+Ambienti di simulazione (§6 del mandato): DevTools · HTTP Security Inspector · portale aziendale simulato · Secure Code Review — **tutti PL**. Obiettivo indicativo del mandato (12 moduli, ~10 laboratori, 4 ambienti, ≥ 24 casi) subordinato alla copertura effettiva: oggi 6 moduli con guida D, 4 laboratori D (Defense Playground, Cookie Lab, Host Lab, Hash Lab), 0 ambienti, 18 casi, 17 esercizi di verifica.
 
 ## 4. Verifiche manuali
 

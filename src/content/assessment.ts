@@ -28,6 +28,22 @@ export interface AssessmentItem {
 
 export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
   {
+    id: 'hashing-trust',
+    moduleId: 'hashing',
+    level: 'base',
+    kind: 'uncertainty',
+    correct: 2,
+    glossary: ['digest'],
+  },
+  {
+    id: 'hashing-collision',
+    moduleId: 'hashing',
+    level: 'advanced',
+    kind: 'decision',
+    correct: 1,
+    glossary: ['hash-collision'],
+  },
+  {
     id: 'http-host',
     moduleId: 'http',
     level: 'base',

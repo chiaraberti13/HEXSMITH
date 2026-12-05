@@ -108,6 +108,14 @@ export const STUDY_MODULES: readonly StudyModule[] = [
     glossary: ['base64', 'percent-encoding', 'hex', 'canonicalization'],
     labIds: [],
   },
+  {
+    id: 'hashing',
+    i18nBase: 'study.hashing',
+    simulationId: 'hashing',
+    toolIds: ['md5', 'sha-1', 'sha-256', 'sha-384', 'sha-512'],
+    glossary: ['digest', 'hash-collision'],
+    labIds: ['hashing'],
+  },
 ];
 
 export const STUDY_BY_ID: ReadonlyMap<string, StudyModule> = new Map(
