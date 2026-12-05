@@ -1,5 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Compass } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Bug,
+  Compass,
+  FlaskConical,
+  GraduationCap,
+  Layers,
+  Regex,
+  SquareTerminal,
+  type LucideIcon,
+  Braces,
+} from 'lucide-react';
 import { AppHeader, ICONS, Icon, type NavItem } from './ds';
 import { useAppStore } from './store.ts';
 import { translate } from './i18n/index.ts';
@@ -47,6 +58,17 @@ const TABS = [
   'study',
 ] as const;
 type Tab = (typeof TABS)[number];
+
+const TAB_ICONS: Record<Tab, LucideIcon> = {
+  transform: ArrowLeftRight,
+  compose: Layers,
+  context: Braces,
+  payloads: Bug,
+  playground: SquareTerminal,
+  regex: Regex,
+  simulations: FlaskConical,
+  study: GraduationCap,
+};
 
 const FIRST_CONTEXT_ID = XSS_CONTEXTS[0]?.id ?? '';
 const FIRST_PACK_ID = PAYLOAD_PACKS[0]?.id ?? '';
@@ -103,6 +125,7 @@ export default function App() {
   const navItems: NavItem[] = TABS.map((id) => ({
     id,
     label: t(`tab.${id}`),
+    icon: TAB_ICONS[id],
     current: tab === id,
     tabId: `wf-tab-${id}`,
     panelId: `wf-panel-${id}`,
