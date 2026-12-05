@@ -330,54 +330,79 @@ export function SimulationExplorer({
           </div>
 
           <div className="wf-sim__run-col">
-            <span className="wf-panel__label">{t('sim.command')}</span>
-            <pre
-              tabIndex={0}
-              className="wf-sim__command"
-              aria-label={t('sim.command')}
+            {/* Terminal window: the inert command and the real output read as one simulated shell. */}
+            <div
+              className="wf-term"
+              role="group"
+              aria-label={t('sim.termTitle')}
             >
-              {command}
-            </pre>
-            <p className="wf-sim__note">{t('sim.commandHint')}</p>
-
-            <div className="wf-sim__runbar">
-              <button
-                type="button"
-                className="ds-btn ds-btn-primary"
-                onClick={runSimulated}
-              >
-                {t('sim.run')}
-              </button>
-              {activeCase && (
-                <button
-                  type="button"
-                  className="ds-btn ds-btn--sm"
-                  onClick={() => applyCase(activeCase)}
-                >
-                  {t('sim.reset')}
-                </button>
-              )}
-            </div>
-            {dirty && (
-              <p className="wf-sim__dirty" role="status">
-                {t('sim.dirty')}
-              </p>
-            )}
-
-            <span className="wf-panel__label">{t('sim.output')}</span>
-            <div className="wf-output" aria-live="polite" aria-busy={pending}>
-              {error ? (
-                <span className="wf-output__error" role="alert">
-                  {translateError(lang, error)}
+              <div className="wf-term__bar">
+                <span className="wf-term__dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
                 </span>
-              ) : report ? (
-                <ReportView report={report} lang={lang} />
-              ) : display ? (
-                <pre tabIndex={0} className="wf-output__value">
-                  {display.text}
+                <span className="wf-term__title">{t('sim.termTitle')}</span>
+                <span className="wf-term__tag">{t('sim.simTag')}</span>
+              </div>
+              <div className="wf-term__body">
+                <span className="wf-term__label">{t('sim.command')}</span>
+                <pre
+                  tabIndex={0}
+                  className="wf-sim__command"
+                  aria-label={t('sim.command')}
+                >
+                  <span className="wf-term__prompt" aria-hidden="true">
+                    ${' '}
+                  </span>
+                  {command}
                 </pre>
-              ) : null}
+
+                <div className="wf-sim__runbar">
+                  <button
+                    type="button"
+                    className="ds-btn ds-btn-primary"
+                    onClick={runSimulated}
+                  >
+                    {t('sim.run')}
+                  </button>
+                  {activeCase && (
+                    <button
+                      type="button"
+                      className="ds-btn ds-btn--sm"
+                      onClick={() => applyCase(activeCase)}
+                    >
+                      {t('sim.reset')}
+                    </button>
+                  )}
+                </div>
+                {dirty && (
+                  <p className="wf-sim__dirty" role="status">
+                    {t('sim.dirty')}
+                  </p>
+                )}
+
+                <span className="wf-term__label">{t('sim.output')}</span>
+                <div
+                  className="wf-output wf-term__out"
+                  aria-live="polite"
+                  aria-busy={pending}
+                >
+                  {error ? (
+                    <span className="wf-output__error" role="alert">
+                      {translateError(lang, error)}
+                    </span>
+                  ) : report ? (
+                    <ReportView report={report} lang={lang} />
+                  ) : display ? (
+                    <pre tabIndex={0} className="wf-output__value">
+                      {display.text}
+                    </pre>
+                  ) : null}
+                </div>
+              </div>
             </div>
+            <p className="wf-sim__note">{t('sim.commandHint')}</p>
 
             {activeCase && (
               <button
