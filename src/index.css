@@ -1121,6 +1121,88 @@ body {
   padding: 0.5rem 0.7rem;
 }
 
+/* ---- Simulated terminal window (stays dark in both themes: a shell is a shell) ---- */
+.wf-term {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ds-code-muted) 35%, transparent);
+  border-radius: var(--wf-radius);
+  background: var(--ds-code-bg);
+}
+.wf-term__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: color-mix(in srgb, var(--ds-code-ink) 8%, var(--ds-code-bg));
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--ds-code-muted) 30%, transparent);
+}
+.wf-term__dots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+.wf-term__dots i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ds-code-muted) 55%, transparent);
+}
+.wf-term__title {
+  font-family: var(--wf-mono);
+  font-size: 13px;
+  color: var(--ds-code-ink);
+}
+.wf-term__tag {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-accent);
+  background: var(--ds-accent-soft);
+  border-radius: var(--wf-radius-pill);
+  padding: 0.1rem 0.55rem;
+}
+.wf-term__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem;
+}
+.wf-term__label {
+  font-family: var(--wf-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ds-code-muted);
+}
+.wf-term__prompt {
+  color: var(--ds-accent);
+  font-weight: 700;
+}
+/* The inert command and the real output sit on the dark terminal surface. */
+.wf-term .wf-sim__command {
+  color: var(--ds-code-ink);
+  background: color-mix(in srgb, var(--ds-code-ink) 6%, var(--ds-code-bg));
+  border: 1px solid color-mix(in srgb, var(--ds-code-muted) 25%, transparent);
+  border-left: 3px solid var(--ds-accent);
+}
+.wf-term .wf-output {
+  color: var(--ds-code-ink);
+  background: color-mix(in srgb, var(--ds-code-ink) 6%, var(--ds-code-bg));
+  border-color: color-mix(in srgb, var(--ds-code-muted) 25%, transparent);
+}
+.wf-term .wf-output__value {
+  color: var(--ds-code-ink);
+}
+.wf-term .wf-report__key {
+  color: var(--ds-code-muted);
+}
+.wf-term .wf-report__value {
+  color: var(--ds-code-ink);
+}
+.wf-term .wf-sim__dirty {
+  color: var(--ds-accent);
+}
+
 /* ---- Navigation: second-level tabs, overview, glossary, labs, assessment ---- */
 .wf-subtabs {
   flex-wrap: wrap;

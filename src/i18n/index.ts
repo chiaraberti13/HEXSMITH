@@ -741,6 +741,8 @@ const it: Catalog = {
   'sim.noParams':
     'Questo strumento non ha parametri: modifica l’input e premi «Esegui».',
   'sim.command': 'Comando simulato',
+  'sim.termTitle': 'hexsmith · shell simulata',
+  'sim.simTag': 'Simulazione',
   'sim.commandHint':
     'Rappresentazione inerte dell’invocazione: nessun comando viene eseguito sul sistema.',
   'sim.run': 'Simula',
@@ -1607,6 +1609,8 @@ const en: Catalog = {
   'sim.noParams':
     'This tool has no parameters: edit the input and press “Run”.',
   'sim.command': 'Simulated command',
+  'sim.termTitle': 'hexsmith · simulated shell',
+  'sim.simTag': 'Simulation',
   'sim.commandHint':
     'Inert representation of the invocation: no command is run on the system.',
   'sim.run': 'Simulate',
