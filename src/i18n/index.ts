@@ -623,6 +623,32 @@ const it: Catalog = {
   'defense.csp-analyze.defense':
     "Evita unsafe-inline/unsafe-eval (usa nonce o hash), imposta default-src e object-src 'none', restringi le sorgenti ed evita i jolly.",
 
+  'op.cors-analyze.label': 'CORS — analizza',
+  'op.cors-analyze.description':
+    'Analizza gli header CORS (Origin e Access-Control-Allow-*) e la decisione del browser.',
+  'defense.cors-analyze.what':
+    'Mostra se la risposta è condivisa cross-origin e segnala riflessione dell’origine, jolly *, origine null e jolly con credenziali.',
+  'defense.cors-analyze.where':
+    'Revisione degli header di risposta e preflight: letture cross-origin di dati autenticati.',
+  'defense.cors-analyze.notProve':
+    'Un singolo scambio non distingue un’allowlist corretta dalla riflessione cieca dell’origine: serve vedere più origini.',
+  'defense.cors-analyze.defense':
+    'Usa un’allowlist esplicita di origini, mai la riflessione cieca; evita il jolly con le credenziali; aggiungi Vary: Origin e limita metodi e header.',
+
+  'report.cors.acaoMissing':
+    'nessuna condivisione cross-origin (solo stessa origine)',
+  'report.cors.acaoWildcard': 'qualsiasi origine può leggere la risposta',
+  'report.cors.acaoNull':
+    'origine null accettata (forzabile da iframe sandbox o data URI)',
+  'report.cors.acaoReflect': 'origine riflessa: {origin}',
+  'report.cors.acacTrue':
+    'credenziali condivise (cookie, header di autorizzazione)',
+  'report.cors.acacFalse': 'credenziali non condivise',
+  'report.cors.wildcardCredentials':
+    'il jolly con credenziali non è onorato dai browser',
+  'report.cors.methodsWildcard': 'metodi: qualsiasi (jolly)',
+  'report.cors.headersWildcard': 'header di richiesta: qualsiasi (jolly)',
+
   'http.flow.title': 'Come cambia il percorso tra client e applicazione',
   'http.flow.client': 'Il client chiede la pagina /help.',
   'http.flow.proxy':
@@ -812,6 +838,37 @@ const it: Catalog = {
     'Non puoi dire se è un problema: dipende dai dati che possono finire negli URL delle immagini.',
   'sim.csp.wildcardImg.action':
     'Restringi img-src alle origini necessarie se gli URL possono includere dati sensibili.',
+
+  'sim.cors.label': 'Decisione CORS',
+  'sim.cors.intro':
+    'Valuta header CORS sintetici e capisci se il browser condivide la risposta cross-origin.',
+  'sim.cors.allowlist.title': 'Origine in allowlist con credenziali',
+  'sim.cors.allowlist.observe':
+    'Access-Control-Allow-Origin su un’origine specifica, Access-Control-Allow-Credentials: true e Vary: Origin.',
+  'sim.cors.allowlist.meaning':
+    'Schema corretto: una sola origine autorizzata, credenziali condivise solo con essa e Vary: Origin per non confondere le cache.',
+  'sim.cors.allowlist.cannot':
+    'Da un solo scambio non vedi l’intera allowlist: non sai se altre origini sono gestite con lo stesso rigore.',
+  'sim.cors.allowlist.action':
+    'Mantieni l’allowlist esplicita lato server e verifica che ogni origine ammessa sia intenzionale.',
+  'sim.cors.reflect.title': 'Origine riflessa con credenziali',
+  'sim.cors.reflect.observe':
+    'L’header Access-Control-Allow-Origin ripete esattamente l’Origin della richiesta, con Access-Control-Allow-Credentials: true.',
+  'sim.cors.reflect.meaning':
+    'Riflessione cieca: qualunque sito può leggere risposte autenticate, perché la propria origine viene sempre autorizzata.',
+  'sim.cors.reflect.cannot':
+    'Non prova ancora un furto di dati avvenuto: prova che la configurazione lo renderebbe possibile.',
+  'sim.cors.reflect.action':
+    'Sostituisci la riflessione con un’allowlist esplicita; non condividere mai le credenziali con un’origine riflessa.',
+  'sim.cors.wildcard.title': 'Jolly senza credenziali',
+  'sim.cors.wildcard.observe':
+    'Access-Control-Allow-Origin: * senza Access-Control-Allow-Credentials.',
+  'sim.cors.wildcard.meaning':
+    'Chiunque può leggere la risposta, ma senza credenziali: spesso accettabile per dati pubblici.',
+  'sim.cors.wildcard.cannot':
+    'Non puoi dire se è un problema: dipende dalla sensibilità dei dati esposti da questo endpoint.',
+  'sim.cors.wildcard.action':
+    'Conferma che l’endpoint serva solo dati pubblici; se no, passa a un’allowlist di origini.',
 
   'sim.encoding.label': 'Catene di codifica',
   'sim.encoding.intro':
@@ -1435,6 +1492,30 @@ const en: Catalog = {
   'defense.csp-analyze.defense':
     "Avoid unsafe-inline/unsafe-eval (use nonces or hashes), set default-src and object-src 'none', restrict sources and avoid wildcards.",
 
+  'op.cors-analyze.label': 'CORS — analyze',
+  'op.cors-analyze.description':
+    'Analyze CORS headers (Origin and Access-Control-Allow-*) and the resulting browser decision.',
+  'defense.cors-analyze.what':
+    'Shows whether the response is shared cross-origin and flags origin reflection, the * wildcard, a null origin and a wildcard with credentials.',
+  'defense.cors-analyze.where':
+    'Review of response and preflight headers: cross-origin reads of authenticated data.',
+  'defense.cors-analyze.notProve':
+    'A single exchange cannot tell a correct allowlist from blind origin reflection: you need to see several origins.',
+  'defense.cors-analyze.defense':
+    'Use an explicit origin allowlist, never blind reflection; avoid the wildcard with credentials; add Vary: Origin and restrict methods and headers.',
+
+  'report.cors.acaoMissing': 'no cross-origin sharing (same-origin only)',
+  'report.cors.acaoWildcard': 'any origin may read the response',
+  'report.cors.acaoNull':
+    'null origin accepted (can be forced by sandboxed iframes or data URIs)',
+  'report.cors.acaoReflect': 'origin reflected: {origin}',
+  'report.cors.acacTrue': 'credentials shared (cookies, authorization headers)',
+  'report.cors.acacFalse': 'credentials not shared',
+  'report.cors.wildcardCredentials':
+    'a wildcard with credentials is not honored by browsers',
+  'report.cors.methodsWildcard': 'methods: any (wildcard)',
+  'report.cors.headersWildcard': 'request headers: any (wildcard)',
+
   'http.flow.title': 'How the path changes between the client and the app',
   'http.flow.client': 'The client requests the /help page.',
   'http.flow.proxy':
@@ -1622,6 +1703,37 @@ const en: Catalog = {
     'You cannot say it is a problem: it depends on the data that may end up in image URLs.',
   'sim.csp.wildcardImg.action':
     'Restrict img-src to the needed origins if URLs can include sensitive data.',
+
+  'sim.cors.label': 'CORS decision',
+  'sim.cors.intro':
+    'Assess synthetic CORS headers and tell whether the browser shares the response cross-origin.',
+  'sim.cors.allowlist.title': 'Allowlisted origin with credentials',
+  'sim.cors.allowlist.observe':
+    'Access-Control-Allow-Origin on a specific origin, Access-Control-Allow-Credentials: true and Vary: Origin.',
+  'sim.cors.allowlist.meaning':
+    'The correct pattern: a single authorized origin, credentials shared only with it, and Vary: Origin so caches do not mix responses.',
+  'sim.cors.allowlist.cannot':
+    'One exchange does not show the whole allowlist: you cannot tell whether other origins are handled as strictly.',
+  'sim.cors.allowlist.action':
+    'Keep the explicit server-side allowlist and confirm every allowed origin is intended.',
+  'sim.cors.reflect.title': 'Reflected origin with credentials',
+  'sim.cors.reflect.observe':
+    'Access-Control-Allow-Origin repeats the request Origin exactly, with Access-Control-Allow-Credentials: true.',
+  'sim.cors.reflect.meaning':
+    'Blind reflection: any site can read authenticated responses, because its own origin is always allowed.',
+  'sim.cors.reflect.cannot':
+    'It does not yet prove data was stolen: it proves the configuration would make it possible.',
+  'sim.cors.reflect.action':
+    'Replace reflection with an explicit allowlist; never share credentials with a reflected origin.',
+  'sim.cors.wildcard.title': 'Wildcard without credentials',
+  'sim.cors.wildcard.observe':
+    'Access-Control-Allow-Origin: * without Access-Control-Allow-Credentials.',
+  'sim.cors.wildcard.meaning':
+    'Anyone can read the response, but without credentials: often acceptable for public data.',
+  'sim.cors.wildcard.cannot':
+    'You cannot say it is a problem: it depends on how sensitive the data from this endpoint is.',
+  'sim.cors.wildcard.action':
+    'Confirm the endpoint only serves public data; if not, switch to an origin allowlist.',
 
   'sim.encoding.label': 'Encoding chains',
   'sim.encoding.intro':

@@ -8,6 +8,7 @@ import { md5Op } from '../lib/md5.ts';
 import { jwtInspectOp } from '../lib/jwt.ts';
 import { cookieInspectOp } from '../lib/cookie.ts';
 import { cspAnalyzeOp } from '../lib/csp.ts';
+import { corsAnalyzeOp } from '../lib/cors.ts';
 import { httpInspectOp } from '../lib/http.ts';
 import { asAnyOperation, type OperationMeta } from './types.ts';
 
@@ -180,6 +181,14 @@ export const OPERATIONS: readonly OperationMeta[] = [
     op: asAnyOperation(httpInspectOp),
     booleanParams: [],
     defense: { cwe: 'CWE-444', owasp: 'A05:2021' },
+  },
+  {
+    id: 'cors-analyze',
+    category: 'analyze',
+    i18nBase: 'cors-analyze',
+    op: asAnyOperation(corsAnalyzeOp),
+    booleanParams: [],
+    defense: { cwe: 'CWE-942', owasp: 'A05:2021' },
   },
 ];
 

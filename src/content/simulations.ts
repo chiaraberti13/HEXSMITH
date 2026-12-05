@@ -211,6 +211,38 @@ export const SIMULATIONS: readonly Simulation[] = [
     ],
   },
   {
+    id: 'cors',
+    i18nBase: 'sim.cors',
+    cases: [
+      {
+        id: 'cors-allowlist',
+        i18nBase: 'sim.cors.allowlist',
+        difficulty: 'intro',
+        verdict: 'correct',
+        opId: 'cors-analyze',
+        input:
+          'Access-Control-Allow-Origin: https://partner.example\nAccess-Control-Allow-Credentials: true\nVary: Origin',
+      },
+      {
+        id: 'cors-reflect',
+        i18nBase: 'sim.cors.reflect',
+        difficulty: 'practitioner',
+        verdict: 'dangerous',
+        opId: 'cors-analyze',
+        input:
+          'Origin: https://attacker.example\nAccess-Control-Allow-Origin: https://attacker.example\nAccess-Control-Allow-Credentials: true',
+      },
+      {
+        id: 'cors-wildcard',
+        i18nBase: 'sim.cors.wildcard',
+        difficulty: 'advanced',
+        verdict: 'ambiguous',
+        opId: 'cors-analyze',
+        input: 'Origin: https://app.example\nAccess-Control-Allow-Origin: *',
+      },
+    ],
+  },
+  {
     id: 'encoding',
     i18nBase: 'sim.encoding',
     cases: [

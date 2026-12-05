@@ -135,6 +135,7 @@ export const learningIt: Catalog = {
   'glossary.cat.token': 'Token',
   'glossary.cat.cookie': 'Cookie',
   'glossary.cat.csp': 'CSP',
+  'glossary.cat.cors': 'CORS',
   'glossary.cat.encoding': 'Codifiche',
   'glossary.count': '{n} termini',
   'glossary.empty': 'Nessun termine corrisponde alla ricerca.',
@@ -376,6 +377,50 @@ export const learningIt: Catalog = {
   'assess.csp-redirect.w2':
     'Ignorarlo non è proporzionato: il segnale va verificato, non scartato.',
 
+  'assess.cors-sop-default.q':
+    'Una pagina su https://a.example prova a leggere via fetch la risposta di https://b.example, che non invia header CORS. Cosa succede?',
+  'assess.cors-sop-default.o0':
+    'La lettura riesce: senza header CORS tutto è permesso.',
+  'assess.cors-sop-default.o1':
+    'Il browser blocca la lettura cross-origin: vale la Same-Origin Policy.',
+  'assess.cors-sop-default.o2': 'La richiesta non parte affatto.',
+  'assess.cors-sop-default.w0':
+    'Al contrario: senza header CORS la lettura cross-origin è negata, non permessa.',
+  'assess.cors-sop-default.w1':
+    'Corretto: la Same-Origin Policy è il default sicuro; CORS serve ad allentarla in modo esplicito.',
+  'assess.cors-sop-default.w2':
+    'La richiesta può partire (il server la riceve): è la lettura della risposta a essere bloccata.',
+
+  'assess.cors-reflection.q':
+    'Una risposta mostra Access-Control-Allow-Origin uguale all’Origin della richiesta e Access-Control-Allow-Credentials: true. Qual è il rischio principale?',
+  'assess.cors-reflection.o0':
+    'Riflettere l’origine con credenziali autorizza di fatto qualunque sito a leggere risposte autenticate.',
+  'assess.cors-reflection.o1':
+    'Nessun rischio: l’origine combacia, quindi è un’allowlist corretta.',
+  'assess.cors-reflection.o2':
+    'Il browser ignora sempre le credenziali in CORS.',
+  'assess.cors-reflection.w0':
+    'Corretto: la riflessione autorizza ogni origine, perché ciascuna vede la propria rimandata indietro.',
+  'assess.cors-reflection.w1':
+    'Da un solo scambio la riflessione è indistinguibile da un’allowlist: con le credenziali va evitata.',
+  'assess.cors-reflection.w2':
+    'Le credenziali sono condivise proprio quando Access-Control-Allow-Credentials è true.',
+
+  'assess.cors-wildcard-scope.q':
+    'Un endpoint risponde con Access-Control-Allow-Origin: * e senza credenziali. È un problema di sicurezza?',
+  'assess.cors-wildcard-scope.o0':
+    'Sì, sempre: il jolly è una vulnerabilità in ogni caso.',
+  'assess.cors-wildcard-scope.o1':
+    'No, mai: il jolly senza credenziali è sempre sicuro.',
+  'assess.cors-wildcard-scope.o2':
+    'Dipende: senza credenziali espone solo ciò che l’endpoint restituisce, quindi conta la sensibilità dei dati.',
+  'assess.cors-wildcard-scope.w0':
+    'Non è automatico: su dati pubblici il jolly senza credenziali è spesso accettabile.',
+  'assess.cors-wildcard-scope.w1':
+    'Non è garantito: se l’endpoint restituisce dati non pubblici il jolly li espone a chiunque.',
+  'assess.cors-wildcard-scope.w2':
+    'Corretto: serve conoscere la sensibilità dei dati prima di concludere.',
+
   'assess.encoding-base64.q':
     'Un campo contiene U2VjcmV0MTIz. Il team dice che è «cifrato». Hai ragione di obiettare?',
   'assess.encoding-base64.o0': 'No: Base64 è una forma di cifratura.',
@@ -544,6 +589,7 @@ export const learningEn: Catalog = {
   'glossary.cat.token': 'Tokens',
   'glossary.cat.cookie': 'Cookies',
   'glossary.cat.csp': 'CSP',
+  'glossary.cat.cors': 'CORS',
   'glossary.cat.encoding': 'Encodings',
   'glossary.count': '{n} terms',
   'glossary.empty': 'No term matches your search.',
@@ -785,6 +831,50 @@ export const learningEn: Catalog = {
     'Correct: get the right evidence before concluding, then judge whether the defence is really missing.',
   'assess.csp-redirect.w2':
     'Ignoring it is not proportionate: the signal should be verified, not dismissed.',
+
+  'assess.cors-sop-default.q':
+    'A page on https://a.example tries to read, via fetch, the response of https://b.example, which sends no CORS headers. What happens?',
+  'assess.cors-sop-default.o0':
+    'The read succeeds: without CORS headers everything is allowed.',
+  'assess.cors-sop-default.o1':
+    'The browser blocks the cross-origin read: the Same-Origin Policy applies.',
+  'assess.cors-sop-default.o2': 'The request never leaves at all.',
+  'assess.cors-sop-default.w0':
+    'The opposite: without CORS headers the cross-origin read is denied, not allowed.',
+  'assess.cors-sop-default.w1':
+    'Correct: the Same-Origin Policy is the safe default; CORS exists to relax it explicitly.',
+  'assess.cors-sop-default.w2':
+    'The request can leave (the server receives it): it is reading the response that is blocked.',
+
+  'assess.cors-reflection.q':
+    'A response shows Access-Control-Allow-Origin equal to the request Origin and Access-Control-Allow-Credentials: true. What is the main risk?',
+  'assess.cors-reflection.o0':
+    'Reflecting the origin with credentials effectively authorizes any site to read authenticated responses.',
+  'assess.cors-reflection.o1':
+    'No risk: the origin matches, so it is a correct allowlist.',
+  'assess.cors-reflection.o2':
+    'The browser always ignores credentials in CORS.',
+  'assess.cors-reflection.w0':
+    'Correct: reflection authorizes every origin, because each one sees its own echoed back.',
+  'assess.cors-reflection.w1':
+    'From a single exchange reflection is indistinguishable from an allowlist: with credentials it must be avoided.',
+  'assess.cors-reflection.w2':
+    'Credentials are shared precisely when Access-Control-Allow-Credentials is true.',
+
+  'assess.cors-wildcard-scope.q':
+    'An endpoint responds with Access-Control-Allow-Origin: * and no credentials. Is it a security problem?',
+  'assess.cors-wildcard-scope.o0':
+    'Yes, always: the wildcard is a vulnerability in every case.',
+  'assess.cors-wildcard-scope.o1':
+    'No, never: a wildcard without credentials is always safe.',
+  'assess.cors-wildcard-scope.o2':
+    'It depends: without credentials it only exposes what the endpoint returns, so data sensitivity matters.',
+  'assess.cors-wildcard-scope.w0':
+    'Not automatic: on public data a wildcard without credentials is often acceptable.',
+  'assess.cors-wildcard-scope.w1':
+    'Not guaranteed: if the endpoint returns non-public data the wildcard exposes it to anyone.',
+  'assess.cors-wildcard-scope.w2':
+    'Correct: you need to know the data sensitivity before concluding.',
 
   'assess.encoding-base64.q':
     'A field contains U2VjcmV0MTIz. The team says it is "encrypted". Are you right to object?',
