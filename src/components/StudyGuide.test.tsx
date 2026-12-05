@@ -11,6 +11,8 @@ function renderGuide(overrides: Partial<Record<string, unknown>> = {}) {
     moduleId: 'jwt',
     onModuleChange: vi.fn(),
     onOpenSimulation: vi.fn(),
+    onOpenLab: vi.fn(),
+    onOpenAssessment: vi.fn(),
     ...overrides,
   };
   return { props, ...render(<StudyGuide {...props} />) };

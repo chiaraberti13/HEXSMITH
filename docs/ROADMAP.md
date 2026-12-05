@@ -27,7 +27,9 @@
 
 **Priorità.** (1) navigazione a sette sezioni con alias per le schede attuali (`study`, `transform`, `compose`, `context`, `payloads`, `regex`, `playground`, `simulations`) preservando `#r=`; (2) fetta verticale sul modulo Cookie e sessioni (guida, ispettore, laboratorio, simulazione, glossario, verifica); (3) pagina Glossario A–Z e sezione Verifica; (4) moduli mancanti: rappresentazione dati, hashing/HMAC con UI, HTTP, SOP/CORS, sicurezza dell'input, XSS/injection, security assessment.
 
-**Punto di ripresa.** Prossima attività: EV-02 (shell a sette sezioni e tabella `ROUTE_ALIASES` in `src/`), poi EV-03.
+**Avanzamento (2026-12-05).** EV-02 e EV-03 implementati in `src/navigation.ts` (rotte `#/<sezione>[/<elemento>]`, tabella `ROUTE_ALIASES`, link `#recipe=` → Strumenti/Componi), `Overview`, `GlossaryPage`, `AssessmentView`, `CookieLab` (motore `src/lib/cookie-lab.ts`, riuso dell'ispettore cookie), contenuti `src/content/{labs,assessment}.ts` e cataloghi `src/i18n/learning.ts`. Verifiche eseguite: 38 file e 217 unit test verdi, `tsc` ed `eslint` puliti, build verde, 40 e2e Chromium verdi (functional, a11y, a11y-responsive, privacy, navigation), header misurato a 360–1920 px senza overflow (inline da 1180 px). Lo stato dello store usa solo id esercizio, esito e giorno (test e2e). Restano non verificate: revisione umana tecnica/didattica/linguistica, tecnologie assistive reali, dispositivi reali.
+
+**Punto di ripresa.** Prossima attività: EV-04 su HEXSMITH (moduli HTTP, SOP/CORS, hashing/HMAC con UI, XSS/injection) dopo aver avviato EV-02/EV-03 su CRACKLAB e BITERADAR.
 
 ### Criteri di chiusura della fase 0–1
 
@@ -35,8 +37,8 @@
 |---|---|---|---|---|---|
 | EV-00 | FEATURE_DONE | P0 | — | Assessment, baseline e matrice AS-IS → TO-BE senza rimozioni silenziose | [COVERAGE_MATRIX.md](COVERAGE_MATRIX.md); unit test rieseguiti il 2026-12-05 |
 | EV-01 | FEATURE_DONE | P0 | EV-00 | Standard didattico e di scenario condiviso, riferimenti consultati in sola lettura | [LEARNING_MODEL.md](LEARNING_MODEL.md), [SCENARIO_STANDARD.md](SCENARIO_STANDARD.md) |
-| EV-02 | TODO | P0 | EV-01 | Navigazione a sette macrosezioni con alias `ROUTE_ALIASES`, deep link, Back/Forward e offline invariati | test di alias + e2e di regressione |
-| EV-03 | TODO | P0 | EV-02 | Fetta verticale completa (guida, strumento, laboratorio, simulazione, glossario, verifica) | test di integrità del catalogo, parità IT/EN, e2e `network-privacy` |
+| EV-02 | FEATURE_DONE | P0 | EV-01 | Navigazione a sette macrosezioni con alias `ROUTE_ALIASES`, deep link, Back/Forward e offline invariati | `src/navigation.test.ts`; e2e `navigation.spec.ts` + regressione (40 verdi) |
+| EV-03 | FEATURE_DONE | P0 | EV-02 | Fetta verticale completa (guida, strumento, laboratorio, simulazione, glossario, verifica) | `catalog.test.ts`, parità IT/EN (`i18n/index.test.ts`), e2e privacy; revisione umana dei contenuti ancora da svolgere |
 | EV-04 | TODO | P1 | EV-03 | Espansione ai moduli, ai laboratori e ai casi del mandato | matrice di copertura aggiornata |
 | EV-05 | TODO | P1 | EV-04 | Consolidamento: ricerca globale, percorsi, feedback, progressi non sensibili, accessibilità | axe + prova tastiera |
 | EV-06 | TODO | P2 | EV-05 | Collegamenti tra applicazioni facoltativi (dataset fittizio CyberLab Enterprise) | nessuna dipendenza obbligatoria |

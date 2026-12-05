@@ -1,0 +1,38 @@
+import type { GlossaryId } from './glossary.ts';
+
+/**
+ * Catalogo dei laboratori: esperimenti controllati su un solo concetto (vedi
+ * docs/LEARNING_MODEL.md). Dati dichiarativi; i testi stanno nei cataloghi i18n
+ * (`lab.<id>.…`). Un laboratorio collegato a un modulo di studio è citato anche dal
+ * modulo (`labIds`): il test di integrità del catalogo verifica la bidirezionalità.
+ */
+export interface LabDef {
+  id: string;
+  /** Base i18n: `lab.<id>.…`. */
+  i18nBase: string;
+  /** Modulo di studio collegato (assente per i laboratori senza modulo dedicato). */
+  moduleId?: string;
+  /** Operazioni del catalogo strumenti usate o richiamate dal laboratorio. */
+  toolIds: readonly string[];
+  glossary: readonly GlossaryId[];
+}
+
+export const LABS: readonly LabDef[] = [
+  {
+    id: 'cookie',
+    i18nBase: 'lab.cookie',
+    moduleId: 'cookie',
+    toolIds: ['cookie-inspect'],
+    glossary: ['secure', 'httponly', 'samesite', 'host-prefix'],
+  },
+  {
+    id: 'playground',
+    i18nBase: 'lab.playground',
+    toolIds: [],
+    glossary: [],
+  },
+];
+
+export const LAB_BY_ID: ReadonlyMap<string, LabDef> = new Map(
+  LABS.map((lab) => [lab.id, lab]),
+);

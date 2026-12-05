@@ -4,6 +4,7 @@
  * rendere gli errori strutturati ({ code, params }) in testo leggibile.
  */
 import { studyIt, studyEn } from './study.ts';
+import { learningIt, learningEn } from './learning.ts';
 
 export type Lang = 'it' | 'en';
 
@@ -1581,8 +1582,8 @@ const en: Catalog = {
 // La Guida allo Studio e il Glossario vivono in un catalogo dedicato (`study.ts`)
 // e vengono uniti qui: la parità di chiavi IT/EN resta coperta dal test.
 const catalogs: Record<Lang, Catalog> = {
-  it: { ...it, ...studyIt },
-  en: { ...en, ...studyEn },
+  it: { ...it, ...studyIt, ...learningIt },
+  en: { ...en, ...studyEn, ...learningEn },
 };
 
 /** Chiavi di ogni catalogo (utile ai test di parità IT/EN). */

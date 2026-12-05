@@ -1,0 +1,667 @@
+/**
+ * Catalogo i18n (IT/EN) della navigazione a sette sezioni, della Panoramica, del
+ * Glossario A–Z, del laboratorio Cookie e della Verifica. Parità di chiavi e di
+ * segnaposto garantita da `index.test.ts`. Solo dati sintetici (domini `.test` /
+ * `.example`); riferimenti: RFC 6265 / 6265bis, RFC 7519, CSP Level 3.
+ */
+type Catalog = Record<string, string>;
+
+export const learningIt: Catalog = {
+  // --- sezioni ---
+  'nav.sections': 'Sezioni di Hexsmith',
+  'nav.subsections': 'Sottosezioni',
+  'section.overview': 'Panoramica',
+  'section.guide': 'Guida',
+  'section.tools': 'Strumenti',
+  'section.labs': 'Laboratori',
+  'section.simulations': 'Simulazioni',
+  'section.glossary': 'Glossario',
+  'section.assessment': 'Verifica',
+  'hint.overview':
+    "Parti da qui: il percorso didattico, la copertura dei contenuti e l'accesso rapido agli strumenti.",
+  'hint.glossary':
+    'Termini di sicurezza web in ordine alfabetico: cerca, filtra per categoria e salta al modulo di studio collegato.',
+  'hint.assessment':
+    'Esercizi basati su evidenze sintetiche: scegli la risposta più giustificata, anche quando è «dati insufficienti».',
+  'hint.lab.cookie':
+    'Cambia un attributo alla volta, prevedi cosa farà il browser e confronta la previsione con il motore.',
+
+  // --- panoramica ---
+  'overview.title': 'Laboratorio di sicurezza web e applicativa',
+  'overview.lead':
+    'Impari a leggere cookie, token, policy e codifiche del web, a capire cosa dimostrano davvero e quale difesa serve. Tutto avviene nel browser, con dati sintetici.',
+  'overview.chain.title': 'Percorso didattico',
+  'overview.chain.desc':
+    'Ogni modulo segue la catena Guida → Strumento → Laboratorio → Simulazione → Verifica. Dove un passaggio non è ancora disponibile è indicato come pianificato, non simulato.',
+  'overview.col.module': 'Modulo',
+  'overview.col.guide': 'Guida',
+  'overview.col.tool': 'Strumento',
+  'overview.col.lab': 'Laboratorio',
+  'overview.col.sim': 'Simulazione',
+  'overview.col.assess': 'Verifica',
+  'overview.open': 'Apri',
+  'overview.planned': 'Pianificato',
+  'overview.coverage':
+    '{modules} moduli di studio · {labs} laboratori · {sims} casi di simulazione · {items} esercizi di verifica.',
+  'overview.tools.title': 'Accesso rapido agli strumenti',
+  'overview.privacy':
+    'Nessun input lascia il browser: niente account, niente invii, niente tracciamento.',
+
+  // --- glossario ---
+  'glossary.title': 'Glossario',
+  'glossary.search': 'Cerca un termine',
+  'glossary.category': 'Categoria',
+  'glossary.all': 'Tutte',
+  'glossary.cat.token': 'Token',
+  'glossary.cat.cookie': 'Cookie',
+  'glossary.cat.csp': 'CSP',
+  'glossary.cat.encoding': 'Codifiche',
+  'glossary.count': '{n} termini',
+  'glossary.empty': 'Nessun termine corrisponde alla ricerca.',
+  'glossary.related': 'Moduli collegati',
+  'glossary.openModule': 'Guida',
+
+  // --- laboratori ---
+  'lab.intro': 'Esperimento su un solo concetto: configura, prevedi, verifica.',
+  'lab.cookie.title': 'Cookie: attributi e comportamento',
+  'lab.playground.title': 'Defense Playground',
+  'lab.yes': 'Sì',
+  'lab.no': 'No',
+  'lab.openGuide': 'Guida',
+  'lab.openSim': 'Simulazione',
+  'lab.openAssess': 'Verifica',
+  'lab.cookie.configure': 'Configura il cookie',
+  'lab.cookie.presets': 'Configurazioni di partenza',
+  'lab.cookie.preset.weak': 'Debole',
+  'lab.cookie.preset.hardened': 'Solida',
+  'lab.cookie.secure': 'Secure',
+  'lab.cookie.httpOnly': 'HttpOnly',
+  'lab.cookie.sameSite': 'SameSite',
+  'lab.cookie.sameSite.unset': 'Non impostato',
+  'lab.cookie.sameSite.Strict': 'Strict',
+  'lab.cookie.sameSite.Lax': 'Lax',
+  'lab.cookie.sameSite.None': 'None',
+  'lab.cookie.hostPrefix': 'Prefisso __Host-',
+  'lab.cookie.domain': 'Attributo Domain',
+  'lab.cookie.header': 'Header Set-Cookie costruito (sintetico)',
+  'lab.cookie.predict': 'Prevedi cosa farà il browser',
+  'lab.cookie.fact.crossSitePost':
+    'Il cookie viene inviato quando un altro sito invia una POST al tuo sito?',
+  'lab.cookie.fact.crossSiteLink':
+    'Il cookie viene inviato quando un utente segue un link da un altro sito (navigazione GET)?',
+  'lab.cookie.fact.scriptRead':
+    'Uno script nella pagina può leggere il cookie con document.cookie?',
+  'lab.cookie.fact.plainHttp':
+    'Il cookie viene inviato anche su una connessione HTTP non cifrata?',
+  'lab.cookie.fact.subdomains': 'Il cookie viene inviato anche ai sottodomini?',
+  'lab.cookie.check': 'Confronta',
+  'lab.cookie.reset': 'Azzera',
+  'lab.cookie.needAll':
+    'Rispondi a tutte le domande per confrontare la tua previsione con il motore.',
+  'lab.cookie.result': 'Esito',
+  'lab.cookie.yourGuess': 'Tua previsione',
+  'lab.cookie.expected': 'Motore',
+  'lab.cookie.match': 'Corretta',
+  'lab.cookie.mismatch': 'Da rivedere',
+  'lab.cookie.score': '{ok} previsioni corrette su {n}.',
+  'lab.cookie.rejected.hostPrefixRules':
+    'Il browser rifiuta questo cookie: il prefisso __Host- richiede Secure, Path=/ e nessun attributo Domain.',
+  'lab.cookie.rejected.noneNeedsSecure':
+    'Il browser rifiuta questo cookie: SameSite=None è accettato solo insieme a Secure.',
+  'lab.cookie.reason.rejected':
+    'Il cookie non viene memorizzato, quindi non viene mai inviato né letto.',
+  'lab.cookie.reason.sameSiteNone':
+    'SameSite=None: il cookie accompagna anche le richieste tra siti diversi.',
+  'lab.cookie.reason.sameSiteLaxDefault':
+    'SameSite assente: i browser moderni applicano Lax per impostazione predefinita (il comportamento varia per browser e versione).',
+  'lab.cookie.reason.sameSiteLax':
+    'SameSite=Lax: il cookie viaggia solo con navigazioni di primo livello in GET, non con POST tra siti.',
+  'lab.cookie.reason.sameSiteStrict':
+    'SameSite=Strict: il cookie non viene mai inviato nelle richieste provenienti da un altro sito.',
+  'lab.cookie.reason.httpOnlySet':
+    'HttpOnly: il cookie è nascosto a document.cookie, quindi a uno script iniettato.',
+  'lab.cookie.reason.httpOnlyMissing':
+    'HttpOnly assente: qualunque script eseguito nella pagina può leggere il cookie.',
+  'lab.cookie.reason.secureSet': 'Secure: il cookie viaggia solo su HTTPS.',
+  'lab.cookie.reason.secureMissing':
+    'Secure assente: il cookie può essere inviato anche su HTTP in chiaro.',
+  'lab.cookie.reason.domainSet':
+    'Domain impostato: il cookie è condiviso con tutti i sottodomini.',
+  'lab.cookie.reason.hostOnly':
+    'Nessun Domain: il cookie resta legato al solo host che lo ha impostato.',
+  'lab.cookie.note':
+    "Il laboratorio descrive il comportamento dei browser moderni (RFC 6265bis); i dettagli variano per browser e versione. È una simulazione didattica: non prova la sicurezza di un'applicazione reale.",
+
+  // --- guida (collegamenti) ---
+  'study.openLab': 'Laboratorio',
+  'study.openAssess': 'Verifica',
+  'study.labsTitle': 'Pratica collegata',
+
+  // --- verifica ---
+  'assess.title': 'Verifica',
+  'assess.intro':
+    "Ogni esercizio parte da un'evidenza sintetica. Rispondere «dati insufficienti» è corretto quando le evidenze non bastano.",
+  'assess.module': 'Modulo',
+  'assess.all': 'Tutti i moduli',
+  'assess.answer': 'Rispondi',
+  'assess.retry': 'Riprova',
+  'assess.correct': 'Corretto',
+  'assess.wrong': 'Da rivedere',
+  'assess.why': 'Perché',
+  'assess.progress': '{done} su {total} risposti · {ok} corretti',
+  'assess.review': 'Ripasso',
+  'assess.review.empty': 'Nessun errore da ripassare.',
+  'assess.review.intro': 'Esercizi sbagliati: rileggi il modulo e riprova.',
+  'assess.openGuide': 'Guida',
+  'assess.reset': 'Azzera',
+  'assess.privacy':
+    "I progressi salvano solo id dell'esercizio, esito e giorno, in questo browser. Nessun invio.",
+  'assess.kind.concept': 'Concetto',
+  'assess.kind.evidence': 'Evidenza',
+  'assess.kind.decision': 'Decisione',
+  'assess.kind.uncertainty': 'Incertezza',
+  'assess.pick': 'Scegli una risposta',
+
+  'assess.cookie-httponly.q':
+    'Un servizio imposta il cookie di sessione con: Set-Cookie: sid=demo123; Path=/. Cosa dimostra questo header?',
+  'assess.cookie-httponly.o0':
+    'Che uno script eseguito nella pagina può leggere il cookie con document.cookie.',
+  'assess.cookie-httponly.o1': 'Che un attaccante ha già rubato la sessione.',
+  'assess.cookie-httponly.o2': 'Che il cookie è sicuro perché ha Path=/.',
+  'assess.cookie-httponly.w0':
+    "HttpOnly è assente: la configurazione espone il cookie agli script. È un'esposizione, non la prova di un furto.",
+  'assess.cookie-httponly.w1':
+    "L'header descrive una configurazione, non un evento. Per parlare di furto servono log di uso anomalo della sessione.",
+  'assess.cookie-httponly.w2':
+    'Path limita a quali percorsi viene inviato il cookie, ma non è un controllo di sicurezza contro lettura o intercettazione.',
+
+  'assess.cookie-secure.q':
+    "Il sito è raggiungibile in HTTPS, ma alcuni vecchi link usano ancora http://. Quale attributo impedisce l'invio del cookie di sessione su HTTP in chiaro?",
+  'assess.cookie-secure.o0': 'HttpOnly.',
+  'assess.cookie-secure.o1': 'Secure.',
+  'assess.cookie-secure.o2': 'SameSite=Lax.',
+  'assess.cookie-secure.w0':
+    'HttpOnly nasconde il cookie agli script; non controlla il canale su cui viene inviato.',
+  'assess.cookie-secure.w1':
+    'Secure fa inviare il cookie solo su connessioni HTTPS. Va unito a HSTS per ridurre i link in chiaro.',
+  'assess.cookie-secure.w2':
+    'SameSite riguarda le richieste tra siti diversi, non la cifratura del canale.',
+
+  'assess.cookie-lax-post.q':
+    'Un form su un altro sito invia una POST al tuo sito. Il cookie di sessione ha SameSite=Lax. Il browser invia il cookie?',
+  'assess.cookie-lax-post.o0': 'Sì, SameSite=Lax invia sempre il cookie.',
+  'assess.cookie-lax-post.o1':
+    'No: Lax invia il cookie solo nelle navigazioni di primo livello in GET.',
+  'assess.cookie-lax-post.o2': 'Dipende da HttpOnly.',
+  'assess.cookie-lax-post.w0':
+    'Lax non invia il cookie nelle POST tra siti: è proprio ciò che riduce il rischio di CSRF.',
+  'assess.cookie-lax-post.w1':
+    'Corretto. Attenzione ai limiti: un GET con effetti collaterali resta raggiungibile, quindi Lax non sostituisce i token anti-CSRF.',
+  'assess.cookie-lax-post.w2':
+    "HttpOnly riguarda la lettura da script, non l'invio del cookie nelle richieste.",
+
+  'assess.cookie-host-limits.q':
+    'Hai solo questo header: __Host-sid=x; Path=/; Secure; HttpOnly; SameSite=Strict. Un collega afferma: «quindi le sessioni sono al sicuro da ogni attacco». Cosa puoi sostenere?',
+  'assess.cookie-host-limits.o0':
+    "Che il cookie è ben configurato, ma l'header da solo non dimostra la sicurezza dell'applicazione (XSS, rotazione e scadenza della sessione, logica di autorizzazione).",
+  'assess.cookie-host-limits.o1':
+    'Che le sessioni sono al sicuro da ogni attacco.',
+  'assess.cookie-host-limits.o2':
+    'Nulla: i dati sono insufficienti anche per valutare la configurazione del cookie.',
+  'assess.cookie-host-limits.w0':
+    "Corretto: la configurazione è valutabile e solida, ma non si può estendere la conclusione all'intera applicazione.",
+  'assess.cookie-host-limits.w1':
+    'Una configurazione solida riduce rischi specifici; non esiste «al sicuro da ogni attacco» e un header non lo dimostra.',
+  'assess.cookie-host-limits.w2':
+    "Per valutare gli attributi del cookie i dati bastano: sono tutti nell'header. Mancano invece evidenze sul resto dell'applicazione.",
+
+  'assess.jwt-alg-none.q':
+    'L\'header decodificato di un token è {"alg":"none","typ":"JWT"} e la parte della firma è vuota. Cosa indica?',
+  'assess.jwt-alg-none.o0':
+    "Che il token non è firmato: un server che lo accettasse non potrebbe verificarne l'autenticità.",
+  'assess.jwt-alg-none.o1': 'Che il contenuto del token è cifrato.',
+  'assess.jwt-alg-none.o2':
+    'Che è la modalità più sicura perché non usa chiavi.',
+  'assess.jwt-alg-none.w0':
+    'Corretto. I server devono rifiutare alg=none e accettare solo gli algoritmi attesi.',
+  'assess.jwt-alg-none.w1':
+    'Un JWT firmato non è cifrato: il payload è leggibile da chiunque lo possieda.',
+  'assess.jwt-alg-none.w2':
+    "Senza firma nessuno può garantire chi ha emesso il token: è l'opposto di sicuro.",
+
+  'assess.jwt-decode-not-verify.q':
+    'Decodifichi il payload di un JWT da Base64URL e leggi i claim. Questo dimostra che la firma è valida?',
+  'assess.jwt-decode-not-verify.o0':
+    'Sì: se il payload si legge, il token è autentico.',
+  'assess.jwt-decode-not-verify.o1':
+    "No: decodificare non verifica la firma; serve la chiave o la chiave pubblica dell'emittente.",
+  'assess.jwt-decode-not-verify.o2': "Solo se l'algoritmo è HS256.",
+  'assess.jwt-decode-not-verify.w0':
+    "Il payload è solo codificato: chiunque può leggerlo o costruirne uno uguale. Non prova l'autenticità.",
+  'assess.jwt-decode-not-verify.w1':
+    'Corretto. La verifica della firma è un passaggio distinto, fatto con la chiave giusta.',
+  'assess.jwt-decode-not-verify.w2':
+    'Qualunque algoritmo richiede una verifica esplicita; leggere il payload non la sostituisce mai.',
+
+  'assess.jwt-expired-ok.q':
+    'Il claim exp di un token è nel passato. Un log mostra solo «GET /api/status 200» per quella richiesta, senza altri dettagli. Cosa concludi?',
+  'assess.jwt-expired-ok.o0':
+    'Che il server non controlla exp: è una vulnerabilità confermata.',
+  'assess.jwt-expired-ok.o1':
+    "Che i dati non bastano: servono la richiesta completa, l'orologio del server e se quell'endpoint richiede davvero autenticazione.",
+  'assess.jwt-expired-ok.o2': 'Che il token è stato rubato.',
+  'assess.jwt-expired-ok.w0':
+    'Un 200 su un endpoint che potrebbe essere pubblico non dimostra che exp venga ignorato.',
+  'assess.jwt-expired-ok.w1':
+    'Corretto: non si dichiara una vulnerabilità senza evidenze. Si indicano i dati mancanti e come verificarli in un ambiente di test.',
+  'assess.jwt-expired-ok.w2':
+    "Un token scaduto non indica un furto; il log non contiene alcuna prova sull'origine del token.",
+
+  'assess.csp-unsafe-inline.q':
+    "Una pagina risponde con: Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'. Qual è il limite principale?",
+  'assess.csp-unsafe-inline.o0':
+    "'unsafe-inline' consente gli script inline, quindi molte XSS iniettate restano eseguibili.",
+  'assess.csp-unsafe-inline.o1': 'Blocca tutti gli script della pagina.',
+  'assess.csp-unsafe-inline.o2': "'self' consente script da qualunque dominio.",
+  'assess.csp-unsafe-inline.w0':
+    'Corretto. Meglio nonce o hash per gli script inline necessari.',
+  'assess.csp-unsafe-inline.w1':
+    'Gli script dello stesso sito sono permessi: la policy non li blocca.',
+  'assess.csp-unsafe-inline.w2':
+    "'self' significa la sola origine della pagina, non qualunque dominio.",
+
+  'assess.csp-nonce.q':
+    "Devi consentire un solo script inline, senza usare 'unsafe-inline'. Quale meccanismo scegli?",
+  'assess.csp-nonce.o0':
+    "Un nonce casuale per risposta (o l'hash dello script) nella direttiva script-src.",
+  'assess.csp-nonce.o1': 'Aggiungere * a script-src.',
+  'assess.csp-nonce.o2': 'Disattivare la CSP su quella pagina.',
+  'assess.csp-nonce.w0':
+    "Corretto: solo lo script con il nonce (o l'hash) atteso viene eseguito.",
+  'assess.csp-nonce.w1':
+    '* consente script da qualsiasi origine: annulla il beneficio della policy.',
+  'assess.csp-nonce.w2':
+    "Senza CSP perdi un livello di difesa per l'intera pagina.",
+
+  'assess.csp-redirect.q':
+    "Un analizzatore automatico segnala «CSP assente». Hai solo l'header di una risposta 301 (redirect). Cosa fai?",
+  'assess.csp-redirect.o0': 'Dichiari che la pagina è vulnerabile a XSS.',
+  'assess.csp-redirect.o1':
+    'Controlli la risposta finale della pagina HTML: la policy può essere sulla risposta 200 e non sul redirect.',
+  'assess.csp-redirect.o2': 'Ignori il segnale perché gli strumenti sbagliano.',
+  'assess.csp-redirect.w0':
+    "L'assenza di CSP non è di per sé una vulnerabilità e qui non hai nemmeno la risposta rilevante.",
+  'assess.csp-redirect.w1':
+    "Corretto: serve l'evidenza giusta prima di concludere, poi si valuta se manca davvero la difesa.",
+  'assess.csp-redirect.w2':
+    'Ignorarlo non è proporzionato: il segnale va verificato, non scartato.',
+
+  'assess.encoding-base64.q':
+    'Un campo contiene U2VjcmV0MTIz. Il team dice che è «cifrato». Hai ragione di obiettare?',
+  'assess.encoding-base64.o0': 'No: Base64 è una forma di cifratura.',
+  'assess.encoding-base64.o1':
+    'Sì: Base64 è una codifica reversibile senza chiave, non protegge la riservatezza.',
+  'assess.encoding-base64.o2': 'Solo se è la variante URL-safe.',
+  'assess.encoding-base64.w0':
+    'Base64 non usa alcuna chiave: chiunque la decodifica.',
+  'assess.encoding-base64.w1':
+    'Corretto. Per la riservatezza serve una cifratura vera, con gestione delle chiavi.',
+  'assess.encoding-base64.w2':
+    "La variante URL-safe cambia l'alfabeto, non la natura della trasformazione.",
+
+  'assess.encoding-double.q':
+    'Nei log compare la stringa %253Cb%253E. Cosa è successo?',
+  'assess.encoding-double.o0':
+    'Doppia codifica percentuale: %25 è il carattere %, quindi una decodifica dà %3Cb%3E e una seconda dà <b>.',
+  'assess.encoding-double.o1': 'Un errore del database.',
+  'assess.encoding-double.o2': 'Il testo è stato cifrato dal server.',
+  'assess.encoding-double.w0':
+    'Corretto: la doppia codifica è usata per aggirare filtri che decodificano una volta sola.',
+  'assess.encoding-double.w1':
+    'Nulla nella stringa indica un errore del database: è una sequenza percentuale riconoscibile.',
+  'assess.encoding-double.w2':
+    'La codifica percentuale non cifra: è reversibile senza chiave.',
+
+  'assess.encoding-canonical.q':
+    "Un filtro decodifica l'input una volta e lo controlla; l'applicazione lo decodifica una seconda volta dopo il controllo. Quale principio corregge il difetto?",
+  'assess.encoding-canonical.o0':
+    'Canonicalizzare una sola volta, prima di validare, e validare la forma finale che verrà usata.',
+  'assess.encoding-canonical.o1': "Aggiungere un'altra decodifica nel filtro.",
+  'assess.encoding-canonical.o2': 'Vietare il carattere %.',
+  'assess.encoding-canonical.w0':
+    'Corretto: si valida ciò che verrà davvero usato, dopo una normalizzazione unica e prevedibile.',
+  'assess.encoding-canonical.w1':
+    "Decodifiche aggiuntive nel filtro non garantiscono di coincidere con quelle dell'applicazione.",
+  'assess.encoding-canonical.w2':
+    'Vietare % rompe dati legittimi e non risolve la discordanza tra filtro e applicazione.',
+};
+
+export const learningEn: Catalog = {
+  // --- sections ---
+  'nav.sections': 'Hexsmith sections',
+  'nav.subsections': 'Subsections',
+  'section.overview': 'Overview',
+  'section.guide': 'Guide',
+  'section.tools': 'Tools',
+  'section.labs': 'Labs',
+  'section.simulations': 'Simulations',
+  'section.glossary': 'Glossary',
+  'section.assessment': 'Assessment',
+  'hint.overview':
+    'Start here: the learning path, content coverage and quick access to the tools.',
+  'hint.glossary':
+    'Web security terms in alphabetical order: search, filter by category and jump to the linked study module.',
+  'hint.assessment':
+    'Exercises built on synthetic evidence: pick the best-justified answer, even when it is "insufficient data".',
+  'hint.lab.cookie':
+    'Change one attribute at a time, predict what the browser will do and compare your prediction with the engine.',
+
+  // --- overview ---
+  'overview.title': 'Web & application security lab',
+  'overview.lead':
+    'Learn to read cookies, tokens, policies and encodings on the web, to see what they really prove and which defence is needed. Everything runs in the browser, on synthetic data.',
+  'overview.chain.title': 'Learning path',
+  'overview.chain.desc':
+    'Each module follows the chain Guide → Tool → Lab → Simulation → Assessment. Where a step is not available yet it is marked as planned, not simulated.',
+  'overview.col.module': 'Module',
+  'overview.col.guide': 'Guide',
+  'overview.col.tool': 'Tool',
+  'overview.col.lab': 'Lab',
+  'overview.col.sim': 'Simulation',
+  'overview.col.assess': 'Assessment',
+  'overview.open': 'Open',
+  'overview.planned': 'Planned',
+  'overview.coverage':
+    '{modules} study modules · {labs} labs · {sims} simulation cases · {items} assessment exercises.',
+  'overview.tools.title': 'Quick access to the tools',
+  'overview.privacy':
+    'No input leaves the browser: no accounts, no uploads, no tracking.',
+
+  // --- glossary ---
+  'glossary.title': 'Glossary',
+  'glossary.search': 'Search for a term',
+  'glossary.category': 'Category',
+  'glossary.all': 'All',
+  'glossary.cat.token': 'Tokens',
+  'glossary.cat.cookie': 'Cookies',
+  'glossary.cat.csp': 'CSP',
+  'glossary.cat.encoding': 'Encodings',
+  'glossary.count': '{n} terms',
+  'glossary.empty': 'No term matches your search.',
+  'glossary.related': 'Related modules',
+  'glossary.openModule': 'Guide',
+
+  // --- labs ---
+  'lab.intro': 'An experiment on a single concept: configure, predict, check.',
+  'lab.cookie.title': 'Cookies: attributes and behaviour',
+  'lab.playground.title': 'Defense Playground',
+  'lab.yes': 'Yes',
+  'lab.no': 'No',
+  'lab.openGuide': 'Guide',
+  'lab.openSim': 'Simulation',
+  'lab.openAssess': 'Assessment',
+  'lab.cookie.configure': 'Configure the cookie',
+  'lab.cookie.presets': 'Starting configurations',
+  'lab.cookie.preset.weak': 'Weak',
+  'lab.cookie.preset.hardened': 'Hardened',
+  'lab.cookie.secure': 'Secure',
+  'lab.cookie.httpOnly': 'HttpOnly',
+  'lab.cookie.sameSite': 'SameSite',
+  'lab.cookie.sameSite.unset': 'Not set',
+  'lab.cookie.sameSite.Strict': 'Strict',
+  'lab.cookie.sameSite.Lax': 'Lax',
+  'lab.cookie.sameSite.None': 'None',
+  'lab.cookie.hostPrefix': '__Host- prefix',
+  'lab.cookie.domain': 'Domain attribute',
+  'lab.cookie.header': 'Constructed Set-Cookie header (synthetic)',
+  'lab.cookie.predict': 'Predict what the browser will do',
+  'lab.cookie.fact.crossSitePost':
+    'Is the cookie sent when another site submits a POST to your site?',
+  'lab.cookie.fact.crossSiteLink':
+    'Is the cookie sent when a user follows a link from another site (GET navigation)?',
+  'lab.cookie.fact.scriptRead':
+    'Can a script on the page read the cookie through document.cookie?',
+  'lab.cookie.fact.plainHttp':
+    'Is the cookie also sent over an unencrypted HTTP connection?',
+  'lab.cookie.fact.subdomains': 'Is the cookie also sent to subdomains?',
+  'lab.cookie.check': 'Compare',
+  'lab.cookie.reset': 'Reset',
+  'lab.cookie.needAll':
+    'Answer every question to compare your prediction with the engine.',
+  'lab.cookie.result': 'Result',
+  'lab.cookie.yourGuess': 'Your prediction',
+  'lab.cookie.expected': 'Engine',
+  'lab.cookie.match': 'Correct',
+  'lab.cookie.mismatch': 'Review',
+  'lab.cookie.score': '{ok} of {n} predictions correct.',
+  'lab.cookie.rejected.hostPrefixRules':
+    'The browser rejects this cookie: the __Host- prefix requires Secure, Path=/ and no Domain attribute.',
+  'lab.cookie.rejected.noneNeedsSecure':
+    'The browser rejects this cookie: SameSite=None is only accepted together with Secure.',
+  'lab.cookie.reason.rejected':
+    'The cookie is not stored, so it is never sent or read.',
+  'lab.cookie.reason.sameSiteNone':
+    'SameSite=None: the cookie also accompanies cross-site requests.',
+  'lab.cookie.reason.sameSiteLaxDefault':
+    'SameSite is absent: modern browsers apply Lax by default (behaviour varies by browser and version).',
+  'lab.cookie.reason.sameSiteLax':
+    'SameSite=Lax: the cookie only travels with top-level GET navigations, not with cross-site POSTs.',
+  'lab.cookie.reason.sameSiteStrict':
+    'SameSite=Strict: the cookie is never sent on requests coming from another site.',
+  'lab.cookie.reason.httpOnlySet':
+    'HttpOnly: the cookie is hidden from document.cookie, so from an injected script.',
+  'lab.cookie.reason.httpOnlyMissing':
+    'HttpOnly is absent: any script running in the page can read the cookie.',
+  'lab.cookie.reason.secureSet': 'Secure: the cookie only travels over HTTPS.',
+  'lab.cookie.reason.secureMissing':
+    'Secure is absent: the cookie may also be sent over plain HTTP.',
+  'lab.cookie.reason.domainSet':
+    'Domain is set: the cookie is shared with every subdomain.',
+  'lab.cookie.reason.hostOnly':
+    'No Domain: the cookie stays bound to the host that set it.',
+  'lab.cookie.note':
+    'The lab describes modern browser behaviour (RFC 6265bis); details vary by browser and version. It is an educational simulation: it does not prove the security of a real application.',
+
+  // --- guide (links) ---
+  'study.openLab': 'Lab',
+  'study.openAssess': 'Assessment',
+  'study.labsTitle': 'Linked practice',
+
+  // --- assessment ---
+  'assess.title': 'Assessment',
+  'assess.intro':
+    'Every exercise starts from synthetic evidence. Answering "insufficient data" is correct when the evidence is not enough.',
+  'assess.module': 'Module',
+  'assess.all': 'All modules',
+  'assess.answer': 'Answer',
+  'assess.retry': 'Retry',
+  'assess.correct': 'Correct',
+  'assess.wrong': 'Review',
+  'assess.why': 'Why',
+  'assess.progress': '{done} of {total} answered · {ok} correct',
+  'assess.review': 'Review',
+  'assess.review.empty': 'No mistakes to review.',
+  'assess.review.intro':
+    'Exercises you got wrong: reread the module and retry.',
+  'assess.openGuide': 'Guide',
+  'assess.reset': 'Reset',
+  'assess.privacy':
+    'Progress only stores the exercise id, the outcome and the day, in this browser. Nothing is sent.',
+  'assess.kind.concept': 'Concept',
+  'assess.kind.evidence': 'Evidence',
+  'assess.kind.decision': 'Decision',
+  'assess.kind.uncertainty': 'Uncertainty',
+  'assess.pick': 'Choose an answer',
+
+  'assess.cookie-httponly.q':
+    'A service sets its session cookie with: Set-Cookie: sid=demo123; Path=/. What does this header demonstrate?',
+  'assess.cookie-httponly.o0':
+    'That a script running in the page can read the cookie through document.cookie.',
+  'assess.cookie-httponly.o1':
+    'That an attacker has already stolen the session.',
+  'assess.cookie-httponly.o2': 'That the cookie is safe because it has Path=/.',
+  'assess.cookie-httponly.w0':
+    'HttpOnly is missing: the configuration exposes the cookie to scripts. It is an exposure, not proof of theft.',
+  'assess.cookie-httponly.w1':
+    'The header describes a configuration, not an event. Talking about theft requires logs of unusual session use.',
+  'assess.cookie-httponly.w2':
+    'Path limits which paths receive the cookie, but it is not a security control against reading or interception.',
+
+  'assess.cookie-secure.q':
+    'The site is reachable over HTTPS, but some old links still use http://. Which attribute prevents the session cookie from being sent over plain HTTP?',
+  'assess.cookie-secure.o0': 'HttpOnly.',
+  'assess.cookie-secure.o1': 'Secure.',
+  'assess.cookie-secure.o2': 'SameSite=Lax.',
+  'assess.cookie-secure.w0':
+    'HttpOnly hides the cookie from scripts; it does not control the channel it is sent on.',
+  'assess.cookie-secure.w1':
+    'Secure makes the cookie travel only over HTTPS. Combine it with HSTS to reduce plain-text links.',
+  'assess.cookie-secure.w2':
+    'SameSite concerns cross-site requests, not channel encryption.',
+
+  'assess.cookie-lax-post.q':
+    'A form on another site submits a POST to your site. The session cookie has SameSite=Lax. Does the browser send the cookie?',
+  'assess.cookie-lax-post.o0': 'Yes, SameSite=Lax always sends the cookie.',
+  'assess.cookie-lax-post.o1':
+    'No: Lax only sends the cookie on top-level GET navigations.',
+  'assess.cookie-lax-post.o2': 'It depends on HttpOnly.',
+  'assess.cookie-lax-post.w0':
+    'Lax does not send the cookie on cross-site POSTs: that is exactly what reduces CSRF risk.',
+  'assess.cookie-lax-post.w1':
+    'Correct. Mind the limits: a GET with side effects is still reachable, so Lax does not replace anti-CSRF tokens.',
+  'assess.cookie-lax-post.w2':
+    'HttpOnly concerns reading by scripts, not sending the cookie with requests.',
+
+  'assess.cookie-host-limits.q':
+    'You only have this header: __Host-sid=x; Path=/; Secure; HttpOnly; SameSite=Strict. A colleague says: "so sessions are safe from every attack". What can you support?',
+  'assess.cookie-host-limits.o0':
+    'That the cookie is well configured, but the header alone does not prove the application is secure (XSS, session rotation and expiry, authorisation logic).',
+  'assess.cookie-host-limits.o1': 'That sessions are safe from every attack.',
+  'assess.cookie-host-limits.o2':
+    'Nothing: the data is insufficient even to assess the cookie configuration.',
+  'assess.cookie-host-limits.w0':
+    'Correct: the configuration can be assessed and is solid, but the conclusion cannot be extended to the whole application.',
+  'assess.cookie-host-limits.w1':
+    'A solid configuration reduces specific risks; there is no "safe from every attack" and a header does not prove it.',
+  'assess.cookie-host-limits.w2':
+    'The data is enough to assess the cookie attributes: they are all in the header. What is missing is evidence about the rest of the application.',
+
+  'assess.jwt-alg-none.q':
+    'The decoded header of a token is {"alg":"none","typ":"JWT"} and the signature part is empty. What does this indicate?',
+  'assess.jwt-alg-none.o0':
+    'That the token is unsigned: a server that accepted it could not verify its authenticity.',
+  'assess.jwt-alg-none.o1': 'That the token content is encrypted.',
+  'assess.jwt-alg-none.o2':
+    'That it is the safest mode because it uses no keys.',
+  'assess.jwt-alg-none.w0':
+    'Correct. Servers must reject alg=none and accept only the expected algorithms.',
+  'assess.jwt-alg-none.w1':
+    'A signed JWT is not encrypted: the payload is readable by anyone who holds it.',
+  'assess.jwt-alg-none.w2':
+    'Without a signature nobody can vouch for who issued the token: it is the opposite of safe.',
+
+  'assess.jwt-decode-not-verify.q':
+    'You decode the payload of a JWT from Base64URL and read the claims. Does that prove the signature is valid?',
+  'assess.jwt-decode-not-verify.o0':
+    'Yes: if the payload is readable, the token is authentic.',
+  'assess.jwt-decode-not-verify.o1':
+    "No: decoding does not verify the signature; you need the key or the issuer's public key.",
+  'assess.jwt-decode-not-verify.o2': 'Only if the algorithm is HS256.',
+  'assess.jwt-decode-not-verify.w0':
+    'The payload is merely encoded: anyone can read it or build an identical one. It does not prove authenticity.',
+  'assess.jwt-decode-not-verify.w1':
+    'Correct. Signature verification is a separate step, done with the right key.',
+  'assess.jwt-decode-not-verify.w2':
+    'Every algorithm needs an explicit verification; reading the payload never replaces it.',
+
+  'assess.jwt-expired-ok.q':
+    'A token\'s exp claim is in the past. A log only shows "GET /api/status 200" for that request, with no other detail. What do you conclude?',
+  'assess.jwt-expired-ok.o0':
+    'That the server does not check exp: a confirmed vulnerability.',
+  'assess.jwt-expired-ok.o1':
+    'That the data is not enough: you need the full request, the server clock and whether that endpoint really requires authentication.',
+  'assess.jwt-expired-ok.o2': 'That the token was stolen.',
+  'assess.jwt-expired-ok.w0':
+    'A 200 on an endpoint that may be public does not prove exp is ignored.',
+  'assess.jwt-expired-ok.w1':
+    'Correct: a vulnerability is not declared without evidence. You list the missing data and how to check it in a test environment.',
+  'assess.jwt-expired-ok.w2':
+    'An expired token does not indicate theft; the log holds no evidence about where the token came from.',
+
+  'assess.csp-unsafe-inline.q':
+    "A page replies with: Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'. What is the main limitation?",
+  'assess.csp-unsafe-inline.o0':
+    "'unsafe-inline' allows inline scripts, so many injected XSS payloads can still run.",
+  'assess.csp-unsafe-inline.o1': 'It blocks every script on the page.',
+  'assess.csp-unsafe-inline.o2': "'self' allows scripts from any domain.",
+  'assess.csp-unsafe-inline.w0':
+    'Correct. Prefer a nonce or hash for the inline scripts you really need.',
+  'assess.csp-unsafe-inline.w1':
+    'Scripts from the same site are allowed: the policy does not block them.',
+  'assess.csp-unsafe-inline.w2':
+    "'self' means the page's own origin only, not any domain.",
+
+  'assess.csp-nonce.q':
+    "You must allow one inline script without using 'unsafe-inline'. Which mechanism do you choose?",
+  'assess.csp-nonce.o0':
+    "A random per-response nonce (or the script's hash) in the script-src directive.",
+  'assess.csp-nonce.o1': 'Add * to script-src.',
+  'assess.csp-nonce.o2': 'Turn CSP off for that page.',
+  'assess.csp-nonce.w0':
+    'Correct: only the script carrying the expected nonce (or hash) runs.',
+  'assess.csp-nonce.w1':
+    '* allows scripts from any origin: it cancels the benefit of the policy.',
+  'assess.csp-nonce.w2':
+    'Without CSP you lose a defence layer for the whole page.',
+
+  'assess.csp-redirect.q':
+    'An automatic scanner reports "CSP missing". You only have the header of a 301 (redirect) response. What do you do?',
+  'assess.csp-redirect.o0': 'Declare the page vulnerable to XSS.',
+  'assess.csp-redirect.o1':
+    'Check the final HTML response: the policy may be on the 200 response rather than on the redirect.',
+  'assess.csp-redirect.o2': 'Ignore the signal because tools are often wrong.',
+  'assess.csp-redirect.w0':
+    'A missing CSP is not a vulnerability by itself, and here you do not even hold the relevant response.',
+  'assess.csp-redirect.w1':
+    'Correct: get the right evidence before concluding, then judge whether the defence is really missing.',
+  'assess.csp-redirect.w2':
+    'Ignoring it is not proportionate: the signal should be verified, not dismissed.',
+
+  'assess.encoding-base64.q':
+    'A field contains U2VjcmV0MTIz. The team says it is "encrypted". Are you right to object?',
+  'assess.encoding-base64.o0': 'No: Base64 is a form of encryption.',
+  'assess.encoding-base64.o1':
+    'Yes: Base64 is a reversible encoding without a key and does not protect confidentiality.',
+  'assess.encoding-base64.o2': 'Only if it is the URL-safe variant.',
+  'assess.encoding-base64.w0': 'Base64 uses no key: anyone can decode it.',
+  'assess.encoding-base64.w1':
+    'Correct. Confidentiality needs real encryption, with key management.',
+  'assess.encoding-base64.w2':
+    'The URL-safe variant changes the alphabet, not the nature of the transformation.',
+
+  'assess.encoding-double.q':
+    'The string %253Cb%253E appears in the logs. What happened?',
+  'assess.encoding-double.o0':
+    'Double percent-encoding: %25 is the % character, so one decode gives %3Cb%3E and a second gives <b>.',
+  'assess.encoding-double.o1': 'A database error.',
+  'assess.encoding-double.o2': 'The server encrypted the text.',
+  'assess.encoding-double.w0':
+    'Correct: double encoding is used to slip past filters that decode only once.',
+  'assess.encoding-double.w1':
+    'Nothing in the string points to a database error: it is a recognisable percent sequence.',
+  'assess.encoding-double.w2':
+    'Percent-encoding does not encrypt: it is reversible without a key.',
+
+  'assess.encoding-canonical.q':
+    'A filter decodes the input once and checks it; the application decodes it a second time after the check. Which principle fixes the flaw?',
+  'assess.encoding-canonical.o0':
+    'Canonicalise once, before validating, and validate the final form that will actually be used.',
+  'assess.encoding-canonical.o1': 'Add another decoding step to the filter.',
+  'assess.encoding-canonical.o2': 'Forbid the % character.',
+  'assess.encoding-canonical.w0':
+    'Correct: you validate what will really be used, after a single, predictable normalisation.',
+  'assess.encoding-canonical.w1':
+    "Extra decoding steps in the filter do not guarantee matching the application's own decoding.",
+  'assess.encoding-canonical.w2':
+    'Forbidding % breaks legitimate data and does not fix the mismatch between filter and application.',
+};

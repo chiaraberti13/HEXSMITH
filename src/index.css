@@ -1121,6 +1121,231 @@ body {
   padding: 0.5rem 0.7rem;
 }
 
+/* ---- Navigation: second-level tabs, overview, glossary, labs, assessment ---- */
+.wf-subtabs {
+  flex-wrap: wrap;
+}
+
+.wf-subtabs .ds-subtab {
+  flex: 1 1 auto;
+  padding: 0 var(--ds-space-3);
+  white-space: nowrap;
+}
+
+.wf-subpanel[hidden] {
+  display: none;
+}
+
+.wf-subpanel,
+.wf-overview,
+.wf-glossary,
+.wf-lab,
+.wf-assess {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
+
+.wf-overview__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.wf-overview__icon {
+  flex: none;
+  width: var(--ds-icon-lg);
+  height: var(--ds-icon-lg);
+  color: var(--wf-amber);
+}
+
+.wf-overview__title {
+  margin: 0;
+  font-size: 20px;
+  color: var(--wf-fg);
+}
+
+.wf-overview__lead {
+  margin: 0;
+  color: var(--wf-fg);
+}
+
+.wf-overview__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+.wf-table-wrap {
+  overflow-x: auto;
+}
+
+.wf-overview__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.wf-overview__table th,
+.wf-overview__table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--wf-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.wf-overview__table thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wf-muted);
+}
+
+.wf-glossary__controls .wf-input-text {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wf-glossary__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  margin: 0;
+}
+
+.wf-glossary__entry {
+  padding-left: var(--ds-space-3);
+  border-left: 3px solid transparent;
+}
+
+.wf-glossary__entry[data-focused='true'] {
+  border-left-color: var(--wf-amber);
+}
+
+.wf-glossary__entry dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  color: var(--wf-fg);
+}
+
+.wf-glossary__entry dd {
+  margin: var(--ds-space-1) 0 0;
+}
+
+.wf-glossary__def {
+  margin: 0 0 var(--ds-space-2);
+  color: var(--wf-fg);
+}
+
+.wf-glossary__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0;
+}
+
+.wf-lab__presets,
+.wf-lab__controls,
+.wf-lab__actions,
+.wf-lab__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.wf-lab__check,
+.wf-lab__radio,
+.wf-lab__select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.wf-lab__header {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.wf-lab__rejected {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--wf-danger);
+  border-radius: var(--wf-radius-sm);
+  background: var(--wf-danger-weak);
+  color: var(--wf-fg);
+}
+
+.wf-lab__question,
+.wf-assess__fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2) var(--ds-space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.wf-lab__question legend,
+.wf-assess__fieldset legend {
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--ds-space-2);
+  color: var(--wf-fg);
+  font-weight: 600;
+}
+
+.wf-assess__fieldset {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.wf-lab__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wf-lab__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.wf-assess__option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.wf-assess__why {
+  margin: 0 0 var(--ds-space-1) var(--ds-space-5);
+  padding: 0.4rem 0.7rem;
+  border-left: 3px solid var(--wf-border-strong);
+  border-radius: var(--wf-radius-sm);
+  background: var(--wf-surface-2);
+  color: var(--wf-fg);
+  font-size: 14px;
+}
+
+.wf-assess__why[data-correct='true'] {
+  border-left-color: var(--wf-ok);
+}
+
+.wf-assess__why[data-correct='false'] {
+  border-left-color: var(--wf-danger);
+}
+
 /* ---- Footer ---- */
 .wf-footer {
   border-top: 1px solid var(--wf-border);

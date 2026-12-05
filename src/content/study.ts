@@ -56,6 +56,8 @@ export interface StudyModule {
   toolIds: readonly string[];
   /** Termini del glossario rilevanti (id in `content/glossary.ts`). */
   glossary: readonly GlossaryId[];
+  /** Laboratori collegati (id in `content/labs.ts`; il laboratorio cita a sua volta il modulo). */
+  labIds: readonly string[];
 }
 
 export const STUDY_MODULES: readonly StudyModule[] = [
@@ -72,6 +74,7 @@ export const STUDY_MODULES: readonly StudyModule[] = [
       'exp',
       'signature-verification',
     ],
+    labIds: [],
   },
   {
     id: 'cookie',
@@ -79,6 +82,7 @@ export const STUDY_MODULES: readonly StudyModule[] = [
     simulationId: 'cookie',
     toolIds: ['cookie-inspect'],
     glossary: ['secure', 'httponly', 'samesite', 'host-prefix'],
+    labIds: ['cookie'],
   },
   {
     id: 'csp',
@@ -86,6 +90,7 @@ export const STUDY_MODULES: readonly StudyModule[] = [
     simulationId: 'csp',
     toolIds: ['csp-analyze'],
     glossary: ['csp', 'unsafe-inline', 'nonce', 'default-src'],
+    labIds: [],
   },
   {
     id: 'encoding',
@@ -93,6 +98,7 @@ export const STUDY_MODULES: readonly StudyModule[] = [
     simulationId: 'encoding',
     toolIds: ['base64-decode', 'url-decode', 'hex-decode'],
     glossary: ['base64', 'percent-encoding', 'hex', 'canonicalization'],
+    labIds: [],
   },
 ];
 

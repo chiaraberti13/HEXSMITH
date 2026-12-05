@@ -1,0 +1,166 @@
+import { useMemo, useState } from 'react';
+import {
+  GLOSSARY,
+  GLOSSARY_CATEGORIES,
+  type GlossaryCategory,
+} from '../content/glossary.ts';
+import { STUDY_MODULES } from '../content/study.ts';
+import { LABS } from '../content/labs.ts';
+import { translate, type Lang } from '../i18n/index.ts';
+import type { Route } from '../navigation.ts';
+
+interface GlossaryPageProps {
+  lang: Lang;
+  /** Termine da evidenziare (deep link `#/glossary/<id>`). */
+  focusId?: string | undefined;
+  onNavigate: (route: Route) => void;
+}
+
+/** Normalizza per la ricerca: minuscole e senza segni diacritici. */
+function fold(value: string): string {
+  return value.toLocaleLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+/**
+ * Glossario A–Z ricercabile, con filtro per categoria e collegamenti ai moduli di
+ * studio e ai laboratori che usano ogni termine (relazione derivata dai cataloghi,
+ * quindi sempre coerente con la Guida).
+ */
+export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
+  const t = (key: string, params?: Record<string, string | number>) =>
+    translate(lang, key, params);
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<GlossaryCategory | 'all'>('all');
+
+  const entries = useMemo(() => {
+    const collator = new Intl.Collator(lang);
+    return GLOSSARY.map((term) => ({
+      term,
+      title: translate(lang, `${term.i18nBase}.term`),
+      def: translate(lang, `${term.i18nBase}.def`),
+      modules: STUDY_MODULES.filter((m) =>
+        m.glossary.includes(term.id as never),
+      ),
+      labs: LABS.filter((l) => l.glossary.includes(term.id as never)),
+    })).sort((a, b) => collator.compare(a.title, b.title));
+  }, [lang]);
+
+  const needle = fold(query.trim());
+  const visible = entries.filter(
+    (entry) =>
+      (category === 'all' || entry.term.category === category) &&
+      (!needle || fold(`${entry.title} ${entry.def}`).includes(needle)),
+  );
+
+  const groups = new Map<string, typeof visible>();
+  for (const entry of visible) {
+    const letter = fold(entry.title.charAt(0)).toLocaleUpperCase() || '#';
+    groups.set(letter, [...(groups.get(letter) ?? []), entry]);
+  }
+
+  return (
+    <div className="wf-glossary">
+      <section className="wf-panel wf-glossary__controls">
+        <label className="wf-panel__label" htmlFor="wf-glossary-search">
+          {t('glossary.search')}
+        </label>
+        <input
+          id="wf-glossary-search"
+          type="search"
+          className="wf-input-text"
+          value={query}
+          autoComplete="off"
+          spellCheck={false}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <div
+          className="wf-segmented"
+          role="group"
+          aria-label={t('glossary.category')}
+        >
+          {(['all', ...GLOSSARY_CATEGORIES] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              className="ds-btn ds-btn--sm"
+              aria-pressed={category === value}
+              onClick={() => setCategory(value)}
+            >
+              {value === 'all' ? t('glossary.all') : t(`glossary.cat.${value}`)}
+            </button>
+          ))}
+        </div>
+        <p className="wf-detect__hint" role="status">
+          {visible.length > 0
+            ? t('glossary.count', { n: visible.length })
+            : t('glossary.empty')}
+        </p>
+      </section>
+
+      {[...groups.entries()].map(([letter, items]) => (
+        <section
+          key={letter}
+          className="wf-panel wf-glossary__group"
+          aria-labelledby={`wf-glossary-letter-${letter}`}
+        >
+          <h3 id={`wf-glossary-letter-${letter}`} className="wf-study__h">
+            {letter}
+          </h3>
+          <dl className="wf-glossary__list">
+            {items.map(({ term, title, def, modules, labs }) => (
+              <div
+                key={term.id}
+                id={`wf-term-${term.id}`}
+                className="wf-glossary__entry"
+                data-focused={focusId === term.id ? 'true' : undefined}
+              >
+                <dt>
+                  <strong>{title}</strong>
+                  <span className="wf-chip">
+                    {t(`glossary.cat.${term.category}`)}
+                  </span>
+                </dt>
+                <dd>
+                  <p className="wf-glossary__def">{def}</p>
+                  {(modules.length > 0 || labs.length > 0) && (
+                    <p className="wf-glossary__links">
+                      <span className="wf-panel__label">
+                        {t('glossary.related')}
+                      </span>{' '}
+                      {modules.map((module) => (
+                        <button
+                          key={module.id}
+                          type="button"
+                          className="ds-btn ds-btn--sm"
+                          aria-label={`${t('glossary.openModule')}: ${translate(lang, `${module.i18nBase}.title`)}`}
+                          onClick={() =>
+                            onNavigate({ section: 'guide', item: module.id })
+                          }
+                        >
+                          {t('glossary.openModule')}
+                        </button>
+                      ))}
+                      {labs.map((lab) => (
+                        <button
+                          key={lab.id}
+                          type="button"
+                          className="ds-btn ds-btn--sm"
+                          aria-label={`${t('overview.col.lab')}: ${translate(lang, `${lab.i18nBase}.title`)}`}
+                          onClick={() =>
+                            onNavigate({ section: 'labs', item: lab.id })
+                          }
+                        >
+                          {t('overview.col.lab')}
+                        </button>
+                      ))}
+                    </p>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  );
+}

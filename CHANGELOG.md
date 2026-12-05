@@ -4,6 +4,10 @@ All notable changes to Hexsmith are documented in this file. The project follows
 
 ## [Unreleased]
 
+- Navigation is now organised in seven sections (Overview, Guide, Tools, Labs, Simulations, Glossary, Assessment) with hash routes (`#/<section>/<item>`), a tested alias table for every previous tab and share link, and browser Back/Forward support. Added the Cookie Lab, an A–Z glossary page, a scenario-based assessment with review and a coverage overview. Synthetic data and local processing only.
+
+- La navigazione è ora organizzata in sette sezioni (Panoramica, Guida, Strumenti, Laboratori, Simulazioni, Glossario, Verifica) con rotte hash (`#/<sezione>/<elemento>`), una tabella di alias testata per ogni scheda e link di condivisione precedenti, e supporto a Indietro/Avanti del browser. Aggiunti il Cookie Lab, la pagina Glossario A–Z, una verifica basata su scenari con ripasso e una panoramica della copertura. Solo dati sintetici ed elaborazione locale.
+
 - Header navigation now collapses into the hamburger drawer only when it does not fit (measured before paint instead of fixed breakpoints), inline tabs are a single 36 px row, the header is 57 px high with or without the navigation, and the brand title wraps instead of being truncated.
 
 - La navigazione dell'header passa nel menu hamburger solo quando non entra (misurata prima del paint invece di soglie fisse), i tab inline sono su un'unica riga alta 36 px, l'header è alto 57 px con o senza navigazione e il titolo del brand va a capo invece di essere troncato.

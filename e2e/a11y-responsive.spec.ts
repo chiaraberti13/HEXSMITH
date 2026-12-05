@@ -1,29 +1,30 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { openRoute } from './helpers.ts';
 
 /**
  * DESIGN-01: nessuna violazione WCAG 2 AA seria/critica (contrasto incluso)
  * sui flussi principali anche su viewport stretta (320 px) e nel tema chiaro,
  * non solo nel tema scuro di default coperto da `a11y.spec.ts`.
  */
-const TABS = ['Trasforma', 'Componi', 'Contesto XSS'];
+const TABS = [
+  '#/overview',
+  '#/tools/transform',
+  '#/tools/compose',
+  '#/tools/context',
+  '#/labs/cookie',
+  '#/guide',
+  '#/glossary',
+  '#/assessment',
+];
 
 async function skipOnboarding(page: Page) {
   const skip = page.getByRole('button', { name: 'Salta' });
   if (await skip.isVisible().catch(() => false)) await skip.click();
 }
 
-/** Below 1280px the sections live in the hamburger drawer (design-system contract). */
-async function openTab(page: Page, name: string) {
-  const tab = page.getByRole('tab', { name, exact: true });
-  if (await tab.isVisible()) {
-    await tab.click();
-    return;
-  }
-  await page.locator('[data-ds="menu-button"]').click();
-  const drawer = page.getByRole('dialog');
-  await drawer.getByRole('button', { name, exact: true }).click();
-  await expect(drawer).toBeHidden();
+async function openTab(page: Page, hash: string) {
+  await openRoute(page, hash);
 }
 
 async function scan(page: Page, label: string) {
@@ -55,6 +56,7 @@ test.describe('responsive + theme a11y (DESIGN-01)', () => {
   }) => {
     await page.goto('/');
     await skipOnboarding(page);
+    await openTab(page, '#/tools/transform');
     await page.getByLabel('Operazione').selectOption('http-inspect');
     await page
       .getByLabel('Input')

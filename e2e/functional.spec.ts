@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/tools/transform');
   const skip = page.getByRole('button', { name: 'Salta' });
   if (await skip.isVisible().catch(() => false)) await skip.click();
 });
@@ -36,9 +36,11 @@ test('the regex tester runs in a worker and shows matches', async ({
 });
 
 test('supports keyboard navigation between tool tabs', async ({ page }) => {
-  const transform = page.getByRole('tab', { name: 'Trasforma' });
-  const compose = page.getByRole('tab', { name: 'Componi' });
-  const last = page.getByRole('tab', { name: 'Studio' });
+  await page.goto('/#/overview');
+  const transform = page.getByRole('tab', { name: 'Panoramica', exact: true });
+  const compose = page.getByRole('tab', { name: 'Guida', exact: true });
+  const last = page.getByRole('tab', { name: 'Verifica', exact: true });
+  await expect(transform).toBeVisible();
 
   await transform.focus();
   await page.keyboard.press('ArrowRight');
@@ -56,7 +58,7 @@ test('supports keyboard navigation between tool tabs', async ({ page }) => {
   await expect(transform).toBeFocused();
   // The header utilities (mode, wizard, help, language, theme) sit between the tab list
   // and the panel; the panel must stay reachable by Tab, and Tab must leave the tablist.
-  const panel = page.getByRole('tabpanel', { name: 'Trasforma' });
+  const panel = page.getByRole('tabpanel', { name: 'Panoramica' });
   for (let i = 0; i < 12; i += 1) {
     await page.keyboard.press('Tab');
     if (await panel.evaluate((el) => el === document.activeElement)) break;
@@ -182,7 +184,7 @@ test('runs a guided simulation and opens its explanation note', async ({
 test('study guide: switches level, uses the glossary and links to practice', async ({
   page,
 }) => {
-  await page.getByRole('tab', { name: 'Studio' }).click();
+  await page.getByRole('tab', { name: 'Guida', exact: true }).click();
   // base level is shown first
   await expect(page.getByText('Obiettivi di apprendimento')).toBeVisible();
   await expect(page.getByText('Meccanismi interni')).toHaveCount(0);
@@ -211,10 +213,9 @@ test('study guide: switches level, uses the glossary and links to practice', asy
 
   // practice → theory
   await page.getByRole('button', { name: 'Studio', exact: true }).click();
-  await expect(page.getByRole('tab', { name: 'Studio' })).toHaveAttribute(
-    'aria-selected',
-    'true',
-  );
+  await expect(
+    page.getByRole('tab', { name: 'Guida', exact: true }),
+  ).toHaveAttribute('aria-selected', 'true');
 });
 
 test('the simulation mockup runs edited synthetic input on demand', async ({
@@ -242,15 +243,15 @@ test('below 1280px the sections move into the hamburger drawer', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/#/overview');
   const menu = page.locator('[data-ds="menu-button"]');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await menu.click();
   const drawer = page.getByRole('dialog');
   await expect(drawer).toBeVisible();
-  await drawer.getByRole('button', { name: 'Regex', exact: true }).click();
+  await drawer.getByRole('button', { name: 'Strumenti', exact: true }).click();
   await expect(drawer).toBeHidden();
-  await expect(page.getByRole('tabpanel', { name: 'Regex' })).toBeFocused();
+  await expect(page.getByRole('tabpanel', { name: 'Strumenti' })).toBeFocused();
   await menu.click();
   await expect(
     drawer.getByRole('button', { name: 'Chiudi il menu' }),

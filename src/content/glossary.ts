@@ -8,7 +8,38 @@ export interface GlossaryTerm {
   id: string;
   /** Base i18n: `glossary.<id>.{term,def}`. */
   i18nBase: string;
+  /** Categoria per i filtri della pagina Glossario (chiave i18n `glossary.cat.<categoria>`). */
+  category: GlossaryCategory;
 }
+
+export const GLOSSARY_CATEGORIES = [
+  'token',
+  'cookie',
+  'csp',
+  'encoding',
+] as const;
+export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number];
+
+const CATEGORY_OF: Readonly<Record<string, GlossaryCategory>> = {
+  jwt: 'token',
+  claim: 'token',
+  'alg-none': 'token',
+  hs256: 'token',
+  exp: 'token',
+  'signature-verification': 'token',
+  secure: 'cookie',
+  httponly: 'cookie',
+  samesite: 'cookie',
+  'host-prefix': 'cookie',
+  csp: 'csp',
+  'unsafe-inline': 'csp',
+  nonce: 'csp',
+  'default-src': 'csp',
+  base64: 'encoding',
+  'percent-encoding': 'encoding',
+  hex: 'encoding',
+  canonicalization: 'encoding',
+};
 
 const IDS = [
   'jwt',
@@ -36,6 +67,7 @@ export type GlossaryId = (typeof IDS)[number];
 export const GLOSSARY: readonly GlossaryTerm[] = IDS.map((id) => ({
   id,
   i18nBase: `glossary.${id}`,
+  category: CATEGORY_OF[id] ?? 'token',
 }));
 
 export const GLOSSARY_BY_ID: ReadonlyMap<string, GlossaryTerm> = new Map(

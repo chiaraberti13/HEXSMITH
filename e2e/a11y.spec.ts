@@ -1,15 +1,20 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { openRoute } from './helpers.ts';
 
-const TABS = [
-  'Trasforma',
-  'Componi',
-  'Contesto XSS',
-  'Payload',
-  'Playground',
-  'Regex',
-  'Simulazioni',
-  'Studio',
+const VIEWS: Array<[string, string]> = [
+  ['overview', '#/overview'],
+  ['transform', '#/tools/transform'],
+  ['compose', '#/tools/compose'],
+  ['context', '#/tools/context'],
+  ['payloads', '#/tools/payloads'],
+  ['regex', '#/tools/regex'],
+  ['cookie lab', '#/labs/cookie'],
+  ['playground', '#/labs/playground'],
+  ['simulations', '#/simulations'],
+  ['guide', '#/guide'],
+  ['glossary', '#/glossary'],
+  ['assessment', '#/assessment'],
 ];
 
 test.beforeEach(async ({ page }) => {
@@ -18,11 +23,11 @@ test.beforeEach(async ({ page }) => {
   if (await skip.isVisible().catch(() => false)) await skip.click();
 });
 
-for (const tab of TABS) {
-  test(`no serious or critical WCAG 2 AA violations: ${tab}`, async ({
+for (const [name, hash] of VIEWS) {
+  test(`no serious or critical WCAG 2 AA violations: ${name}`, async ({
     page,
   }) => {
-    await page.getByRole('tab', { name: tab }).click();
+    await openRoute(page, hash);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])
       .analyze();

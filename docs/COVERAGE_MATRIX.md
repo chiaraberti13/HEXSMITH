@@ -36,19 +36,19 @@ Inventario: 19 operazioni del Workbench (base64/url/html/hex/unicode encode-deco
 | # | Modulo | Guida | Strumento | Laboratorio | Simulazione | Verifica |
 |---|---|---|---|---|---|---|
 | 1 | Rappresentazione dati (bit, byte, ASCII, UTF-8, Unicode) | PL | P (unicode escape) | PL | — | PL |
-| 2 | Encoding e decoding | D (base+avanzato) | D | PL (Encoding Lab) | D (3 casi) | PL |
+| 2 | Encoding e decoding | D (base+avanzato) | D | PL (Encoding Lab) | D (3 casi) | D (3 esercizi) |
 | 3 | Hashing e integrità | PL | D (MD5, SHA-*) | PL | — | PL |
 | 4 | HMAC | PL | P (motore `lib/hmac` presente, nessuna UI dedicata) | PL | — | PL |
 | 5 | HTTP | PL | D (ispettore HTTP) | PL | PL | PL |
-| 6 | Cookie e sessioni | D | D | PL | D (3 casi) | PL |
-| 7 | JWT | D | D | PL | D (3 casi) | PL |
-| 8 | Browser security: SOP, CORS, CSP | P (solo CSP) | D (analizzatore CSP) | PL | D (CSP, 3 casi) | PL |
+| 6 | Cookie e sessioni | D | D | D (Cookie Lab) | D (3 casi) | D (4 esercizi) |
+| 7 | JWT | D | D | PL | D (3 casi) | D (3 esercizi) |
+| 8 | Browser security: SOP, CORS, CSP | P (solo CSP) | D (analizzatore CSP) | PL | D (CSP, 3 casi) | P (3 esercizi, solo CSP) |
 | 9 | Sicurezza dell'input | PL | D (sanitizzazione) | D (Defense Playground) | PL | PL |
 | 10 | XSS e injection | PL | D (XSS/Payload Explorer inerti) | PL | PL | PL |
 | 11 | Regex / ReDoS | PL | D (worker con timeout) | PL | — | PL |
 | 12 | Security assessment | PL | P (ReportView) | — | PL | PL |
 
-Ambienti di simulazione (§6 del mandato): DevTools · HTTP Security Inspector · portale aziendale simulato · Secure Code Review — **tutti PL**. Obiettivo indicativo del mandato (12 moduli, ~10 laboratori, 4 ambienti, ≥ 24 casi) subordinato alla copertura effettiva: oggi 4 moduli D, 1 laboratorio D, 0 ambienti, 12 casi.
+Ambienti di simulazione (§6 del mandato): DevTools · HTTP Security Inspector · portale aziendale simulato · Secure Code Review — **tutti PL**. Obiettivo indicativo del mandato (12 moduli, ~10 laboratori, 4 ambienti, ≥ 24 casi) subordinato alla copertura effettiva: oggi 4 moduli D, 2 laboratori D (Defense Playground, Cookie Lab), 0 ambienti, 12 casi, 13 esercizi di verifica.
 
 ## 4. Verifiche manuali
 

@@ -1,15 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
-  ArrowLeftRight,
-  Bug,
+  BookOpen,
+  ClipboardCheck,
   Compass,
   FlaskConical,
-  GraduationCap,
-  Layers,
-  Regex,
-  SquareTerminal,
+  LayoutGrid,
+  Library,
+  MonitorPlay,
+  Wrench,
   type LucideIcon,
-  Braces,
 } from 'lucide-react';
 import { AppHeader, ICONS, Icon, type NavItem } from './ds';
 import { useAppStore } from './store.ts';
@@ -24,8 +23,24 @@ import { DefensePlayground } from './components/DefensePlayground.tsx';
 import { RegexTester } from './components/RegexTester.tsx';
 import { SimulationExplorer } from './components/SimulationExplorer.tsx';
 import { StudyGuide } from './components/StudyGuide.tsx';
+import { Overview } from './components/Overview.tsx';
+import { GlossaryPage } from './components/GlossaryPage.tsx';
+import { CookieLab } from './components/CookieLab.tsx';
+import { AssessmentView } from './components/AssessmentView.tsx';
+import { SubPanel, SubTabs } from './components/SubTabs.tsx';
 import { SIMULATIONS } from './content/simulations.ts';
+import { LABS } from './content/labs.ts';
 import { STUDY_MODULES, STUDY_BY_SIMULATION } from './content/study.ts';
+import {
+  SECTIONS,
+  TOOL_TABS,
+  formatRoute,
+  parseRoute,
+  sameRoute,
+  type Route,
+  type Section,
+  type ToolTab,
+} from './navigation.ts';
 import { Wizard } from './components/Wizard.tsx';
 import { Onboarding } from './components/Onboarding.tsx';
 
@@ -47,33 +62,29 @@ function FangMark() {
   );
 }
 
-const TABS = [
-  'transform',
-  'compose',
-  'context',
-  'payloads',
-  'playground',
-  'regex',
-  'simulations',
-  'study',
-] as const;
-type Tab = (typeof TABS)[number];
-
-const TAB_ICONS: Record<Tab, LucideIcon> = {
-  transform: ArrowLeftRight,
-  compose: Layers,
-  context: Braces,
-  payloads: Bug,
-  playground: SquareTerminal,
-  regex: Regex,
-  simulations: FlaskConical,
-  study: GraduationCap,
+const SECTION_ICONS: Record<Section, LucideIcon> = {
+  overview: LayoutGrid,
+  guide: BookOpen,
+  tools: Wrench,
+  labs: FlaskConical,
+  simulations: MonitorPlay,
+  glossary: Library,
+  assessment: ClipboardCheck,
 };
 
 const FIRST_CONTEXT_ID = XSS_CONTEXTS[0]?.id ?? '';
 const FIRST_PACK_ID = PAYLOAD_PACKS[0]?.id ?? '';
 const FIRST_SCENARIO_ID = SIMULATIONS[0]?.id ?? '';
 const FIRST_MODULE_ID = STUDY_MODULES[0]?.id ?? '';
+const FIRST_LAB_ID = LABS[0]?.id ?? '';
+
+function toolOf(item: string | undefined): ToolTab {
+  return TOOL_TABS.includes(item as ToolTab) ? (item as ToolTab) : 'transform';
+}
+
+function initialRoute(): Route {
+  return parseRoute(typeof window === 'undefined' ? '' : window.location.hash);
+}
 
 export default function App() {
   const { lang, setLang, mode, setMode, onboardingSeen, dismissOnboarding } =
@@ -83,37 +94,72 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const [tab, setTab] = useState<Tab>('transform');
-  const [composeVisited, setComposeVisited] = useState(false);
+  const [route, setRoute] = useState<Route>(initialRoute);
+  const [composeVisited, setComposeVisited] = useState(
+    () => route.section === 'tools' && route.item === 'compose',
+  );
+  // La sezione Strumenti resta montata (nascosta) dopo la prima visita: input, operazione
+  // scelta e ricetta non si perdono passando ad altre sezioni.
+  const [toolsVisited, setToolsVisited] = useState(
+    () => route.section === 'tools',
+  );
+  const [toolTab, setToolTab] = useState<ToolTab>(() => toolOf(route.item));
   const [wizardOpen, setWizardOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(!onboardingSeen);
   const [xssContextId, setXssContextId] = useState(FIRST_CONTEXT_ID);
   const [packId, setPackId] = useState(FIRST_PACK_ID);
-  const [simScenarioId, setSimScenarioId] = useState(FIRST_SCENARIO_ID);
-  const [studyModuleId, setStudyModuleId] = useState(FIRST_MODULE_ID);
+
+  const applyRoute = useCallback((next: Route) => {
+    setRoute(next);
+    if (next.section === 'tools') {
+      setToolsVisited(true);
+      setToolTab(toolOf(next.item));
+      if (next.item === 'compose') setComposeVisited(true);
+    }
+  }, []);
+
+  // Indietro/Avanti e link diretti: il fragment è la fonte di verità della rotta.
+  useEffect(() => {
+    const onHashChange = () => applyRoute(parseRoute(window.location.hash));
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [applyRoute]);
+
+  const navigate = useCallback(
+    (next: Route) => {
+      if (sameRoute(next, route)) return;
+      applyRoute(next);
+      window.location.hash = formatRoute(next);
+    },
+    [route, applyRoute],
+  );
+
+  const t = (key: string) => translate(lang, key);
+
+  const section = route.section;
+  const labId = LABS.some((lab) => lab.id === route.item)
+    ? (route.item as string)
+    : FIRST_LAB_ID;
+  const moduleId = STUDY_MODULES.some((module) => module.id === route.item)
+    ? (route.item as string)
+    : FIRST_MODULE_ID;
+  const scenarioId = SIMULATIONS.some((scenario) => scenario.id === route.item)
+    ? (route.item as string)
+    : FIRST_SCENARIO_ID;
 
   // Navigazione bidirezionale pratica ↔ teoria.
   function openStudyFor(simulationId: string) {
     const module = STUDY_BY_SIMULATION.get(simulationId);
-    if (module) setStudyModuleId(module.id);
-    setTab('study');
+    navigate({ section: 'guide', item: module?.id ?? FIRST_MODULE_ID });
   }
 
   function openSimulationFor(simulationId: string) {
-    setSimScenarioId(simulationId);
-    setTab('simulations');
-  }
-
-  const t = (key: string) => translate(lang, key);
-
-  function selectTab(id: Tab) {
-    setTab(id);
-    if (id === 'compose') setComposeVisited(true);
+    navigate({ section: 'simulations', item: simulationId });
   }
 
   function pickFromWizard(contextId: string) {
     setXssContextId(contextId);
-    setTab('context');
+    navigate({ section: 'tools', item: 'context' });
     setWizardOpen(false);
   }
 
@@ -122,14 +168,26 @@ export default function App() {
     dismissOnboarding();
   }
 
-  const navItems: NavItem[] = TABS.map((id) => ({
+  const hint = (() => {
+    if (section === 'tools') return t(`guide.${toolTab}`);
+    if (section === 'guide') return t('guide.study');
+    if (section === 'simulations') return t('guide.simulations');
+    if (section === 'labs') {
+      return labId === 'playground'
+        ? t('guide.playground')
+        : t(`hint.lab.${labId}`);
+    }
+    return t(`hint.${section}`);
+  })();
+
+  const navItems: NavItem[] = SECTIONS.map((id) => ({
     id,
-    label: t(`tab.${id}`),
-    icon: TAB_ICONS[id],
-    current: tab === id,
+    label: t(`section.${id}`),
+    icon: SECTION_ICONS[id],
+    current: section === id,
     tabId: `wf-tab-${id}`,
     panelId: `wf-panel-${id}`,
-    onSelect: () => selectTab(id),
+    onSelect: () => navigate({ section: id }),
   }));
 
   // After choosing a section from the drawer, move focus to the section's content.
@@ -189,19 +247,24 @@ export default function App() {
             ))}
           </div>
         </div>
-        {mode === 'guided' && <p className="wf-guide">{t(`guide.${tab}`)}</p>}
+        {mode === 'guided' && <p className="wf-guide">{hint}</p>}
 
         <main className="wf-main">
-          {TABS.map((id) => (
+          {toolsVisited && (
             <section
-              key={id}
-              id={`wf-panel-${id}`}
+              id="wf-panel-tools"
               role="tabpanel"
-              aria-labelledby={`wf-tab-${id}`}
+              aria-labelledby="wf-tab-tools"
               tabIndex={0}
-              hidden={tab !== id}
+              hidden={section !== 'tools'}
             >
-              {id === 'transform' && (
+              <SubTabs
+                label={t('nav.subsections')}
+                items={TOOL_TABS.map((id) => ({ id, label: t(`tab.${id}`) }))}
+                current={toolTab}
+                onSelect={(id) => navigate({ section: 'tools', item: id })}
+              />
+              <SubPanel id="transform" hidden={toolTab !== 'transform'}>
                 <>
                   {mode === 'guided' && (
                     <section className="wf-intro" aria-label={t('intro.lead')}>
@@ -231,46 +294,113 @@ export default function App() {
                   )}
                   <Workbench lang={lang} />
                 </>
+              </SubPanel>
+              {composeVisited && (
+                <SubPanel id="compose" hidden={toolTab !== 'compose'}>
+                  <RecipeBoard lang={lang} />
+                </SubPanel>
               )}
-              {id === 'compose' && composeVisited && (
-                <RecipeBoard lang={lang} />
+              {toolTab === 'context' && (
+                <SubPanel id="context">
+                  <XssExplorer
+                    lang={lang}
+                    contextId={xssContextId}
+                    onContextChange={setXssContextId}
+                  />
+                </SubPanel>
               )}
-              {id === 'context' && tab === id && (
-                <XssExplorer
+              {toolTab === 'payloads' && (
+                <SubPanel id="payloads">
+                  <PayloadExplorer
+                    lang={lang}
+                    packId={packId}
+                    onPackChange={setPackId}
+                  />
+                </SubPanel>
+              )}
+              {toolTab === 'regex' && (
+                <SubPanel id="regex">
+                  <RegexTester lang={lang} />
+                </SubPanel>
+              )}
+            </section>
+          )}
+          {section !== 'tools' && (
+            <section
+              id={`wf-panel-${section}`}
+              role="tabpanel"
+              aria-labelledby={`wf-tab-${section}`}
+              tabIndex={0}
+            >
+              {section === 'overview' && (
+                <Overview lang={lang} onNavigate={navigate} />
+              )}
+
+              {section === 'guide' && (
+                <StudyGuide
                   lang={lang}
-                  contextId={xssContextId}
-                  onContextChange={setXssContextId}
+                  moduleId={moduleId}
+                  onModuleChange={(id) =>
+                    navigate({ section: 'guide', item: id })
+                  }
+                  onOpenSimulation={openSimulationFor}
+                  onOpenLab={(id) => navigate({ section: 'labs', item: id })}
+                  onOpenAssessment={(id) =>
+                    navigate({ section: 'assessment', item: id })
+                  }
                 />
               )}
-              {id === 'payloads' && tab === id && (
-                <PayloadExplorer
-                  lang={lang}
-                  packId={packId}
-                  onPackChange={setPackId}
-                />
+
+              {section === 'labs' && (
+                <>
+                  <SubTabs
+                    label={t('nav.subsections')}
+                    items={LABS.map((lab) => ({
+                      id: lab.id,
+                      label: t(`${lab.i18nBase}.title`),
+                    }))}
+                    current={labId}
+                    onSelect={(id) => navigate({ section: 'labs', item: id })}
+                  />
+                  <SubPanel id={labId}>
+                    {labId === 'cookie' && (
+                      <CookieLab lang={lang} onNavigate={navigate} />
+                    )}
+                    {labId === 'playground' && (
+                      <DefensePlayground lang={lang} />
+                    )}
+                  </SubPanel>
+                </>
               )}
-              {id === 'playground' && tab === id && (
-                <DefensePlayground lang={lang} />
-              )}
-              {id === 'regex' && tab === id && <RegexTester lang={lang} />}
-              {id === 'simulations' && tab === id && (
+
+              {section === 'simulations' && (
                 <SimulationExplorer
                   lang={lang}
-                  scenarioId={simScenarioId}
-                  onScenarioChange={setSimScenarioId}
+                  scenarioId={scenarioId}
+                  onScenarioChange={(id) =>
+                    navigate({ section: 'simulations', item: id })
+                  }
                   onOpenStudy={openStudyFor}
                 />
               )}
-              {id === 'study' && tab === id && (
-                <StudyGuide
+
+              {section === 'glossary' && (
+                <GlossaryPage
                   lang={lang}
-                  moduleId={studyModuleId}
-                  onModuleChange={setStudyModuleId}
-                  onOpenSimulation={openSimulationFor}
+                  focusId={route.item}
+                  onNavigate={navigate}
+                />
+              )}
+
+              {section === 'assessment' && (
+                <AssessmentView
+                  lang={lang}
+                  moduleId={route.item}
+                  onNavigate={navigate}
                 />
               )}
             </section>
-          ))}
+          )}
         </main>
 
         <footer className="wf-footer">

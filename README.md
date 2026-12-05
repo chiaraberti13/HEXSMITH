@@ -67,7 +67,10 @@ correct fix into their stack. A beginner uses the guided mode and the
 - **Format auto-detect** that suggests the likely decoding, applied only on manual confirmation.
 - **Guided workflows** with defense panels, a sanitized HTML preview, and a regular expression tester.
 - **Interactive tool mockups**: guided scenarios (JWT, cookies, CSP, encoding) on synthetic-only data. Pick a preset case or edit the input and parameters, read the inert simulated command line, and launch a simulated execution that runs the real tool locally and explains what you observe, what it means and — above all — what you cannot conclude. No commands, network or file access.
-- **Multi-level study guide** (`Studio` tab): Base/Advanced tracks per module, operational checklists (including "what not to infer"), an inline glossary, and two-way links to the matching simulation.
+- **Seven sections** (Overview, Guide, Tools, Labs, Simulations, Glossary, Assessment) with shareable deep links (`#/labs/cookie`); legacy links such as `#study` or `#recipe=…` keep working.
+- **Cookie Lab**: predict the effect of each `Set-Cookie` attribute, then compare with the real local inspector. Synthetic data only, no network.
+- **Assessment**: scenario-based exercises with an explanation for every option and a review list; only the exercise id, outcome and day are stored locally.
+- **Multi-level study guide** (`Guide` section): Base/Advanced tracks per module, operational checklists (including "what not to infer"), an inline glossary, and two-way links to the matching simulation.
 
 ## 🗺️ Architecture Diagram
 

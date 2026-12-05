@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openSection, skipOnboarding } from './helpers.ts';
 
 /**
  * Gate di privacy (roadmap): l'app non deve fare richieste di rete inattese.
@@ -19,22 +20,29 @@ test('makes no unexpected network requests while in use', async ({ page }) => {
     unexpected.push(url);
   });
 
-  await page.goto('/');
-  const skip = page.getByRole('button', { name: 'Salta' });
-  if (await skip.isVisible().catch(() => false)) await skip.click();
+  await page.goto('/#/tools/transform');
+  await skipOnboarding(page);
 
-  // Exercise all three flows and the wizard.
+  // Exercise every section: tools, the cookie lab and the playground, the guide,
+  // the simulations, the glossary and the assessment.
   await page.getByRole('tab', { name: 'Componi' }).click();
   await page.getByRole('button', { name: 'Aggiungi', exact: true }).click();
   await page.getByRole('tab', { name: 'Contesto XSS' }).click();
   await page.getByRole('button', { name: 'Suggerisci', exact: true }).click();
   await page.getByRole('button', { name: 'URL / href' }).click();
   await page.getByRole('tab', { name: 'Payload' }).click();
-  await page.getByRole('tab', { name: 'Playground' }).click();
   await page.getByRole('tab', { name: 'Regex' }).click();
-  await page.getByRole('tab', { name: 'Simulazioni' }).click();
-  await page.getByRole('tab', { name: 'Studio' }).click();
-  await page.getByRole('tab', { name: 'Trasforma' }).click();
+  await openSection(page, 'Laboratori');
+  await page.getByRole('button', { name: 'Solida' }).click();
+  await page.getByRole('tab', { name: 'Defense Playground' }).click();
+  await openSection(page, 'Simulazioni');
+  await openSection(page, 'Guida');
+  await openSection(page, 'Glossario');
+  await page.getByLabel('Cerca un termine').fill('cookie');
+  await openSection(page, 'Verifica');
+  await page.getByRole('radio').first().check();
+  await page.getByRole('button', { name: 'Rispondi' }).first().click();
+  await openSection(page, 'Panoramica');
   await page.waitForTimeout(500);
 
   expect(unexpected, unexpected.join('\n')).toEqual([]);

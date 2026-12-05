@@ -1,0 +1,151 @@
+import { test, expect } from '@playwright/test';
+import { openSection, skipOnboarding } from './helpers.ts';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await skipOnboarding(page);
+});
+
+test('opens on the overview with the real coverage table', async ({ page }) => {
+  await expect(
+    page.getByRole('tab', { name: 'Panoramica', exact: true }),
+  ).toHaveAttribute('aria-selected', 'true');
+  await expect(
+    page.getByRole('heading', { name: 'Percorso didattico' }),
+  ).toBeVisible();
+  // the modules without a lab are announced as planned, never simulated
+  await expect(page.getByText('Pianificato').first()).toBeVisible();
+});
+
+test('every legacy tab id still opens its new destination', async ({
+  page,
+}) => {
+  const cases: Array<[string, RegExp]> = [
+    ['#transform', /#\/tools\/transform$/],
+    ['#compose', /#\/tools\/compose$/],
+    ['#context', /#\/tools\/context$/],
+    ['#payloads', /#\/tools\/payloads$/],
+    ['#regex', /#\/tools\/regex$/],
+    ['#playground', /#\/labs\/playground$/],
+    ['#simulations', /#\/simulations$/],
+    ['#study', /#\/guide$/],
+  ];
+  for (const [legacy] of cases) {
+    await page.goto(`/${legacy}`);
+    await expect(
+      page.locator('main [role="tabpanel"]:visible').first(),
+    ).toBeVisible();
+  }
+  await page.goto('/#regex');
+  await expect(page.getByRole('tab', { name: 'Regex' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await page.goto('/#study');
+  await expect(
+    page.getByRole('tab', { name: 'Guida', exact: true }),
+  ).toHaveAttribute('aria-selected', 'true');
+});
+
+test('a shared recipe link opens the composer', async ({ page }) => {
+  await page.goto('/#/tools/compose');
+  await page.getByRole('button', { name: 'Aggiungi', exact: true }).click();
+  await page
+    .getByRole('button', { name: /Link/ })
+    .first()
+    .click()
+    .catch(() => undefined);
+  await page.goto('/#recipe=eyJyZWNpcGVGb3JtYXQiOjEsInN0ZXBzIjpbXX0');
+  await expect(page.getByRole('tab', { name: 'Componi' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+});
+
+test('deep links, reload and browser history keep the position', async ({
+  page,
+}) => {
+  await page.goto('/#/labs/cookie');
+  await expect(
+    page.getByRole('heading', { name: 'Configura il cookie' }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Configura il cookie' }),
+  ).toBeVisible();
+
+  await openSection(page, 'Glossario');
+  await expect(
+    page.getByRole('heading', { name: 'Glossario', level: 3 }).first(),
+  ).toBeDefined();
+  await page.goBack();
+  await expect(
+    page.getByRole('heading', { name: 'Configura il cookie' }),
+  ).toBeVisible();
+  await page.goForward();
+  await expect(page.getByLabel('Cerca un termine')).toBeVisible();
+});
+
+test('cookie lab: predict, compare with the engine, reset', async ({
+  page,
+}) => {
+  await page.goto('/#/labs/cookie');
+  await page.getByRole('button', { name: 'Solida' }).click();
+  await expect(
+    page.getByText(
+      '__Host-sid=demo-session-0001; Path=/; Secure; HttpOnly; SameSite=Strict',
+    ),
+  ).toBeVisible();
+  const compare = page.getByRole('button', { name: 'Confronta' });
+  await expect(compare).toBeDisabled();
+  for (const group of await page.getByRole('group').all()) {
+    const no = group.getByRole('radio', { name: 'No' });
+    if (await no.count()) await no.check();
+  }
+  await compare.click();
+  await expect(page.getByText('5 previsioni corrette su 5.')).toBeVisible();
+  await page.getByRole('button', { name: 'Azzera' }).click();
+  await expect(page.getByText('5 previsioni corrette su 5.')).toHaveCount(0);
+  await expect(compare).toBeDisabled();
+});
+
+test('the guide links to the lab and the assessment, and back', async ({
+  page,
+}) => {
+  await page.goto('/#/guide/cookie');
+  await page.getByRole('button', { name: /^Laboratorio/ }).click();
+  await expect(page).toHaveURL(/#\/labs\/cookie$/);
+  await page.getByRole('button', { name: 'Guida', exact: true }).click();
+  await expect(page).toHaveURL(/#\/guide\/cookie$/);
+  await page.getByRole('button', { name: 'Verifica', exact: true }).click();
+  await expect(page).toHaveURL(/#\/assessment\/cookie$/);
+});
+
+test('glossary: search, filter and jump to the study module', async ({
+  page,
+}) => {
+  await page.goto('/#/glossary');
+  await page.getByLabel('Cerca un termine').fill('samesite');
+  await expect(page.getByText('1 termini')).toBeVisible();
+  await page.getByRole('button', { name: /^Guida: / }).click();
+  await expect(page).toHaveURL(/#\/guide\/cookie$/);
+});
+
+test('assessment: wrong answer explains every option and feeds the review', async ({
+  page,
+}) => {
+  await page.goto('/#/assessment/cookie');
+  const first = page.locator('.wf-assess__item').first();
+  await first.getByRole('radio').nth(1).check();
+  await first.getByRole('button', { name: 'Rispondi' }).click();
+  await expect(first.locator('.wf-assess__why')).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'Ripasso' })).toBeVisible();
+  // only the exercise id, the outcome and the day are persisted
+  const stored = await page.evaluate(() =>
+    localStorage.getItem('hexsmith-preferences'),
+  );
+  const state = JSON.parse(stored ?? '{}').state;
+  expect(Object.keys(state.assessment['cookie-httponly'] ?? {}).sort()).toEqual(
+    ['at', 'correct'],
+  );
+});

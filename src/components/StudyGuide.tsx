@@ -10,6 +10,7 @@ import {
   type StudyLevel,
 } from '../content/study.ts';
 import { OPERATION_BY_ID } from '../content/operations.ts';
+import { ASSESSMENT_BY_MODULE } from '../content/assessment.ts';
 import { translate, type Lang } from '../i18n/index.ts';
 import { ICONS, Icon } from '../ds';
 
@@ -19,6 +20,10 @@ interface StudyGuideProps {
   onModuleChange: (id: string) => void;
   /** Vai alla simulazione collegata (teoria → pratica). */
   onOpenSimulation: (simulationId: string) => void;
+  /** Vai a un laboratorio collegato (teoria → pratica controllata). */
+  onOpenLab: (labId: string) => void;
+  /** Vai agli esercizi di verifica del modulo. */
+  onOpenAssessment: (moduleId: string) => void;
 }
 
 /** Rende una stringa separata da "\n" come elenco puntato. */
@@ -42,6 +47,8 @@ export function StudyGuide({
   moduleId,
   onModuleChange,
   onOpenSimulation,
+  onOpenLab,
+  onOpenAssessment,
 }: StudyGuideProps) {
   const t = (key: string) => translate(lang, key);
   const [level, setLevel] = useState<StudyLevel>('base');
@@ -131,6 +138,26 @@ export function StudyGuide({
           >
             {t('study.openSim')}
           </button>
+          {module.labIds.map((labId) => (
+            <button
+              key={labId}
+              type="button"
+              className="ds-btn"
+              aria-label={`${t('study.openLab')}: ${t(`lab.${labId}.title`)}`}
+              onClick={() => onOpenLab(labId)}
+            >
+              {t('study.openLab')}
+            </button>
+          ))}
+          {ASSESSMENT_BY_MODULE.has(module.id) && (
+            <button
+              type="button"
+              className="ds-btn"
+              onClick={() => onOpenAssessment(module.id)}
+            >
+              {t('study.openAssess')}
+            </button>
+          )}
         </div>
 
         <div className="wf-study__tools">

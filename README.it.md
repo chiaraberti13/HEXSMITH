@@ -67,7 +67,10 @@ guidata e il wizard "Suggerisci".
 - **Auto-detect del formato** che suggerisce la decodifica probabile, applicata solo su conferma manuale.
 - **Percorsi guidati** con pannelli di difesa, anteprima HTML sanificata e tester di espressioni regolari.
 - **Mockup interattivi degli strumenti**: scenari guidati (JWT, cookie, CSP, codifiche) su dati esclusivamente sintetici. Scegli un caso preimpostato oppure modifica input e parametri, leggi la riga di comando simulata inerte e lancia un'esecuzione simulata che esegue lo strumento reale in locale e spiega cosa osservi, cosa significa e — soprattutto — cosa non puoi concludere. Nessun comando, nessuna rete, nessun accesso ai file.
-- **Guida allo studio multi-livello** (scheda `Studio`): tracce Base/Avanzato per modulo, checklist operative (inclusa "cosa non inferire"), glossario inline e collegamenti bidirezionali alla simulazione corrispondente.
+- **Sette sezioni** (Panoramica, Guida, Strumenti, Laboratori, Simulazioni, Glossario, Verifica) con deep link condivisibili (`#/labs/cookie`); i link storici come `#study` o `#recipe=…` continuano a funzionare.
+- **Cookie Lab**: prevedi l'effetto di ogni attributo `Set-Cookie`, poi confronta con l'ispettore locale reale. Solo dati sintetici, nessuna rete.
+- **Verifica**: esercizi basati su scenari con spiegazione per ogni opzione e lista di ripasso; in locale si salvano solo id esercizio, esito e giorno.
+- **Guida allo studio multi-livello** (sezione `Guida`): tracce Base/Avanzato per modulo, checklist operative (inclusa "cosa non inferire"), glossario inline e collegamenti bidirezionali alla simulazione corrispondente.
 
 ## 🗺️ Diagramma dell’architettura
 
