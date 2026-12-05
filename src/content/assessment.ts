@@ -28,6 +28,22 @@ export interface AssessmentItem {
 
 export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
   {
+    id: 'http-host',
+    moduleId: 'http',
+    level: 'base',
+    kind: 'evidence',
+    correct: 1,
+    glossary: ['http-host'],
+  },
+  {
+    id: 'http-framing',
+    moduleId: 'http',
+    level: 'advanced',
+    kind: 'uncertainty',
+    correct: 2,
+    glossary: ['http-framing'],
+  },
+  {
     id: 'cookie-httponly',
     moduleId: 'cookie',
     level: 'base',

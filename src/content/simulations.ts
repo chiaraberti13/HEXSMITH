@@ -89,6 +89,37 @@ const JWT_EXPIRED = jwt(
 
 export const SIMULATIONS: readonly Simulation[] = [
   {
+    id: 'http',
+    i18nBase: 'sim.http',
+    cases: [
+      {
+        id: 'http-normal',
+        i18nBase: 'sim.http.normal',
+        difficulty: 'intro',
+        verdict: 'correct',
+        opId: 'http-inspect',
+        input: 'GET /account HTTP/1.1\nHost: portal.example',
+      },
+      {
+        id: 'http-duplicate',
+        i18nBase: 'sim.http.duplicate',
+        difficulty: 'practitioner',
+        verdict: 'dangerous',
+        opId: 'http-inspect',
+        input:
+          'GET /account HTTP/1.1\nHost: portal.example\nHost: other.example',
+      },
+      {
+        id: 'http-missing',
+        i18nBase: 'sim.http.missing',
+        difficulty: 'advanced',
+        verdict: 'ambiguous',
+        opId: 'http-inspect',
+        input: 'GET /account HTTP/1.1',
+      },
+    ],
+  },
+  {
     id: 'jwt',
     i18nBase: 'sim.jwt',
     cases: [

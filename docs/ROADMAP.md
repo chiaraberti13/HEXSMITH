@@ -29,7 +29,9 @@
 
 **Avanzamento (2026-12-05).** EV-02 e EV-03 implementati in `src/navigation.ts` (rotte `#/<sezione>[/<elemento>]`, tabella `ROUTE_ALIASES`, link `#recipe=` → Strumenti/Componi), `Overview`, `GlossaryPage`, `AssessmentView`, `CookieLab` (motore `src/lib/cookie-lab.ts`, riuso dell'ispettore cookie), contenuti `src/content/{labs,assessment}.ts` e cataloghi `src/i18n/learning.ts`. Verifiche eseguite: 38 file e 217 unit test verdi, `tsc` ed `eslint` puliti, build verde, 40 e2e Chromium verdi (functional, a11y, a11y-responsive, privacy, navigation), header misurato a 360–1920 px senza overflow (inline da 1180 px). Lo stato dello store usa solo id esercizio, esito e giorno (test e2e). Restano non verificate: revisione umana tecnica/didattica/linguistica, tecnologie assistive reali, dispositivi reali.
 
-**Punto di ripresa.** Prossima attività: EV-04 su HEXSMITH (moduli HTTP, SOP/CORS, hashing/HMAC con UI, XSS/injection) dopo aver avviato EV-02/EV-03 su CRACKLAB e BITERADAR.
+**Tranche EV-04 HTTP (2026-12-05).** Aggiunti guida IT/EN, tre simulazioni collegate all’ispettore HTTP, due esercizi e due termini. Test: 217 unit/component test verdi, più un nuovo test mirato sulle tre fixture (9/9 test HTTP); build e lint verdi. Laboratorio HTTP interattivo ancora da realizzare.
+
+**Punto di ripresa.** Completare laboratorio HTTP, poi hashing/HMAC, SOP/CORS e gli altri moduli EV-04.
 
 ### Criteri di chiusura della fase 0–1
 
@@ -39,7 +41,7 @@
 | EV-01 | FEATURE_DONE | P0 | EV-00 | Standard didattico e di scenario condiviso, riferimenti consultati in sola lettura | [LEARNING_MODEL.md](LEARNING_MODEL.md), [SCENARIO_STANDARD.md](SCENARIO_STANDARD.md) |
 | EV-02 | FEATURE_DONE | P0 | EV-01 | Navigazione a sette macrosezioni con alias `ROUTE_ALIASES`, deep link, Back/Forward e offline invariati | `src/navigation.test.ts`; e2e `navigation.spec.ts` + regressione (40 verdi) |
 | EV-03 | FEATURE_DONE | P0 | EV-02 | Fetta verticale completa (guida, strumento, laboratorio, simulazione, glossario, verifica) | `catalog.test.ts`, parità IT/EN (`i18n/index.test.ts`), e2e privacy; revisione umana dei contenuti ancora da svolgere |
-| EV-04 | TODO | P1 | EV-03 | Espansione ai moduli, ai laboratori e ai casi del mandato | matrice di copertura aggiornata |
+| EV-04 | PARTIAL | P1 | EV-03 | Espansione ai moduli, ai laboratori e ai casi del mandato | matrice di copertura aggiornata |
 | EV-05 | TODO | P1 | EV-04 | Consolidamento: ricerca globale, percorsi, feedback, progressi non sensibili, accessibilità | axe + prova tastiera |
 | EV-06 | TODO | P2 | EV-05 | Collegamenti tra applicazioni facoltativi (dataset fittizio CyberLab Enterprise) | nessuna dipendenza obbligatoria |
 | EV-07 | TODO | P0 | EV-06 | Audit finale e rilascio | tutte le verifiche applicabili |

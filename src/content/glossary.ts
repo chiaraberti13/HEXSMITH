@@ -13,6 +13,7 @@ export interface GlossaryTerm {
 }
 
 export const GLOSSARY_CATEGORIES = [
+  'http',
   'token',
   'cookie',
   'csp',
@@ -21,6 +22,8 @@ export const GLOSSARY_CATEGORIES = [
 export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number];
 
 const CATEGORY_OF: Readonly<Record<string, GlossaryCategory>> = {
+  'http-host': 'http',
+  'http-framing': 'http',
   jwt: 'token',
   claim: 'token',
   'alg-none': 'token',
@@ -42,6 +45,8 @@ const CATEGORY_OF: Readonly<Record<string, GlossaryCategory>> = {
 };
 
 const IDS = [
+  'http-host',
+  'http-framing',
   'jwt',
   'claim',
   'alg-none',

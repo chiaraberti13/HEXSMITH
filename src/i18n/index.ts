@@ -13,6 +13,23 @@ export type TranslateParams = Record<string, string | number>;
 type Catalog = Record<string, string>;
 
 const it: Catalog = {
+  'sim.http.label': 'Richiesta HTTP',
+  'sim.http.intro': 'Confronta tre richieste sintetiche.',
+  'sim.http.normal.title': 'Host singolo',
+  'sim.http.normal.observe': 'Un solo Host nel report.',
+  'sim.http.normal.meaning': 'La destinazione dichiarata è univoca.',
+  'sim.http.normal.cannot': 'Non dimostra autenticazione.',
+  'sim.http.normal.action': 'Verifica la configurazione attesa.',
+  'sim.http.duplicate.title': 'Host duplicato',
+  'sim.http.duplicate.observe': 'Il report evidenzia Host duplicato.',
+  'sim.http.duplicate.meaning': 'La richiesta HTTP/1.1 non è valida.',
+  'sim.http.duplicate.cannot': 'Non dimostra un attacco riuscito.',
+  'sim.http.duplicate.action': 'Rifiuta la richiesta ambigua.',
+  'sim.http.missing.title': 'Host assente',
+  'sim.http.missing.observe': 'Il report segnala Host mancante.',
+  'sim.http.missing.meaning': 'La richiesta è incompleta per HTTP/1.1.',
+  'sim.http.missing.cannot': 'Non conosci la causa della mancanza.',
+  'sim.http.missing.action': 'Verifica la cattura originale.',
   'hmac.enterKey':
     'Inserisci una chiave per calcolare il codice di autenticazione.',
   // --- chrome ---
@@ -808,6 +825,23 @@ const it: Catalog = {
 };
 
 const en: Catalog = {
+  'sim.http.label': 'HTTP request',
+  'sim.http.intro': 'Compare three synthetic requests.',
+  'sim.http.normal.title': 'Single Host',
+  'sim.http.normal.observe': 'One Host in the report.',
+  'sim.http.normal.meaning': 'The declared destination is unambiguous.',
+  'sim.http.normal.cannot': 'It does not prove authentication.',
+  'sim.http.normal.action': 'Check expected configuration.',
+  'sim.http.duplicate.title': 'Duplicate Host',
+  'sim.http.duplicate.observe': 'The report flags duplicate Host.',
+  'sim.http.duplicate.meaning': 'The HTTP/1.1 request is invalid.',
+  'sim.http.duplicate.cannot': 'It does not prove a successful attack.',
+  'sim.http.duplicate.action': 'Reject the ambiguous request.',
+  'sim.http.missing.title': 'Missing Host',
+  'sim.http.missing.observe': 'The report flags missing Host.',
+  'sim.http.missing.meaning': 'The request is incomplete for HTTP/1.1.',
+  'sim.http.missing.cannot': 'The reason is unknown.',
+  'sim.http.missing.action': 'Check the original capture.',
   'hmac.enterKey': 'Enter a key to compute the authentication code.',
   'app.tagline': 'Offensive Web Toolkit — context → transformation → defense',
   'intro.lead':

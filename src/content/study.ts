@@ -62,6 +62,14 @@ export interface StudyModule {
 
 export const STUDY_MODULES: readonly StudyModule[] = [
   {
+    id: 'http',
+    i18nBase: 'study.http',
+    simulationId: 'http',
+    toolIds: ['http-inspect'],
+    glossary: ['http-host', 'http-framing'],
+    labIds: [],
+  },
+  {
     id: 'jwt',
     i18nBase: 'study.jwt',
     simulationId: 'jwt',

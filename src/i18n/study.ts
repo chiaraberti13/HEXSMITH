@@ -10,6 +10,36 @@
 type Catalog = Record<string, string>;
 
 export const studyIt: Catalog = {
+  'study.http.title': 'HTTP: richieste e confini di fiducia',
+  'study.http.summary': 'Leggere una richiesta HTTP/1.1 senza inviarla.',
+  'study.http.base.goal':
+    'Distinguere metodo, destinazione, versione e header.',
+  'study.http.base.how':
+    'La prima riga descrive la richiesta; gli header aggiungono metadati. Host identifica la destinazione virtuale.',
+  'study.http.base.walkthrough':
+    'Carica una richiesta sintetica.\nConfronta Host singolo, duplicato e assente.\nLeggi il report.',
+  'study.http.base.mistakes':
+    'Confondere un header dichiarato con una prova di autenticità.\nInterpretare un avviso come prova di compromissione.',
+  'study.http.advanced.internals':
+    'I componenti intermedi devono interpretare coerentemente la sintassi e i confini del messaggio.',
+  'study.http.advanced.standards':
+    'RFC 9110 (semantica HTTP); RFC 9112 (sintassi HTTP/1.1).',
+  'study.http.advanced.edge':
+    'Host duplicato o assente in HTTP/1.1.\nMetadati di framing incompatibili.',
+  'study.http.advanced.correlation':
+    'Correla il report con log del proxy e del server, se disponibili in un ambiente autorizzato.',
+  'study.http.advanced.limits':
+    'Il parser locale non osserva traffico, risposta o comportamento del server.',
+  'study.http.checklist.pre': 'Usa solo esempi sintetici.',
+  'study.http.checklist.during':
+    'Controlla la riga iniziale.\nConta gli header Host.',
+  'study.http.checklist.post': 'Documenta osservazioni e limiti.',
+  'study.http.checklist.donts': 'Non inviare richieste a sistemi reali.',
+  'glossary.http-host.term': 'Host (HTTP)',
+  'glossary.http-host.def':
+    'Header che indica la destinazione virtuale della richiesta.',
+  'glossary.http-framing.term': 'HTTP framing',
+  'glossary.http-framing.def': 'Regole che delimitano il corpo del messaggio.',
   // --- chrome ---
   'tab.study': 'Studio',
   'guide.study':
@@ -227,6 +257,34 @@ export const studyIt: Catalog = {
 };
 
 export const studyEn: Catalog = {
+  'study.http.title': 'HTTP: requests and trust boundaries',
+  'study.http.summary': 'Read an HTTP/1.1 request without sending it.',
+  'study.http.base.goal': 'Distinguish method, target, version and headers.',
+  'study.http.base.how':
+    'The first line describes the request; headers add metadata. Host identifies the virtual destination.',
+  'study.http.base.walkthrough':
+    'Load a synthetic request.\nCompare single, duplicate and missing Host.\nRead the report.',
+  'study.http.base.mistakes':
+    'Treating a declared header as proof of authenticity.\nTreating a warning as proof of compromise.',
+  'study.http.advanced.internals':
+    'Intermediaries must interpret syntax and message boundaries consistently.',
+  'study.http.advanced.standards':
+    'RFC 9110 (HTTP semantics); RFC 9112 (HTTP/1.1 syntax).',
+  'study.http.advanced.edge':
+    'Duplicate or missing Host in HTTP/1.1.\nIncompatible framing metadata.',
+  'study.http.advanced.correlation':
+    'Correlate the report with proxy and server logs, if available in an authorized environment.',
+  'study.http.advanced.limits':
+    'The local parser observes no traffic, response or server behavior.',
+  'study.http.checklist.pre': 'Use synthetic examples only.',
+  'study.http.checklist.during': 'Check the request line.\nCount Host headers.',
+  'study.http.checklist.post': 'Document observations and limitations.',
+  'study.http.checklist.donts': 'Do not send requests to real systems.',
+  'glossary.http-host.term': 'Host (HTTP)',
+  'glossary.http-host.def':
+    'Header identifying the virtual request destination.',
+  'glossary.http-framing.term': 'HTTP framing',
+  'glossary.http-framing.def': 'Rules delimiting the message body.',
   // --- chrome ---
   'tab.study': 'Study',
   'guide.study':

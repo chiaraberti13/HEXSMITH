@@ -7,6 +7,22 @@
 type Catalog = Record<string, string>;
 
 export const learningIt: Catalog = {
+  'glossary.cat.http': 'HTTP',
+  'assess.http-host.q': 'Due header Host: quale conclusione?',
+  'assess.http-host.o0': 'Accesso autorizzato',
+  'assess.http-host.o1': 'Richiesta non valida',
+  'assess.http-host.o2': 'Compromissione certa',
+  'assess.http-host.w0': 'Host non autentica.',
+  'assess.http-host.w1': 'HTTP/1.1 richiede un solo Host.',
+  'assess.http-host.w2': 'Il dato non prova compromissione.',
+  'assess.http-framing.q':
+    'Il report segnala framing ambiguo: è provato un incidente?',
+  'assess.http-framing.o0': 'Sì',
+  'assess.http-framing.o1': 'No, nessun rischio',
+  'assess.http-framing.o2': 'Dati insufficienti',
+  'assess.http-framing.w0': 'Manca evidenza del comportamento reale.',
+  'assess.http-framing.w1': 'Il rischio non è escluso.',
+  'assess.http-framing.w2': 'Servono evidenze autorizzate del proxy e server.',
   // --- sezioni ---
   'nav.sections': 'Sezioni di Hexsmith',
   'nav.subsections': 'Sottosezioni',
@@ -337,6 +353,22 @@ export const learningIt: Catalog = {
 };
 
 export const learningEn: Catalog = {
+  'glossary.cat.http': 'HTTP',
+  'assess.http-host.q': 'Two Host headers: what follows?',
+  'assess.http-host.o0': 'Authorized access',
+  'assess.http-host.o1': 'Invalid request',
+  'assess.http-host.o2': 'Confirmed compromise',
+  'assess.http-host.w0': 'Host does not authenticate.',
+  'assess.http-host.w1': 'HTTP/1.1 requires exactly one Host.',
+  'assess.http-host.w2': 'This does not prove compromise.',
+  'assess.http-framing.q':
+    'The report flags ambiguous framing: is an incident proven?',
+  'assess.http-framing.o0': 'Yes',
+  'assess.http-framing.o1': 'No, no risk',
+  'assess.http-framing.o2': 'Insufficient data',
+  'assess.http-framing.w0': 'Actual behavior is not observed.',
+  'assess.http-framing.w1': 'Risk is not ruled out.',
+  'assess.http-framing.w2': 'Authorized proxy and server evidence is needed.',
   // --- sections ---
   'nav.sections': 'Hexsmith sections',
   'nav.subsections': 'Subsections',
