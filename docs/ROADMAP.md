@@ -31,7 +31,9 @@
 
 **Tranche EV-04 HTTP (2026-12-05).** Aggiunti guida IT/EN, tre simulazioni collegate all’ispettore HTTP, due esercizi e due termini. Test: 217 unit/component test verdi, più un nuovo test mirato sulle tre fixture (9/9 test HTTP); build e lint verdi. Laboratorio HTTP interattivo ancora da realizzare.
 
-**Punto di ripresa.** Completare laboratorio HTTP, poi hashing/HMAC, SOP/CORS e gli altri moduli EV-04.
+**Tranche laboratorio HTTP (2026-12-05).** Esperimento Host singolo/assente/duplicato con previsione, confronto mediante ispettore reale, reset e collegamenti a guida, simulazione e verifica. IT/EN; 221 test verdi (40 file), typecheck, lint e build verdi. Corretto anche il controllo TypeScript del test delle fixture HTTP precedente. E2E e verifica manuale differiti.
+
+**Punto di ripresa.** Hashing/HMAC, SOP/CORS e gli altri moduli EV-04.
 
 ### Criteri di chiusura della fase 0–1
 

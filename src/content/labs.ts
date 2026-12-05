@@ -26,6 +26,13 @@ export const LABS: readonly LabDef[] = [
     glossary: ['secure', 'httponly', 'samesite', 'host-prefix'],
   },
   {
+    id: 'http',
+    i18nBase: 'lab.http',
+    moduleId: 'http',
+    toolIds: ['http-inspect'],
+    glossary: ['http-host', 'http-framing'],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

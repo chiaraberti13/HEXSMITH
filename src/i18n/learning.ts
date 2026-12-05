@@ -7,6 +7,18 @@
 type Catalog = Record<string, string>;
 
 export const learningIt: Catalog = {
+  'hint.lab.http': 'Prevedi gli avvisi Host e confrontali con il parser.',
+  'lab.http.title': 'HTTP: intestazione Host',
+  'lab.http.intro':
+    'Modifica Host, prevedi il report e confronta con il parser reale. Nessuna richiesta viene inviata.',
+  'lab.http.host': 'Intestazione Host',
+  'lab.http.single': 'Singola',
+  'lab.http.missing': 'Assente',
+  'lab.http.duplicate': 'Duplicata',
+  'lab.http.predict': 'Il parser segnalerà un problema con Host?',
+  'lab.http.noWarning': 'Nessun avviso Host in questo esempio.',
+  'lab.http.limit':
+    'Il report non prova autenticazione, compromissione o comportamento del server.',
   'glossary.cat.http': 'HTTP',
   'assess.http-host.q': 'Due header Host: quale conclusione?',
   'assess.http-host.o0': 'Accesso autorizzato',
@@ -353,6 +365,18 @@ export const learningIt: Catalog = {
 };
 
 export const learningEn: Catalog = {
+  'hint.lab.http': 'Predict Host warnings and compare them with the parser.',
+  'lab.http.title': 'HTTP: Host header',
+  'lab.http.intro':
+    'Change Host, predict the report and compare with the actual parser. No request is sent.',
+  'lab.http.host': 'Host header',
+  'lab.http.single': 'Single',
+  'lab.http.missing': 'Missing',
+  'lab.http.duplicate': 'Duplicate',
+  'lab.http.predict': 'Will the parser flag a Host issue?',
+  'lab.http.noWarning': 'No Host warning in this example.',
+  'lab.http.limit':
+    'The report does not prove authentication, compromise or server behavior.',
   'glossary.cat.http': 'HTTP',
   'assess.http-host.q': 'Two Host headers: what follows?',
   'assess.http-host.o0': 'Authorized access',

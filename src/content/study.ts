@@ -67,7 +67,7 @@ export const STUDY_MODULES: readonly StudyModule[] = [
     simulationId: 'http',
     toolIds: ['http-inspect'],
     glossary: ['http-host', 'http-framing'],
-    labIds: [],
+    labIds: ['http'],
   },
   {
     id: 'jwt',

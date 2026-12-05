@@ -25,6 +25,7 @@ import { SimulationExplorer } from './components/SimulationExplorer.tsx';
 import { StudyGuide } from './components/StudyGuide.tsx';
 import { Overview } from './components/Overview.tsx';
 import { GlossaryPage } from './components/GlossaryPage.tsx';
+import { HttpLab } from './components/HttpLab.tsx';
 import { CookieLab } from './components/CookieLab.tsx';
 import { AssessmentView } from './components/AssessmentView.tsx';
 import { SubPanel, SubTabs } from './components/SubTabs.tsx';
@@ -365,6 +366,9 @@ export default function App() {
                   <SubPanel id={labId}>
                     {labId === 'cookie' && (
                       <CookieLab lang={lang} onNavigate={navigate} />
+                    )}
+                    {labId === 'http' && (
+                      <HttpLab lang={lang} onNavigate={navigate} />
                     )}
                     {labId === 'playground' && (
                       <DefensePlayground lang={lang} />

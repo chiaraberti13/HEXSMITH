@@ -89,11 +89,11 @@ it('evaluates all HTTP learning fixtures with the actual inspector', async () =>
   const fields = cases.map(
     (item) => httpRequestReport(parseHttpRequest(item.input)).fields,
   );
-  expect(fields[0].some((field) => field.severity === 'warn')).toBe(false);
+  expect(fields[0]!.some((field) => field.severity === 'warn')).toBe(false);
   expect(
-    fields[1].some((field) => field.valueKey === 'report.http.hostDuplicate'),
+    fields[1]!.some((field) => field.valueKey === 'report.http.hostDuplicate'),
   ).toBe(true);
   expect(
-    fields[2].some((field) => field.valueKey === 'report.http.hostMissing'),
+    fields[2]!.some((field) => field.valueKey === 'report.http.hostMissing'),
   ).toBe(true);
 });
