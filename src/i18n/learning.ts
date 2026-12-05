@@ -7,6 +7,24 @@
 type Catalog = Record<string, string>;
 
 export const learningIt: Catalog = {
+  'lab.hmac.title': 'HMAC: autenticità',
+  'lab.hmac.intro':
+    'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
+  'lab.hmac.variant': 'Configurazione candidata',
+  'lab.hmac.variant0': 'Messaggio e chiave identici',
+  'lab.hmac.variant1': 'Messaggio modificato',
+  'lab.hmac.variant2': 'Chiave differente',
+  'lab.hmac.predict': 'I codici HMAC coincideranno?',
+  'lab.hmac.busy': 'Calcolo in corso…',
+  'lab.hmac.error': 'Calcolo non disponibile.',
+  'lab.hmac.reference': 'HMAC di riferimento',
+  'lab.hmac.observed': 'HMAC osservato',
+  'lab.hmac.equal': 'I codici coincidono.',
+  'lab.hmac.different': 'I codici differiscono.',
+  'lab.hmac.limit':
+    'La garanzia dipende dalla segretezza della chiave; HMAC non identifica un singolo firmatario né impedisce il replay.',
+  'hint.lab.hmac':
+    'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
   'lab.hashing.title': 'Hashing: integrità',
   'lab.hashing.intro': 'Confronta SHA-256 con un riferimento sintetico noto.',
   'lab.hashing.variant': 'Documento candidato',
@@ -399,6 +417,24 @@ export const learningIt: Catalog = {
 };
 
 export const learningEn: Catalog = {
+  'lab.hmac.title': 'HMAC: authenticity',
+  'lab.hmac.intro':
+    'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',
+  'lab.hmac.variant': 'Candidate configuration',
+  'lab.hmac.variant0': 'Identical message and key',
+  'lab.hmac.variant1': 'Changed message',
+  'lab.hmac.variant2': 'Different key',
+  'lab.hmac.predict': 'Will the HMAC tags match?',
+  'lab.hmac.busy': 'Calculating…',
+  'lab.hmac.error': 'Calculation unavailable.',
+  'lab.hmac.reference': 'Reference HMAC',
+  'lab.hmac.observed': 'Observed HMAC',
+  'lab.hmac.equal': 'Tags match.',
+  'lab.hmac.different': 'Tags differ.',
+  'lab.hmac.limit':
+    'Assurance depends on key secrecy; HMAC does not identify an individual signer or prevent replay.',
+  'hint.lab.hmac':
+    'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',
   'lab.hashing.title': 'Hashing: integrity',
   'lab.hashing.intro': 'Compare SHA-256 with a known synthetic reference.',
   'lab.hashing.variant': 'Candidate document',

@@ -35,7 +35,9 @@
 
 **Tranche hashing (2026-12-05).** Guida IT/EN, tre scenari, due esercizi, due termini e laboratorio SHA-256 con confronto di digest reali (testo identico, modificato, spazio finale), previsione e reset. 223 test verdi in 42 file; typecheck, lint e build verdi. Avviso non bloccante Vite sul bundle oltre 500 kB da valutare in EV-05; E2E differiti.
 
-**Punto di ripresa.** HMAC, SOP/CORS e gli altri moduli EV-04.
+**Tranche laboratorio HMAC (2026-12-05).** Confronto HMAC-SHA-256 reale con tre fixture sintetiche, previsione, feedback e reset; collegato al modulo hashing. 225 test verdi in 44 file, typecheck, lint e build verdi. Guida HMAC autonoma, simulazioni e verifica dedicate ancora da completare. E2E differiti.
+
+**Punto di ripresa.** Guida HMAC autonoma, SOP/CORS e gli altri moduli EV-04.
 
 ### Criteri di chiusura della fase 0–1
 

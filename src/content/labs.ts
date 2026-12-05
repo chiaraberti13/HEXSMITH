@@ -40,6 +40,13 @@ export const LABS: readonly LabDef[] = [
     glossary: ['digest', 'hash-collision'],
   },
   {
+    id: 'hmac',
+    i18nBase: 'lab.hmac',
+    moduleId: 'hashing',
+    toolIds: [],
+    glossary: ['digest'],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

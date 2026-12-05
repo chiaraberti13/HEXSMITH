@@ -25,6 +25,7 @@ import { SimulationExplorer } from './components/SimulationExplorer.tsx';
 import { StudyGuide } from './components/StudyGuide.tsx';
 import { Overview } from './components/Overview.tsx';
 import { GlossaryPage } from './components/GlossaryPage.tsx';
+import { HmacLab } from './components/HmacLab.tsx';
 import { HashLab } from './components/HashLab.tsx';
 import { HttpLab } from './components/HttpLab.tsx';
 import { CookieLab } from './components/CookieLab.tsx';
@@ -373,6 +374,9 @@ export default function App() {
                     )}
                     {labId === 'hashing' && (
                       <HashLab lang={lang} onNavigate={navigate} />
+                    )}
+                    {labId === 'hmac' && (
+                      <HmacLab lang={lang} onNavigate={navigate} />
                     )}
                     {labId === 'playground' && (
                       <DefensePlayground lang={lang} />

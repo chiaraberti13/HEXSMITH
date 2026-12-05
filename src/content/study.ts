@@ -114,7 +114,7 @@ export const STUDY_MODULES: readonly StudyModule[] = [
     simulationId: 'hashing',
     toolIds: ['md5', 'sha-1', 'sha-256', 'sha-384', 'sha-512'],
     glossary: ['digest', 'hash-collision'],
-    labIds: ['hashing'],
+    labIds: ['hashing', 'hmac'],
   },
 ];
 
