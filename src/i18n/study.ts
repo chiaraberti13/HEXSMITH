@@ -39,11 +39,11 @@ export const studyIt: Catalog = {
   'study.glossary.intro':
     'Termini del modulo. Apri una voce per la definizione.',
   'study.related': 'Pratica collegata',
-  'study.openSim': 'Prova la simulazione',
+  'study.openSim': 'Prova',
   'study.close': 'Chiudi',
   'study.standardsNote':
     'I riferimenti sono identificatori di standard reali (RFC, CWE, OWASP, CSP Level 3), non link.',
-  'sim.openStudy': 'Apri la guida allo studio',
+  'sim.openStudy': 'Studio',
 
   // --- JWT ---
   'study.jwt.title': 'JWT: lettura e verifica',
@@ -256,11 +256,11 @@ export const studyEn: Catalog = {
   'study.glossary.intro':
     'Terms used in this module. Open an entry for its definition.',
   'study.related': 'Linked practice',
-  'study.openSim': 'Try the simulation',
+  'study.openSim': 'Try',
   'study.close': 'Close',
   'study.standardsNote':
     'References are identifiers of real standards (RFC, CWE, OWASP, CSP Level 3), not links.',
-  'sim.openStudy': 'Open the study guide',
+  'sim.openStudy': 'Study',
 
   // --- JWT ---
   'study.jwt.title': 'JWT: reading vs. verifying',

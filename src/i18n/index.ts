@@ -26,13 +26,13 @@ const it: Catalog = {
     'Ogni trasformazione mostra a cosa serve, cosa non prova e come ci si difende.',
   'intro.beginner.title': 'Anche per chi inizia',
   'intro.beginner.desc':
-    'Modalità guidata, esempi pronti e un wizard “non so cosa mi serve”.',
-  'intro.cta': 'Nuovo qui? Apri la guida introduttiva',
+    'Modalità guidata, esempi pronti e il wizard “Suggerisci”.',
+  'intro.cta': 'Guida',
   'app.inputLabel': 'Input',
   'app.inputPlaceholder': 'Incolla o scrivi qui il testo da trasformare…',
   'app.outputLabel': 'Output',
   'app.operationLabel': 'Operazione',
-  'app.copy': 'Copia output',
+  'app.copy': 'Copia',
   'app.copied': 'Copiato',
   'app.clear': 'Pulisci',
   'app.emptyInput': 'Inserisci un input per vedere il risultato.',
@@ -48,7 +48,7 @@ const it: Catalog = {
   'tab.transform': 'Trasforma',
   'tab.compose': 'Componi',
   'recipe.empty': 'Aggiungi un passaggio per comporre una trasformazione.',
-  'recipe.addStep': 'Aggiungi passaggio',
+  'recipe.addStep': 'Aggiungi',
   'recipe.step': 'Passaggio {n}',
   'recipe.remove': 'Rimuovi passaggio',
   'recipe.moveUp': 'Sposta su',
@@ -57,12 +57,13 @@ const it: Catalog = {
   'recipe.redo': 'Ripeti',
   'recipe.result': 'Risultato',
   'recipe.finalOutput': 'Output finale',
-  'recipe.share': 'Copia link',
+  'recipe.share': 'Link',
   'recipe.linkCopied': 'Link copiato',
   'recipe.shareTooLong':
     'Ricetta troppo lunga per un link condivisibile: usa Esporta JSON.',
-  'recipe.export': 'Esporta JSON',
-  'recipe.import': 'Importa JSON',
+  'recipe.export': 'Esporta',
+  'recipe.import': 'Importa',
+  'recipe.importLabel': 'Importa JSON',
   'recipe.importPlaceholder':
     'Incolla qui il JSON della ricetta (Hexsmith o CyberChef)…',
   'recipe.load': 'Carica',
@@ -140,7 +141,7 @@ const it: Catalog = {
   'mode.guided': 'Guidata',
   'mode.expert': 'Esperto',
   'help.open': 'Aiuto',
-  'wizard.open': 'Non so cosa mi serve',
+  'wizard.open': 'Suggerisci',
   'wizard.title': 'Non so cosa mi serve',
   'wizard.q1': 'Dove viene riflesso il tuo input?',
   'wizard.hint':
@@ -164,7 +165,7 @@ const it: Catalog = {
     'Scegli un’operazione e guarda output e difesa cambiare in tempo reale.',
   'guide.compose':
     'Aggiungi passaggi per concatenare le trasformazioni; ognuno mostra il suo risultato.',
-  'guide.context': 'Non sai da dove partire? Usa “Non so cosa mi serve”.',
+  'guide.context': 'Non sai da dove partire? Usa “Suggerisci”.',
   'guide.payloads':
     'Scegli una famiglia d’attacco: payload inerti a sinistra, difesa sotto.',
 
@@ -677,8 +678,8 @@ const it: Catalog = {
   'sim.command': 'Comando simulato',
   'sim.commandHint':
     'Rappresentazione inerte dell’invocazione: nessun comando viene eseguito sul sistema.',
-  'sim.run': 'Esegui (simulato)',
-  'sim.reset': 'Ripristina il caso',
+  'sim.run': 'Simula',
+  'sim.reset': 'Ripristina',
   'sim.dirty':
     'Modifiche non eseguite: premi «Esegui» per aggiornare l’output.',
   'sim.editedNote':
@@ -818,13 +819,13 @@ const en: Catalog = {
     'Every transformation shows what it is for, what it does not prove and how to defend.',
   'intro.beginner.title': 'Beginner-friendly',
   'intro.beginner.desc':
-    'Guided mode, ready-made examples and an “I don’t know what I need” wizard.',
-  'intro.cta': 'New here? Open the quick guide',
+    'Guided mode, ready-made examples and the “Suggest” wizard.',
+  'intro.cta': 'Guide',
   'app.inputLabel': 'Input',
   'app.inputPlaceholder': 'Paste or type the text to transform…',
   'app.outputLabel': 'Output',
   'app.operationLabel': 'Operation',
-  'app.copy': 'Copy output',
+  'app.copy': 'Copy',
   'app.copied': 'Copied',
   'app.clear': 'Clear',
   'app.emptyInput': 'Enter some input to see the result.',
@@ -839,7 +840,7 @@ const en: Catalog = {
   'tab.transform': 'Transform',
   'tab.compose': 'Compose',
   'recipe.empty': 'Add a step to compose a transformation.',
-  'recipe.addStep': 'Add step',
+  'recipe.addStep': 'Add',
   'recipe.step': 'Step {n}',
   'recipe.remove': 'Remove step',
   'recipe.moveUp': 'Move up',
@@ -848,12 +849,13 @@ const en: Catalog = {
   'recipe.redo': 'Redo',
   'recipe.result': 'Result',
   'recipe.finalOutput': 'Final output',
-  'recipe.share': 'Copy link',
+  'recipe.share': 'Link',
   'recipe.linkCopied': 'Link copied',
   'recipe.shareTooLong':
     'Recipe too long for a shareable link: use Export JSON.',
-  'recipe.export': 'Export JSON',
-  'recipe.import': 'Import JSON',
+  'recipe.export': 'Export',
+  'recipe.import': 'Import',
+  'recipe.importLabel': 'Import JSON',
   'recipe.importPlaceholder':
     'Paste the recipe JSON here (Hexsmith or CyberChef)…',
   'recipe.load': 'Load',
@@ -926,7 +928,7 @@ const en: Catalog = {
   'mode.guided': 'Guided',
   'mode.expert': 'Expert',
   'help.open': 'Help',
-  'wizard.open': 'I don’t know what I need',
+  'wizard.open': 'Suggest',
   'wizard.title': 'I don’t know what I need',
   'wizard.q1': 'Where is your input reflected?',
   'wizard.hint':
@@ -950,7 +952,7 @@ const en: Catalog = {
     'Pick an operation and watch the output and defense change in real time.',
   'guide.compose':
     'Add steps to chain transformations; each one shows its own result.',
-  'guide.context': 'Not sure where to start? Use “I don’t know what I need”.',
+  'guide.context': 'Not sure where to start? Use “Suggest”.',
   'guide.payloads':
     'Pick an attack family: inert payloads on the left, defense below.',
 
@@ -1450,8 +1452,8 @@ const en: Catalog = {
   'sim.command': 'Simulated command',
   'sim.commandHint':
     'Inert representation of the invocation: no command is run on the system.',
-  'sim.run': 'Run (simulated)',
-  'sim.reset': 'Reset the case',
+  'sim.run': 'Simulate',
+  'sim.reset': 'Reset',
   'sim.dirty': 'Unrun changes: press “Run” to refresh the output.',
   'sim.editedNote':
     'The explanation refers to the preset case values; you ran modified data.',

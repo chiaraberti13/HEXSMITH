@@ -116,6 +116,14 @@ body {
   flex: 1;
 }
 
+/* Stacked blocks inside a tool panel (intro + workbench, explainers, boards) never touch:
+   the same 20px rhythm as the workbench. */
+.wf-main [role='tabpanel']:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
+
 /* Page-level toolbar above the tools: wizard, help and Guided / Expert mode. */
 .wf-toolbar {
   display: flex;

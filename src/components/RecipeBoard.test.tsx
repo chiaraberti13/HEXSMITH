@@ -13,7 +13,7 @@ describe('RecipeBoard', () => {
 
   it('adds a step and runs the chain end-to-end', async () => {
     render(<RecipeBoard lang="it" />);
-    fireEvent.click(screen.getByRole('button', { name: /Aggiungi passaggio/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Aggiungi' }));
     // default input "Hexsmith" + base64-encode → SGV4c21pdGg=
     expect(await screen.findAllByText('SGV4c21pdGg=')).not.toHaveLength(0);
     expect(screen.getByText(t('recipe.finalOutput'))).toBeInTheDocument();
@@ -21,7 +21,7 @@ describe('RecipeBoard', () => {
 
   it('undoes an added step back to the empty state', () => {
     render(<RecipeBoard lang="it" />);
-    fireEvent.click(screen.getByRole('button', { name: /Aggiungi passaggio/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Aggiungi' }));
     expect(screen.queryByText(t('recipe.empty'))).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Annulla/ }));
     expect(screen.getByText(t('recipe.empty'))).toBeInTheDocument();
@@ -29,7 +29,7 @@ describe('RecipeBoard', () => {
 
   it('shows the defense panel for the last step', async () => {
     render(<RecipeBoard lang="it" />);
-    fireEvent.click(screen.getByRole('button', { name: /Aggiungi passaggio/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Aggiungi' }));
     await screen.findAllByText('SGV4c21pdGg=');
     expect(
       screen.getByRole('region', { name: translate('it', 'defense.title') }),

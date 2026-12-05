@@ -152,7 +152,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
           className="ds-btn"
           onClick={() => dispatch({ type: 'add', opId: FIRST_OP_ID })}
         >
-          + {t('recipe.addStep')}
+          {t('recipe.addStep')}
         </button>
         <button
           type="button"
@@ -204,7 +204,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
       {importOpen && (
         <section className="wf-panel">
           <label className="wf-panel__label" htmlFor="wf-import">
-            {t('recipe.import')}
+            {t('recipe.importLabel')}
           </label>
           <textarea
             id="wf-import"

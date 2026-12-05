@@ -57,7 +57,7 @@ Un bug-bounty hunter o un pentester compone una **catena di trasformazioni**
 (encode/decode, hashing, generazione di payload didattici), **la salva in un URL
 condivisibile** e la riusa ogni giorno. Uno sviluppatore back-end decodifica un
 JWT e copia la fix corretta nel proprio stack. Un principiante usa la modalità
-guidata e il wizard "non so cosa mi serve".
+guidata e il wizard "Suggerisci".
 
 ## Cosa esiste oggi?
 

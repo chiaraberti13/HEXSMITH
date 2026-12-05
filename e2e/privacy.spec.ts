@@ -25,9 +25,9 @@ test('makes no unexpected network requests while in use', async ({ page }) => {
 
   // Exercise all three flows and the wizard.
   await page.getByRole('tab', { name: 'Componi' }).click();
-  await page.getByRole('button', { name: /Aggiungi passaggio/ }).click();
+  await page.getByRole('button', { name: 'Aggiungi', exact: true }).click();
   await page.getByRole('tab', { name: 'Contesto XSS' }).click();
-  await page.getByRole('button', { name: 'Non so cosa mi serve' }).click();
+  await page.getByRole('button', { name: 'Suggerisci', exact: true }).click();
   await page.getByRole('button', { name: 'URL / href' }).click();
   await page.getByRole('tab', { name: 'Payload' }).click();
   await page.getByRole('tab', { name: 'Playground' }).click();

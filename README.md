@@ -57,7 +57,7 @@ A bug-bounty hunter or a pentester composes a **chain of transformations**
 (encode/decode, hashing, didactic payload generation), **saves it in a shareable
 URL** and reuses it daily. A back-end developer decodes a JWT and copies the
 correct fix into their stack. A beginner uses the guided mode and the
-"I don't know what I need" wizard.
+"Suggest" wizard.
 
 ## What exists today?
 

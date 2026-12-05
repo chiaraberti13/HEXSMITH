@@ -14,12 +14,12 @@ test('encodes the default input to Base64 on the transform tab', async ({
 
 test('composes a recipe and shows a final output', async ({ page }) => {
   await page.getByRole('tab', { name: 'Componi' }).click();
-  await page.getByRole('button', { name: /Aggiungi passaggio/ }).click();
+  await page.getByRole('button', { name: 'Aggiungi', exact: true }).click();
   await expect(page.getByText('Output finale')).toBeVisible();
 });
 
 test('the wizard routes to the chosen XSS context', async ({ page }) => {
-  await page.getByRole('button', { name: 'Non so cosa mi serve' }).click();
+  await page.getByRole('button', { name: 'Suggerisci', exact: true }).click();
   await page.getByRole('button', { name: 'SVG' }).click();
   await expect(
     page.getByText('<svg onload=alert(document.domain)>'),
@@ -74,7 +74,7 @@ test('keeps the workbench and recipe in memory when switching tabs', async ({
 
   await input.fill('Test di sessione');
   await compose.click();
-  await recipe.getByRole('button', { name: /Aggiungi passaggio/ }).click();
+  await recipe.getByRole('button', { name: 'Aggiungi', exact: true }).click();
   await transform.click();
   await expect(input).toHaveValue('Test di sessione');
   await compose.click();
@@ -87,7 +87,7 @@ test('keeps the workbench and recipe in memory when switching tabs', async ({
 test('dialogs take focus and restore it when dismissed with Escape', async ({
   page,
 }) => {
-  for (const name of ['Aiuto', 'Non so cosa mi serve']) {
+  for (const name of ['Aiuto', 'Suggerisci']) {
     const trigger = page.getByRole('button', { name, exact: true });
     await trigger.click();
     const dialog = page.getByRole('dialog');
@@ -137,7 +137,7 @@ test('imports a supported CyberChef recipe through the recipe board', async ({
   page,
 }) => {
   await page.getByRole('tab', { name: 'Componi' }).click();
-  await page.getByRole('button', { name: 'Importa JSON' }).click();
+  await page.getByRole('button', { name: 'Importa', exact: true }).click();
   await page
     .getByRole('textbox', { name: 'Importa JSON' })
     .fill('[{"op":"To Base64","args":["A-Za-z0-9+/="]}]');
@@ -202,7 +202,7 @@ test('study guide: switches level, uses the glossary and links to practice', asy
   await expect(page.getByText(def)).toHaveCount(0);
 
   // theory → practice
-  await page.getByRole('button', { name: 'Prova la simulazione' }).click();
+  await page.getByRole('button', { name: 'Prova', exact: true }).click();
   await expect(page.getByRole('tab', { name: 'Simulazioni' })).toHaveAttribute(
     'aria-selected',
     'true',
@@ -210,7 +210,7 @@ test('study guide: switches level, uses the glossary and links to practice', asy
   await expect(page.getByText('HS256').first()).toBeVisible();
 
   // practice → theory
-  await page.getByRole('button', { name: 'Apri la guida allo studio' }).click();
+  await page.getByRole('button', { name: 'Studio', exact: true }).click();
   await expect(page.getByRole('tab', { name: 'Studio' })).toHaveAttribute(
     'aria-selected',
     'true',
@@ -233,7 +233,7 @@ test('the simulation mockup runs edited synthetic input on demand', async ({
   await expect(page.getByText(/Modifiche non eseguite/)).toBeVisible();
 
   // launching the simulated execution runs the real operation on the new input
-  await page.getByRole('button', { name: 'Esegui (simulato)' }).click();
+  await page.getByRole('button', { name: 'Simula', exact: true }).click();
   await expect(page.getByText(/Modifiche non eseguite/)).toHaveCount(0);
   await expect(page.locator('.wf-output').getByText('hello')).toBeVisible();
 });
