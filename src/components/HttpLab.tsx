@@ -19,6 +19,24 @@ export function HttpLab({
     setGuess(null);
     setChecked(false);
   }
+
+  // Presentational parse of the synthetic request for the DevTools view.
+  // No engine change: the raw request stays the single source of truth.
+  const lines = outcome.input.split('\n');
+  const [method = 'GET', path = '/'] = (lines[0] ?? '').split(' ');
+  const headers = lines
+    .slice(1)
+    .map((line) => {
+      const idx = line.indexOf(':');
+      return idx === -1
+        ? { name: line.trim(), value: '' }
+        : { name: line.slice(0, idx).trim(), value: line.slice(idx + 1).trim() };
+    })
+    .filter((h) => h.name.length > 0);
+  const firstHost = headers.find((h) => h.name.toLowerCase() === 'host');
+  const requestUrl = firstHost
+    ? `https://${firstHost.value}${path}`
+    : t('lab.http.dt.noHost');
   return (
     <div className="wf-lab">
       <p className="wf-xss__intro">{t('lab.http.intro')}</p>
@@ -40,9 +58,57 @@ export function HttpLab({
             ))}
           </select>
         </label>
-        <pre className="wf-output wf-lab__header">
-          <code>{outcome.input}</code>
-        </pre>
+        {/* Browser DevTools "Network → Headers" mockup: inspecting a request's
+            headers is exactly what DevTools shows, so the frame is honest. */}
+        <div
+          className="wf-devtools"
+          role="group"
+          aria-label={t('lab.http.dt.title')}
+        >
+          <div className="wf-devtools__chrome">
+            <span className="wf-devtools__dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="wf-devtools__url">{requestUrl}</span>
+            <span className="wf-devtools__tag">{t('lab.http.dt.sim')}</span>
+          </div>
+          <div className="wf-devtools__tabs" aria-hidden="true">
+            <span className="wf-devtools__tab is-active">
+              {t('lab.http.dt.network')}
+            </span>
+          </div>
+          <div className="wf-devtools__panel">
+            <h4 className="wf-devtools__heading">{t('lab.http.dt.general')}</h4>
+            <dl className="wf-devtools__list">
+              <div>
+                <dt>{t('lab.http.dt.requestUrl')}</dt>
+                <dd className="wf-devtools__mono">{requestUrl}</dd>
+              </div>
+              <div>
+                <dt>{t('lab.http.dt.requestMethod')}</dt>
+                <dd className="wf-devtools__mono">{method}</dd>
+              </div>
+            </dl>
+            <h4 className="wf-devtools__heading">
+              {t('lab.http.dt.requestHeaders')}
+            </h4>
+            {headers.length > 0 ? (
+              <dl className="wf-devtools__list">
+                {headers.map((h, i) => (
+                  <div key={i}>
+                    <dt className="wf-devtools__mono">{h.name}</dt>
+                    <dd className="wf-devtools__mono">{h.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="wf-devtools__empty">{t('lab.http.dt.noHost')}</p>
+            )}
+            <p className="wf-devtools__inert">{t('lab.http.dt.inert')}</p>
+          </div>
+        </div>
         <fieldset className="wf-lab__controls">
           <legend>{t('lab.http.predict')}</legend>
           {[true, false].map((value) => (

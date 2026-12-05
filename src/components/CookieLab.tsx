@@ -37,6 +37,18 @@ export function CookieLab({ lang, onNavigate }: CookieLabProps) {
   const outcome = evaluateCookie(config);
   const complete = COOKIE_FACTS.every((id) => predictions[id] !== undefined);
 
+  // Presentational cookie attributes for the DevTools "Application -> Cookies"
+  // table. Mirrors buildSetCookie in the engine; no behavior is decided here.
+  const cookie = {
+    name: config.hostPrefix ? '__Host-sid' : 'sid',
+    value: 'demo-session-0001',
+    domain: config.domain ? 'example.test' : t('lab.cookie.dt.hostOnly'),
+    path: '/',
+    httpOnly: config.httpOnly,
+    secure: config.secure,
+    sameSite: config.sameSite === 'unset' ? '—' : config.sameSite,
+  };
+
   function change(next: CookieLabConfig) {
     setConfig(next);
     setChecked(false);
@@ -117,6 +129,63 @@ export function CookieLab({ lang, onNavigate }: CookieLabProps) {
         >
           <code>Set-Cookie: {outcome.header}</code>
         </pre>
+
+        {/* Browser DevTools "Application -> Cookies" mockup: the stored cookie
+            and its attributes, exactly where a browser surfaces them. */}
+        <div
+          className="wf-devtools"
+          role="group"
+          aria-label={t('lab.cookie.dt.title')}
+        >
+          <div className="wf-devtools__chrome">
+            <span className="wf-devtools__dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="wf-devtools__name">{t('lab.cookie.dt.title')}</span>
+            <span className="wf-devtools__tag">{t('lab.cookie.dt.sim')}</span>
+          </div>
+          <div className="wf-devtools__tabs" aria-hidden="true">
+            <span className="wf-devtools__tab is-active">
+              {t('lab.cookie.dt.cookies')}
+            </span>
+          </div>
+          <div className="wf-devtools__panel">
+            {outcome.accepted ? (
+              <div className="wf-devtools__scroll">
+                <table className="wf-devtools__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('lab.cookie.dt.name')}</th>
+                      <th scope="col">{t('lab.cookie.dt.value')}</th>
+                      <th scope="col">{t('lab.cookie.dt.domain')}</th>
+                      <th scope="col">{t('lab.cookie.dt.path')}</th>
+                      <th scope="col">HttpOnly</th>
+                      <th scope="col">Secure</th>
+                      <th scope="col">SameSite</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="wf-devtools__mono">{cookie.name}</td>
+                      <td className="wf-devtools__mono">{cookie.value}</td>
+                      <td className="wf-devtools__mono">{cookie.domain}</td>
+                      <td className="wf-devtools__mono">{cookie.path}</td>
+                      <td>{cookie.httpOnly ? '✓' : '—'}</td>
+                      <td>{cookie.secure ? '✓' : '—'}</td>
+                      <td className="wf-devtools__mono">{cookie.sameSite}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="wf-devtools__empty">{t('lab.cookie.dt.rejected')}</p>
+            )}
+            <p className="wf-devtools__inert">{t('lab.cookie.dt.inert')}</p>
+          </div>
+        </div>
+
         {!outcome.accepted && outcome.rejection && (
           <p className="wf-lab__rejected" role="status">
             {t(`lab.cookie.rejected.${outcome.rejection}`)}
