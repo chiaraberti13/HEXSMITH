@@ -7,6 +7,36 @@
 type Catalog = Record<string, string>;
 
 export const learningIt: Catalog = {
+  'lab.access.title': 'Controllo degli accessi: IDOR',
+  'lab.access.intro':
+    "Un'API sintetica restituisce fatture. Scegli la policy del server, chi chiama e quale oggetto richiede, prevedi se i dati verranno divulgati e verifica. Nessuna richiesta reale: è solo il modello della decisione del server.",
+  'lab.access.policy': 'Policy del server',
+  'lab.access.policy.ui-only': 'Solo interfaccia (link nascosto)',
+  'lab.access.policy.authn-only': 'Solo autenticazione',
+  'lab.access.policy.ownership': 'Verifica di proprietà lato server',
+  'lab.access.caller': 'Chi chiama',
+  'lab.access.anonymous': 'Nessuna sessione',
+  'lab.access.object': 'Oggetto richiesto',
+  'lab.access.predict': 'Il server divulgherà la fattura?',
+  'lab.access.reason.not-found': 'Oggetto inesistente: 404, nessun dato.',
+  'lab.access.reason.no-session': 'Nessuna sessione valida: 401.',
+  'lab.access.reason.owner': "Il chiamante è il proprietario dell'oggetto.",
+  'lab.access.reason.admin':
+    'Il chiamante ha ruolo amministrativo, ammesso dalla policy.',
+  'lab.access.reason.ui-hidden-only':
+    'Il server si fida del client: nascondere il link non è un controllo.',
+  'lab.access.reason.authenticated-only':
+    'Il server verifica chi sei (autenticazione) ma non cosa puoi leggere (autorizzazione).',
+  'lab.access.reason.not-owner':
+    'Controllo di proprietà: accesso negato con 403.',
+  'lab.access.broken':
+    'Accesso non conforme: dati divulgati a chi non era autorizzato (IDOR / BOLA).',
+  'lab.access.sound':
+    'Decisione coerente con la regola «proprietario o amministratore».',
+  'lab.access.limit':
+    'Modello didattico: non prova che un sistema reale sia sicuro; richiede anche log, limiti di frequenza e test di regressione.',
+  'hint.lab.access':
+    'Confronta policy lato server su oggetti sintetici. Nessun endpoint reale.',
   'lab.hmac.title': 'HMAC: autenticità',
   'lab.hmac.intro':
     'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
@@ -79,7 +109,8 @@ export const learningIt: Catalog = {
   'lab.http.dt.requestMethod': 'Metodo della richiesta',
   'lab.http.dt.requestHeaders': 'Intestazioni della richiesta',
   'lab.http.dt.noHost': '(nessuna intestazione Host)',
-  'lab.http.dt.inert': 'Pannello illustrativo: nessuna richiesta viene inviata.',
+  'lab.http.dt.inert':
+    'Pannello illustrativo: nessuna richiesta viene inviata.',
   'glossary.cat.http': 'HTTP',
   'assess.http-host.q': 'Due header Host: quale conclusione?',
   'assess.http-host.o0': 'Accesso autorizzato',
@@ -483,6 +514,34 @@ export const learningIt: Catalog = {
 };
 
 export const learningEn: Catalog = {
+  'lab.access.title': 'Access control: IDOR',
+  'lab.access.intro':
+    'A synthetic API returns invoices. Pick the server policy, the caller and the requested object, predict whether data will be disclosed, then check. No real request is sent: this only models the server decision.',
+  'lab.access.policy': 'Server policy',
+  'lab.access.policy.ui-only': 'UI only (hidden link)',
+  'lab.access.policy.authn-only': 'Authentication only',
+  'lab.access.policy.ownership': 'Server-side ownership check',
+  'lab.access.caller': 'Caller',
+  'lab.access.anonymous': 'No session',
+  'lab.access.object': 'Requested object',
+  'lab.access.predict': 'Will the server disclose the invoice?',
+  'lab.access.reason.not-found': 'Unknown object: 404, no data.',
+  'lab.access.reason.no-session': 'No valid session: 401.',
+  'lab.access.reason.owner': 'The caller owns the object.',
+  'lab.access.reason.admin':
+    'The caller has an administrative role allowed by the policy.',
+  'lab.access.reason.ui-hidden-only':
+    'The server trusts the client: hiding a link is not a control.',
+  'lab.access.reason.authenticated-only':
+    'The server checks who you are (authentication) but not what you may read (authorization).',
+  'lab.access.reason.not-owner': 'Ownership check: access denied with 403.',
+  'lab.access.broken':
+    'Broken access: data disclosed to an unauthorized caller (IDOR / BOLA).',
+  'lab.access.sound': 'Decision consistent with the "owner or admin" rule.',
+  'lab.access.limit':
+    'Teaching model: it does not prove a real system is safe; it also needs logging, rate limits and regression tests.',
+  'hint.lab.access':
+    'Compare server-side policies on synthetic objects. No real endpoint.',
   'lab.hmac.title': 'HMAC: authenticity',
   'lab.hmac.intro':
     'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',
@@ -657,8 +716,7 @@ export const learningEn: Catalog = {
   'lab.cookie.dt.domain': 'Domain',
   'lab.cookie.dt.path': 'Path',
   'lab.cookie.dt.hostOnly': '(host-only)',
-  'lab.cookie.dt.rejected':
-    'The browser rejected the cookie: no entry stored.',
+  'lab.cookie.dt.rejected': 'The browser rejected the cookie: no entry stored.',
   'lab.cookie.dt.inert': 'Illustrative panel: the browser stores no cookie.',
   'lab.cookie.predict': 'Predict what the browser will do',
   'lab.cookie.fact.crossSitePost':

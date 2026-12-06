@@ -53,3 +53,7 @@ Ambienti di simulazione (§6 del mandato): DevTools · HTTP Security Inspector �
 ## 4. Verifiche manuali
 
 Revisione tecnica e didattica dei contenuti, revisione linguistica IT/EN da parte di persone qualificate, prove con tecnologie assistive reali: **non svolte** (registrate come attività differite in ROADMAP).
+
+## 5. Aggiornamento 2026-12-06
+
+Nuovo laboratorio **Controllo degli accessi / IDOR** (`access`): API Lab sintetico, 3 policy lato server, motore puro testato (`src/lib/access-lab.test.ts`, `AccessLab.test.tsx`). Guida, simulazione, verifica e glossario collegati: PL. Catalogo requisiti del mandato: ROADMAP, sezione «Nuovi requisiti registrati sotto EV-04».

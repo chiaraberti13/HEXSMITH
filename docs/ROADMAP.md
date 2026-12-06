@@ -45,6 +45,25 @@
 
 **Tranche mockup DevTools cookie (2026-12-05).** Il laboratorio Cookie (`CookieLab`) aggiunge una **tabella browser DevTools «Applicazione → Cookie»**: barra con titolo e indicatore «Simulazione», scheda «Cookie» attiva e una riga con Nome, Valore, Dominio, Percorso, HttpOnly, Secure, SameSite che riflette in tempo reale gli attributi commutati (spunta ✓ per i flag, «(solo host)» quando manca Domain). Quando la configurazione è rifiutata dal browser (regole `__Host-`, SameSite=None senza Secure) la tabella mostra lo stato vuoto onesto «nessuna voce memorizzata» accanto alla spiegazione esistente. Cornice onesta (è dove il browser espone i cookie) e senza modifiche al motore: gli attributi sono derivati dalla stessa config di `buildSetCookie`; l'header `Set-Cookie` testuale resta sopra. Undici nuove chiavi i18n `lab.cookie.dt.*` in IT/EN (parità preservata). Verifiche: typecheck pulito, 233 test verdi in 45 file (CookieLab 7/7), lint e build verdi; reso verificato con screenshot Light/Dark del preset «solida». E2E differiti.
 
+**Tranche laboratorio controllo accessi / IDOR (2026-12-06, mandato HEXSMITH-CHECKLIST).** Nuovo laboratorio `access` (API Lab, modello puro `src/lib/access-lab.ts`, `AccessLab`): tre policy lato server (solo UI, solo autenticazione, verifica di proprietà), tre chiamanti più sessione assente, oggetti sintetici e oggetto inesistente; previsione, esito (401/403/404/200), motivazione e verdetto «accesso non conforme» (IDOR/BOLA). Nessuna rete né persistenza; IT/EN con parità. Test: +6 (5 motore, 1 componente), totale 239 in 47 file; typecheck, lint, build PWA e single-file verdi. E2E, glossario dedicato (IDOR, BOLA, autorizzazione), guida, simulazione e verifica collegate: ancora da fare.
+
+**Riconciliazione mandato 2026-12-06 (verificata nel codice).** P0 già coperti: parità chiavi/segnaposto IT-EN automatizzata (`i18n/index.test.ts`); link ricetta senza input né segreti, con limiti all'ingresso (`recipes.test.ts`: serializzazione, allowlist, decompression bomb); HMAC fuori dal catalogo ricette. Da verificare ancora: preview isolata e timeout regex con test dedicati, stato HASH-01 (FEATURE_DONE in tabella operativa, PARTIAL nel testo storico: vale la tabella).
+
+**Nuovi requisiti registrati sotto EV-04 (ID stabili, tutti TODO salvo indicato).**
+
+| ID | Stato | Pri. | Requisito | Note |
+|---|---|---|---|---|
+| EV-04-API | PARTIAL | P1 | API Lab: BAC/IDOR (fatto, laboratorio `access`), CORS vs autorizzazione, schema/auth/error handling | riuso `cors.ts` |
+| EV-04-NET | TODO | P1 | Browser Inspector esteso (Security, Storage sintetico, confronto prima/dopo policy) e HTTP Lab con WAF simulato | estende i mockup DevTools |
+| EV-04-CON | TODO | P1 | Console proxy HTTP + server/WAF simulata (solo registrata: nessun traffico reale) | richiede ADR sui confini |
+| EV-04-TRF | TODO | P1 | Traffic Inspector (DNS/TLS/HTTP sintetici, timeline) | dati sintetici, nessuna cattura |
+| EV-04-ART | TODO | P1 | Artifact Explorer (hex, MIME/firma/estensione, hash, IOC, redazione) | HS-G02; nessuna apertura automatica |
+| EV-04-WEB | TODO | P1 | Web Security Lab: XSS, SQLi, CSRF con modello chiuso vulnerabile/sicuro | nessuna esecuzione offensiva |
+| EV-04-GLO | TODO | P1 | Glossario verso ~180 voci IT/EN (oggi 24 circa), categorie, popover | qualità prima della quantità |
+| EV-04-G01..G03 | TODO | P1 | Casi golden HS-G01 (browser virtuale), HS-G02 (artefatto), HS-G03 (ricetta) con e2e | HS-G03 in parte coperto da unit test |
+
+Priorità P0 residua: preview isolata e timeout regex (test), controlli sicurezza ricetta già verificati in unit test.
+
 **Punto di ripresa.** Estendere lo stesso standard di mockup-finestra agli altri strumenti/laboratori (proxy HTTP per i casi web, console server/WAF, ticketing SOC; CSP/CORS possono riusare il pannello DevTools «Rete → Intestazioni/risposta») riusando i motori esistenti; poi guida HMAC autonoma e gli altri moduli EV-04 (input validation, XSS/injection, security assessment).
 
 ### Criteri di chiusura della fase 0–1
