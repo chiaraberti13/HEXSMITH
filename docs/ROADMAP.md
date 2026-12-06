@@ -62,6 +62,28 @@
 | EV-04-GLO | TODO | P1 | Glossario verso ~180 voci IT/EN (oggi 24 circa), categorie, popover | qualità prima della quantità |
 | EV-04-G01..G03 | TODO | P1 | Casi golden HS-G01 (browser virtuale), HS-G02 (artefatto), HS-G03 (ricetta) con e2e | HS-G03 in parte coperto da unit test |
 
+**Verifica di aderenza alla progettazione (chat «Brainstorming Repo Cybersecurity», 2026-12-06).** Il mandato `HEXSMITH-CHECKLIST` ne è la trascrizione: nessun requisito della chat risulta omesso, ma il codice ne realizza solo una parte. Confronto verificato con ricerche nel codice (nessuna occorrenza = assente).
+
+| Elemento progettato | Stato nel codice | ID roadmap |
+|---|---|---|
+| Browser Inspector (Network/Cookies) | PARTIAL: mockup DevTools Headers e Cookies; mancano Security, Storage, confronto prima/dopo | EV-04-NET |
+| Data Workbench, JWT, hashing/HMAC, encoding | DONE-FEATURE (esistenti) | — |
+| HTTP Request Laboratory (browser → server → WAF → response) | PARTIAL: Host Lab; diagramma di flusso e WAF assenti | EV-04-NET/CON |
+| API Laboratory (BAC, IDOR, API security, CORS) | PARTIAL: IDOR/BAC (nuovo), CORS in simulazione | EV-04-API |
+| Traffic Inspector (DNS, TLS) | assente | EV-04-TRF |
+| Artifact Explorer (file, metadati, IOC) | assente | EV-04-ART |
+| Web Security Lab (XSS, SQLi, CSRF, secure coding) | assente come laboratorio; esistono solo payload/contesti XSS inerti | EV-04-WEB |
+| Log analysis, data leakage | assenti | EV-04-WEB/CON |
+| Scenario Engine ramificato con conseguenze | PARTIAL: simulazioni a 3 casi (30 id), non ramificate | EV-05 |
+| Evidence Notebook, Timeline, Decision Replay, Explain My Mistake | assenti | EV-05 |
+| Threat/Defense Explorer, Virtual Desktop | assenti | EV-05 |
+| Report Builder | PARTIAL: `ReportView` per output di operazioni; manca il report di indagine | EV-05 |
+| Skill Matrix, Daily Challenge, Instructor Mode, Workshop Kit, Portfolio Mode | assenti | EV-05 |
+| Glossario ~180 voci | circa 24 voci | EV-04-GLO |
+| Persistenza progressi (IndexedDB) | non necessaria finora: solo preferenze e progressi minimi | EV-05 (ADR) |
+| Livelli Awareness/Foundation/Practitioner/Analyst, ricerca globale, filtri | assenti o parziali | EV-05 |
+| Case study interoperabile CE-001 | assente (P2) | EV-06 |
+
 Priorità P0 residua: preview isolata e timeout regex (test), controlli sicurezza ricetta già verificati in unit test.
 
 **Punto di ripresa.** Estendere lo stesso standard di mockup-finestra agli altri strumenti/laboratori (proxy HTTP per i casi web, console server/WAF, ticketing SOC; CSP/CORS possono riusare il pannello DevTools «Rete → Intestazioni/risposta») riusando i motori esistenti; poi guida HMAC autonoma e gli altri moduli EV-04 (input validation, XSS/injection, security assessment).
