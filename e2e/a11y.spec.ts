@@ -10,6 +10,8 @@ const VIEWS: Array<[string, string]> = [
   ['payloads', '#/tools/payloads'],
   ['regex', '#/tools/regex'],
   ['cookie lab', '#/labs/cookie'],
+  ['http flow lab', '#/labs/flow'],
+  ['access lab', '#/labs/access'],
   ['playground', '#/labs/playground'],
   ['simulations', '#/simulations'],
   ['guide', '#/guide'],

@@ -171,7 +171,10 @@ test('runs a guided simulation and opens its explanation note', async ({
   page,
 }) => {
   await page.getByRole('tab', { name: 'Simulazioni' }).click();
-  // first scenario (JWT) runs jwt-inspect on the synthetic token: the report shows HS256
+  await page.evaluate(() => {
+    window.location.hash = '#/simulations/jwt';
+  });
+  // JWT scenario runs jwt-inspect on the synthetic token: the report shows HS256
   await expect(page.getByText('HS256').first()).toBeVisible();
   // open the explanation note for the first case and read the "cannot conclude" guidance
   await page.getByRole('button', { name: 'Spiega' }).first().click();
@@ -185,6 +188,9 @@ test('study guide: switches level, uses the glossary and links to practice', asy
   page,
 }) => {
   await page.getByRole('tab', { name: 'Guida', exact: true }).click();
+  await page.evaluate(() => {
+    window.location.hash = '#/guide/jwt';
+  });
   // base level is shown first
   await expect(page.getByText('Obiettivi di apprendimento')).toBeVisible();
   await expect(page.getByText('Meccanismi interni')).toHaveCount(0);

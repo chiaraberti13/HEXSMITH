@@ -47,6 +47,10 @@
 
 **Tranche laboratorio controllo accessi / IDOR (2026-12-06, mandato HEXSMITH-CHECKLIST).** Nuovo laboratorio `access` (API Lab, modello puro `src/lib/access-lab.ts`, `AccessLab`): tre policy lato server (solo UI, solo autenticazione, verifica di proprietà), tre chiamanti più sessione assente, oggetti sintetici e oggetto inesistente; previsione, esito (401/403/404/200), motivazione e verdetto «accesso non conforme» (IDOR/BOLA). Nessuna rete né persistenza; IT/EN con parità. Test: +6 (5 motore, 1 componente), totale 239 in 47 file; typecheck, lint, build PWA e single-file verdi. E2E, glossario dedicato (IDOR, BOLA, autorizzazione), guida, simulazione e verifica collegate: ancora da fare.
 
+**Tranche HTTP Flow Lab / HS-G01 (2026-12-06).** Dalla chat di progetto: la simulazione è un *ambiente virtuale* in cui ispezionare, decidere e vedere le conseguenze, non un quiz con cornice. Nuovo laboratorio `flow` («Flusso HTTP: browser → WAF → server»): motore puro `src/lib/http-flow.ts` (richieste sintetiche `account`/`search`/`profile`, politiche cookie, CSP, CORS, WAF off/rileva/blocca, codifica dell'output; osservazioni con ID stabili, log UTC, diff rispetto alla configurazione debole, report Markdown con escaping) e componente `HttpFlowLab` (pannello DevTools con barra indirizzo inerte, diagramma di flusso come elenco ordinato accessibile, schede Intestazioni/Log/Confronto/Taccuino, Evidence Notebook con fatti e ipotesi separati e confidenza, anteprima e copia del report). Messaggi didattici: CSP non è sanitizzazione, CORS non è autorizzazione (il server elabora comunque), un segnale WAF non prova un exploit. Nessuna rete, nessuna persistenza, nessuna esecuzione. IT/EN. Test: 255 unit/componente in 49 file, **43 E2E Chromium** (incluso `e2e/http-flow.spec.ts` con controllo «nessuna richiesta esterna» e axe sui laboratori `flow` e `access`); typecheck, lint, build PWA e single-file verdi. HS-G01: FEATURE_DONE (restano caso ambiguo, cambio lingua in e2e, WebKit/Firefox). EV-04-NET: PARTIAL.
+
+**Correzioni E2E (2026-12-06).** Trovati 6 E2E rossi già su `main` (la roadmap li dava verdi): contrasto 1,96:1 dei tag «Simulazione» su superficie scura (`.wf-devtools__tag`, `.wf-term__tag`, ora con token `--ds-code-*`), area scrollabile della tabella cookie non focalizzabile a 320 px (ora `role=region` con `tabIndex`), due test datati che assumevano JWT come primo scenario/modulo (ora navigano a `#/simulations/jwt` e `#/guide/jwt`). Nota operativa: `playwright.config.ts` riusa un `vite preview` già attivo sulla porta 4173 (`reuseExistingServer`); un server residuo serve un `dist` vecchio e produce falsi esiti, quindi terminarlo prima degli E2E.
+
 **Riconciliazione mandato 2026-12-06 (verificata nel codice).** P0 già coperti: parità chiavi/segnaposto IT-EN automatizzata (`i18n/index.test.ts`); link ricetta senza input né segreti, con limiti all'ingresso (`recipes.test.ts`: serializzazione, allowlist, decompression bomb); HMAC fuori dal catalogo ricette. Da verificare ancora: preview isolata e timeout regex con test dedicati, stato HASH-01 (FEATURE_DONE in tabella operativa, PARTIAL nel testo storico: vale la tabella).
 
 **Nuovi requisiti registrati sotto EV-04 (ID stabili, tutti TODO salvo indicato).**
@@ -66,18 +70,18 @@
 
 | Elemento progettato | Stato nel codice | ID roadmap |
 |---|---|---|
-| Browser Inspector (Network/Cookies) | PARTIAL: mockup DevTools Headers e Cookies; mancano Security, Storage, confronto prima/dopo | EV-04-NET |
+| Browser Inspector (Network/Cookies) | PARTIAL: mockup DevTools Headers e Cookies + confronto prima/dopo nel laboratorio `flow`; mancano Security e Storage | EV-04-NET |
 | Data Workbench, JWT, hashing/HMAC, encoding | DONE-FEATURE (esistenti) | — |
-| HTTP Request Laboratory (browser → server → WAF → response) | PARTIAL: Host Lab; diagramma di flusso e WAF assenti | EV-04-NET/CON |
+| HTTP Request Laboratory (browser → server → WAF → response) | FEATURE_DONE per HS-G01: laboratorio `flow` con WAF simulato e diagramma; console proxy completa ancora assente | EV-04-CON |
 | API Laboratory (BAC, IDOR, API security, CORS) | PARTIAL: IDOR/BAC (nuovo), CORS in simulazione | EV-04-API |
 | Traffic Inspector (DNS, TLS) | assente | EV-04-TRF |
 | Artifact Explorer (file, metadati, IOC) | assente | EV-04-ART |
 | Web Security Lab (XSS, SQLi, CSRF, secure coding) | assente come laboratorio; esistono solo payload/contesti XSS inerti | EV-04-WEB |
 | Log analysis, data leakage | assenti | EV-04-WEB/CON |
 | Scenario Engine ramificato con conseguenze | PARTIAL: simulazioni a 3 casi (30 id), non ramificate | EV-05 |
-| Evidence Notebook, Timeline, Decision Replay, Explain My Mistake | assenti | EV-05 |
+| Evidence Notebook, Timeline, Decision Replay, Explain My Mistake | PARTIAL: Notebook (fatti/ipotesi/confidenza) e log UTC nel laboratorio `flow`; Decision Replay ed Explain My Mistake assenti; niente ancora come servizio condiviso | EV-05 |
 | Threat/Defense Explorer, Virtual Desktop | assenti | EV-05 |
-| Report Builder | PARTIAL: `ReportView` per output di operazioni; manca il report di indagine | EV-05 |
+| Report Builder | PARTIAL: report Markdown del taccuino nel laboratorio `flow` (anteprima, copia, escaping); `ReportView` per le operazioni; manca export JSON/stampa | EV-05 |
 | Skill Matrix, Daily Challenge, Instructor Mode, Workshop Kit, Portfolio Mode | assenti | EV-05 |
 | Glossario ~180 voci | 28 voci (verificate in `glossary.ts`) | EV-04-GLO |
 | Persistenza progressi (IndexedDB) | non necessaria finora: solo preferenze e progressi minimi | EV-05 (ADR) |

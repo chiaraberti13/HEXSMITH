@@ -47,6 +47,12 @@ export const LABS: readonly LabDef[] = [
     glossary: ['digest'],
   },
   {
+    id: 'flow',
+    i18nBase: 'lab.flow',
+    toolIds: ['http-inspect'],
+    glossary: [],
+  },
+  {
     id: 'access',
     i18nBase: 'lab.access',
     toolIds: [],

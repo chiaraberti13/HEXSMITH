@@ -7,6 +7,131 @@
 type Catalog = Record<string, string>;
 
 export const learningIt: Catalog = {
+  'lab.flow.title': 'Flusso HTTP: browser → WAF → server',
+  'lab.flow.intro':
+    'Un browser virtuale invia richieste sintetiche a un server simulato, dietro un WAF opzionale. Cambia i controlli difensivi, seleziona una richiesta, ispeziona intestazioni, log e differenze rispetto alla configurazione debole, poi annota fatti e ipotesi nel taccuino e produci un report. Nessun traffico reale viene inviato.',
+  'lab.flow.controls': 'Controlli del server simulato',
+  'lab.flow.preset.weak': 'Configurazione debole',
+  'lab.flow.preset.hardened': 'Configurazione rafforzata',
+  'lab.flow.cookie': 'Cookie di sessione',
+  'lab.flow.csp': 'Content-Security-Policy',
+  'lab.flow.csp.none': 'Assente',
+  'lab.flow.csp.weak': 'Debole (consente script inline)',
+  'lab.flow.csp.strict': 'Restrittiva',
+  'lab.flow.cors': 'Politica CORS',
+  'lab.flow.cors.none': 'Nessuna',
+  'lab.flow.cors.reflect': 'Riflette qualsiasi origine con credenziali',
+  'lab.flow.cors.allowlist': 'Elenco di origini consentite',
+  'lab.flow.waf': 'WAF simulato',
+  'lab.flow.waf.off': 'Spento',
+  'lab.flow.waf.detect': 'Solo rilevamento',
+  'lab.flow.waf.block': 'Blocco',
+  'lab.flow.escape': "Codifica dell'output nel contesto (pagina di ricerca)",
+  'lab.flow.requests': 'Richieste del browser virtuale',
+  'lab.flow.req.account': 'GET /account (JSON + cookie di sessione)',
+  'lab.flow.req.search': 'GET /search?q=<marcatore inerte> (pagina HTML)',
+  'lab.flow.req.profile': "GET api…/profile da un'altra origine (CORS)",
+  'lab.flow.diagram': 'Flusso della richiesta',
+  'lab.flow.node.browser': 'Browser virtuale',
+  'lab.flow.node.waf': 'WAF',
+  'lab.flow.node.server': 'Server',
+  'lab.flow.node.response': 'Risposta',
+  'lab.flow.node.served': 'ha elaborato la richiesta',
+  'lab.flow.node.skipped': 'non raggiunto',
+  'lab.flow.sim': 'Simulazione',
+  'lab.flow.panels': 'Pannelli',
+  'lab.flow.tab.headers': 'Intestazioni',
+  'lab.flow.tab.log': 'Log',
+  'lab.flow.tab.compare': 'Confronto',
+  'lab.flow.tab.notebook': 'Taccuino',
+  'lab.flow.reqHeaders': 'Intestazioni della richiesta',
+  'lab.flow.resHeaders': 'Intestazioni della risposta',
+  'lab.flow.actor': 'Componente',
+  'lab.flow.event': 'Evento',
+  'lab.flow.log.request': 'Richiesta inviata',
+  'lab.flow.log.waf.pass': 'Nessuna regola applicata',
+  'lab.flow.log.waf.logged':
+    'Regola demo-001 registrata, richiesta lasciata passare',
+  'lab.flow.log.waf.blocked': 'Regola demo-001: richiesta bloccata (403)',
+  'lab.flow.log.served': 'Risposta prodotta',
+  'lab.flow.log.response': 'Risposta ricevuta',
+  'lab.flow.log.pass': 'nessuna regola applicata',
+  'lab.flow.log.logged': 'rilevamento registrato',
+  'lab.flow.log.blocked': 'richiesta bloccata',
+  'lab.flow.cmp.intro':
+    'Differenze rispetto alla configurazione debole, per la richiesta selezionata.',
+  'lab.flow.cmp.same':
+    'Nessuna differenza: identico alla configurazione debole.',
+  'lab.flow.cmp.status': 'Stato HTTP',
+  'lab.flow.obs.cookie.scriptReadable':
+    'Il cookie è leggibile da script della pagina (manca HttpOnly).',
+  'lab.flow.obs.cookie.scriptHidden':
+    'Il cookie non è leggibile da script (HttpOnly).',
+  'lab.flow.obs.cookie.crossSiteSent':
+    'Il browser invia il cookie anche in richieste cross-site di tipo POST.',
+  'lab.flow.obs.cookie.crossSiteBlocked':
+    'Il browser non invia il cookie nelle richieste cross-site di tipo POST.',
+  'lab.flow.obs.cookie.plainHttpSent':
+    'Il cookie può viaggiare su HTTP non cifrato (manca Secure).',
+  'lab.flow.obs.cookie.rejected':
+    'Il browser rifiuterebbe questo cookie: combinazione di attributi non valida.',
+  'lab.flow.obs.csp.absent':
+    'Nessuna CSP: il browser non limita gli script della pagina.',
+  'lab.flow.obs.csp.inlineAllowed':
+    'La CSP consente script inline: non limita il contenuto riflesso.',
+  'lab.flow.obs.csp.inlineBlocked':
+    "La CSP bloccherebbe script inline, ma il contenuto resta non codificato nella pagina: la CSP non sostituisce la codifica dell'output.",
+  'lab.flow.obs.reflect.raw':
+    'Il parametro è riflesso senza codifica: il browser lo interpreterebbe come markup.',
+  'lab.flow.obs.reflect.escaped':
+    'Il parametro è riflesso come testo (codifica contestuale).',
+  'lab.flow.obs.cors.reflects':
+    "Il server riflette qualsiasi origine con credenziali: una pagina di un'altra origine potrebbe leggere la risposta.",
+  'lab.flow.obs.cors.allowlisted':
+    "Solo l'origine in elenco può leggere la risposta; il server ha comunque elaborato la richiesta.",
+  'lab.flow.obs.cors.none':
+    'Nessuna intestazione CORS: il browser non permette la lettura cross-origin, ma il server ha comunque elaborato la richiesta.',
+  'lab.flow.obs.waf.off':
+    'Il WAF è spento: nessuna traccia della richiesta con marcatore.',
+  'lab.flow.obs.waf.logged':
+    "Il WAF ha registrato la richiesta ma non l'ha fermata: un segnale non prova un exploit riuscito.",
+  'lab.flow.obs.waf.blocked':
+    "Il WAF ha bloccato la richiesta prima del server: il difetto dell'applicazione, se esiste, resta.",
+  'lab.flow.evidence': 'Evidenze osservabili',
+  'lab.flow.noEvidence':
+    'Nessuna evidenza per questa richiesta con la configurazione attuale.',
+  'lab.flow.limit':
+    "Modello didattico: mostra cosa farebbe un browser o un server in un caso sintetico, non misura sistemi reali. Un'osservazione non prova da sola una vulnerabilità sfruttabile.",
+  'lab.flow.inert':
+    'Nessuna richiesta di rete viene inviata: indirizzi e intestazioni sono solo testo.',
+  'lab.flow.nb.hyp': 'Nuova ipotesi',
+  'lab.flow.nb.text': 'Testo',
+  'lab.flow.nb.confidence': 'Confidenza',
+  'lab.flow.nb.add': 'Aggiungi ipotesi',
+  'lab.flow.nb.addFact': 'Aggiungi al taccuino come fatto',
+  'lab.flow.nb.fact': 'Fatto',
+  'lab.flow.nb.hypothesis': 'Ipotesi',
+  'lab.flow.nb.remove': 'Rimuovi',
+  'lab.flow.nb.empty':
+    'Il taccuino è vuoto: aggiungi fatti dalle evidenze o formula ipotesi.',
+  'lab.flow.conf.low': 'bassa',
+  'lab.flow.conf.medium': 'media',
+  'lab.flow.conf.high': 'alta',
+  'lab.flow.rep.title': 'Report di analisi HTTP (dati sintetici)',
+  'lab.flow.rep.scope': 'Perimetro',
+  'lab.flow.rep.scopeText':
+    'Richieste sintetiche a un server simulato; nessun traffico reale.',
+  'lab.flow.rep.facts': 'Fatti osservati',
+  'lab.flow.rep.hypotheses': 'Ipotesi',
+  'lab.flow.rep.none': 'Nessuna voce',
+  'lab.flow.rep.limits': 'Limiti',
+  'lab.flow.rep.limitsText':
+    "Le osservazioni derivano da un modello; l'assenza di evidenza non è prova di assenza.",
+  'lab.flow.rep.confidence': 'confidenza',
+  'lab.flow.rep.preview': 'Anteprima del report',
+  'lab.flow.rep.copy': 'Copia report',
+  'hint.lab.flow':
+    'Browser virtuale, WAF e server simulati: cambia i controlli e osserva le differenze. Nessun traffico reale.',
   'lab.access.title': 'Controllo degli accessi: IDOR',
   'lab.access.intro':
     "Un'API sintetica restituisce fatture. Scegli la policy del server, chi chiama e quale oggetto richiede, prevedi se i dati verranno divulgati e verifica. Nessuna richiesta reale: è solo il modello della decisione del server.",
@@ -514,6 +639,128 @@ export const learningIt: Catalog = {
 };
 
 export const learningEn: Catalog = {
+  'lab.flow.title': 'HTTP flow: browser → WAF → server',
+  'lab.flow.intro':
+    'A virtual browser sends synthetic requests to a simulated server, optionally behind a WAF. Change the defensive controls, select a request, inspect headers, logs and differences from the weak configuration, then note facts and hypotheses in the notebook and produce a report. No real traffic is sent.',
+  'lab.flow.controls': 'Simulated server controls',
+  'lab.flow.preset.weak': 'Weak configuration',
+  'lab.flow.preset.hardened': 'Hardened configuration',
+  'lab.flow.cookie': 'Session cookie',
+  'lab.flow.csp': 'Content-Security-Policy',
+  'lab.flow.csp.none': 'Absent',
+  'lab.flow.csp.weak': 'Weak (allows inline scripts)',
+  'lab.flow.csp.strict': 'Restrictive',
+  'lab.flow.cors': 'CORS policy',
+  'lab.flow.cors.none': 'None',
+  'lab.flow.cors.reflect': 'Reflects any origin with credentials',
+  'lab.flow.cors.allowlist': 'Allowlist of origins',
+  'lab.flow.waf': 'Simulated WAF',
+  'lab.flow.waf.off': 'Off',
+  'lab.flow.waf.detect': 'Detect only',
+  'lab.flow.waf.block': 'Block',
+  'lab.flow.escape': 'Context-aware output encoding (search page)',
+  'lab.flow.requests': 'Virtual browser requests',
+  'lab.flow.req.account': 'GET /account (JSON + session cookie)',
+  'lab.flow.req.search': 'GET /search?q=<inert marker> (HTML page)',
+  'lab.flow.req.profile': 'GET api…/profile from another origin (CORS)',
+  'lab.flow.diagram': 'Request flow',
+  'lab.flow.node.browser': 'Virtual browser',
+  'lab.flow.node.waf': 'WAF',
+  'lab.flow.node.server': 'Server',
+  'lab.flow.node.response': 'Response',
+  'lab.flow.node.served': 'processed the request',
+  'lab.flow.node.skipped': 'not reached',
+  'lab.flow.sim': 'Simulation',
+  'lab.flow.panels': 'Panels',
+  'lab.flow.tab.headers': 'Headers',
+  'lab.flow.tab.log': 'Log',
+  'lab.flow.tab.compare': 'Compare',
+  'lab.flow.tab.notebook': 'Notebook',
+  'lab.flow.reqHeaders': 'Request headers',
+  'lab.flow.resHeaders': 'Response headers',
+  'lab.flow.actor': 'Component',
+  'lab.flow.event': 'Event',
+  'lab.flow.log.request': 'Request sent',
+  'lab.flow.log.waf.pass': 'No rule matched',
+  'lab.flow.log.waf.logged': 'Rule demo-001 logged, request allowed through',
+  'lab.flow.log.waf.blocked': 'Rule demo-001: request blocked (403)',
+  'lab.flow.log.served': 'Response produced',
+  'lab.flow.log.response': 'Response received',
+  'lab.flow.log.pass': 'no rule matched',
+  'lab.flow.log.logged': 'detection logged',
+  'lab.flow.log.blocked': 'request blocked',
+  'lab.flow.cmp.intro':
+    'Differences from the weak configuration, for the selected request.',
+  'lab.flow.cmp.same': 'No difference: identical to the weak configuration.',
+  'lab.flow.cmp.status': 'HTTP status',
+  'lab.flow.obs.cookie.scriptReadable':
+    'The cookie is readable by page scripts (HttpOnly missing).',
+  'lab.flow.obs.cookie.scriptHidden':
+    'The cookie is not readable by scripts (HttpOnly).',
+  'lab.flow.obs.cookie.crossSiteSent':
+    'The browser also sends the cookie on cross-site POST requests.',
+  'lab.flow.obs.cookie.crossSiteBlocked':
+    'The browser does not send the cookie on cross-site POST requests.',
+  'lab.flow.obs.cookie.plainHttpSent':
+    'The cookie may travel over unencrypted HTTP (Secure missing).',
+  'lab.flow.obs.cookie.rejected':
+    'The browser would reject this cookie: invalid attribute combination.',
+  'lab.flow.obs.csp.absent':
+    'No CSP: the browser does not restrict page scripts.',
+  'lab.flow.obs.csp.inlineAllowed':
+    'The CSP allows inline scripts: it does not limit the reflected content.',
+  'lab.flow.obs.csp.inlineBlocked':
+    'The CSP would block inline scripts, but the content stays unencoded in the page: CSP does not replace output encoding.',
+  'lab.flow.obs.reflect.raw':
+    'The parameter is reflected unencoded: the browser would interpret it as markup.',
+  'lab.flow.obs.reflect.escaped':
+    'The parameter is reflected as text (contextual encoding).',
+  'lab.flow.obs.cors.reflects':
+    'The server reflects any origin with credentials: a page from another origin could read the response.',
+  'lab.flow.obs.cors.allowlisted':
+    'Only the listed origin can read the response; the server still processed the request.',
+  'lab.flow.obs.cors.none':
+    'No CORS headers: the browser blocks cross-origin reads, but the server still processed the request.',
+  'lab.flow.obs.waf.off': 'The WAF is off: no trace of the marker request.',
+  'lab.flow.obs.waf.logged':
+    'The WAF logged the request but did not stop it: a signal does not prove a successful exploit.',
+  'lab.flow.obs.waf.blocked':
+    'The WAF blocked the request before the server: the application flaw, if any, remains.',
+  'lab.flow.evidence': 'Observable evidence',
+  'lab.flow.noEvidence':
+    'No evidence for this request under the current configuration.',
+  'lab.flow.limit':
+    'Teaching model: it shows what a browser or server would do in a synthetic case and does not measure real systems. A single observation does not prove an exploitable vulnerability.',
+  'lab.flow.inert':
+    'No network request is sent: addresses and headers are plain text.',
+  'lab.flow.nb.hyp': 'New hypothesis',
+  'lab.flow.nb.text': 'Text',
+  'lab.flow.nb.confidence': 'Confidence',
+  'lab.flow.nb.add': 'Add hypothesis',
+  'lab.flow.nb.addFact': 'Add to notebook as fact',
+  'lab.flow.nb.fact': 'Fact',
+  'lab.flow.nb.hypothesis': 'Hypothesis',
+  'lab.flow.nb.remove': 'Remove',
+  'lab.flow.nb.empty':
+    'The notebook is empty: add facts from the evidence or write hypotheses.',
+  'lab.flow.conf.low': 'low',
+  'lab.flow.conf.medium': 'medium',
+  'lab.flow.conf.high': 'high',
+  'lab.flow.rep.title': 'HTTP analysis report (synthetic data)',
+  'lab.flow.rep.scope': 'Scope',
+  'lab.flow.rep.scopeText':
+    'Synthetic requests to a simulated server; no real traffic.',
+  'lab.flow.rep.facts': 'Observed facts',
+  'lab.flow.rep.hypotheses': 'Hypotheses',
+  'lab.flow.rep.none': 'No entries',
+  'lab.flow.rep.limits': 'Limits',
+  'lab.flow.rep.limitsText':
+    'Observations come from a model; absence of evidence is not evidence of absence.',
+  'lab.flow.rep.confidence': 'confidence',
+  'lab.flow.rep.preview': 'Report preview',
+  'lab.flow.rep.copy': 'Copy report',
+  'hint.lab.flow':
+    'Simulated virtual browser, WAF and server: change controls and observe differences. No real traffic.',
   'lab.access.title': 'Access control: IDOR',
   'lab.access.intro':
     'A synthetic API returns invoices. Pick the server policy, the caller and the requested object, predict whether data will be disclosed, then check. No real request is sent: this only models the server decision.',

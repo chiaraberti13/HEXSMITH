@@ -143,7 +143,9 @@ export function CookieLab({ lang, onNavigate }: CookieLabProps) {
               <i />
               <i />
             </span>
-            <span className="wf-devtools__name">{t('lab.cookie.dt.title')}</span>
+            <span className="wf-devtools__name">
+              {t('lab.cookie.dt.title')}
+            </span>
             <span className="wf-devtools__tag">{t('lab.cookie.dt.sim')}</span>
           </div>
           <div className="wf-devtools__tabs" aria-hidden="true">
@@ -153,7 +155,12 @@ export function CookieLab({ lang, onNavigate }: CookieLabProps) {
           </div>
           <div className="wf-devtools__panel">
             {outcome.accepted ? (
-              <div className="wf-devtools__scroll">
+              <div
+                className="wf-devtools__scroll"
+                role="region"
+                aria-label={t('lab.cookie.dt.cookies')}
+                tabIndex={0}
+              >
                 <table className="wf-devtools__table">
                   <thead>
                     <tr>
@@ -180,7 +187,9 @@ export function CookieLab({ lang, onNavigate }: CookieLabProps) {
                 </table>
               </div>
             ) : (
-              <p className="wf-devtools__empty">{t('lab.cookie.dt.rejected')}</p>
+              <p className="wf-devtools__empty">
+                {t('lab.cookie.dt.rejected')}
+              </p>
             )}
             <p className="wf-devtools__inert">{t('lab.cookie.dt.inert')}</p>
           </div>
