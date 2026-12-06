@@ -25,7 +25,7 @@
 > **context of use** and its **defensive countermeasure** — usable by experts
 > and beginners alike.
 
-<p align="center"><a href="https://hexsmith.vercel.app/"><strong>Live demo</strong></a> · <a href="docs/ROADMAP.md"><strong>Roadmap</strong></a> · <a href="SECURITY.md">Security</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="descrizione.md">Project description</a> · <a href="LICENSE">Licence</a> · <a href="https://github.com/chiaraberti13/hexsmith/issues">Issues</a></p>
+<p align="center"><a href="https://hexsmith-eta.vercel.app/"><strong>Live demo</strong></a> · <a href="docs/ROADMAP.md"><strong>Roadmap</strong></a> · <a href="SECURITY.md">Security</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="descrizione.md">Project description</a> · <a href="LICENSE">Licence</a> · <a href="https://github.com/chiaraberti13/hexsmith/issues">Issues</a></p>
 
 > Hexsmith is in development. See the [roadmap](docs/ROADMAP.md) for feature
 > status and the checks planned for the first stable release.
