@@ -1,3 +1,6 @@
+<p align="center"><img src="assets/project-icon.svg" alt="HEXSMITH project icon" width="48"></p>
+<p align="center"><sub>Icon: <a href="https://fontawesome.com/">Font Awesome Free</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · color adapted</sub></p>
+
 <p align="center">
   <img src="assets/banner.svg" alt="Hexsmith — Offensive Web Toolkit; context → transformation → defense; in development" width="100%">
 </p>
