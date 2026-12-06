@@ -79,7 +79,7 @@
 | Threat/Defense Explorer, Virtual Desktop | assenti | EV-05 |
 | Report Builder | PARTIAL: `ReportView` per output di operazioni; manca il report di indagine | EV-05 |
 | Skill Matrix, Daily Challenge, Instructor Mode, Workshop Kit, Portfolio Mode | assenti | EV-05 |
-| Glossario ~180 voci | circa 24 voci | EV-04-GLO |
+| Glossario ~180 voci | 28 voci (verificate in `glossary.ts`) | EV-04-GLO |
 | Persistenza progressi (IndexedDB) | non necessaria finora: solo preferenze e progressi minimi | EV-05 (ADR) |
 | Livelli Awareness/Foundation/Practitioner/Analyst, ricerca globale, filtri | assenti o parziali | EV-05 |
 | Case study interoperabile CE-001 | assente (P2) | EV-06 |
