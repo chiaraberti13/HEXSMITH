@@ -49,20 +49,9 @@ import { Onboarding } from './components/Onboarding.tsx';
 
 /** Logomark: due zanne ("fang"). Decorativo, monocromatico (currentColor): sta sul
  *  riquadro del brand (.ds-brand-mark) del design system condiviso. */
+// Font Awesome Free, CC BY 4.0 — https://fontawesome.com/
 function FangMark() {
-  return (
-    <svg viewBox="0 0 32 32" role="presentation" aria-hidden="true">
-      <path
-        d="M8 9 Q8 5.5 12 5.5 Q16 5.5 16 9 L13.4 25 Q12 27 10.6 25 Z"
-        fill="currentColor"
-      />
-      <path
-        d="M24 9 Q24 5.5 20 5.5 Q16 5.5 16 9 L18.6 25 Q20 27 21.4 25 Z"
-        fill="currentColor"
-        opacity="0.8"
-      />
-    </svg>
-  );
+  return (<svg viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z" fill="currentColor" /></svg>);
 }
 
 const SECTION_ICONS: Record<Section, LucideIcon> = {
