@@ -26,6 +26,7 @@ import { StudyGuide } from './components/StudyGuide.tsx';
 import { Overview } from './components/Overview.tsx';
 import { GlossaryPage } from './components/GlossaryPage.tsx';
 import { HmacLab } from './components/HmacLab.tsx';
+import { VirtualTerminal } from './components/VirtualTerminal.tsx';
 import { HttpFlowLab } from './components/HttpFlowLab.tsx';
 import { AccessLab } from './components/AccessLab.tsx';
 import { HashLab } from './components/HashLab.tsx';
@@ -376,6 +377,7 @@ export default function App() {
                     {labId === 'hmac' && (
                       <HmacLab lang={lang} onNavigate={navigate} />
                     )}
+                    {labId === 'terminal' && <VirtualTerminal lang={lang} />}
                     {labId === 'flow' && <HttpFlowLab lang={lang} />}
                     {labId === 'access' && <AccessLab lang={lang} />}
                     {labId === 'playground' && (

@@ -7,6 +7,71 @@
 type Catalog = Record<string, string>;
 
 export const learningIt: Catalog = {
+  'lab.term.title': 'Terminale virtuale (strumenti reali, mondo finto)',
+  'lab.term.intro':
+    "Un terminale con strumenti che si comportano come quelli veri: calcolano hash, leggono i byte e decodificano davvero, ma su file e host inventati. Il mondo è chiuso: solo comandi dell'elenco, niente pipe, nessuna rete reale.",
+  'lab.term.sim': 'Simulazione',
+  'lab.term.log': 'Output del terminale',
+  'lab.term.input': 'Comando',
+  'lab.term.run': 'Esegui',
+  'lab.term.inert':
+    'Mondo simulato: nessun comando raggiunge la rete o il tuo sistema. Usa Tab per completare e le frecce per la cronologia.',
+  'lab.term.try': 'Comandi da provare',
+  'lab.term.welcome':
+    "Digita help per l'elenco dei comandi, oppure scegli un esempio qui sotto.",
+  'lab.term.scenario':
+    'Caso 001 (sintetico): hai ricevuto invoice.pdf da billing@consegna-demo.example. Indaga con gli strumenti, senza aprire nulla.',
+  'lab.term.missions': "Obiettivi dell'indagine",
+  'lab.term.done': 'Completato',
+  'lab.term.todo': 'Da fare',
+  'lab.term.mission.file:invoice.pdf':
+    'Controlla il tipo reale di invoice.pdf (file)',
+  'lab.term.mission.sha256sum:invoice.pdf':
+    'Calcola lo SHA-256 e confrontalo con quello pubblicato in note.txt (sha256sum)',
+  'lab.term.mission.strings:invoice.pdf':
+    'Estrai le stringhe leggibili e cerca indicatori (strings)',
+  'lab.term.mission.dig:consegna-demo.example':
+    'Risolvi il dominio del mittente (dig)',
+  'lab.term.mission.openssl:consegna-demo.example':
+    'Ispeziona il certificato TLS del dominio (openssl s_client)',
+  'lab.term.debrief': 'Debrief',
+  'lab.term.facts': 'Cosa hai osservato',
+  'lab.term.cannot': 'Cosa NON puoi concludere',
+  'lab.term.debrief.f1':
+    "L'estensione dice .pdf ma i primi byte (MZ) indicano un eseguibile Windows.",
+  'lab.term.debrief.f2':
+    "L'hash calcolato non coincide con quello pubblicato dal fornitore.",
+  'lab.term.debrief.f3':
+    'Nel file compaiono un URL e un indirizzo IP, candidati come indicatori (IOC).',
+  'lab.term.debrief.f4':
+    'Il dominio ha TTL basso e nessun SPF; il certificato TLS è valido.',
+  'lab.term.debrief.c1':
+    "Che il file sia dannoso: tipo e hash incoerenti sono evidenze forti ma non un'analisi del comportamento.",
+  'lab.term.debrief.c2':
+    "Che il dominio sia affidabile solo perché ha un certificato valido: TLS prova cifratura e identità del nome, non l'onestà del sito.",
+  'lab.term.debrief.c3':
+    "Che l'IP trovato nel file sia un server attivo o attribuibile a qualcuno senza altre fonti.",
+  'lab.term.next':
+    'Passo successivo: annota fatti e ipotesi nel taccuino del laboratorio «Flusso HTTP» e redigi il report.',
+  'lab.term.help.help': 'mostra i comandi disponibili',
+  'lab.term.help.ls': 'elenca i file del caso',
+  'lab.term.help.cat': 'mostra un file di testo',
+  'lab.term.help.file': 'rileva il tipo reale dai byte iniziali',
+  'lab.term.help.xxd': 'dump esadecimale (-l N byte)',
+  'lab.term.help.strings': 'estrae stringhe leggibili',
+  'lab.term.help.sha256sum': 'SHA-256 del file',
+  'lab.term.help.sha1sum': 'SHA-1 del file (legacy)',
+  'lab.term.help.md5sum': 'MD5 del file (legacy)',
+  'lab.term.help.base64': 'codifica o decodifica (-d) un file',
+  'lab.term.help.jwt': 'jwt decode <file>: decodifica, non verifica',
+  'lab.term.help.curl': 'richiesta HTTP verso il mondo simulato (-I, -i)',
+  'lab.term.help.dig': 'interroga la zona DNS simulata',
+  'lab.term.help.openssl':
+    'openssl s_client -connect host:443 (certificato simulato)',
+  'lab.term.help.echo': 'stampa testo',
+  'lab.term.help.clear': 'pulisce lo schermo',
+  'hint.lab.term':
+    'Terminale con strumenti reali su un mondo simulato: file, hash, DNS, TLS. Nessuna rete.',
   'lab.flow.title': 'Flusso HTTP: browser → WAF → server',
   'lab.flow.intro':
     'Un browser virtuale invia richieste sintetiche a un server simulato, dietro un WAF opzionale. Cambia i controlli difensivi, seleziona una richiesta, ispeziona intestazioni, log e differenze rispetto alla configurazione debole, poi annota fatti e ipotesi nel taccuino e produci un report. Nessun traffico reale viene inviato.',
@@ -639,6 +704,71 @@ export const learningIt: Catalog = {
 };
 
 export const learningEn: Catalog = {
+  'lab.term.title': 'Virtual terminal (real tools, fake world)',
+  'lab.term.intro':
+    'A terminal whose tools behave like the real ones: they actually compute hashes, read bytes and decode, but on invented files and hosts. The world is closed: listed commands only, no pipes, no real network.',
+  'lab.term.sim': 'Simulation',
+  'lab.term.log': 'Terminal output',
+  'lab.term.input': 'Command',
+  'lab.term.run': 'Run',
+  'lab.term.inert':
+    'Simulated world: no command reaches the network or your system. Use Tab to complete and the arrow keys for history.',
+  'lab.term.try': 'Commands to try',
+  'lab.term.welcome':
+    'Type help for the command list, or pick an example below.',
+  'lab.term.scenario':
+    'Case 001 (synthetic): you received invoice.pdf from billing@consegna-demo.example. Investigate with the tools, without opening anything.',
+  'lab.term.missions': 'Investigation objectives',
+  'lab.term.done': 'Done',
+  'lab.term.todo': 'To do',
+  'lab.term.mission.file:invoice.pdf':
+    'Check the real type of invoice.pdf (file)',
+  'lab.term.mission.sha256sum:invoice.pdf':
+    'Compute the SHA-256 and compare it with the one published in note.txt (sha256sum)',
+  'lab.term.mission.strings:invoice.pdf':
+    'Extract readable strings and look for indicators (strings)',
+  'lab.term.mission.dig:consegna-demo.example':
+    'Resolve the sender domain (dig)',
+  'lab.term.mission.openssl:consegna-demo.example':
+    'Inspect the domain TLS certificate (openssl s_client)',
+  'lab.term.debrief': 'Debrief',
+  'lab.term.facts': 'What you observed',
+  'lab.term.cannot': 'What you can NOT conclude',
+  'lab.term.debrief.f1':
+    'The extension says .pdf but the leading bytes (MZ) indicate a Windows executable.',
+  'lab.term.debrief.f2':
+    'The computed hash does not match the one published by the vendor.',
+  'lab.term.debrief.f3':
+    'The file contains a URL and an IP address, candidate indicators (IOCs).',
+  'lab.term.debrief.f4':
+    'The domain has a low TTL and no SPF; the TLS certificate is valid.',
+  'lab.term.debrief.c1':
+    'That the file is malicious: inconsistent type and hash are strong evidence but not a behavioural analysis.',
+  'lab.term.debrief.c2':
+    "That the domain is trustworthy because it has a valid certificate: TLS proves encryption and name identity, not the site's honesty.",
+  'lab.term.debrief.c3':
+    'That the IP found in the file is a live server or attributable to anyone without other sources.',
+  'lab.term.next':
+    'Next step: note facts and hypotheses in the notebook of the "HTTP flow" lab and write the report.',
+  'lab.term.help.help': 'show the available commands',
+  'lab.term.help.ls': 'list the case files',
+  'lab.term.help.cat': 'print a text file',
+  'lab.term.help.file': 'detect the real type from the leading bytes',
+  'lab.term.help.xxd': 'hex dump (-l N bytes)',
+  'lab.term.help.strings': 'extract readable strings',
+  'lab.term.help.sha256sum': 'SHA-256 of a file',
+  'lab.term.help.sha1sum': 'SHA-1 of a file (legacy)',
+  'lab.term.help.md5sum': 'MD5 of a file (legacy)',
+  'lab.term.help.base64': 'encode or decode (-d) a file',
+  'lab.term.help.jwt': 'jwt decode <file>: decodes, does not verify',
+  'lab.term.help.curl': 'HTTP request to the simulated world (-I, -i)',
+  'lab.term.help.dig': 'query the simulated DNS zone',
+  'lab.term.help.openssl':
+    'openssl s_client -connect host:443 (simulated certificate)',
+  'lab.term.help.echo': 'print text',
+  'lab.term.help.clear': 'clear the screen',
+  'hint.lab.term':
+    'Terminal with real tools in a simulated world: files, hashes, DNS, TLS. No network.',
   'lab.flow.title': 'HTTP flow: browser → WAF → server',
   'lab.flow.intro':
     'A virtual browser sends synthetic requests to a simulated server, optionally behind a WAF. Change the defensive controls, select a request, inspect headers, logs and differences from the weak configuration, then note facts and hypotheses in the notebook and produce a report. No real traffic is sent.',

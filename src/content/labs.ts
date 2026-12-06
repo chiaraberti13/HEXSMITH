@@ -47,6 +47,12 @@ export const LABS: readonly LabDef[] = [
     glossary: ['digest'],
   },
   {
+    id: 'terminal',
+    i18nBase: 'lab.term',
+    toolIds: ['sha-256', 'md5'],
+    glossary: [],
+  },
+  {
     id: 'flow',
     i18nBase: 'lab.flow',
     toolIds: ['http-inspect'],

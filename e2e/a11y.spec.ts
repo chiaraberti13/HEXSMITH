@@ -11,6 +11,7 @@ const VIEWS: Array<[string, string]> = [
   ['regex', '#/tools/regex'],
   ['cookie lab', '#/labs/cookie'],
   ['http flow lab', '#/labs/flow'],
+  ['virtual terminal', '#/labs/terminal'],
   ['access lab', '#/labs/access'],
   ['playground', '#/labs/playground'],
   ['simulations', '#/simulations'],

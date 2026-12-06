@@ -51,6 +51,8 @@
 
 **Correzioni E2E (2026-12-06).** Trovati 6 E2E rossi già su `main` (la roadmap li dava verdi): contrasto 1,96:1 dei tag «Simulazione» su superficie scura (`.wf-devtools__tag`, `.wf-term__tag`, ora con token `--ds-code-*`), area scrollabile della tabella cookie non focalizzabile a 320 px (ora `role=region` con `tabIndex`), due test datati che assumevano JWT come primo scenario/modulo (ora navigano a `#/simulations/jwt` e `#/guide/jwt`). Nota operativa: `playwright.config.ts` riusa un `vite preview` già attivo sulla porta 4173 (`reuseExistingServer`); un server residuo serve un `dist` vecchio e produce falsi esiti, quindi terminarlo prima degli E2E.
 
+**Vincolo di prodotto: strumenti reali, mondo finto (2026-12-06, richiesta esplicita).** Le simulazioni riproducono fedelmente strumenti veri e calcolano davvero su dati sintetici; nessun quiz con cornice, nessun output pre-scritto al posto di un calcolo, nessuna rete reale. Testo normativo in `CLAUDE.md`. Applicazione: laboratorio `terminal` («Terminale virtuale»): motore `src/lib/vterm.ts` con 16 comandi a insieme chiuso (`file` con magic bytes reali, `xxd` nel formato reale, `strings`, `sha256sum`/`sha1sum`/`md5sum` con digest reali, `base64`, `jwt decode`, `curl` sul mondo simulato, `dig` su zona sintetica, `openssl s_client` con certificati fittizi), caso 001 con cinque obiettivi tracciati dagli eventi dei tool e debrief «osservato / non concludibile»; HS-G02 (artefatto con estensione e firma incoerenti, confronto hash, IOC, nessuna apertura) FEATURE_DONE nel terminale. Test: 259 unit/componente in 51 file, 45 E2E Chromium (nuovi `e2e/terminal.spec.ts` e axe sul terminale). **Backlog derivato:** convertire le simulazioni esistenti (finestra terminale con comando inerte in `SimulationExplorer`) verso strumenti interattivi reali; aggiungere Traffic Inspector (pcap sintetico con dissettori reali), Artifact Explorer grafico, proxy HTTP in stile intercettazione e console WAF, tutti con lo stesso vincolo (EV-04-TRF/ART/CON).
+
 **Riconciliazione mandato 2026-12-06 (verificata nel codice).** P0 già coperti: parità chiavi/segnaposto IT-EN automatizzata (`i18n/index.test.ts`); link ricetta senza input né segreti, con limiti all'ingresso (`recipes.test.ts`: serializzazione, allowlist, decompression bomb); HMAC fuori dal catalogo ricette. Da verificare ancora: preview isolata e timeout regex con test dedicati, stato HASH-01 (FEATURE_DONE in tabella operativa, PARTIAL nel testo storico: vale la tabella).
 
 **Nuovi requisiti registrati sotto EV-04 (ID stabili, tutti TODO salvo indicato).**
@@ -74,8 +76,8 @@
 | Data Workbench, JWT, hashing/HMAC, encoding | DONE-FEATURE (esistenti) | — |
 | HTTP Request Laboratory (browser → server → WAF → response) | FEATURE_DONE per HS-G01: laboratorio `flow` con WAF simulato e diagramma; console proxy completa ancora assente | EV-04-CON |
 | API Laboratory (BAC, IDOR, API security, CORS) | PARTIAL: IDOR/BAC (nuovo), CORS in simulazione | EV-04-API |
-| Traffic Inspector (DNS, TLS) | assente | EV-04-TRF |
-| Artifact Explorer (file, metadati, IOC) | assente | EV-04-ART |
+| Traffic Inspector (DNS, TLS) | PARTIAL: `dig` e `openssl s_client` su mondo sintetico nel laboratorio `terminal`; manca l'ispettore di pacchetti | EV-04-TRF |
+| Artifact Explorer (file, metadati, IOC) | PARTIAL: strumenti reali (`file`, `xxd`, `strings`, hash) nel laboratorio `terminal`; manca l'interfaccia grafica dedicata | EV-04-ART |
 | Web Security Lab (XSS, SQLi, CSRF, secure coding) | assente come laboratorio; esistono solo payload/contesti XSS inerti | EV-04-WEB |
 | Log analysis, data leakage | assenti | EV-04-WEB/CON |
 | Scenario Engine ramificato con conseguenze | PARTIAL: simulazioni a 3 casi (30 id), non ramificate | EV-05 |
