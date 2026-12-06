@@ -22,7 +22,7 @@
 > lega **ogni trasformazione al suo contesto d'uso e alla sua contromisura
 > difensiva** — usabile sia dagli esperti sia dai principianti.
 
-<p align="center"><a href="https://hexsmith.vercel.app/"><strong>Demo online</strong></a> · <a href="docs/ROADMAP.md"><strong>Roadmap</strong></a> · <a href="SECURITY.md">Sicurezza</a> · <a href="CONTRIBUTING.md">Contribuire</a> · <a href="descrizione.md">Descrizione del progetto</a> · <a href="LICENSE">Licenza</a> · <a href="https://github.com/chiaraberti13/hexsmith/issues">Issue</a></p>
+<p align="center"><a href="https://hexsmith-eta.vercel.app/"><strong>Demo online</strong></a> · <a href="docs/ROADMAP.md"><strong>Roadmap</strong></a> · <a href="SECURITY.md">Sicurezza</a> · <a href="CONTRIBUTING.md">Contribuire</a> · <a href="descrizione.md">Descrizione del progetto</a> · <a href="LICENSE">Licenza</a> · <a href="https://github.com/chiaraberti13/hexsmith/issues">Issue</a></p>
 
 > Hexsmith è in sviluppo. Per conoscere lo stato delle funzionalità e delle
 > verifiche per la prima release stabile, consulta la [roadmap](docs/ROADMAP.md).
