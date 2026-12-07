@@ -108,4 +108,17 @@ describe('realToolFor (QA-FORM-02)', () => {
       (await runCommand('cat invoice.pdf', tool.workspace)).lines[0],
     ).toMatch(/No such file/);
   });
+
+  it('declares an objective that the real command itself emits (no button can fake it)', async () => {
+    const mapped = cases.filter((c) => realToolFor(c.opId, c.input));
+    expect(mapped.length).toBeGreaterThanOrEqual(10);
+    for (const c of mapped) {
+      const tool = realToolFor(c.opId, c.input)!;
+      const out = await runCommand(tool.command, tool.workspace, tool.servers);
+      expect(out.events, c.id).toContain(tool.objective);
+      // A different command on the same world does not reach the objective.
+      const other = await runCommand('ls', tool.workspace, tool.servers);
+      expect(other.events, c.id).not.toContain(tool.objective);
+    }
+  });
 });

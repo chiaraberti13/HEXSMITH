@@ -366,7 +366,10 @@ export async function runCommand(
       if ('error' in f) return res([f.error]);
       if (!decode) return res([base64Encode(f.bytes)]);
       try {
-        return res([bytesToText(base64Decode(bytesToText(f.bytes).trim()))]);
+        return res(
+          [bytesToText(base64Decode(bytesToText(f.bytes).trim()))],
+          [`base64:${f.name}`],
+        );
       } catch {
         return res(['base64: invalid input']);
       }

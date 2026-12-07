@@ -32,7 +32,16 @@ test('simulation: the same check runs with the real tool, matching the operation
   // ...and the isolated real-tool terminal reproduces it with sha256sum/md5sum.
   const input = panel.getByLabel('Comando');
   await expect(input).toHaveValue(/^(sha256sum|md5sum) case\.txt$/);
+  // The objective is reached only by running the real command, not by opening the panel.
+  await expect(panel.locator('[data-reached]')).toHaveAttribute(
+    'data-reached',
+    'false',
+  );
   await input.press('Enter');
+  await expect(panel.locator('[data-reached]')).toHaveAttribute(
+    'data-reached',
+    'true',
+  );
   await expect(panel.locator('.wf-vterm__out')).toContainText(digest!);
   await expect(panel.locator('.wf-vterm__out')).toContainText('case.txt');
 

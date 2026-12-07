@@ -12,6 +12,8 @@ import type { Servers, Workspace } from './vterm.ts';
  */
 export interface RealTool {
   command: string;
+  /** Event the real command emits when it ran on the case's target (objective tracking). */
+  objective: string;
   fileName: string;
   workspace: Workspace;
   /** Synthetic servers answering `curl` for header-based cases. */
@@ -38,6 +40,7 @@ function headerTool(opId: string, input: string): RealTool | null {
   if (name) {
     return {
       command: `curl -i ${url}`,
+      objective: `curl:${CASE_HOST}`,
       fileName: '',
       workspace: {},
       servers: {
@@ -60,6 +63,7 @@ function headerTool(opId: string, input: string): RealTool | null {
       command: origin
         ? `curl -i -H 'Origin: ${origin}' https://${CASE_HOST}/api`
         : `curl -i https://${CASE_HOST}/api`,
+      objective: `curl:${CASE_HOST}`,
       fileName: '',
       workspace: {},
       servers: { [CASE_HOST]: { status: 200, headers: response } },
@@ -74,8 +78,11 @@ export function realToolFor(opId: string, input: string): RealTool | null {
   const build = COMMAND_BY_OP[opId];
   if (!build) return null;
   const fileName = opId === 'jwt-inspect' ? 'token.jwt' : 'case.txt';
+  const command = build(fileName);
+  const tool = command.split(' ')[0] ?? '';
   return {
-    command: build(fileName),
+    command,
+    objective: `${tool}:${fileName}`,
     fileName,
     workspace: { [fileName]: textToBytes(input) },
   };

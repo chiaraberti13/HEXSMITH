@@ -16,7 +16,7 @@ import { translate, type Lang } from '../i18n/index.ts';
 import { useOperation } from './useOperation.ts';
 import { ReportView } from './ReportView.tsx';
 import { Modal } from './Modal.tsx';
-import { TerminalWindow } from './TerminalWindow.tsx';
+import { RealToolPanel } from './RealToolPanel.tsx';
 import { realToolFor } from '../lib/sim-tools.ts';
 
 const VERDICT_SEVERITY: Record<SimVerdict, 'ok' | 'danger' | 'warn'> = {
@@ -421,22 +421,11 @@ export function SimulationExplorer({
       </section>
 
       {realTool && meta && (
-        <section className="wf-panel" aria-labelledby="wf-sim-real-title">
-          <h3 id="wf-sim-real-title">{t('sim.real.title')}</h3>
-          <p>{t('sim.real.intro')}</p>
-          <TerminalWindow
-            key={`${meta.id}:${runInput}`}
-            lang={lang}
-            workspace={realTool.workspace}
-            {...(realTool.servers ? { servers: realTool.servers } : {})}
-            fileNames={realTool.fileName ? [realTool.fileName] : []}
-            title="analyst@hexsmith: ~/sim"
-            idPrefix="wf-sim-real"
-            suggestions={['ls', realTool.command]}
-            initialValue={realTool.command}
-          />
-          <p className="wf-sim__note">{t('sim.real.cannot')}</p>
-        </section>
+        <RealToolPanel
+          key={`${meta.id}:${runInput}`}
+          lang={lang}
+          tool={realTool}
+        />
       )}
 
       <p className="wf-sim__note" role="note">
