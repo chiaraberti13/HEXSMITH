@@ -98,7 +98,17 @@ test('no horizontal overflow or off-screen controls on any route', async ({
               `${el.tagName.toLowerCase()}.${String(el.getAttribute('class') ?? '').split(' ')[0]}(${Math.round(r.right - vw)})`,
             );
           }
-          if (wide.length >= 6) break;
+          if (
+            el.scrollWidth > el.clientWidth + 1 &&
+            el.clientWidth > 0 &&
+            !el.closest('.ds-dialog-root') &&
+            getComputedStyle(el).overflowX === 'visible'
+          ) {
+            wide.push(
+              `inner:${el.tagName.toLowerCase()}.${String(el.getAttribute('class') ?? '').split(' ')[0]}(sw${el.scrollWidth}/cw${el.clientWidth})`,
+            );
+          }
+          if (wide.length >= 8) break;
         }
         return {
           overflow: document.documentElement.scrollWidth - vw,
