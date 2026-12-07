@@ -1762,3 +1762,21 @@ body {
   min-width: 0;
   max-width: 100%;
 }
+
+/* Study guide: long button labels wrap and grid tracks may shrink below min-content (WebKit). */
+.wf-study .ds-btn {
+  white-space: normal;
+  max-width: 100%;
+  height: auto;
+  text-align: start;
+}
+
+.wf-study__checklist-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .wf-study__checklist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

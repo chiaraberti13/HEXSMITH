@@ -63,3 +63,4 @@ Chiuso solo quando: KIT-01/02 risolti nel canonico e sincronizzati; esito del ga
 - Difetti reali trovati dalla CI: Chromium con scrollbar classiche (Verifica, +1px a 320: `span.wf-chip` +15px) e WebKit (Guida +81px a 320, +11px a 390; min-content di `.wf-select`/item flex).
 - Correzione: `.wf-sim__badges` con `flex-wrap`; catena flex/grid con `min-width:0; max-width:100%`.
 - Verifica locale: layout gate Chromium, 261 test unitari, lint, typecheck, prettier, baseline visiva invariata (36/36). Conferma Firefox/WebKit: attesa dal nuovo run CI.
+- Run `1e2024d`: Chromium e Firefox passano il gate di layout; resta WebKit Guida (+81px @320, +11px @390). Seconda correzione: bottoni della Guida con testo che va a capo, griglia checklist con `minmax(0,1fr)`. Conferma WebKit: attesa dalla CI.
