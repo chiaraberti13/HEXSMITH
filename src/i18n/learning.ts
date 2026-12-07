@@ -264,21 +264,8 @@ export const learningIt: Catalog = {
   'glossary.cat.hashing': 'Hashing',
   'assess.hashing-trust.q':
     'Un digest coincide con un valore ricevuto dallo stesso mittente non verificato. È provata l’origine?',
-  'assess.hashing-trust.o0': 'Sì',
-  'assess.hashing-trust.o1': 'È provata una modifica',
-  'assess.hashing-trust.o2': 'No, dati insufficienti',
-  'assess.hashing-trust.w0': 'Il valore non autentica il mittente.',
-  'assess.hashing-trust.w1': 'La coincidenza non dimostra modifica.',
-  'assess.hashing-trust.w2': 'Verifica la provenienza del riferimento.',
   'assess.hashing-collision.q':
     'Quale scelta per un nuovo controllo di integrità avversariale?',
-  'assess.hashing-collision.o0': 'MD5',
-  'assess.hashing-collision.o1': 'SHA-256 con riferimento autenticato',
-  'assess.hashing-collision.o2': 'Base64',
-  'assess.hashing-collision.w0': 'MD5 ha collisioni note.',
-  'assess.hashing-collision.w1':
-    'Algoritmo e riferimento sono entrambi rilevanti.',
-  'assess.hashing-collision.w2': 'Base64 è una codifica reversibile.',
   'hint.lab.http': 'Prevedi gli avvisi Host e confrontali con il parser.',
   'lab.http.title': 'HTTP: intestazione Host',
   'lab.http.intro':
@@ -303,20 +290,8 @@ export const learningIt: Catalog = {
     'Pannello illustrativo: nessuna richiesta viene inviata.',
   'glossary.cat.http': 'HTTP',
   'assess.http-host.q': 'Due header Host: quale conclusione?',
-  'assess.http-host.o0': 'Accesso autorizzato',
-  'assess.http-host.o1': 'Richiesta non valida',
-  'assess.http-host.o2': 'Compromissione certa',
-  'assess.http-host.w0': 'Host non autentica.',
-  'assess.http-host.w1': 'HTTP/1.1 richiede un solo Host.',
-  'assess.http-host.w2': 'Il dato non prova compromissione.',
   'assess.http-framing.q':
     'Il report segnala framing ambiguo: è provato un incidente?',
-  'assess.http-framing.o0': 'Sì',
-  'assess.http-framing.o1': 'No, nessun rischio',
-  'assess.http-framing.o2': 'Dati insufficienti',
-  'assess.http-framing.w0': 'Manca evidenza del comportamento reale.',
-  'assess.http-framing.w1': 'Il rischio non è escluso.',
-  'assess.http-framing.w2': 'Servono evidenze autorizzate del proxy e server.',
   // --- sezioni ---
   'nav.sections': 'Sezioni di Hexsmith',
   'nav.subsections': 'Sottosezioni',
@@ -461,6 +436,303 @@ export const learningIt: Catalog = {
   'study.labsTitle': 'Pratica collegata',
 
   // --- verifica ---
+  'assess.hashing-trust.o0':
+    'Sì: la coincidenza dimostra che il valore proviene dal mittente',
+  'assess.hashing-trust.w0': 'Il valore non autentica il mittente.',
+  'assess.hashing-trust.o1':
+    'È provata una modifica del contenuto durante il trasferimento',
+  'assess.hashing-trust.w1': 'La coincidenza non dimostra modifica.',
+  'assess.hashing-trust.o2':
+    'No: la coincidenza non basta, serve verificare la provenienza del riferimento',
+  'assess.hashing-trust.w2': 'Verifica la provenienza del riferimento.',
+  'assess.hashing-trust.o3':
+    'Sì, perché il digest è calcolato con SHA-256, un algoritmo robusto',
+  'assess.hashing-trust.w3':
+    "La robustezza dell'algoritmo non dice chi ha fornito il riferimento: un valore non autenticato può essere sostituito insieme al file.",
+  'assess.hashing-collision.o0': 'SHA-256 con riferimento autenticato',
+  'assess.hashing-collision.w0':
+    'Algoritmo e riferimento sono entrambi rilevanti.',
+  'assess.hashing-collision.o1': 'MD5 con riferimento autenticato',
+  'assess.hashing-collision.w1': 'MD5 ha collisioni note.',
+  'assess.hashing-collision.o2': 'SHA-256 senza riferimento autenticato',
+  'assess.hashing-collision.w2':
+    "Senza un riferimento autenticato chi altera il file può ricalcolare e sostituire anche il digest: l'algoritmo da solo non basta.",
+  'assess.hashing-collision.o3': 'SHA-1 con riferimento autenticato',
+  'assess.hashing-collision.w3':
+    'SHA-1 ha collisioni pratiche dimostrate: non è adatto contro un avversario, anche con un riferimento autenticato.',
+  'assess.http-host.o0': 'Accesso autorizzato',
+  'assess.http-host.w0': 'Host non autentica.',
+  'assess.http-host.o1': 'Compromissione certa',
+  'assess.http-host.w1': 'Il dato non prova compromissione.',
+  'assess.http-host.o2': 'Cache poisoning confermato',
+  'assess.http-host.w2':
+    'Host duplicati sono un indicatore da approfondire: per parlare di cache poisoning servono la risposta della cache e la chiave di cache.',
+  'assess.http-host.o3': 'Richiesta non valida',
+  'assess.http-host.w3': 'HTTP/1.1 richiede un solo Host.',
+  'assess.http-framing.o0':
+    "Sì: un framing ambiguo prova da solo che c'è stato un incidente",
+  'assess.http-framing.w0': 'Manca evidenza del comportamento reale.',
+  'assess.http-framing.o1':
+    'Dati insufficienti: servono evidenze autorizzate su proxy e server',
+  'assess.http-framing.w1': 'Servono evidenze autorizzate del proxy e server.',
+  'assess.http-framing.o2':
+    "No: un framing ambiguo non comporta alcun rischio per l'applicazione",
+  'assess.http-framing.w2': 'Il rischio non è escluso.',
+  'assess.http-framing.o3':
+    'Sì: Content-Length e Transfer-Encoding insieme provano lo smuggling',
+  'assess.http-framing.w3':
+    'La coppia di header è un indicatore: lo smuggling richiede che proxy e server la interpretino in modo diverso, e questo va osservato.',
+  'assess.cookie-httponly.o0':
+    'Che un attaccante ha già rubato la sessione usando uno script iniettato.',
+  'assess.cookie-httponly.w0':
+    "L'header descrive una configurazione, non un evento. Per parlare di furto servono log di uso anomalo della sessione.",
+  'assess.cookie-httponly.o1':
+    'Che uno script nella pagina può leggere il cookie con document.cookie.',
+  'assess.cookie-httponly.w1':
+    "HttpOnly è assente: la configurazione espone il cookie agli script. È un'esposizione, non la prova di un furto.",
+  'assess.cookie-httponly.o2':
+    "Che il cookie è sicuro perché Path=/ ne limita l'uso a tutto il sito.",
+  'assess.cookie-httponly.w2':
+    'Path limita a quali percorsi viene inviato il cookie, ma non è un controllo di sicurezza contro lettura o intercettazione.',
+  'assess.cookie-httponly.o3':
+    'Che il cookie non è leggibile da JavaScript perché è un cookie di sessione.',
+  'assess.cookie-httponly.w3':
+    'Essere un cookie di sessione (senza Expires) riguarda la durata: senza HttpOnly document.cookie lo legge comunque.',
+  'assess.cookie-secure.o0': 'HttpOnly.',
+  'assess.cookie-secure.w0':
+    'HttpOnly nasconde il cookie agli script; non controlla il canale su cui viene inviato.',
+  'assess.cookie-secure.o1': 'SameSite=Lax.',
+  'assess.cookie-secure.w1':
+    'SameSite riguarda le richieste tra siti diversi, non la cifratura del canale.',
+  'assess.cookie-secure.o2': 'SameSite=Strict.',
+  'assess.cookie-secure.w2':
+    "Strict limita l'invio nelle richieste tra siti, ma un link http:// verso lo stesso sito può ancora inviare il cookie in chiaro.",
+  'assess.cookie-secure.o3': 'Secure.',
+  'assess.cookie-secure.w3':
+    'Secure fa inviare il cookie solo su connessioni HTTPS. Va unito a HSTS per ridurre i link in chiaro.',
+  'assess.cookie-lax-post.o0':
+    'No: Lax invia il cookie solo nelle navigazioni di primo livello in GET.',
+  'assess.cookie-lax-post.w0':
+    'Corretto. Attenzione ai limiti: un GET con effetti collaterali resta raggiungibile, quindi Lax non sostituisce i token anti-CSRF.',
+  'assess.cookie-lax-post.o1':
+    'Sì, SameSite=Lax invia sempre il cookie anche nelle POST di altri siti.',
+  'assess.cookie-lax-post.w1':
+    'Lax non invia il cookie nelle POST tra siti: è proprio ciò che riduce il rischio di CSRF.',
+  'assess.cookie-lax-post.o2':
+    'Dipende da HttpOnly, che controlla se il cookie accompagna le richieste.',
+  'assess.cookie-lax-post.w2':
+    "HttpOnly riguarda la lettura da script, non l'invio del cookie nelle richieste.",
+  'assess.cookie-lax-post.o3':
+    'No: Lax blocca il cookie anche nelle navigazioni GET che arrivano da un altro sito.',
+  'assess.cookie-lax-post.w3':
+    'Lax consente proprio le navigazioni di primo livello in GET: è il caso che resta raggiungibile.',
+  'assess.cookie-host-limits.o0':
+    'Che le sessioni sono al sicuro da ogni attacco, perché ogni attributo di protezione è presente.',
+  'assess.cookie-host-limits.w0':
+    'Una configurazione solida riduce rischi specifici; non esiste «al sicuro da ogni attacco» e un header non lo dimostra.',
+  'assess.cookie-host-limits.o1':
+    'Nulla: i dati sono insufficienti anche per valutare la configurazione del cookie.',
+  'assess.cookie-host-limits.w1':
+    "Per valutare gli attributi del cookie i dati bastano: sono tutti nell'header. Mancano invece evidenze sul resto dell'applicazione.",
+  'assess.cookie-host-limits.o2':
+    "Che il cookie è ben configurato, ma non si può dedurre che l'intera applicazione sia sicura.",
+  'assess.cookie-host-limits.w2':
+    "Corretto: la configurazione è valutabile e solida, ma non si può estendere la conclusione all'intera applicazione.",
+  'assess.cookie-host-limits.o3':
+    'Che il prefisso __Host- rende la sessione immune da XSS e da ogni uso non autorizzato.',
+  'assess.cookie-host-limits.w3':
+    '__Host- vincola Secure, Path=/ e assenza di Domain; HttpOnly limita la lettura, ma uno script iniettato può comunque agire nella sessione.',
+  'assess.jwt-alg-none.o0':
+    'Che il contenuto del token è cifrato e può essere letto solo dal server.',
+  'assess.jwt-alg-none.w0':
+    'Un JWT firmato non è cifrato: il payload è leggibile da chiunque lo possieda.',
+  'assess.jwt-alg-none.o1':
+    'Che è la modalità più sicura, perché non dipende dalla custodia di alcuna chiave.',
+  'assess.jwt-alg-none.w1':
+    "Senza firma nessuno può garantire chi ha emesso il token: è l'opposto di sicuro.",
+  'assess.jwt-alg-none.o2':
+    'Che il token è firmato con una chiave vuota, quindi vale solo per i test.',
+  'assess.jwt-alg-none.w2':
+    "Con alg=none non c'è né firma né chiave: un segreto vuoto con HS256 sarebbe un difetto diverso e andrebbe mostrato dall'header.",
+  'assess.jwt-alg-none.o3':
+    "Che il token non è firmato: chi lo accetta non può verificarne l'autenticità.",
+  'assess.jwt-alg-none.w3':
+    'Corretto. I server devono rifiutare alg=none e accettare solo gli algoritmi attesi.',
+  'assess.jwt-decode-not-verify.o0':
+    'Sì: se il payload si legge, il token è autentico e non è stato alterato.',
+  'assess.jwt-decode-not-verify.w0':
+    "Il payload è solo codificato: chiunque può leggerlo o costruirne uno uguale. Non prova l'autenticità.",
+  'assess.jwt-decode-not-verify.o1':
+    "No: decodificare non verifica la firma; serve la chiave dell'emittente.",
+  'assess.jwt-decode-not-verify.w1':
+    'Corretto. La verifica della firma è un passaggio distinto, fatto con la chiave giusta.',
+  'assess.jwt-decode-not-verify.o2':
+    "Solo se l'algoritmo è HS256, perché usa un segreto condiviso.",
+  'assess.jwt-decode-not-verify.w2':
+    'Qualunque algoritmo richiede una verifica esplicita; leggere il payload non la sostituisce mai.',
+  'assess.jwt-decode-not-verify.o3':
+    "Sì, se il claim iss corrisponde all'emittente che ci si aspetta.",
+  'assess.jwt-decode-not-verify.w3':
+    'iss lo scrive anche chi falsifica il token: senza verifica della firma non prova alcuna provenienza.',
+  'assess.jwt-expired-ok.o0':
+    'Che il server ignora exp: una vulnerabilità confermata dal solo codice di risposta 200.',
+  'assess.jwt-expired-ok.w0':
+    'Un 200 su un endpoint che potrebbe essere pubblico non dimostra che exp venga ignorato.',
+  'assess.jwt-expired-ok.o1':
+    'Che il token è stato rubato e riutilizzato da un attaccante dopo la scadenza.',
+  'assess.jwt-expired-ok.w1':
+    "Un token scaduto non indica un furto; il log non contiene alcuna prova sull'origine del token.",
+  'assess.jwt-expired-ok.o2':
+    "Che i dati non bastano: manca la richiesta completa e non si sa se l'endpoint richieda login.",
+  'assess.jwt-expired-ok.w2':
+    'Corretto: non si dichiara una vulnerabilità senza evidenze. Si indicano i dati mancanti e come verificarli in un ambiente di test.',
+  'assess.jwt-expired-ok.o3':
+    "Che l'endpoint usa quasi certamente una cache che risponde ignorando del tutto l'autenticazione.",
+  'assess.jwt-expired-ok.w3':
+    'Una cache è una spiegazione possibile, non dimostrata: il log non mostra alcun header di cache.',
+  'assess.csp-unsafe-inline.o0':
+    "'unsafe-inline' consente script inline, quindi molte XSS restano eseguibili.",
+  'assess.csp-unsafe-inline.w0':
+    'Corretto. Meglio nonce o hash per gli script inline necessari.',
+  'assess.csp-unsafe-inline.o1':
+    'Blocca tutti gli script della pagina, compresi quelli serviti dallo stesso sito.',
+  'assess.csp-unsafe-inline.w1':
+    'Gli script dello stesso sito sono permessi: la policy non li blocca.',
+  'assess.csp-unsafe-inline.o2':
+    "'self' consente script provenienti da qualunque dominio, anche esterno.",
+  'assess.csp-unsafe-inline.w2':
+    "'self' significa la sola origine della pagina, non qualunque dominio.",
+  'assess.csp-unsafe-inline.o3':
+    "Che 'self' impedisce anche le richieste fetch verso le API dello stesso sito.",
+  'assess.csp-unsafe-inline.w3':
+    "connect-src ricade su default-src 'self' e consente le richieste verso la stessa origine: non vengono bloccate.",
+  'assess.csp-nonce.o0':
+    "Un nonce casuale per risposta (o l'hash dello script) in script-src.",
+  'assess.csp-nonce.w0':
+    "Corretto: solo lo script con il nonce (o l'hash) atteso viene eseguito.",
+  'assess.csp-nonce.o1':
+    'Aggiungere * a script-src, così lo script inline viene eseguito.',
+  'assess.csp-nonce.w1':
+    '* consente script da qualsiasi origine: annulla il beneficio della policy.',
+  'assess.csp-nonce.o2':
+    'Disattivare la CSP su quella pagina, così lo script non viene bloccato.',
+  'assess.csp-nonce.w2':
+    "Senza CSP perdi un livello di difesa per l'intera pagina.",
+  'assess.csp-nonce.o3':
+    "Un nonce fisso scritto nell'HTML e riusato a ogni risposta della pagina.",
+  'assess.csp-nonce.w3':
+    'Un nonce prevedibile o riusato può essere copiato in uno script iniettato: deve essere casuale per ogni risposta.',
+  'assess.csp-redirect.o0':
+    "Dichiari la pagina vulnerabile a XSS, perché l'analizzatore non ha trovato alcuna CSP.",
+  'assess.csp-redirect.w0':
+    "L'assenza di CSP non è di per sé una vulnerabilità e qui non hai nemmeno la risposta rilevante.",
+  'assess.csp-redirect.o1':
+    'Ignori il segnale: gli analizzatori automatici producono molti falsi positivi.',
+  'assess.csp-redirect.w1':
+    'Ignorarlo non è proporzionato: il segnale va verificato, non scartato.',
+  'assess.csp-redirect.o2':
+    'Controlli la risposta finale HTML: la policy può trovarsi sul 200, non sul redirect.',
+  'assess.csp-redirect.w2':
+    "Corretto: serve l'evidenza giusta prima di concludere, poi si valuta se manca davvero la difesa.",
+  'assess.csp-redirect.o3':
+    "Aggiungi subito la CSP alla risposta 301 così da chiudere la segnalazione dell'analizzatore.",
+  'assess.csp-redirect.w3':
+    'La CSP protegge il documento HTML che il browser renderizza: su un 301 non si applica alla pagina finale.',
+  'assess.cors-sop-default.o0':
+    'La lettura riesce: senza header CORS tutto è permesso.',
+  'assess.cors-sop-default.w0':
+    'Al contrario: senza header CORS la lettura cross-origin è negata, non permessa.',
+  'assess.cors-sop-default.o1':
+    'Il browser blocca la lettura cross-origin: vale la Same-Origin Policy.',
+  'assess.cors-sop-default.w1':
+    'Corretto: la Same-Origin Policy è il default sicuro; CORS serve ad allentarla in modo esplicito.',
+  'assess.cors-sop-default.o2': 'La richiesta non parte affatto.',
+  'assess.cors-sop-default.w2':
+    'La richiesta può partire (il server la riceve): è la lettura della risposta a essere bloccata.',
+  'assess.cors-sop-default.o3':
+    'La richiesta è sempre preceduta da una preflight OPTIONS che il server rifiuta.',
+  'assess.cors-sop-default.w3':
+    'La preflight riguarda le richieste non semplici: un GET semplice parte senza e solo la lettura viene bloccata.',
+  'assess.cors-reflection.o0':
+    "Nessun rischio: l'origine combacia con quella della richiesta, quindi è un'allowlist corretta.",
+  'assess.cors-reflection.w0':
+    'Da un solo scambio la riflessione è indistinguibile da un’allowlist: con le credenziali va evitata.',
+  'assess.cors-reflection.o1':
+    "Il browser ignora sempre le credenziali nelle richieste CORS, quindi non c'è esposizione.",
+  'assess.cors-reflection.w1':
+    'Le credenziali sono condivise proprio quando Access-Control-Allow-Credentials è true.',
+  'assess.cors-reflection.o2':
+    "Il rischio è teorico: il browser rifiuta ogni valore che non sia un'origine configurata.",
+  'assess.cors-reflection.w2':
+    "Il browser non sa come il server ha scelto il valore: accetta l'origine riflessa se coincide con quella della richiesta.",
+  'assess.cors-reflection.o3':
+    "Riflettere l'origine con le credenziali autorizza ogni sito a leggere risposte autenticate.",
+  'assess.cors-reflection.w3':
+    'Corretto: la riflessione autorizza ogni origine, perché ciascuna vede la propria rimandata indietro.',
+  'assess.cors-wildcard-scope.o0':
+    'Sì, sempre: il jolly è una vulnerabilità in ogni caso, anche con dati pubblici.',
+  'assess.cors-wildcard-scope.w0':
+    'Non è automatico: su dati pubblici il jolly senza credenziali è spesso accettabile.',
+  'assess.cors-wildcard-scope.o1':
+    "Dipende: senza credenziali conta la sensibilità dei dati che l'endpoint espone.",
+  'assess.cors-wildcard-scope.w1':
+    'Corretto: serve conoscere la sensibilità dei dati prima di concludere.',
+  'assess.cors-wildcard-scope.o2':
+    'No, mai: il jolly senza credenziali è sempre sicuro, qualunque dato restituisca.',
+  'assess.cors-wildcard-scope.w2':
+    'Non è garantito: se l’endpoint restituisce dati non pubblici il jolly li espone a chiunque.',
+  'assess.cors-wildcard-scope.o3':
+    "Sì: con * il browser invia comunque i cookie dell'utente verso qualsiasi sito.",
+  'assess.cors-wildcard-scope.w3':
+    'Con Access-Control-Allow-Origin: * il browser non consente le richieste con credenziali: la combinazione è vietata da Fetch.',
+  'assess.encoding-base64.o0':
+    'Sì: Base64 è una codifica reversibile e senza chiave, non cifra nulla.',
+  'assess.encoding-base64.w0':
+    'Corretto. Per la riservatezza serve una cifratura vera, con gestione delle chiavi.',
+  'assess.encoding-base64.o1':
+    'No: Base64 è una forma di cifratura, perché il testo risulta illeggibile a occhio.',
+  'assess.encoding-base64.w1':
+    'Base64 non usa alcuna chiave: chiunque la decodifica.',
+  'assess.encoding-base64.o2':
+    'Solo se è la variante URL-safe, che usa un alfabeto diverso e più sicuro.',
+  'assess.encoding-base64.w2':
+    "La variante URL-safe cambia l'alfabeto, non la natura della trasformazione.",
+  'assess.encoding-base64.o3':
+    'No: Base64 con padding corretto è una cifratura debole, simile a ROT13.',
+  'assess.encoding-base64.w3':
+    "Né Base64 né ROT13 sono cifrature: senza chiave non c'è riservatezza, anche se il testo sembra offuscato.",
+  'assess.encoding-double.o0':
+    'Un errore del database che ha restituito il testo già codificato due volte.',
+  'assess.encoding-double.w0':
+    'Nulla nella stringa indica un errore del database: è una sequenza percentuale riconoscibile.',
+  'assess.encoding-double.o1':
+    'Il testo è stato cifrato dal server prima di essere scritto nel log applicativo.',
+  'assess.encoding-double.w1':
+    'La codifica percentuale non cifra: è reversibile senza chiave.',
+  'assess.encoding-double.o2':
+    'Una SQL injection già eseguita con successo e registrata dal sistema di log.',
+  'assess.encoding-double.w2':
+    '%253Cb%253E si decodifica in <b>, un tag HTML: non è un payload SQL né prova che un attacco sia riuscito.',
+  'assess.encoding-double.o3':
+    "Doppia codifica percentuale: %25 è '%', quindi due decodifiche danno <b>.",
+  'assess.encoding-double.w3':
+    'Corretto: la doppia codifica è usata per aggirare filtri che decodificano una volta sola.',
+  'assess.encoding-canonical.o0':
+    "Aggiungere un'altra decodifica nel filtro, per coprire anche la seconda.",
+  'assess.encoding-canonical.w0':
+    "Decodifiche aggiuntive nel filtro non garantiscono di coincidere con quelle dell'applicazione.",
+  'assess.encoding-canonical.o1':
+    'Vietare il carattere %, per impedire a monte ogni sequenza codificata.',
+  'assess.encoding-canonical.w1':
+    'Vietare % rompe dati legittimi e non risolve la discordanza tra filtro e applicazione.',
+  'assess.encoding-canonical.o2':
+    'Canonicalizzare una sola volta, prima di validare, e validare la forma finale usata.',
+  'assess.encoding-canonical.w2':
+    'Corretto: si valida ciò che verrà davvero usato, dopo una normalizzazione unica e prevedibile.',
+  'assess.encoding-canonical.o3':
+    "Eliminare la validazione e affidarsi alla sola decodifica dell'applicazione.",
+  'assess.encoding-canonical.w3':
+    "Senza validazione l'input non è controllato: il difetto è la discordanza tra le due decodifiche, non il controllo in sé.",
   'assess.title': 'Verifica',
   'assess.intro':
     "Ogni esercizio parte da un'evidenza sintetica. Rispondere «dati insufficienti» è corretto quando le evidenze non bastano.",
@@ -487,220 +759,51 @@ export const learningIt: Catalog = {
 
   'assess.cookie-httponly.q':
     'Un servizio imposta il cookie di sessione con: Set-Cookie: sid=demo123; Path=/. Cosa dimostra questo header?',
-  'assess.cookie-httponly.o0':
-    'Che uno script eseguito nella pagina può leggere il cookie con document.cookie.',
-  'assess.cookie-httponly.o1': 'Che un attaccante ha già rubato la sessione.',
-  'assess.cookie-httponly.o2': 'Che il cookie è sicuro perché ha Path=/.',
-  'assess.cookie-httponly.w0':
-    "HttpOnly è assente: la configurazione espone il cookie agli script. È un'esposizione, non la prova di un furto.",
-  'assess.cookie-httponly.w1':
-    "L'header descrive una configurazione, non un evento. Per parlare di furto servono log di uso anomalo della sessione.",
-  'assess.cookie-httponly.w2':
-    'Path limita a quali percorsi viene inviato il cookie, ma non è un controllo di sicurezza contro lettura o intercettazione.',
 
   'assess.cookie-secure.q':
     "Il sito è raggiungibile in HTTPS, ma alcuni vecchi link usano ancora http://. Quale attributo impedisce l'invio del cookie di sessione su HTTP in chiaro?",
-  'assess.cookie-secure.o0': 'HttpOnly.',
-  'assess.cookie-secure.o1': 'Secure.',
-  'assess.cookie-secure.o2': 'SameSite=Lax.',
-  'assess.cookie-secure.w0':
-    'HttpOnly nasconde il cookie agli script; non controlla il canale su cui viene inviato.',
-  'assess.cookie-secure.w1':
-    'Secure fa inviare il cookie solo su connessioni HTTPS. Va unito a HSTS per ridurre i link in chiaro.',
-  'assess.cookie-secure.w2':
-    'SameSite riguarda le richieste tra siti diversi, non la cifratura del canale.',
 
   'assess.cookie-lax-post.q':
     'Un form su un altro sito invia una POST al tuo sito. Il cookie di sessione ha SameSite=Lax. Il browser invia il cookie?',
-  'assess.cookie-lax-post.o0': 'Sì, SameSite=Lax invia sempre il cookie.',
-  'assess.cookie-lax-post.o1':
-    'No: Lax invia il cookie solo nelle navigazioni di primo livello in GET.',
-  'assess.cookie-lax-post.o2': 'Dipende da HttpOnly.',
-  'assess.cookie-lax-post.w0':
-    'Lax non invia il cookie nelle POST tra siti: è proprio ciò che riduce il rischio di CSRF.',
-  'assess.cookie-lax-post.w1':
-    'Corretto. Attenzione ai limiti: un GET con effetti collaterali resta raggiungibile, quindi Lax non sostituisce i token anti-CSRF.',
-  'assess.cookie-lax-post.w2':
-    "HttpOnly riguarda la lettura da script, non l'invio del cookie nelle richieste.",
 
   'assess.cookie-host-limits.q':
     'Hai solo questo header: __Host-sid=x; Path=/; Secure; HttpOnly; SameSite=Strict. Un collega afferma: «quindi le sessioni sono al sicuro da ogni attacco». Cosa puoi sostenere?',
-  'assess.cookie-host-limits.o0':
-    "Che il cookie è ben configurato, ma l'header da solo non dimostra la sicurezza dell'applicazione (XSS, rotazione e scadenza della sessione, logica di autorizzazione).",
-  'assess.cookie-host-limits.o1':
-    'Che le sessioni sono al sicuro da ogni attacco.',
-  'assess.cookie-host-limits.o2':
-    'Nulla: i dati sono insufficienti anche per valutare la configurazione del cookie.',
-  'assess.cookie-host-limits.w0':
-    "Corretto: la configurazione è valutabile e solida, ma non si può estendere la conclusione all'intera applicazione.",
-  'assess.cookie-host-limits.w1':
-    'Una configurazione solida riduce rischi specifici; non esiste «al sicuro da ogni attacco» e un header non lo dimostra.',
-  'assess.cookie-host-limits.w2':
-    "Per valutare gli attributi del cookie i dati bastano: sono tutti nell'header. Mancano invece evidenze sul resto dell'applicazione.",
 
   'assess.jwt-alg-none.q':
     'L\'header decodificato di un token è {"alg":"none","typ":"JWT"} e la parte della firma è vuota. Cosa indica?',
-  'assess.jwt-alg-none.o0':
-    "Che il token non è firmato: un server che lo accettasse non potrebbe verificarne l'autenticità.",
-  'assess.jwt-alg-none.o1': 'Che il contenuto del token è cifrato.',
-  'assess.jwt-alg-none.o2':
-    'Che è la modalità più sicura perché non usa chiavi.',
-  'assess.jwt-alg-none.w0':
-    'Corretto. I server devono rifiutare alg=none e accettare solo gli algoritmi attesi.',
-  'assess.jwt-alg-none.w1':
-    'Un JWT firmato non è cifrato: il payload è leggibile da chiunque lo possieda.',
-  'assess.jwt-alg-none.w2':
-    "Senza firma nessuno può garantire chi ha emesso il token: è l'opposto di sicuro.",
 
   'assess.jwt-decode-not-verify.q':
     'Decodifichi il payload di un JWT da Base64URL e leggi i claim. Questo dimostra che la firma è valida?',
-  'assess.jwt-decode-not-verify.o0':
-    'Sì: se il payload si legge, il token è autentico.',
-  'assess.jwt-decode-not-verify.o1':
-    "No: decodificare non verifica la firma; serve la chiave o la chiave pubblica dell'emittente.",
-  'assess.jwt-decode-not-verify.o2': "Solo se l'algoritmo è HS256.",
-  'assess.jwt-decode-not-verify.w0':
-    "Il payload è solo codificato: chiunque può leggerlo o costruirne uno uguale. Non prova l'autenticità.",
-  'assess.jwt-decode-not-verify.w1':
-    'Corretto. La verifica della firma è un passaggio distinto, fatto con la chiave giusta.',
-  'assess.jwt-decode-not-verify.w2':
-    'Qualunque algoritmo richiede una verifica esplicita; leggere il payload non la sostituisce mai.',
 
   'assess.jwt-expired-ok.q':
     'Il claim exp di un token è nel passato. Un log mostra solo «GET /api/status 200» per quella richiesta, senza altri dettagli. Cosa concludi?',
-  'assess.jwt-expired-ok.o0':
-    'Che il server non controlla exp: è una vulnerabilità confermata.',
-  'assess.jwt-expired-ok.o1':
-    "Che i dati non bastano: servono la richiesta completa, l'orologio del server e se quell'endpoint richiede davvero autenticazione.",
-  'assess.jwt-expired-ok.o2': 'Che il token è stato rubato.',
-  'assess.jwt-expired-ok.w0':
-    'Un 200 su un endpoint che potrebbe essere pubblico non dimostra che exp venga ignorato.',
-  'assess.jwt-expired-ok.w1':
-    'Corretto: non si dichiara una vulnerabilità senza evidenze. Si indicano i dati mancanti e come verificarli in un ambiente di test.',
-  'assess.jwt-expired-ok.w2':
-    "Un token scaduto non indica un furto; il log non contiene alcuna prova sull'origine del token.",
 
   'assess.csp-unsafe-inline.q':
     "Una pagina risponde con: Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'. Qual è il limite principale?",
-  'assess.csp-unsafe-inline.o0':
-    "'unsafe-inline' consente gli script inline, quindi molte XSS iniettate restano eseguibili.",
-  'assess.csp-unsafe-inline.o1': 'Blocca tutti gli script della pagina.',
-  'assess.csp-unsafe-inline.o2': "'self' consente script da qualunque dominio.",
-  'assess.csp-unsafe-inline.w0':
-    'Corretto. Meglio nonce o hash per gli script inline necessari.',
-  'assess.csp-unsafe-inline.w1':
-    'Gli script dello stesso sito sono permessi: la policy non li blocca.',
-  'assess.csp-unsafe-inline.w2':
-    "'self' significa la sola origine della pagina, non qualunque dominio.",
 
   'assess.csp-nonce.q':
     "Devi consentire un solo script inline, senza usare 'unsafe-inline'. Quale meccanismo scegli?",
-  'assess.csp-nonce.o0':
-    "Un nonce casuale per risposta (o l'hash dello script) nella direttiva script-src.",
-  'assess.csp-nonce.o1': 'Aggiungere * a script-src.',
-  'assess.csp-nonce.o2': 'Disattivare la CSP su quella pagina.',
-  'assess.csp-nonce.w0':
-    "Corretto: solo lo script con il nonce (o l'hash) atteso viene eseguito.",
-  'assess.csp-nonce.w1':
-    '* consente script da qualsiasi origine: annulla il beneficio della policy.',
-  'assess.csp-nonce.w2':
-    "Senza CSP perdi un livello di difesa per l'intera pagina.",
 
   'assess.csp-redirect.q':
     "Un analizzatore automatico segnala «CSP assente». Hai solo l'header di una risposta 301 (redirect). Cosa fai?",
-  'assess.csp-redirect.o0': 'Dichiari che la pagina è vulnerabile a XSS.',
-  'assess.csp-redirect.o1':
-    'Controlli la risposta finale della pagina HTML: la policy può essere sulla risposta 200 e non sul redirect.',
-  'assess.csp-redirect.o2': 'Ignori il segnale perché gli strumenti sbagliano.',
-  'assess.csp-redirect.w0':
-    "L'assenza di CSP non è di per sé una vulnerabilità e qui non hai nemmeno la risposta rilevante.",
-  'assess.csp-redirect.w1':
-    "Corretto: serve l'evidenza giusta prima di concludere, poi si valuta se manca davvero la difesa.",
-  'assess.csp-redirect.w2':
-    'Ignorarlo non è proporzionato: il segnale va verificato, non scartato.',
 
   'assess.cors-sop-default.q':
     'Una pagina su https://a.example prova a leggere via fetch la risposta di https://b.example, che non invia header CORS. Cosa succede?',
-  'assess.cors-sop-default.o0':
-    'La lettura riesce: senza header CORS tutto è permesso.',
-  'assess.cors-sop-default.o1':
-    'Il browser blocca la lettura cross-origin: vale la Same-Origin Policy.',
-  'assess.cors-sop-default.o2': 'La richiesta non parte affatto.',
-  'assess.cors-sop-default.w0':
-    'Al contrario: senza header CORS la lettura cross-origin è negata, non permessa.',
-  'assess.cors-sop-default.w1':
-    'Corretto: la Same-Origin Policy è il default sicuro; CORS serve ad allentarla in modo esplicito.',
-  'assess.cors-sop-default.w2':
-    'La richiesta può partire (il server la riceve): è la lettura della risposta a essere bloccata.',
 
   'assess.cors-reflection.q':
     'Una risposta mostra Access-Control-Allow-Origin uguale all’Origin della richiesta e Access-Control-Allow-Credentials: true. Qual è il rischio principale?',
-  'assess.cors-reflection.o0':
-    'Riflettere l’origine con credenziali autorizza di fatto qualunque sito a leggere risposte autenticate.',
-  'assess.cors-reflection.o1':
-    'Nessun rischio: l’origine combacia, quindi è un’allowlist corretta.',
-  'assess.cors-reflection.o2':
-    'Il browser ignora sempre le credenziali in CORS.',
-  'assess.cors-reflection.w0':
-    'Corretto: la riflessione autorizza ogni origine, perché ciascuna vede la propria rimandata indietro.',
-  'assess.cors-reflection.w1':
-    'Da un solo scambio la riflessione è indistinguibile da un’allowlist: con le credenziali va evitata.',
-  'assess.cors-reflection.w2':
-    'Le credenziali sono condivise proprio quando Access-Control-Allow-Credentials è true.',
 
   'assess.cors-wildcard-scope.q':
     'Un endpoint risponde con Access-Control-Allow-Origin: * e senza credenziali. È un problema di sicurezza?',
-  'assess.cors-wildcard-scope.o0':
-    'Sì, sempre: il jolly è una vulnerabilità in ogni caso.',
-  'assess.cors-wildcard-scope.o1':
-    'No, mai: il jolly senza credenziali è sempre sicuro.',
-  'assess.cors-wildcard-scope.o2':
-    'Dipende: senza credenziali espone solo ciò che l’endpoint restituisce, quindi conta la sensibilità dei dati.',
-  'assess.cors-wildcard-scope.w0':
-    'Non è automatico: su dati pubblici il jolly senza credenziali è spesso accettabile.',
-  'assess.cors-wildcard-scope.w1':
-    'Non è garantito: se l’endpoint restituisce dati non pubblici il jolly li espone a chiunque.',
-  'assess.cors-wildcard-scope.w2':
-    'Corretto: serve conoscere la sensibilità dei dati prima di concludere.',
 
   'assess.encoding-base64.q':
     'Un campo contiene U2VjcmV0MTIz. Il team dice che è «cifrato». Hai ragione di obiettare?',
-  'assess.encoding-base64.o0': 'No: Base64 è una forma di cifratura.',
-  'assess.encoding-base64.o1':
-    'Sì: Base64 è una codifica reversibile senza chiave, non protegge la riservatezza.',
-  'assess.encoding-base64.o2': 'Solo se è la variante URL-safe.',
-  'assess.encoding-base64.w0':
-    'Base64 non usa alcuna chiave: chiunque la decodifica.',
-  'assess.encoding-base64.w1':
-    'Corretto. Per la riservatezza serve una cifratura vera, con gestione delle chiavi.',
-  'assess.encoding-base64.w2':
-    "La variante URL-safe cambia l'alfabeto, non la natura della trasformazione.",
 
   'assess.encoding-double.q':
     'Nei log compare la stringa %253Cb%253E. Cosa è successo?',
-  'assess.encoding-double.o0':
-    'Doppia codifica percentuale: %25 è il carattere %, quindi una decodifica dà %3Cb%3E e una seconda dà <b>.',
-  'assess.encoding-double.o1': 'Un errore del database.',
-  'assess.encoding-double.o2': 'Il testo è stato cifrato dal server.',
-  'assess.encoding-double.w0':
-    'Corretto: la doppia codifica è usata per aggirare filtri che decodificano una volta sola.',
-  'assess.encoding-double.w1':
-    'Nulla nella stringa indica un errore del database: è una sequenza percentuale riconoscibile.',
-  'assess.encoding-double.w2':
-    'La codifica percentuale non cifra: è reversibile senza chiave.',
 
   'assess.encoding-canonical.q':
     "Un filtro decodifica l'input una volta e lo controlla; l'applicazione lo decodifica una seconda volta dopo il controllo. Quale principio corregge il difetto?",
-  'assess.encoding-canonical.o0':
-    'Canonicalizzare una sola volta, prima di validare, e validare la forma finale che verrà usata.',
-  'assess.encoding-canonical.o1': "Aggiungere un'altra decodifica nel filtro.",
-  'assess.encoding-canonical.o2': 'Vietare il carattere %.',
-  'assess.encoding-canonical.w0':
-    'Corretto: si valida ciò che verrà davvero usato, dopo una normalizzazione unica e prevedibile.',
-  'assess.encoding-canonical.w1':
-    "Decodifiche aggiuntive nel filtro non garantiscono di coincidere con quelle dell'applicazione.",
-  'assess.encoding-canonical.w2':
-    'Vietare % rompe dati legittimi e non risolve la discordanza tra filtro e applicazione.',
 };
 
 export const learningEn: Catalog = {
@@ -956,20 +1059,8 @@ export const learningEn: Catalog = {
   'glossary.cat.hashing': 'Hashing',
   'assess.hashing-trust.q':
     'A digest matches a value from the same unverified sender. Is origin proven?',
-  'assess.hashing-trust.o0': 'Yes',
-  'assess.hashing-trust.o1': 'Modification is proven',
-  'assess.hashing-trust.o2': 'No, insufficient evidence',
-  'assess.hashing-trust.w0': 'The value does not authenticate the sender.',
-  'assess.hashing-trust.w1': 'A match does not prove modification.',
-  'assess.hashing-trust.w2': 'Verify reference provenance.',
   'assess.hashing-collision.q':
     'Which choice for a new adversarial integrity check?',
-  'assess.hashing-collision.o0': 'MD5',
-  'assess.hashing-collision.o1': 'SHA-256 with an authenticated reference',
-  'assess.hashing-collision.o2': 'Base64',
-  'assess.hashing-collision.w0': 'MD5 has known collisions.',
-  'assess.hashing-collision.w1': 'Algorithm and reference both matter.',
-  'assess.hashing-collision.w2': 'Base64 is reversible encoding.',
   'hint.lab.http': 'Predict Host warnings and compare them with the parser.',
   'lab.http.title': 'HTTP: Host header',
   'lab.http.intro':
@@ -993,20 +1084,8 @@ export const learningEn: Catalog = {
   'lab.http.dt.inert': 'Illustrative panel: no request is sent.',
   'glossary.cat.http': 'HTTP',
   'assess.http-host.q': 'Two Host headers: what follows?',
-  'assess.http-host.o0': 'Authorized access',
-  'assess.http-host.o1': 'Invalid request',
-  'assess.http-host.o2': 'Confirmed compromise',
-  'assess.http-host.w0': 'Host does not authenticate.',
-  'assess.http-host.w1': 'HTTP/1.1 requires exactly one Host.',
-  'assess.http-host.w2': 'This does not prove compromise.',
   'assess.http-framing.q':
     'The report flags ambiguous framing: is an incident proven?',
-  'assess.http-framing.o0': 'Yes',
-  'assess.http-framing.o1': 'No, no risk',
-  'assess.http-framing.o2': 'Insufficient data',
-  'assess.http-framing.w0': 'Actual behavior is not observed.',
-  'assess.http-framing.w1': 'Risk is not ruled out.',
-  'assess.http-framing.w2': 'Authorized proxy and server evidence is needed.',
   // --- sections ---
   'nav.sections': 'Hexsmith sections',
   'nav.subsections': 'Subsections',
@@ -1149,6 +1228,301 @@ export const learningEn: Catalog = {
   'study.labsTitle': 'Linked practice',
 
   // --- assessment ---
+  'assess.hashing-trust.o0':
+    'Yes: the match proves the value came from the sender',
+  'assess.hashing-trust.w0': 'The value does not authenticate the sender.',
+  'assess.hashing-trust.o1':
+    'A modification of the content in transit is proven',
+  'assess.hashing-trust.w1': 'A match does not prove modification.',
+  'assess.hashing-trust.o2':
+    "No: a match is not enough, the reference's provenance must be verified",
+  'assess.hashing-trust.w2': 'Verify reference provenance.',
+  'assess.hashing-trust.o3':
+    'Yes, because the digest is computed with SHA-256, a strong algorithm',
+  'assess.hashing-trust.w3':
+    'A strong algorithm says nothing about who supplied the reference: an unauthenticated value can be replaced together with the file.',
+  'assess.hashing-collision.o0': 'SHA-256 with an authenticated reference',
+  'assess.hashing-collision.w0': 'Algorithm and reference both matter.',
+  'assess.hashing-collision.o1': 'MD5 with an authenticated reference',
+  'assess.hashing-collision.w1': 'MD5 has known collisions.',
+  'assess.hashing-collision.o2': 'SHA-256 without an authenticated reference',
+  'assess.hashing-collision.w2':
+    'Without an authenticated reference, whoever alters the file can also recompute and replace the digest: the algorithm alone is not enough.',
+  'assess.hashing-collision.o3': 'SHA-1 with an authenticated reference',
+  'assess.hashing-collision.w3':
+    'SHA-1 has demonstrated practical collisions: it is unsuitable against an adversary, even with an authenticated reference.',
+  'assess.http-host.o0': 'Authorized access',
+  'assess.http-host.w0': 'Host does not authenticate.',
+  'assess.http-host.o1': 'Confirmed compromise',
+  'assess.http-host.w1': 'This does not prove compromise.',
+  'assess.http-host.o2': 'Confirmed cache poisoning',
+  'assess.http-host.w2':
+    'Duplicate Host headers are an indicator worth investigating: cache poisoning needs the cached response and the cache key.',
+  'assess.http-host.o3': 'Invalid request',
+  'assess.http-host.w3': 'HTTP/1.1 requires exactly one Host.',
+  'assess.http-framing.o0':
+    'Yes: ambiguous framing alone proves an incident occurred',
+  'assess.http-framing.w0': 'Actual behavior is not observed.',
+  'assess.http-framing.o1':
+    'Insufficient data: authorised evidence from proxy and server is needed',
+  'assess.http-framing.w1': 'Authorized proxy and server evidence is needed.',
+  'assess.http-framing.o2':
+    'No: ambiguous framing carries no risk for the application',
+  'assess.http-framing.w2': 'Risk is not ruled out.',
+  'assess.http-framing.o3':
+    'Yes: Content-Length plus Transfer-Encoding proves smuggling',
+  'assess.http-framing.w3':
+    'The header pair is an indicator: smuggling needs the proxy and the server to interpret it differently, and that must be observed.',
+  'assess.cookie-httponly.o0':
+    'That an attacker has already stolen the session using an injected script.',
+  'assess.cookie-httponly.w0':
+    'The header describes a configuration, not an event. Talking about theft requires logs of unusual session use.',
+  'assess.cookie-httponly.o1':
+    'That a script running in the page can read the cookie via document.cookie.',
+  'assess.cookie-httponly.w1':
+    'HttpOnly is missing: the configuration exposes the cookie to scripts. It is an exposure, not proof of theft.',
+  'assess.cookie-httponly.o2':
+    'That the cookie is safe because Path=/ restricts its use to the whole site.',
+  'assess.cookie-httponly.w2':
+    'Path limits which paths receive the cookie, but it is not a security control against reading or interception.',
+  'assess.cookie-httponly.o3':
+    'That the cookie cannot be read by JavaScript because it is a session cookie.',
+  'assess.cookie-httponly.w3':
+    'Being a session cookie (no Expires) is about lifetime: without HttpOnly, document.cookie can still read it.',
+  'assess.cookie-secure.o0': 'HttpOnly.',
+  'assess.cookie-secure.w0':
+    'HttpOnly hides the cookie from scripts; it does not control the channel it is sent on.',
+  'assess.cookie-secure.o1': 'SameSite=Lax.',
+  'assess.cookie-secure.w1':
+    'SameSite concerns cross-site requests, not channel encryption.',
+  'assess.cookie-secure.o2': 'SameSite=Strict.',
+  'assess.cookie-secure.w2':
+    'Strict limits cross-site sending, but an http:// link to the same site can still send the cookie in clear.',
+  'assess.cookie-secure.o3': 'Secure.',
+  'assess.cookie-secure.w3':
+    'Secure makes the cookie travel only over HTTPS. Combine it with HSTS to reduce plain-text links.',
+  'assess.cookie-lax-post.o0':
+    'No: Lax sends the cookie only on top-level GET navigations.',
+  'assess.cookie-lax-post.w0':
+    'Correct. Mind the limits: a GET with side effects is still reachable, so Lax does not replace anti-CSRF tokens.',
+  'assess.cookie-lax-post.o1':
+    'Yes, SameSite=Lax always sends the cookie, even on POSTs from other sites.',
+  'assess.cookie-lax-post.w1':
+    'Lax does not send the cookie on cross-site POSTs: that is exactly what reduces CSRF risk.',
+  'assess.cookie-lax-post.o2':
+    'It depends on HttpOnly, which controls whether the cookie accompanies requests.',
+  'assess.cookie-lax-post.w2':
+    'HttpOnly concerns reading by scripts, not sending the cookie with requests.',
+  'assess.cookie-lax-post.o3':
+    'No: Lax withholds the cookie even on GET navigations coming from another site.',
+  'assess.cookie-lax-post.w3':
+    'Lax allows exactly top-level GET navigations: that is the case that stays reachable.',
+  'assess.cookie-host-limits.o0':
+    'That sessions are safe from every attack, because every protective attribute is present.',
+  'assess.cookie-host-limits.w0':
+    'A solid configuration reduces specific risks; there is no "safe from every attack" and a header does not prove it.',
+  'assess.cookie-host-limits.o1':
+    "Nothing: the data is insufficient even to assess the cookie's configuration.",
+  'assess.cookie-host-limits.w1':
+    'The data is enough to assess the cookie attributes: they are all in the header. What is missing is evidence about the rest of the application.',
+  'assess.cookie-host-limits.o2':
+    'That the cookie is well configured, but nothing shows the whole application is secure.',
+  'assess.cookie-host-limits.w2':
+    'Correct: the configuration can be assessed and is solid, but the conclusion cannot be extended to the whole application.',
+  'assess.cookie-host-limits.o3':
+    'That the __Host- prefix makes the session immune to XSS and any unauthorised use.',
+  'assess.cookie-host-limits.w3':
+    '__Host- enforces Secure, Path=/ and no Domain; HttpOnly limits reading, but an injected script can still act within the session.',
+  'assess.jwt-alg-none.o0':
+    'That the token content is encrypted and can only be read by the server holding the key.',
+  'assess.jwt-alg-none.w0':
+    'A signed JWT is not encrypted: the payload is readable by anyone who holds it.',
+  'assess.jwt-alg-none.o1':
+    'That it is the safest mode, because it depends on no key being kept safe by the issuer.',
+  'assess.jwt-alg-none.w1':
+    'Without a signature nobody can vouch for who issued the token: it is the opposite of safe.',
+  'assess.jwt-alg-none.o2':
+    'That the token is signed with an empty key, so it is only valid for tests.',
+  'assess.jwt-alg-none.w2':
+    'With alg=none there is neither signature nor key: an empty secret with HS256 would be a different flaw, and the header would show it.',
+  'assess.jwt-alg-none.o3':
+    'That the token is unsigned: whoever accepts it cannot verify its authenticity.',
+  'assess.jwt-alg-none.w3':
+    'Correct. Servers must reject alg=none and accept only the expected algorithms.',
+  'assess.jwt-decode-not-verify.o0':
+    'Yes: if the payload is readable, the token is authentic and unaltered.',
+  'assess.jwt-decode-not-verify.w0':
+    'The payload is merely encoded: anyone can read it or build an identical one. It does not prove authenticity.',
+  'assess.jwt-decode-not-verify.o1':
+    "No: decoding does not verify the signature; the issuer's key is needed.",
+  'assess.jwt-decode-not-verify.w1':
+    'Correct. Signature verification is a separate step, done with the right key.',
+  'assess.jwt-decode-not-verify.o2':
+    'Only if the algorithm is HS256, because it uses a shared secret.',
+  'assess.jwt-decode-not-verify.w2':
+    'Every algorithm needs an explicit verification; reading the payload never replaces it.',
+  'assess.jwt-decode-not-verify.o3':
+    'Yes, if the iss claim matches the issuer that is expected.',
+  'assess.jwt-decode-not-verify.w3':
+    'iss is also written by whoever forges the token: without signature verification it proves no provenance.',
+  'assess.jwt-expired-ok.o0':
+    'That the server does not check exp: a vulnerability confirmed by the 200 response alone.',
+  'assess.jwt-expired-ok.w0':
+    'A 200 on an endpoint that may be public does not prove exp is ignored.',
+  'assess.jwt-expired-ok.o1':
+    'That the token was stolen and replayed by an attacker after the expiry time had passed.',
+  'assess.jwt-expired-ok.w1':
+    'An expired token does not indicate theft; the log holds no evidence about where the token came from.',
+  'assess.jwt-expired-ok.o2':
+    "That the data is not enough: the full request and the endpoint's authentication needs are unknown.",
+  'assess.jwt-expired-ok.w2':
+    'Correct: a vulnerability is not declared without evidence. You list the missing data and how to check it in a test environment.',
+  'assess.jwt-expired-ok.o3':
+    'That the endpoint almost certainly uses a cache that answers requests regardless of authentication.',
+  'assess.jwt-expired-ok.w3':
+    'A cache is one possible explanation, not a proven one: the log shows no cache headers.',
+  'assess.csp-unsafe-inline.o0':
+    "'unsafe-inline' allows inline scripts, so many injected XSS stay executable.",
+  'assess.csp-unsafe-inline.w0':
+    'Correct. Prefer a nonce or hash for the inline scripts you really need.',
+  'assess.csp-unsafe-inline.o1':
+    'It blocks every script on the page, including those served by the same site.',
+  'assess.csp-unsafe-inline.w1':
+    'Scripts from the same site are allowed: the policy does not block them.',
+  'assess.csp-unsafe-inline.o2':
+    "'self' allows scripts coming from any domain, including external ones.",
+  'assess.csp-unsafe-inline.w2':
+    "'self' means the page's own origin only, not any domain.",
+  'assess.csp-unsafe-inline.o3':
+    "That 'self' also blocks fetch requests to the same site's APIs.",
+  'assess.csp-unsafe-inline.w3':
+    "connect-src falls back to default-src 'self' and allows requests to the same origin: they are not blocked.",
+  'assess.csp-nonce.o0':
+    "A random per-response nonce (or the script's hash) in script-src.",
+  'assess.csp-nonce.w0':
+    'Correct: only the script carrying the expected nonce (or hash) runs.',
+  'assess.csp-nonce.o1':
+    'Adding * to script-src, so the inline script gets executed.',
+  'assess.csp-nonce.w1':
+    '* allows scripts from any origin: it cancels the benefit of the policy.',
+  'assess.csp-nonce.o2':
+    'Turning off the CSP on that page, so the script is not blocked.',
+  'assess.csp-nonce.w2':
+    'Without CSP you lose a defence layer for the whole page.',
+  'assess.csp-nonce.o3':
+    'A fixed nonce written in the HTML and reused on every response of the page.',
+  'assess.csp-nonce.w3':
+    'A predictable or reused nonce can be copied into an injected script: it must be random per response.',
+  'assess.csp-redirect.o0':
+    'You declare the page vulnerable to XSS, because the scanner found no CSP header at all.',
+  'assess.csp-redirect.w0':
+    'A missing CSP is not a vulnerability by itself, and here you do not even hold the relevant response.',
+  'assess.csp-redirect.o1':
+    'You ignore the finding: automated scanners produce many false positives.',
+  'assess.csp-redirect.w1':
+    'Ignoring it is not proportionate: the signal should be verified, not dismissed.',
+  'assess.csp-redirect.o2':
+    'You check the final HTML response: the policy may sit on the 200, not on the redirect.',
+  'assess.csp-redirect.w2':
+    'Correct: get the right evidence before concluding, then judge whether the defence is really missing.',
+  'assess.csp-redirect.o3':
+    "You immediately add the CSP to the 301 response to close the scanner's finding.",
+  'assess.csp-redirect.w3':
+    'CSP protects the HTML document the browser renders: on a 301 it does not apply to the final page.',
+  'assess.cors-sop-default.o0':
+    'The read succeeds: without CORS headers everything is allowed.',
+  'assess.cors-sop-default.w0':
+    'The opposite: without CORS headers the cross-origin read is denied, not allowed.',
+  'assess.cors-sop-default.o1':
+    'The browser blocks the cross-origin read: the Same-Origin Policy applies.',
+  'assess.cors-sop-default.w1':
+    'Correct: the Same-Origin Policy is the safe default; CORS exists to relax it explicitly.',
+  'assess.cors-sop-default.o2': 'The request never leaves at all.',
+  'assess.cors-sop-default.w2':
+    'The request can leave (the server receives it): it is reading the response that is blocked.',
+  'assess.cors-sop-default.o3':
+    'The request is always preceded by an OPTIONS preflight that the server rejects.',
+  'assess.cors-sop-default.w3':
+    'Preflight applies to non-simple requests: a simple GET is sent without it and only the reading is blocked.',
+  'assess.cors-reflection.o0':
+    "No risk: the origin matches the request's, so it is a proper allowlist.",
+  'assess.cors-reflection.w0':
+    'From a single exchange reflection is indistinguishable from an allowlist: with credentials it must be avoided.',
+  'assess.cors-reflection.o1':
+    'The browser always ignores credentials in CORS requests, so nothing is exposed.',
+  'assess.cors-reflection.w1':
+    'Credentials are shared precisely when Access-Control-Allow-Credentials is true.',
+  'assess.cors-reflection.o2':
+    'The risk is theoretical: the browser rejects any value that is not a configured origin.',
+  'assess.cors-reflection.w2':
+    "The browser cannot know how the server chose the value: it accepts the reflected origin when it matches the request's.",
+  'assess.cors-reflection.o3':
+    'Reflecting the origin with credentials lets every site read authenticated responses.',
+  'assess.cors-reflection.w3':
+    'Correct: reflection authorizes every origin, because each one sees its own echoed back.',
+  'assess.cors-wildcard-scope.o0':
+    'Yes, always: the wildcard is a vulnerability in every case, even with public data.',
+  'assess.cors-wildcard-scope.w0':
+    'Not automatic: on public data a wildcard without credentials is often acceptable.',
+  'assess.cors-wildcard-scope.o1':
+    'It depends: without credentials, what matters is how sensitive the returned data is.',
+  'assess.cors-wildcard-scope.w1':
+    'Correct: you need to know the data sensitivity before concluding.',
+  'assess.cors-wildcard-scope.o2':
+    'No, never: the wildcard without credentials is always safe, whatever data it returns.',
+  'assess.cors-wildcard-scope.w2':
+    'Not guaranteed: if the endpoint returns non-public data the wildcard exposes it to anyone.',
+  'assess.cors-wildcard-scope.o3':
+    "Yes: with * the browser still sends the user's cookies to any requesting site.",
+  'assess.cors-wildcard-scope.w3':
+    'With Access-Control-Allow-Origin: * the browser does not allow credentialed requests: Fetch forbids that combination.',
+  'assess.encoding-base64.o0':
+    'Yes: Base64 is a reversible, keyless encoding; it encrypts nothing.',
+  'assess.encoding-base64.w0':
+    'Correct. Confidentiality needs real encryption, with key management.',
+  'assess.encoding-base64.o1':
+    'No: Base64 is a form of encryption, because the text looks unreadable at a glance.',
+  'assess.encoding-base64.w1': 'Base64 uses no key: anyone can decode it.',
+  'assess.encoding-base64.o2':
+    'Only for the URL-safe variant, which uses a different and safer alphabet.',
+  'assess.encoding-base64.w2':
+    'The URL-safe variant changes the alphabet, not the nature of the transformation.',
+  'assess.encoding-base64.o3':
+    'No: Base64 with correct padding is weak encryption, similar to ROT13.',
+  'assess.encoding-base64.w3':
+    'Neither Base64 nor ROT13 is encryption: without a key there is no confidentiality, even if the text looks obscured.',
+  'assess.encoding-double.o0':
+    'A database error that returned the text already encoded twice.',
+  'assess.encoding-double.w0':
+    'Nothing in the string points to a database error: it is a recognisable percent sequence.',
+  'assess.encoding-double.o1':
+    'The text was encrypted by the server before being written to the application log.',
+  'assess.encoding-double.w1':
+    'Percent-encoding does not encrypt: it is reversible without a key.',
+  'assess.encoding-double.o2':
+    'An SQL injection that already succeeded and was recorded by the logging system.',
+  'assess.encoding-double.w2':
+    '%253Cb%253E decodes to <b>, an HTML tag: it is not an SQL payload nor proof that an attack succeeded.',
+  'assess.encoding-double.o3':
+    "Double percent-encoding: %25 is '%', so two decodings yield <b>.",
+  'assess.encoding-double.w3':
+    'Correct: double encoding is used to slip past filters that decode only once.',
+  'assess.encoding-canonical.o0':
+    'Add one more decoding step in the filter, to cover the second one too.',
+  'assess.encoding-canonical.w0':
+    "Extra decoding steps in the filter do not guarantee matching the application's own decoding.",
+  'assess.encoding-canonical.o1':
+    'Ban the % character, to stop any encoded sequence upstream.',
+  'assess.encoding-canonical.w1':
+    'Forbidding % breaks legitimate data and does not fix the mismatch between filter and application.',
+  'assess.encoding-canonical.o2':
+    'Canonicalize once, before validating, and validate the final form that will be used.',
+  'assess.encoding-canonical.w2':
+    'Correct: you validate what will really be used, after a single, predictable normalisation.',
+  'assess.encoding-canonical.o3':
+    "Drop validation and rely only on the application's own decoding step.",
+  'assess.encoding-canonical.w3':
+    'Without validation the input is unchecked: the flaw is the mismatch between the two decodings, not the check itself.',
   'assess.title': 'Assessment',
   'assess.intro':
     'Every exercise starts from synthetic evidence. Answering "insufficient data" is correct when the evidence is not enough.',
@@ -1176,217 +1550,49 @@ export const learningEn: Catalog = {
 
   'assess.cookie-httponly.q':
     'A service sets its session cookie with: Set-Cookie: sid=demo123; Path=/. What does this header demonstrate?',
-  'assess.cookie-httponly.o0':
-    'That a script running in the page can read the cookie through document.cookie.',
-  'assess.cookie-httponly.o1':
-    'That an attacker has already stolen the session.',
-  'assess.cookie-httponly.o2': 'That the cookie is safe because it has Path=/.',
-  'assess.cookie-httponly.w0':
-    'HttpOnly is missing: the configuration exposes the cookie to scripts. It is an exposure, not proof of theft.',
-  'assess.cookie-httponly.w1':
-    'The header describes a configuration, not an event. Talking about theft requires logs of unusual session use.',
-  'assess.cookie-httponly.w2':
-    'Path limits which paths receive the cookie, but it is not a security control against reading or interception.',
 
   'assess.cookie-secure.q':
     'The site is reachable over HTTPS, but some old links still use http://. Which attribute prevents the session cookie from being sent over plain HTTP?',
-  'assess.cookie-secure.o0': 'HttpOnly.',
-  'assess.cookie-secure.o1': 'Secure.',
-  'assess.cookie-secure.o2': 'SameSite=Lax.',
-  'assess.cookie-secure.w0':
-    'HttpOnly hides the cookie from scripts; it does not control the channel it is sent on.',
-  'assess.cookie-secure.w1':
-    'Secure makes the cookie travel only over HTTPS. Combine it with HSTS to reduce plain-text links.',
-  'assess.cookie-secure.w2':
-    'SameSite concerns cross-site requests, not channel encryption.',
 
   'assess.cookie-lax-post.q':
     'A form on another site submits a POST to your site. The session cookie has SameSite=Lax. Does the browser send the cookie?',
-  'assess.cookie-lax-post.o0': 'Yes, SameSite=Lax always sends the cookie.',
-  'assess.cookie-lax-post.o1':
-    'No: Lax only sends the cookie on top-level GET navigations.',
-  'assess.cookie-lax-post.o2': 'It depends on HttpOnly.',
-  'assess.cookie-lax-post.w0':
-    'Lax does not send the cookie on cross-site POSTs: that is exactly what reduces CSRF risk.',
-  'assess.cookie-lax-post.w1':
-    'Correct. Mind the limits: a GET with side effects is still reachable, so Lax does not replace anti-CSRF tokens.',
-  'assess.cookie-lax-post.w2':
-    'HttpOnly concerns reading by scripts, not sending the cookie with requests.',
 
   'assess.cookie-host-limits.q':
     'You only have this header: __Host-sid=x; Path=/; Secure; HttpOnly; SameSite=Strict. A colleague says: "so sessions are safe from every attack". What can you support?',
-  'assess.cookie-host-limits.o0':
-    'That the cookie is well configured, but the header alone does not prove the application is secure (XSS, session rotation and expiry, authorisation logic).',
-  'assess.cookie-host-limits.o1': 'That sessions are safe from every attack.',
-  'assess.cookie-host-limits.o2':
-    'Nothing: the data is insufficient even to assess the cookie configuration.',
-  'assess.cookie-host-limits.w0':
-    'Correct: the configuration can be assessed and is solid, but the conclusion cannot be extended to the whole application.',
-  'assess.cookie-host-limits.w1':
-    'A solid configuration reduces specific risks; there is no "safe from every attack" and a header does not prove it.',
-  'assess.cookie-host-limits.w2':
-    'The data is enough to assess the cookie attributes: they are all in the header. What is missing is evidence about the rest of the application.',
 
   'assess.jwt-alg-none.q':
     'The decoded header of a token is {"alg":"none","typ":"JWT"} and the signature part is empty. What does this indicate?',
-  'assess.jwt-alg-none.o0':
-    'That the token is unsigned: a server that accepted it could not verify its authenticity.',
-  'assess.jwt-alg-none.o1': 'That the token content is encrypted.',
-  'assess.jwt-alg-none.o2':
-    'That it is the safest mode because it uses no keys.',
-  'assess.jwt-alg-none.w0':
-    'Correct. Servers must reject alg=none and accept only the expected algorithms.',
-  'assess.jwt-alg-none.w1':
-    'A signed JWT is not encrypted: the payload is readable by anyone who holds it.',
-  'assess.jwt-alg-none.w2':
-    'Without a signature nobody can vouch for who issued the token: it is the opposite of safe.',
 
   'assess.jwt-decode-not-verify.q':
     'You decode the payload of a JWT from Base64URL and read the claims. Does that prove the signature is valid?',
-  'assess.jwt-decode-not-verify.o0':
-    'Yes: if the payload is readable, the token is authentic.',
-  'assess.jwt-decode-not-verify.o1':
-    "No: decoding does not verify the signature; you need the key or the issuer's public key.",
-  'assess.jwt-decode-not-verify.o2': 'Only if the algorithm is HS256.',
-  'assess.jwt-decode-not-verify.w0':
-    'The payload is merely encoded: anyone can read it or build an identical one. It does not prove authenticity.',
-  'assess.jwt-decode-not-verify.w1':
-    'Correct. Signature verification is a separate step, done with the right key.',
-  'assess.jwt-decode-not-verify.w2':
-    'Every algorithm needs an explicit verification; reading the payload never replaces it.',
 
   'assess.jwt-expired-ok.q':
     'A token\'s exp claim is in the past. A log only shows "GET /api/status 200" for that request, with no other detail. What do you conclude?',
-  'assess.jwt-expired-ok.o0':
-    'That the server does not check exp: a confirmed vulnerability.',
-  'assess.jwt-expired-ok.o1':
-    'That the data is not enough: you need the full request, the server clock and whether that endpoint really requires authentication.',
-  'assess.jwt-expired-ok.o2': 'That the token was stolen.',
-  'assess.jwt-expired-ok.w0':
-    'A 200 on an endpoint that may be public does not prove exp is ignored.',
-  'assess.jwt-expired-ok.w1':
-    'Correct: a vulnerability is not declared without evidence. You list the missing data and how to check it in a test environment.',
-  'assess.jwt-expired-ok.w2':
-    'An expired token does not indicate theft; the log holds no evidence about where the token came from.',
 
   'assess.csp-unsafe-inline.q':
     "A page replies with: Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'. What is the main limitation?",
-  'assess.csp-unsafe-inline.o0':
-    "'unsafe-inline' allows inline scripts, so many injected XSS payloads can still run.",
-  'assess.csp-unsafe-inline.o1': 'It blocks every script on the page.',
-  'assess.csp-unsafe-inline.o2': "'self' allows scripts from any domain.",
-  'assess.csp-unsafe-inline.w0':
-    'Correct. Prefer a nonce or hash for the inline scripts you really need.',
-  'assess.csp-unsafe-inline.w1':
-    'Scripts from the same site are allowed: the policy does not block them.',
-  'assess.csp-unsafe-inline.w2':
-    "'self' means the page's own origin only, not any domain.",
 
   'assess.csp-nonce.q':
     "You must allow one inline script without using 'unsafe-inline'. Which mechanism do you choose?",
-  'assess.csp-nonce.o0':
-    "A random per-response nonce (or the script's hash) in the script-src directive.",
-  'assess.csp-nonce.o1': 'Add * to script-src.',
-  'assess.csp-nonce.o2': 'Turn CSP off for that page.',
-  'assess.csp-nonce.w0':
-    'Correct: only the script carrying the expected nonce (or hash) runs.',
-  'assess.csp-nonce.w1':
-    '* allows scripts from any origin: it cancels the benefit of the policy.',
-  'assess.csp-nonce.w2':
-    'Without CSP you lose a defence layer for the whole page.',
 
   'assess.csp-redirect.q':
     'An automatic scanner reports "CSP missing". You only have the header of a 301 (redirect) response. What do you do?',
-  'assess.csp-redirect.o0': 'Declare the page vulnerable to XSS.',
-  'assess.csp-redirect.o1':
-    'Check the final HTML response: the policy may be on the 200 response rather than on the redirect.',
-  'assess.csp-redirect.o2': 'Ignore the signal because tools are often wrong.',
-  'assess.csp-redirect.w0':
-    'A missing CSP is not a vulnerability by itself, and here you do not even hold the relevant response.',
-  'assess.csp-redirect.w1':
-    'Correct: get the right evidence before concluding, then judge whether the defence is really missing.',
-  'assess.csp-redirect.w2':
-    'Ignoring it is not proportionate: the signal should be verified, not dismissed.',
 
   'assess.cors-sop-default.q':
     'A page on https://a.example tries to read, via fetch, the response of https://b.example, which sends no CORS headers. What happens?',
-  'assess.cors-sop-default.o0':
-    'The read succeeds: without CORS headers everything is allowed.',
-  'assess.cors-sop-default.o1':
-    'The browser blocks the cross-origin read: the Same-Origin Policy applies.',
-  'assess.cors-sop-default.o2': 'The request never leaves at all.',
-  'assess.cors-sop-default.w0':
-    'The opposite: without CORS headers the cross-origin read is denied, not allowed.',
-  'assess.cors-sop-default.w1':
-    'Correct: the Same-Origin Policy is the safe default; CORS exists to relax it explicitly.',
-  'assess.cors-sop-default.w2':
-    'The request can leave (the server receives it): it is reading the response that is blocked.',
 
   'assess.cors-reflection.q':
     'A response shows Access-Control-Allow-Origin equal to the request Origin and Access-Control-Allow-Credentials: true. What is the main risk?',
-  'assess.cors-reflection.o0':
-    'Reflecting the origin with credentials effectively authorizes any site to read authenticated responses.',
-  'assess.cors-reflection.o1':
-    'No risk: the origin matches, so it is a correct allowlist.',
-  'assess.cors-reflection.o2':
-    'The browser always ignores credentials in CORS.',
-  'assess.cors-reflection.w0':
-    'Correct: reflection authorizes every origin, because each one sees its own echoed back.',
-  'assess.cors-reflection.w1':
-    'From a single exchange reflection is indistinguishable from an allowlist: with credentials it must be avoided.',
-  'assess.cors-reflection.w2':
-    'Credentials are shared precisely when Access-Control-Allow-Credentials is true.',
 
   'assess.cors-wildcard-scope.q':
     'An endpoint responds with Access-Control-Allow-Origin: * and no credentials. Is it a security problem?',
-  'assess.cors-wildcard-scope.o0':
-    'Yes, always: the wildcard is a vulnerability in every case.',
-  'assess.cors-wildcard-scope.o1':
-    'No, never: a wildcard without credentials is always safe.',
-  'assess.cors-wildcard-scope.o2':
-    'It depends: without credentials it only exposes what the endpoint returns, so data sensitivity matters.',
-  'assess.cors-wildcard-scope.w0':
-    'Not automatic: on public data a wildcard without credentials is often acceptable.',
-  'assess.cors-wildcard-scope.w1':
-    'Not guaranteed: if the endpoint returns non-public data the wildcard exposes it to anyone.',
-  'assess.cors-wildcard-scope.w2':
-    'Correct: you need to know the data sensitivity before concluding.',
 
   'assess.encoding-base64.q':
     'A field contains U2VjcmV0MTIz. The team says it is "encrypted". Are you right to object?',
-  'assess.encoding-base64.o0': 'No: Base64 is a form of encryption.',
-  'assess.encoding-base64.o1':
-    'Yes: Base64 is a reversible encoding without a key and does not protect confidentiality.',
-  'assess.encoding-base64.o2': 'Only if it is the URL-safe variant.',
-  'assess.encoding-base64.w0': 'Base64 uses no key: anyone can decode it.',
-  'assess.encoding-base64.w1':
-    'Correct. Confidentiality needs real encryption, with key management.',
-  'assess.encoding-base64.w2':
-    'The URL-safe variant changes the alphabet, not the nature of the transformation.',
 
   'assess.encoding-double.q':
     'The string %253Cb%253E appears in the logs. What happened?',
-  'assess.encoding-double.o0':
-    'Double percent-encoding: %25 is the % character, so one decode gives %3Cb%3E and a second gives <b>.',
-  'assess.encoding-double.o1': 'A database error.',
-  'assess.encoding-double.o2': 'The server encrypted the text.',
-  'assess.encoding-double.w0':
-    'Correct: double encoding is used to slip past filters that decode only once.',
-  'assess.encoding-double.w1':
-    'Nothing in the string points to a database error: it is a recognisable percent sequence.',
-  'assess.encoding-double.w2':
-    'Percent-encoding does not encrypt: it is reversible without a key.',
 
   'assess.encoding-canonical.q':
     'A filter decodes the input once and checks it; the application decodes it a second time after the check. Which principle fixes the flaw?',
-  'assess.encoding-canonical.o0':
-    'Canonicalise once, before validating, and validate the final form that will actually be used.',
-  'assess.encoding-canonical.o1': 'Add another decoding step to the filter.',
-  'assess.encoding-canonical.o2': 'Forbid the % character.',
-  'assess.encoding-canonical.w0':
-    'Correct: you validate what will really be used, after a single, predictable normalisation.',
-  'assess.encoding-canonical.w1':
-    "Extra decoding steps in the filter do not guarantee matching the application's own decoding.",
-  'assess.encoding-canonical.w2':
-    'Forbidding % breaks legitimate data and does not fix the mismatch between filter and application.',
 };

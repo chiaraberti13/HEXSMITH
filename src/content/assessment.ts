@@ -13,7 +13,7 @@ export type AssessmentKind =
   'concept' | 'evidence' | 'decision' | 'uncertainty';
 export type AssessmentLevel = 'base' | 'advanced';
 
-export const ASSESSMENT_OPTIONS = 3;
+export const ASSESSMENT_OPTIONS = 4;
 
 export interface AssessmentItem {
   id: string;
@@ -40,7 +40,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'hashing',
     level: 'advanced',
     kind: 'decision',
-    correct: 1,
+    correct: 0,
     glossary: ['hash-collision'],
   },
   {
@@ -48,7 +48,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'http',
     level: 'base',
     kind: 'evidence',
-    correct: 1,
+    correct: 3,
     glossary: ['http-host'],
   },
   {
@@ -56,7 +56,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'http',
     level: 'advanced',
     kind: 'uncertainty',
-    correct: 2,
+    correct: 1,
     glossary: ['http-framing'],
   },
   {
@@ -64,7 +64,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'cookie',
     level: 'base',
     kind: 'evidence',
-    correct: 0,
+    correct: 1,
     glossary: ['httponly'],
   },
   {
@@ -72,7 +72,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'cookie',
     level: 'base',
     kind: 'decision',
-    correct: 1,
+    correct: 3,
     glossary: ['secure'],
   },
   {
@@ -80,7 +80,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'cookie',
     level: 'advanced',
     kind: 'decision',
-    correct: 1,
+    correct: 0,
     glossary: ['samesite'],
   },
   {
@@ -88,7 +88,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'cookie',
     level: 'advanced',
     kind: 'uncertainty',
-    correct: 0,
+    correct: 2,
     glossary: ['host-prefix'],
   },
   {
@@ -96,7 +96,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'jwt',
     level: 'base',
     kind: 'evidence',
-    correct: 0,
+    correct: 3,
     glossary: ['alg-none'],
   },
   {
@@ -112,7 +112,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'jwt',
     level: 'advanced',
     kind: 'uncertainty',
-    correct: 1,
+    correct: 2,
     glossary: ['exp'],
   },
   {
@@ -136,7 +136,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'csp',
     level: 'advanced',
     kind: 'uncertainty',
-    correct: 1,
+    correct: 2,
     glossary: ['csp'],
   },
   {
@@ -152,7 +152,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'cors',
     level: 'base',
     kind: 'evidence',
-    correct: 0,
+    correct: 3,
     glossary: ['origin-reflection'],
   },
   {
@@ -160,7 +160,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'cors',
     level: 'advanced',
     kind: 'uncertainty',
-    correct: 2,
+    correct: 1,
     glossary: ['acao'],
   },
   {
@@ -168,7 +168,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'encoding',
     level: 'base',
     kind: 'concept',
-    correct: 1,
+    correct: 0,
     glossary: ['base64'],
   },
   {
@@ -176,7 +176,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'encoding',
     level: 'base',
     kind: 'evidence',
-    correct: 0,
+    correct: 3,
     glossary: ['percent-encoding'],
   },
   {
@@ -184,7 +184,7 @@ export const ASSESSMENT_ITEMS: readonly AssessmentItem[] = [
     moduleId: 'encoding',
     level: 'advanced',
     kind: 'decision',
-    correct: 0,
+    correct: 2,
     glossary: ['canonicalization'],
   },
 ];

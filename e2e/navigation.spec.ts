@@ -136,9 +136,11 @@ test('assessment: wrong answer explains every option and feeds the review', asyn
 }) => {
   await page.goto('/#/assessment/cookie');
   const first = page.locator('.wf-assess__item').first();
-  await first.getByRole('radio').nth(1).check();
+  // cookie-httponly: the correct answer is option 2 (index 1), so the first option is wrong.
+  await expect(first.getByRole('radio')).toHaveCount(4);
+  await first.getByRole('radio').nth(0).check();
   await first.getByRole('button', { name: 'Rispondi' }).click();
-  await expect(first.locator('.wf-assess__why')).toHaveCount(3);
+  await expect(first.locator('.wf-assess__why')).toHaveCount(4);
   await expect(page.getByRole('heading', { name: 'Ripasso' })).toBeVisible();
   // only the exercise id, the outcome and the day are persisted
   const stored = await page.evaluate(() =>

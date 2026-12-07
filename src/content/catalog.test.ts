@@ -93,6 +93,47 @@ describe('learning catalog integrity', () => {
     }
   });
 
+  it('keeps the exercises free of positional and length cues (QA-FORM-01)', () => {
+    expect(ASSESSMENT_OPTIONS).toBe(4);
+    const positions = new Array<number>(ASSESSMENT_OPTIONS).fill(0);
+    for (const item of ASSESSMENT_ITEMS)
+      positions[item.correct] = (positions[item.correct] ?? 0) + 1;
+    // Balanced answer positions: no slot holds more than 30% of the exercises.
+    for (const count of positions)
+      expect(count / ASSESSMENT_ITEMS.length).toBeLessThanOrEqual(0.3);
+    expect(Math.min(...positions)).toBeGreaterThanOrEqual(3);
+
+    for (const lang of LANGS) {
+      let longest = 0;
+      let shortest = 0;
+      for (const item of ASSESSMENT_ITEMS) {
+        const lengths = Array.from(
+          { length: ASSESSMENT_OPTIONS },
+          (_, n) => translate(lang, `assess.${item.id}.o${n}`).length,
+        );
+        const own = lengths[item.correct] ?? 0;
+        const rest = lengths.filter((_, n) => n !== item.correct);
+        if (own > Math.max(...rest)) longest += 1;
+        if (own < Math.min(...rest)) shortest += 1;
+        // Distinct options: no duplicated texts inside one exercise.
+        expect(
+          new Set(
+            lengths.map((_, n) => translate(lang, `assess.${item.id}.o${n}`)),
+          ).size,
+        ).toBe(ASSESSMENT_OPTIONS);
+      }
+      // A random answer is the unique longest 25% of the time; allow up to 35%.
+      expect(
+        longest / ASSESSMENT_ITEMS.length,
+        `${lang} longest`,
+      ).toBeLessThanOrEqual(0.35);
+      expect(
+        shortest / ASSESSMENT_ITEMS.length,
+        `${lang} shortest`,
+      ).toBeLessThanOrEqual(0.35);
+    }
+  });
+
   it('localises sections, tools, labs, glossary terms and categories', () => {
     for (const lang of LANGS) {
       for (const section of SECTIONS)
