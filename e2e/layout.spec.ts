@@ -119,6 +119,28 @@ test('no horizontal overflow or off-screen controls on any route', async ({
           }
           if (wide.length >= 10) break;
         }
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT,
+        );
+        for (
+          let n = walker.nextNode();
+          n && wide.length < 14;
+          n = walker.nextNode()
+        ) {
+          const parent = n.parentElement;
+          if (!parent || parent.closest('.ds-dialog-root')) continue;
+          const text = (n.textContent ?? '').trim();
+          if (!text) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          const rr = range.getBoundingClientRect();
+          if (rr.width > 0 && rr.right > vw + 1) {
+            wide.push(
+              `text:${parent.tagName.toLowerCase()}.${String(parent.getAttribute('class') ?? '').split(' ')[0]}(${Math.round(rr.right - vw)}:"${text.slice(0, 24)}")`,
+            );
+          }
+        }
         return {
           overflow: document.documentElement.scrollWidth - vw,
           off,
