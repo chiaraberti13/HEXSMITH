@@ -755,6 +755,8 @@ body {
 
 .wf-fix__controls {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
   gap: 0.5rem;
   align-items: center;
 }
@@ -1258,7 +1260,8 @@ body {
 }
 .wf-devtools__tabs {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0 1rem;
   padding: 0 0.75rem;
   border-bottom: 1px solid
     color-mix(in srgb, var(--ds-code-muted) 30%, transparent);
@@ -1362,9 +1365,12 @@ body {
 }
 
 .wf-subtabs .ds-subtab {
-  flex: 1 1 auto;
-  padding: 0 var(--ds-space-3);
-  white-space: nowrap;
+  flex: 1 1 11rem;
+  min-height: var(--ds-control-min);
+  padding: var(--ds-space-1) var(--ds-space-3);
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
 }
 
 .wf-subpanel[hidden] {
@@ -1493,13 +1499,21 @@ body {
 }
 
 .wf-lab__check,
-.wf-lab__radio,
-.wf-lab__select {
+.wf-lab__radio {
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-2);
-  min-height: 28px;
+  min-height: var(--ds-control-min);
   cursor: pointer;
+}
+
+/* Labelled field: label above the control, never wrapped beside it. */
+.wf-lab__select {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-space-1);
+  width: min(100%, 28rem);
 }
 
 .wf-lab__header {
@@ -1617,9 +1631,15 @@ body {
   transform: translateY(-50%);
 }
 .wf-devtools__tab {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border-top: 0;
+  border-inline: 0;
   font: inherit;
+  font-size: 12px;
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
 }
 
 /* Virtual terminal lab. */
@@ -1670,4 +1690,61 @@ body {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ---- UI/UX audit 2026-12-07: shared list and spacing patterns ---- */
+.wf-evidence {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wf-evidence > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2) var(--ds-space-3);
+  padding: var(--ds-space-3) 0;
+  border-top: 1px solid var(--wf-border);
+}
+.wf-evidence > li:first-child {
+  border-top: 0;
+}
+.wf-evidence__text {
+  flex: 1 1 18rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wf-vterm__missions li {
+  padding: var(--ds-space-1) 0;
+}
+.wf-term + p {
+  margin-top: var(--ds-space-3);
+}
+
+/* Radio groups read as a list, not as a ragged wrapping row. */
+.wf-lab__controls:has(input[type='radio']) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-1);
+}
+
+/* Large displays: scale the whole interface uniformly (all sizes are px tokens), so the
+   300 px-wide column of a 4K screen stays legible. Reduced to 1 below 2560 CSS px. */
+@media (min-width: 2560px) {
+  html {
+    zoom: 1.35;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    zoom: 1.75;
+  }
+}
+
+/* Inline checkboxes beside a labelled select share one baseline. */
+.wf-lab__controls:has(.wf-lab__select) {
+  align-items: flex-end;
 }

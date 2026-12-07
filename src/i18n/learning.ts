@@ -7,7 +7,7 @@
 type Catalog = Record<string, string>;
 
 export const learningIt: Catalog = {
-  'lab.term.title': 'Terminale virtuale (strumenti reali, mondo finto)',
+  'lab.term.title': 'Terminale virtuale',
   'lab.term.intro':
     "Un terminale con strumenti che si comportano come quelli veri: calcolano hash, leggono i byte e decodificano davvero, ma su file e host inventati. Il mondo è chiuso: solo comandi dell'elenco, niente pipe, nessuna rete reale.",
   'lab.term.sim': 'Simulazione',
@@ -70,7 +70,7 @@ export const learningIt: Catalog = {
     'openssl s_client -connect host:443 (certificato simulato)',
   'lab.term.help.echo': 'stampa testo',
   'lab.term.help.clear': 'pulisce lo schermo',
-  'hint.lab.term':
+  'hint.lab.terminal':
     'Terminale con strumenti reali su un mondo simulato: file, hash, DNS, TLS. Nessuna rete.',
   'lab.flow.title': 'Flusso HTTP: browser → WAF → server',
   'lab.flow.intro':
@@ -704,7 +704,7 @@ export const learningIt: Catalog = {
 };
 
 export const learningEn: Catalog = {
-  'lab.term.title': 'Virtual terminal (real tools, fake world)',
+  'lab.term.title': 'Virtual terminal',
   'lab.term.intro':
     'A terminal whose tools behave like the real ones: they actually compute hashes, read bytes and decode, but on invented files and hosts. The world is closed: listed commands only, no pipes, no real network.',
   'lab.term.sim': 'Simulation',
@@ -767,7 +767,7 @@ export const learningEn: Catalog = {
     'openssl s_client -connect host:443 (simulated certificate)',
   'lab.term.help.echo': 'print text',
   'lab.term.help.clear': 'clear the screen',
-  'hint.lab.term':
+  'hint.lab.terminal':
     'Terminal with real tools in a simulated world: files, hashes, DNS, TLS. No network.',
   'lab.flow.title': 'HTTP flow: browser → WAF → server',
   'lab.flow.intro':

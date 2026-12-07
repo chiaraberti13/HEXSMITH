@@ -370,12 +370,14 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
                 {entries.length === 0 && (
                   <p className="wf-devtools__empty">{t('lab.flow.nb.empty')}</p>
                 )}
-                <ul>
+                <ul className="wf-evidence">
                   {entries.map((e) => (
                     <li key={e.id}>
-                      <strong>{t(`lab.flow.nb.${e.kind}`)}</strong>: {e.text}
-                      {e.evidenceId && <code> [{e.evidenceId}]</code>} ·{' '}
-                      {t(`lab.flow.conf.${e.confidence}`)}{' '}
+                      <span className="wf-evidence__text">
+                        <strong>{t(`lab.flow.nb.${e.kind}`)}</strong>: {e.text}
+                        {e.evidenceId && <code> [{e.evidenceId}]</code>} ·{' '}
+                        {t(`lab.flow.conf.${e.confidence}`)}
+                      </span>
                       <button
                         type="button"
                         className="ds-btn"
@@ -414,10 +416,12 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
         {outcome.observations.length === 0 && (
           <p className="wf-devtools__empty">{t('lab.flow.noEvidence')}</p>
         )}
-        <ul>
+        <ul className="wf-evidence">
           {outcome.observations.map((o) => (
             <li key={o.id}>
-              {t(`lab.flow.obs.${o.code}`)} <code>[{o.id}]</code>{' '}
+              <span className="wf-evidence__text">
+                {t(`lab.flow.obs.${o.code}`)} <code>[{o.id}]</code>
+              </span>
               <button
                 type="button"
                 className="ds-btn"
