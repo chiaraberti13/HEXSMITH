@@ -1799,3 +1799,9 @@ body {
 .wf-segmented {
   display: flex;
 }
+
+/* WebKit sizes a <select> from its longest <option>; keep the control inside its container. */
+.wf-select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
