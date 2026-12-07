@@ -14,6 +14,7 @@ jobs:
   quality:
     name: lint · typecheck · format · test · build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -49,6 +50,7 @@ jobs:
   e2e:
     name: end-to-end (a11y axe · privacy network gate)
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -85,6 +87,7 @@ jobs:
     name: visual regression baseline (non-blocking)
     runs-on: ubuntu-latest
     continue-on-error: true
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
