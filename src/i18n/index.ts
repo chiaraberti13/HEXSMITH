@@ -742,6 +742,11 @@ const it: Catalog = {
     'Questo strumento non ha parametri: modifica l’input e premi «Esegui».',
   'sim.command': 'Comando simulato',
   'sim.termTitle': 'hexsmith · shell simulata',
+  'sim.real.title': 'Stessa verifica con lo strumento reale',
+  'sim.real.intro':
+    'Qui gira il comando vero (sha256sum, md5sum, base64 -d) in un terminale virtuale isolato, su un solo file sintetico creato senza newline finale. Esegui il comando e confronta l’output con quello sopra. «jwt decode» è un aiuto del mondo finto: decodifica e non verifica la firma.',
+  'sim.real.cannot':
+    'Cosa NON puoi concludere: due strumenti che danno lo stesso risultato confermano il calcolo, non la provenienza né l’affidabilità del dato.',
   'sim.simTag': 'Simulazione',
   'sim.commandHint':
     'Rappresentazione inerte dell’invocazione: nessun comando viene eseguito sul sistema.',
@@ -1610,6 +1615,11 @@ const en: Catalog = {
     'This tool has no parameters: edit the input and press “Run”.',
   'sim.command': 'Simulated command',
   'sim.termTitle': 'hexsmith · simulated shell',
+  'sim.real.title': 'The same check with the real tool',
+  'sim.real.intro':
+    'The real command (sha256sum, md5sum, base64 -d) runs here in an isolated virtual terminal on a single synthetic file created without a trailing newline. Run it and compare its output with the one above. “jwt decode” is a helper of the fake world: it decodes and does not verify the signature.',
+  'sim.real.cannot':
+    'What you can NOT conclude: two tools giving the same result confirm the computation, not the provenance or trustworthiness of the data.',
   'sim.simTag': 'Simulation',
   'sim.commandHint':
     'Inert representation of the invocation: no command is run on the system.',

@@ -23,6 +23,7 @@ const ROUTES = [
   'labs/access',
   'labs/playground',
   'simulations',
+  'simulations/hashing',
   'glossary',
   'assessment',
 ];

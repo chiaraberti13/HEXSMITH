@@ -16,6 +16,8 @@ import { translate, type Lang } from '../i18n/index.ts';
 import { useOperation } from './useOperation.ts';
 import { ReportView } from './ReportView.tsx';
 import { Modal } from './Modal.tsx';
+import { TerminalWindow } from './TerminalWindow.tsx';
+import { realToolFor } from '../lib/sim-tools.ts';
 
 const VERDICT_SEVERITY: Record<SimVerdict, 'ok' | 'danger' | 'warn'> = {
   correct: 'ok',
@@ -148,6 +150,7 @@ export function SimulationExplorer({
     result && result.kind !== 'report' ? formatResult(result) : null;
 
   const command = buildCommand(meta, draftParams, draftInput);
+  const realTool = meta ? realToolFor(meta.id, runInput) : null;
   const dirty =
     draftInput !== runInput ||
     JSON.stringify(draftParams) !== JSON.stringify(runParams);
@@ -416,6 +419,24 @@ export function SimulationExplorer({
           </div>
         </div>
       </section>
+
+      {realTool && meta && (
+        <section className="wf-panel" aria-labelledby="wf-sim-real-title">
+          <h3 id="wf-sim-real-title">{t('sim.real.title')}</h3>
+          <p>{t('sim.real.intro')}</p>
+          <TerminalWindow
+            key={`${meta.id}:${runInput}`}
+            lang={lang}
+            workspace={realTool.workspace}
+            fileNames={[realTool.fileName]}
+            title="analyst@hexsmith: ~/sim"
+            idPrefix="wf-sim-real"
+            suggestions={['ls', realTool.command]}
+            initialValue={realTool.command}
+          />
+          <p className="wf-sim__note">{t('sim.real.cannot')}</p>
+        </section>
+      )}
 
       <p className="wf-sim__note" role="note">
         {t('sim.simulatedNote')}

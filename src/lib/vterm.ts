@@ -255,7 +255,13 @@ function curlRequest(
 
 const resolves = (host: string) => host in ZONE;
 
-export async function runCommand(rawInput: string): Promise<TermResult> {
+/** Files visible to the commands. Passing one isolates the terminal to that directory. */
+export type Workspace = Readonly<Record<string, Uint8Array>>;
+
+export async function runCommand(
+  rawInput: string,
+  workspace: Workspace = FILES,
+): Promise<TermResult> {
   const res = (lines: string[], events: string[] = []): TermResult => ({
     lines,
     events,
@@ -277,7 +283,7 @@ export async function runCommand(rawInput: string): Promise<TermResult> {
   }
   const fileArg = (name: string | undefined, tool: string) => {
     if (!name) return { error: `${tool}: missing file operand` } as const;
-    const bytes = FILES[name];
+    const bytes = workspace[name];
     return bytes
       ? ({ bytes, name } as const)
       : ({ error: `${tool}: ${name}: No such file or directory` } as const);
@@ -292,9 +298,9 @@ export async function runCommand(rawInput: string): Promise<TermResult> {
       return res([args.join(' ')]);
     case 'ls':
       return res(
-        FILE_NAMES.map(
+        Object.keys(workspace).map(
           (n) =>
-            `-rw-r--r-- 1 analyst analyst ${String(FILES[n]!.length).padStart(5)} Dec  6 10:40 ${n}`,
+            `-rw-r--r-- 1 analyst analyst ${String(workspace[n]!.length).padStart(5)} Dec  6 10:40 ${n}`,
         ),
       );
     case 'cat': {
