@@ -1805,3 +1805,9 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* WebKit keeps a <select>'s widest <option> in the layout overflow of its container even when the
+   control itself fits; clip the controls panel horizontally (no scroll container is created). */
+.wf-study__controls {
+  overflow-x: clip;
+}
