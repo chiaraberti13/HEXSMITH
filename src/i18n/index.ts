@@ -744,7 +744,7 @@ const it: Catalog = {
   'sim.termTitle': 'hexsmith · shell simulata',
   'sim.real.title': 'Stessa verifica con lo strumento reale',
   'sim.real.intro':
-    'Qui gira il comando vero (sha256sum, md5sum, base64 -d) in un terminale virtuale isolato, su un solo file sintetico creato senza newline finale. Esegui il comando e confronta l’output con quello sopra. «jwt decode» è un aiuto del mondo finto: decodifica e non verifica la firma.',
+    'Qui gira il comando vero (sha256sum, md5sum, base64 -d, curl -i) in un terminale virtuale isolato: un solo file sintetico senza newline finale, oppure un server sintetico su case.example che risponde con gli header del caso. Esegui il comando e confronta l’output con quello sopra. «jwt decode» è un aiuto del mondo finto: decodifica e non verifica la firma.',
   'sim.real.cannot':
     'Cosa NON puoi concludere: due strumenti che danno lo stesso risultato confermano il calcolo, non la provenienza né l’affidabilità del dato.',
   'sim.simTag': 'Simulazione',
@@ -1617,7 +1617,7 @@ const en: Catalog = {
   'sim.termTitle': 'hexsmith · simulated shell',
   'sim.real.title': 'The same check with the real tool',
   'sim.real.intro':
-    'The real command (sha256sum, md5sum, base64 -d) runs here in an isolated virtual terminal on a single synthetic file created without a trailing newline. Run it and compare its output with the one above. “jwt decode” is a helper of the fake world: it decodes and does not verify the signature.',
+    'The real command (sha256sum, md5sum, base64 -d, curl -i) runs here in an isolated virtual terminal: a single synthetic file without a trailing newline, or a synthetic server at case.example answering with the headers of the case. Run it and compare its output with the one above. “jwt decode” is a helper of the fake world: it decodes and does not verify the signature.',
   'sim.real.cannot':
     'What you can NOT conclude: two tools giving the same result confirm the computation, not the provenance or trustworthiness of the data.',
   'sim.simTag': 'Simulation',

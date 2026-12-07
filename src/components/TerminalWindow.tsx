@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { COMMANDS, runCommand, type Workspace } from '../lib/vterm.ts';
+import {
+  COMMANDS,
+  runCommand,
+  type Servers,
+  type Workspace,
+} from '../lib/vterm.ts';
 import { translate, type Lang } from '../i18n/index.ts';
 
 interface Entry {
@@ -14,6 +19,8 @@ interface TerminalWindowProps {
   lang: Lang;
   /** Files visible to the commands; omitted = the shared case-001 world. */
   workspace?: Workspace;
+  /** Synthetic HTTP servers answering `curl` (closed world, no network). */
+  servers?: Servers;
   /** Completion pool for file operands. */
   fileNames: readonly string[];
   /** Window title shown in the bar (prompt context). */
@@ -30,6 +37,7 @@ interface TerminalWindowProps {
 export function TerminalWindow({
   lang,
   workspace,
+  servers,
   fileNames,
   title,
   idPrefix,
@@ -55,7 +63,7 @@ export function TerminalWindow({
     if (busy) return;
     setBusy(true);
     try {
-      const result = await runCommand(command, workspace);
+      const result = await runCommand(command, workspace, servers);
       if (result.clear) setEntries([]);
       else
         setEntries((list) =>

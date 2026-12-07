@@ -428,7 +428,8 @@ export function SimulationExplorer({
             key={`${meta.id}:${runInput}`}
             lang={lang}
             workspace={realTool.workspace}
-            fileNames={[realTool.fileName]}
+            {...(realTool.servers ? { servers: realTool.servers } : {})}
+            fileNames={realTool.fileName ? [realTool.fileName] : []}
             title="analyst@hexsmith: ~/sim"
             idPrefix="wf-sim-real"
             suggestions={['ls', realTool.command]}

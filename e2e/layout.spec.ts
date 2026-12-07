@@ -24,6 +24,7 @@ const ROUTES = [
   'labs/playground',
   'simulations',
   'simulations/hashing',
+  'simulations/cors',
   'glossary',
   'assessment',
 ];

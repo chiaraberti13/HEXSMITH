@@ -42,3 +42,38 @@ test('simulation: the same check runs with the real tool, matching the operation
   await expect(panel).toContainText('No such file or directory');
   expect(external).toEqual([]);
 });
+
+test('simulation: header cases are replayed with curl -i against a synthetic server', async ({
+  page,
+}) => {
+  const external: string[] = [];
+  page.on('request', (req) => {
+    const u = new URL(req.url());
+    if (
+      u.protocol.startsWith('http') &&
+      !['127.0.0.1', 'localhost'].includes(u.hostname)
+    ) {
+      external.push(req.url());
+    }
+  });
+  await page.goto('/#/simulations/cookie');
+  const skip = page.getByRole('button', { name: 'Salta' });
+  if (await skip.isVisible().catch(() => false)) await skip.click();
+
+  const panel = page.getByRole('region', {
+    name: 'Stessa verifica con lo strumento reale',
+  });
+  await expect(panel).toBeVisible();
+  const input = panel.getByLabel('Comando');
+  await expect(input).toHaveValue('curl -i https://case.example/');
+  await input.press('Enter');
+  await expect(panel.locator('.wf-vterm__out')).toContainText('HTTP/2 200');
+  await expect(panel.locator('.wf-vterm__out')).toContainText(
+    'set-cookie: __Host-session=9f1c0a; Path=/; Secure; HttpOnly; SameSite=Strict',
+  );
+  // A host that is not a synthetic server of the case stays unresolvable.
+  await input.fill('curl -i https://example.com/');
+  await input.press('Enter');
+  await expect(panel).toContainText('Could not resolve host');
+  expect(external).toEqual([]);
+});

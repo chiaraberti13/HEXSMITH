@@ -258,9 +258,18 @@ const resolves = (host: string) => host in ZONE;
 /** Files visible to the commands. Passing one isolates the terminal to that directory. */
 export type Workspace = Readonly<Record<string, Uint8Array>>;
 
+/** Synthetic HTTP servers of a closed world, keyed by host (reserved `.example` names). */
+export type Servers = Readonly<
+  Record<
+    string,
+    { status: number; headers: readonly (readonly [string, string])[] }
+  >
+>;
+
 export async function runCommand(
   rawInput: string,
   workspace: Workspace = FILES,
+  servers: Servers = {},
 ): Promise<TermResult> {
   const res = (lines: string[], events: string[] = []): TermResult => ({
     lines,
@@ -383,14 +392,35 @@ export async function runCommand(
       }
     }
     case 'curl': {
-      const flags = args.filter((a) => a.startsWith('-'));
-      const url = args.find((a) => !a.startsWith('-'));
+      const flags: string[] = [];
+      const sentHeaders: string[] = [];
+      let url: string | undefined;
+      for (let i = 0; i < args.length; i += 1) {
+        const a = args[i]!;
+        if (a === '-H' || a === '--header') {
+          const value = args[i + 1];
+          if (value !== undefined) sentHeaders.push(value);
+          i += 1;
+        } else if (a.startsWith('-')) flags.push(a);
+        else if (url === undefined) url = a;
+      }
       if (!url) return res(["curl: try 'curl --help' for more information"]);
       const req = curlRequest(url);
-      if (!req || !resolves(req.host)) {
+      const served = req ? servers[req.host] : undefined;
+      if (!req || !(resolves(req.host) || served)) {
         return res([
           `curl: (6) Could not resolve host: ${req?.host ?? url}`,
           '(simulated resolver: only .example names exist; no real network)',
+        ]);
+      }
+      if (served) {
+        const lines = [
+          `HTTP/2 ${served.status}`,
+          ...served.headers.map(([n, v]) => `${n.toLowerCase()}: ${v}`),
+        ];
+        const showHead = flags.includes('-I') || flags.includes('-i');
+        return res(showHead ? lines : ['(synthetic body omitted)'], [
+          `curl:${req.host}`,
         ]);
       }
       const head = flags.includes('-I') || flags.includes('-i');

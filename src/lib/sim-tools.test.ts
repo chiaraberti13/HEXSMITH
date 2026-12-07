@@ -12,9 +12,58 @@ const run = async (opId: string, input: string) => {
 };
 
 describe('realToolFor (QA-FORM-02)', () => {
-  it('has no real-tool counterpart for analyzers without a genuine CLI', () => {
-    expect(realToolFor('cors-analyze', 'x')).toBeNull();
-    expect(realToolFor('cookie-inspect', 'x')).toBeNull();
+  it('has no real-tool counterpart for a raw request without a response', () => {
+    expect(realToolFor('http-inspect', 'GET / HTTP/1.1')).toBeNull();
+  });
+
+  it('serves cookie and CSP cases as the header a real curl -i would show', async () => {
+    for (const [opId, header] of [
+      ['cookie-inspect', 'set-cookie'],
+      ['csp-analyze', 'content-security-policy'],
+    ] as const) {
+      for (const c of cases.filter((x) => x.opId === opId)) {
+        const tool = realToolFor(c.opId, c.input)!;
+        expect(tool.command, c.id).toMatch(
+          /^curl -i https:\/\/case\.example\/$/,
+        );
+        const out = await runCommand(
+          tool.command,
+          tool.workspace,
+          tool.servers,
+        );
+        expect(out.lines[0], c.id).toBe('HTTP/2 200');
+        expect(out.lines, c.id).toContain(`${header}: ${c.input.trim()}`);
+      }
+    }
+  });
+
+  it('replays the CORS cases with the Origin the case sends and the headers it receives', async () => {
+    const corsCases = cases.filter((x) => x.opId === 'cors-analyze');
+    expect(corsCases.length).toBeGreaterThan(0);
+    for (const c of corsCases) {
+      const tool = realToolFor(c.opId, c.input)!;
+      const origin = /^origin:\s*(.+)$/im.exec(c.input)?.[1]?.trim();
+      if (origin)
+        expect(tool.command, c.id).toContain(`-H 'Origin: ${origin}'`);
+      const out = await runCommand(tool.command, tool.workspace, tool.servers);
+      for (const line of c.input.split('\n')) {
+        if (/^origin:/i.test(line.trim()) || !line.trim()) continue;
+        const [name, ...rest] = line.split(':');
+        expect(out.lines, c.id).toContain(
+          `${name!.trim().toLowerCase()}: ${rest.join(':').trim()}`,
+        );
+      }
+    }
+  });
+
+  it('keeps unknown hosts unresolvable even when a case server exists', async () => {
+    const tool = realToolFor('cookie-inspect', 'a=1')!;
+    const out = await runCommand(
+      'curl -i https://other.example/',
+      tool.workspace,
+      tool.servers,
+    );
+    expect(out.lines[0]).toMatch(/Could not resolve host/);
   });
 
   it('reproduces every SHA-256 / MD5 case with sha256sum / md5sum, matching an independent digest', async () => {
