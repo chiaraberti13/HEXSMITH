@@ -1786,3 +1786,16 @@ body {
 .ds-dialog-root {
   overflow: hidden;
 }
+
+/* WebKit: flex children of panels may not size to max-content (study guide, 320–390px). */
+.wf-panel > *,
+.wf-study__meta > *,
+.wf-study__tools > *,
+.wf-segmented {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wf-segmented {
+  display: flex;
+}
