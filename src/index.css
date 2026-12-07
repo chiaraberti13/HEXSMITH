@@ -1780,3 +1780,9 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Closed drawers are parked off-screen with translateX(±100%); WebKit counts them in the document's
+   scrollable overflow. The root already covers the viewport, so clip it (kit stays verbatim; KIT-03). */
+.ds-dialog-root {
+  overflow: hidden;
+}
