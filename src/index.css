@@ -865,7 +865,9 @@ body {
 }
 
 .wf-sim__badges {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 0.4rem;
   align-items: center;
 }
@@ -1747,4 +1749,16 @@ body {
 /* Inline checkboxes beside a labelled select share one baseline. */
 .wf-lab__controls:has(.wf-lab__select) {
   align-items: flex-end;
+}
+
+/* Flex/grid items default to min-width:auto and can grow to their min-content (long <option>
+   text, chips); let them shrink so no route overflows the viewport (cross-browser layout gate). */
+.wf-app > *,
+.wf-subpanel,
+.wf-panel,
+.wf-study,
+.wf-study > *,
+.wf-select {
+  min-width: 0;
+  max-width: 100%;
 }

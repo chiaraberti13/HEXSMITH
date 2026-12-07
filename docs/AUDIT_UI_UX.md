@@ -57,3 +57,9 @@ Segmenti contigui di `ds-seg` e schede dell'header (progettati adiacenti), testo
 
 ## Criteri di chiusura dell'audit
 Chiuso solo quando: KIT-01/02 risolti nel canonico e sincronizzati; esito del gate di layout e del job visivo confermato sul runner CI; zoom 200% e text scaling verificati. Fino ad allora l'audit è **PARTIAL**: le correzioni sopra sono applicate e verificate in Chromium con le evidenze elencate.
+
+## Esito gate cross-browser CI (run 47836333945) e correzione
+
+- Difetti reali trovati dalla CI: Chromium con scrollbar classiche (Verifica, +1px a 320: `span.wf-chip` +15px) e WebKit (Guida +81px a 320, +11px a 390; min-content di `.wf-select`/item flex).
+- Correzione: `.wf-sim__badges` con `flex-wrap`; catena flex/grid con `min-width:0; max-width:100%`.
+- Verifica locale: layout gate Chromium, 261 test unitari, lint, typecheck, prettier, baseline visiva invariata (36/36). Conferma Firefox/WebKit: attesa dal nuovo run CI.
