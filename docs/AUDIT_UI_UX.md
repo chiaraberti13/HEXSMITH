@@ -7,7 +7,7 @@ Competenze applicate come prospettive di revisione (UI/UX/Visual Design, Design 
 - Matrice: 18 rotte (7 sezioni, 5 strumenti, 8 laboratori, simulazioni, glossario, verifica) × larghezze 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560, 3840 × tema scuro/chiaro × IT/EN (passata completa: scuro/IT; passata mirata: chiaro/EN a 320, 390, 768, 1280, 3840).
 - Screenshot a pieno schermo a 320, 390 e 1440 (scuro/IT) e campioni a 1024, 2560, 3840 (Light/EN e Dark/IT), esaminati visivamente prima e dopo.
 - Gate esistenti: axe WCAG 2 AA (`e2e/a11y*.spec.ts`, ora anche su `flow`, `access`, `terminal`), E2E funzionali e privacy, `pnpm ds:check`.
-- **Non eseguiti:** Firefox e WebKit, dispositivi reali, zoom browser al 200% e ingrandimento del testo di sistema, orientamento landscape su mobile reale, tecnologie assistive reali, stampa e `forced-colors`. Restano verifiche differite (DS-03/04/05).
+- **Non eseguiti localmente:** Firefox e WebKit (browser non scaricabili; coperti dalla CI, vedi matrice sotto), dispositivi reali, zoom browser al 200% e ingrandimento del testo di sistema, orientamento landscape su mobile reale, tecnologie assistive reali, stampa e `forced-colors`. Restano verifiche differite (DS-03/04/05).
 
 ## Riferimento canonico
 `COMPTIA-SECURITY-SY0-701` (clone locale, sola lettura). I 9 file del kit (`src/ds/*`, `public/ds-theme-init.js`) sono **identici byte per byte** al canonico e `pnpm ds:check` è verde: nessuna deriva del design system. Le divergenze si trovano solo nel CSS applicativo (`src/index.css`, classi `wf-*`), che qui è stato corretto senza toccare il kit.
@@ -35,10 +35,25 @@ Competenze applicate come prospettive di revisione (UI/UX/Visual Design, Design 
 | KIT-01 | Media | Il design system dichiara 44 px minimi, ma il kit stesso definisce controlli dell'header a 32 px (IT/EN, tema, 36 px il menu), schede principali a 28 px e `ds-subtab` a 36 px. 24 etichette in 11 larghezze. Soddisfano WCAG 2.5.8 AA (24 px) ma non il criterio di prodotto. | **BLOCKED (kit canonico)** | Va risolto in `COMPTIA-SECURITY-SY0-701` e propagato con `ds:sync`: aree di tocco estese (pseudo-elemento) senza cambiare l'aspetto compatto. Il checkout è in sola lettura in questa sessione. |
 | KIT-02 | Bassa | A 320 px il testo «Hexsmith» del brand risulta troncato (`ds-brand-text`, 54 occorrenze). Il kit lo dichiara «untruncated»: da verificare in canonico. | TODO | Segnalare al canonico. |
 | UI-09 | Media | Le simulazioni esistenti sono ancora una finestra con comando fisso (non è un difetto grafico ma di realismo). | TODO | QA-FORM-02. |
-| UI-10 | Media | Prove cross-browser, zoom 200%, text scaling, landscape su dispositivi reali, forced-colors e stampa non eseguite. | TODO | DS-03/04/05; baseline visiva Light/Dark × IT/EN (DS-04) ancora assente. |
+| UI-10 | Media | Zoom 200%, text scaling, landscape su dispositivi reali, forced-colors e stampa non eseguiti; misure geometriche dell'audit solo su Chromium. | TODO | DS-03/05. Baseline visiva (DS-04) e gate E2E su tre browser ora presenti: vedi sezione dedicata. |
+
+## Baseline visiva (DS-04) e matrice cross-browser (2026-12-07)
+
+**Baseline visiva.** `e2e/visual.spec.ts` confronta 36 screenshot a pagina intera: Light/Dark × IT/EN × (desktop 1280 px: Panoramica, Flusso HTTP, Terminale, Simulazioni, Verifica; mobile 390 px: Panoramica, Flusso HTTP, Terminale, Payload). Opt-in e solo Chromium (`pnpm test:visual`, rigenerazione con `pnpm test:visual:update`), perché l'output a pixel dipende da browser e sistema. Snapshot in `e2e/visual.spec.ts-snapshots/` (8,8 MB). Evidenze: generata e rieseguita con 36/36 confronti identici; **controllo negativo** con una modifica CSS temporanea (padding dei pannelli) → rilevati l'11% di pixel diversi e il cambio di altezza della pagina. Soglia `maxDiffPixelRatio` 0,002. In CI il job `visual` è **non bloccante**: l'esito sul runner GitHub dirà se il rendering coincide con quello locale; in caso di diff la baseline va rigenerata sul runner dopo ispezione, mai silenziata.
+
+**Matrice cross-browser.**
+| Verifica | Chromium | Firefox | WebKit | Evidenza |
+|---|---|---|---|---|
+| E2E funzionali, privacy («nessuna rete»), axe WCAG 2 AA, navigazione (45 test) | OK | OK | OK | CI run `47834058637` sul commit `e2c5067`: «135 passed» = 45 × 3 browser (log del job `end-to-end`) |
+| Gate di layout (`e2e/layout.spec.ts`: 18 rotte × 320/390/768/1280, nessun overflow né controllo fuori viewport) | OK (locale) | in CI | in CI | Locale: verde; Firefox e WebKit non installabili nella sessione (download bloccato dalla rete), girano nel job CI |
+| Misure geometriche dell'audit (target 44 px, troncamenti, spaziatura) | OK | NV | NV | Solo harness locale Chromium |
+| Baseline visiva | OK (locale) | NA | NA | Solo Chromium per scelta |
+| Dispositivi reali, zoom 200%, text scaling, forced-colors, stampa | NV | NV | NV | Non eseguiti |
+
+Nota: il job CI `lint · typecheck · format · test · build` era rosso su `main` per un solo file non formattato (`HttpLab.tsx`, controllo `prettier --check`): corretto il 2026-12-07.
 
 ## Falsi positivi del harness (non difetti)
 Segmenti contigui di `ds-seg` e schede dell'header (progettati adiacenti), testo `sr-only` e URL con ellissi nel pannello DevTools (voluto, con testo completo nel DOM).
 
 ## Criteri di chiusura dell'audit
-Chiuso solo quando: KIT-01/02 risolti nel canonico e sincronizzati; matrice completa su Firefox/WebKit; zoom 200% e text scaling verificati; baseline di regressione visiva presente e verde. Fino ad allora l'audit è **PARTIAL**: le correzioni sopra sono applicate e verificate in Chromium con le evidenze elencate.
+Chiuso solo quando: KIT-01/02 risolti nel canonico e sincronizzati; esito del gate di layout e del job visivo confermato sul runner CI; zoom 200% e text scaling verificati. Fino ad allora l'audit è **PARTIAL**: le correzioni sopra sono applicate e verificate in Chromium con le evidenze elencate.

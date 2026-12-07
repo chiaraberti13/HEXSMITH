@@ -30,7 +30,10 @@ export function HttpLab({
       const idx = line.indexOf(':');
       return idx === -1
         ? { name: line.trim(), value: '' }
-        : { name: line.slice(0, idx).trim(), value: line.slice(idx + 1).trim() };
+        : {
+            name: line.slice(0, idx).trim(),
+            value: line.slice(idx + 1).trim(),
+          };
     })
     .filter((h) => h.name.length > 0);
   const firstHost = headers.find((h) => h.name.toLowerCase() === 'host');

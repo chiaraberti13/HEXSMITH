@@ -77,3 +77,39 @@ jobs:
           path: playwright-report/
           if-no-files-found: ignore
           retention-days: 14
+
+  # Visual regression baseline (DS-04). Non-blocking while the baseline is validated on the
+  # CI runner: pixel output depends on browser build and OS, so a diff here first means
+  # "regenerate on the runner or inspect", not "broken". Diffs are uploaded as artifacts.
+  visual:
+    name: visual regression baseline (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable corepack (pins pnpm from package.json)
+        run: corepack enable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install (frozen lockfile, lifecycle scripts disabled)
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Compare with the committed baseline
+        run: pnpm test:visual
+
+      - name: Retain visual diffs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diffs
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
