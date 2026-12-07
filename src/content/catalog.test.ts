@@ -93,6 +93,11 @@ describe('learning catalog integrity', () => {
     }
   });
 
+  it('starts every exercise from a readable artifact, not a bare concept (QA-FORM-03)', () => {
+    for (const item of ASSESSMENT_ITEMS)
+      expect(item.kind, item.id).not.toBe('concept');
+  });
+
   it('keeps the exercises free of positional and length cues (QA-FORM-01)', () => {
     expect(ASSESSMENT_OPTIONS).toBe(4);
     const positions = new Array<number>(ASSESSMENT_OPTIONS).fill(0);

@@ -773,7 +773,7 @@ export const learningIt: Catalog = {
     'L\'header decodificato di un token è {"alg":"none","typ":"JWT"} e la parte della firma è vuota. Cosa indica?',
 
   'assess.jwt-decode-not-verify.q':
-    'Decodifichi il payload di un JWT da Base64URL e leggi i claim. Questo dimostra che la firma è valida?',
+    'Hai questo token (dati sintetici): eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwicm9sZSI6ImFkbWluIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSJ9.Xk3p9aQ2mYw7Lr0tVb5NcHd8EfGhJiKl. Decodifichi il secondo segmento da Base64URL e leggi {"sub":"user-42","role":"admin","iss":"https://idp.example"}. Questo dimostra che la firma è valida?',
 
   'assess.jwt-expired-ok.q':
     'Il claim exp di un token è nel passato. Un log mostra solo «GET /api/status 200» per quella richiesta, senza altri dettagli. Cosa concludi?',
@@ -788,7 +788,7 @@ export const learningIt: Catalog = {
     "Un analizzatore automatico segnala «CSP assente». Hai solo l'header di una risposta 301 (redirect). Cosa fai?",
 
   'assess.cors-sop-default.q':
-    'Una pagina su https://a.example prova a leggere via fetch la risposta di https://b.example, che non invia header CORS. Cosa succede?',
+    'Una pagina su https://a.example esegue fetch(\'https://b.example/api/profile\'). b.example risponde «HTTP/1.1 200 OK», Content-Type: application/json, corpo {"name":"demo"}, senza alcun header Access-Control-*. Cosa succede nel browser?',
 
   'assess.cors-reflection.q':
     'Una risposta mostra Access-Control-Allow-Origin uguale all’Origin della richiesta e Access-Control-Allow-Credentials: true. Qual è il rischio principale?',
@@ -797,7 +797,7 @@ export const learningIt: Catalog = {
     'Un endpoint risponde con Access-Control-Allow-Origin: * e senza credenziali. È un problema di sicurezza?',
 
   'assess.encoding-base64.q':
-    'Un campo contiene U2VjcmV0MTIz. Il team dice che è «cifrato». Hai ragione di obiettare?',
+    'Nel campo «token» di un export di configurazione compare U2VjcmV0MTIz. Il team lo definisce «cifrato». Hai ragione di obiettare?',
 
   'assess.encoding-double.q':
     'Nei log compare la stringa %253Cb%253E. Cosa è successo?',
@@ -1564,7 +1564,7 @@ export const learningEn: Catalog = {
     'The decoded header of a token is {"alg":"none","typ":"JWT"} and the signature part is empty. What does this indicate?',
 
   'assess.jwt-decode-not-verify.q':
-    'You decode the payload of a JWT from Base64URL and read the claims. Does that prove the signature is valid?',
+    'You have this token (synthetic data): eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwicm9sZSI6ImFkbWluIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSJ9.Xk3p9aQ2mYw7Lr0tVb5NcHd8EfGhJiKl. You decode the second segment from Base64URL and read {"sub":"user-42","role":"admin","iss":"https://idp.example"}. Does that prove the signature is valid?',
 
   'assess.jwt-expired-ok.q':
     'A token\'s exp claim is in the past. A log only shows "GET /api/status 200" for that request, with no other detail. What do you conclude?',
@@ -1579,7 +1579,7 @@ export const learningEn: Catalog = {
     'An automatic scanner reports "CSP missing". You only have the header of a 301 (redirect) response. What do you do?',
 
   'assess.cors-sop-default.q':
-    'A page on https://a.example tries to read, via fetch, the response of https://b.example, which sends no CORS headers. What happens?',
+    'A page on https://a.example runs fetch(\'https://b.example/api/profile\'). b.example answers “HTTP/1.1 200 OK”, Content-Type: application/json, body {"name":"demo"}, with no Access-Control-* header at all. What happens in the browser?',
 
   'assess.cors-reflection.q':
     'A response shows Access-Control-Allow-Origin equal to the request Origin and Access-Control-Allow-Credentials: true. What is the main risk?',
@@ -1588,7 +1588,7 @@ export const learningEn: Catalog = {
     'An endpoint responds with Access-Control-Allow-Origin: * and no credentials. Is it a security problem?',
 
   'assess.encoding-base64.q':
-    'A field contains U2VjcmV0MTIz. The team says it is "encrypted". Are you right to object?',
+    'The “token” field of a configuration export contains U2VjcmV0MTIz. The team calls it “encrypted”. Are you right to object?',
 
   'assess.encoding-double.q':
     'The string %253Cb%253E appears in the logs. What happened?',

@@ -1551,6 +1551,7 @@ body {
   margin-bottom: var(--ds-space-2);
   color: var(--wf-fg);
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .wf-assess__fieldset {
