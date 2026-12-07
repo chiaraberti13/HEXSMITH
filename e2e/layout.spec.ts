@@ -85,11 +85,25 @@ test('no horizontal overflow or off-screen controls on any route', async ({
             );
           }
         }
-        return { overflow: document.documentElement.scrollWidth - vw, off };
+        const wide: string[] = [];
+        for (const el of document.querySelectorAll('body *')) {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && r.right > vw + 1 && !inScrollable(el)) {
+            wide.push(
+              `${el.tagName.toLowerCase()}.${String(el.getAttribute('class') ?? '').split(' ')[0]}(${Math.round(r.right - vw)})`,
+            );
+          }
+          if (wide.length >= 6) break;
+        }
+        return {
+          overflow: document.documentElement.scrollWidth - vw,
+          off,
+          wide,
+        };
       });
       if (result.overflow > 0)
         failures.push(
-          `${width}px ${route}: document overflows by ${result.overflow}px`,
+          `${width}px ${route}: document overflows by ${result.overflow}px [${result.wide.join(' ')}]`,
         );
       if (result.off.length)
         failures.push(
