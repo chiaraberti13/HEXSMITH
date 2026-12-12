@@ -892,3 +892,10 @@ sole|luna identico, chiave `ds-theme` con migrazione del tema precedente, icone 
 
 Pubblicazione: vedi il registro dei commit su `main`; l'esito del deploy Vercel non è verificato (DS-02).
 
+## Identità di prodotto ed ecosistema — 2026-12-12
+Allineamento d'identità dell'ecosistema (richiesta utente: «personalità per prodotto + wow scenico», con app allineate; le «interazioni» includono le animazioni). HEXSMITH condivide lo Studio Design System canonico (fonte: COMPTIA-SECURITY-SY0-701): i file `src/ds/*` restano invariati — `ds:check` kit v2.0.0 intatto, `ds:contrast` 110/110 PASS. L'identità di prodotto vive in `src/identity.css` (importato dopo `index.css` in `main.tsx`), solo sui token canonici.
+
+Fatto: palette cyan condivisa (allineamento) + motivo «Data & Protocol Workbench»; glow interno sui callout, chip di stato/severità `.sev` sulle coppie semantiche canoniche, e il livello **animazioni di interazione** di famiglia: focus glow additivo, hover-lift su pulsanti/chip/tab, feedback di pressione (scale .97), pulse accent sul CTA primario, transizioni tab/seg. Tutto il motion dentro `@media (prefers-reduced-motion: no-preference)`; nessuna animazione di comparsa sui nodi React (evita flicker al re-render).
+
+Verifiche reali: `ds:check` PASS, `ds:contrast` 110/110 PASS, `pnpm build` (tsc + vite) PASS, `vitest` 273/273 (baseline verde, invariata). Screenshot Chromium 1280/390 chiaro/scuro senza regressioni né errori pagina (focus glow e glow callout attivi). Solo `src/identity.css` + una riga di import; nessun cambio a DS, contenuti, logica o storage. Residuo: hook semantici a livello componente per animazioni di superficie più ricche (hero/pannelli) e framing console delle simulazioni con hook propri; Firefox/WebKit; lettore di schermo.
+
