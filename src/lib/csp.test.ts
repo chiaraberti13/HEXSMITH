@@ -57,7 +57,7 @@ describe('CSP analyzer', () => {
 
     const objectSrc = report.fields.find((f) => f.label === 'object-src');
     expect(translate('it', objectSrc!.valueKey!)).toBe(
-      'assente (consigliato ’none’)',
+      "assente (consigliato 'none')",
     );
     expect(translate('en', objectSrc!.valueKey!)).toBe(
       "missing (recommended 'none')",

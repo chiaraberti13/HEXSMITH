@@ -126,7 +126,7 @@ const it: Catalog = {
   'report.csp.ignored': 'ignorata',
   'report.csp.ignoredWith': 'ignorata: {sources}',
   'report.csp.noSources': '(nessuna sorgente)',
-  'report.csp.missingRecommendNone': 'assente (consigliato ’none’)',
+  'report.csp.missingRecommendNone': "assente (consigliato 'none')",
   'report.jwt.claimExpired': '{raw} — {date} (scaduto)',
   'report.jwt.sigPresent': 'presente (non verificata)',
   'report.jwt.sigAbsent': 'assente',
@@ -825,7 +825,7 @@ const it: Catalog = {
     'Valuta le direttive di una Content-Security-Policy sintetica.',
   'sim.csp.strict.title': 'Policy restrittiva',
   'sim.csp.strict.observe':
-    'default-src ’self’, object-src ’none’, base-uri ’none’.',
+    "default-src 'self', object-src 'none', base-uri 'none'.",
   'sim.csp.strict.meaning':
     'Base solida: niente plugin, base-uri bloccata, sorgenti ristrette all’origine.',
   'sim.csp.strict.cannot':
@@ -834,7 +834,7 @@ const it: Catalog = {
     'Mantieni l’encoding contestuale e, per gli script, usa nonce o hash invece di sorgenti ampie.',
   'sim.csp.unsafeInline.title': 'script-src con unsafe-inline',
   'sim.csp.unsafeInline.observe':
-    'La direttiva script-src include ’unsafe-inline’.',
+    "La direttiva script-src include 'unsafe-inline'.",
   'sim.csp.unsafeInline.meaning':
     'Gli script inline sono permessi: la CSP non ferma l’XSS inline.',
   'sim.csp.unsafeInline.cannot':
@@ -1700,7 +1700,7 @@ const en: Catalog = {
     'Assess the directives of a synthetic Content-Security-Policy.',
   'sim.csp.strict.title': 'Restrictive policy',
   'sim.csp.strict.observe':
-    'default-src ’self’, object-src ’none’, base-uri ’none’.',
+    "default-src 'self', object-src 'none', base-uri 'none'.",
   'sim.csp.strict.meaning':
     'A solid base: no plugins, base-uri blocked, sources restricted to the origin.',
   'sim.csp.strict.cannot':
@@ -1709,7 +1709,7 @@ const en: Catalog = {
     'Keep contextual encoding and, for scripts, use nonces or hashes instead of broad sources.',
   'sim.csp.unsafeInline.title': 'script-src with unsafe-inline',
   'sim.csp.unsafeInline.observe':
-    'The script-src directive includes ’unsafe-inline’.',
+    "The script-src directive includes 'unsafe-inline'.",
   'sim.csp.unsafeInline.meaning':
     'Inline scripts are allowed: CSP does not stop inline XSS.',
   'sim.csp.unsafeInline.cannot':

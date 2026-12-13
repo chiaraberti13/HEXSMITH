@@ -846,7 +846,7 @@ export const learningEn: Catalog = {
   'lab.term.debrief.f4':
     'The domain has a low TTL and no SPF; the TLS certificate is valid.',
   'lab.term.debrief.c1':
-    'That the file is malicious: inconsistent type and hash are strong evidence but not a behavioural analysis.',
+    'That the file is malicious: inconsistent type and hash are strong evidence but not a behavioral analysis.',
   'lab.term.debrief.c2':
     "That the domain is trustworthy because it has a valid certificate: TLS proves encryption and name identity, not the site's honesty.",
   'lab.term.debrief.c3':
@@ -1108,7 +1108,7 @@ export const learningEn: Catalog = {
   // --- overview ---
   'overview.title': 'Web & application security lab',
   'overview.lead':
-    'Learn to read cookies, tokens, policies and encodings on the web, to see what they really prove and which defence is needed. Everything runs in the browser, on synthetic data.',
+    'Learn to read cookies, tokens, policies and encodings on the web, to see what they really prove and which defense is needed. Everything runs in the browser, on synthetic data.',
   'overview.chain.title': 'Learning path',
   'overview.chain.desc':
     'Each module follows the chain Guide → Tool → Lab → Simulation → Assessment. Where a step is not available yet it is marked as planned, not simulated.',
@@ -1143,7 +1143,7 @@ export const learningEn: Catalog = {
 
   // --- labs ---
   'lab.intro': 'An experiment on a single concept: configure, predict, check.',
-  'lab.cookie.title': 'Cookies: attributes and behaviour',
+  'lab.cookie.title': 'Cookies: attributes and behavior',
   'lab.playground.title': 'Defense Playground',
   'lab.yes': 'Yes',
   'lab.no': 'No',
@@ -1203,7 +1203,7 @@ export const learningEn: Catalog = {
   'lab.cookie.reason.sameSiteNone':
     'SameSite=None: the cookie also accompanies cross-site requests.',
   'lab.cookie.reason.sameSiteLaxDefault':
-    'SameSite is absent: modern browsers apply Lax by default (behaviour varies by browser and version).',
+    'SameSite is absent: modern browsers apply Lax by default (behavior varies by browser and version).',
   'lab.cookie.reason.sameSiteLax':
     'SameSite=Lax: the cookie only travels with top-level GET navigations, not with cross-site POSTs.',
   'lab.cookie.reason.sameSiteStrict':
@@ -1220,7 +1220,7 @@ export const learningEn: Catalog = {
   'lab.cookie.reason.hostOnly':
     'No Domain: the cookie stays bound to the host that set it.',
   'lab.cookie.note':
-    'The lab describes modern browser behaviour (RFC 6265bis); details vary by browser and version. It is an educational simulation: it does not prove the security of a real application.',
+    'The lab describes modern browser behavior (RFC 6265bis); details vary by browser and version. It is an educational simulation: it does not prove the security of a real application.',
 
   // --- guide (links) ---
   'study.openLab': 'Lab',
@@ -1408,7 +1408,7 @@ export const learningEn: Catalog = {
   'assess.csp-nonce.o2':
     'Turning off the CSP on that page, so the script is not blocked.',
   'assess.csp-nonce.w2':
-    'Without CSP you lose a defence layer for the whole page.',
+    'Without CSP you lose a defense layer for the whole page.',
   'assess.csp-nonce.o3':
     'A fixed nonce written in the HTML and reused on every response of the page.',
   'assess.csp-nonce.w3':
@@ -1424,7 +1424,7 @@ export const learningEn: Catalog = {
   'assess.csp-redirect.o2':
     'You check the final HTML response: the policy may sit on the 200, not on the redirect.',
   'assess.csp-redirect.w2':
-    'Correct: get the right evidence before concluding, then judge whether the defence is really missing.',
+    'Correct: get the right evidence before concluding, then judge whether the defense is really missing.',
   'assess.csp-redirect.o3':
     "You immediately add the CSP to the 301 response to close the scanner's finding.",
   'assess.csp-redirect.w3':
