@@ -9,7 +9,7 @@ type Catalog = Record<string, string>;
 export const learningIt: Catalog = {
   'lab.term.title': 'Terminale virtuale',
   'lab.term.intro':
-    "Un terminale con strumenti che si comportano come quelli veri: calcolano hash, leggono i byte e decodificano davvero, ma su file e host inventati. Il mondo è chiuso: solo comandi dell'elenco, niente pipe, nessuna rete reale.",
+    'Un terminale con strumenti che si comportano come quelli veri: calcolano hash, leggono i byte e decodificano davvero, ma su file e host inventati. Il mondo è chiuso: solo comandi dell’elenco, niente pipe, nessuna rete reale.',
   'lab.term.sim': 'Simulazione',
   'lab.term.log': 'Output del terminale',
   'lab.term.input': 'Comando',
@@ -18,10 +18,10 @@ export const learningIt: Catalog = {
     'Mondo simulato: nessun comando raggiunge la rete o il tuo sistema. Usa Tab per completare e le frecce per la cronologia.',
   'lab.term.try': 'Comandi da provare',
   'lab.term.welcome':
-    "Digita help per l'elenco dei comandi, oppure scegli un esempio qui sotto.",
+    'Digita help per l’elenco dei comandi, oppure scegli un esempio qui sotto.',
   'lab.term.scenario':
     'Caso 001 (sintetico): hai ricevuto invoice.pdf da billing@consegna-demo.example. Indaga con gli strumenti, senza aprire nulla.',
-  'lab.term.missions': "Obiettivi dell'indagine",
+  'lab.term.missions': 'Obiettivi dell’indagine',
   'lab.term.done': 'Completato',
   'lab.term.todo': 'Da fare',
   'lab.term.mission.file:invoice.pdf':
@@ -38,19 +38,19 @@ export const learningIt: Catalog = {
   'lab.term.facts': 'Cosa hai osservato',
   'lab.term.cannot': 'Cosa NON puoi concludere',
   'lab.term.debrief.f1':
-    "L'estensione dice .pdf ma i primi byte (MZ) indicano un eseguibile Windows.",
+    'L’estensione dice .pdf ma i primi byte (MZ) indicano un eseguibile Windows.',
   'lab.term.debrief.f2':
-    "L'hash calcolato non coincide con quello pubblicato dal fornitore.",
+    'L’hash calcolato non coincide con quello pubblicato dal fornitore.',
   'lab.term.debrief.f3':
     'Nel file compaiono un URL e un indirizzo IP, candidati come indicatori (IOC).',
   'lab.term.debrief.f4':
     'Il dominio ha TTL basso e nessun SPF; il certificato TLS è valido.',
   'lab.term.debrief.c1':
-    "Che il file sia dannoso: tipo e hash incoerenti sono evidenze forti ma non un'analisi del comportamento.",
+    'Che il file sia dannoso: tipo e hash incoerenti sono evidenze forti ma non un’analisi del comportamento.',
   'lab.term.debrief.c2':
-    "Che il dominio sia affidabile solo perché ha un certificato valido: TLS prova cifratura e identità del nome, non l'onestà del sito.",
+    'Che il dominio sia affidabile solo perché ha un certificato valido: TLS prova cifratura e identità del nome, non l’onestà del sito.',
   'lab.term.debrief.c3':
-    "Che l'IP trovato nel file sia un server attivo o attribuibile a qualcuno senza altre fonti.",
+    'Che l’IP trovato nel file sia un server attivo o attribuibile a qualcuno senza altre fonti.',
   'lab.term.next':
     'Passo successivo: annota fatti e ipotesi nel taccuino del laboratorio «Flusso HTTP» e redigi il report.',
   'lab.term.help.help': 'mostra i comandi disponibili',
@@ -91,11 +91,11 @@ export const learningIt: Catalog = {
   'lab.flow.waf.off': 'Spento',
   'lab.flow.waf.detect': 'Solo rilevamento',
   'lab.flow.waf.block': 'Blocco',
-  'lab.flow.escape': "Codifica dell'output nel contesto (pagina di ricerca)",
+  'lab.flow.escape': 'Codifica dell’output nel contesto (pagina di ricerca)',
   'lab.flow.requests': 'Richieste del browser virtuale',
   'lab.flow.req.account': 'GET /account (JSON + cookie di sessione)',
   'lab.flow.req.search': 'GET /search?q=<marcatore inerte> (pagina HTML)',
-  'lab.flow.req.profile': "GET api…/profile da un'altra origine (CORS)",
+  'lab.flow.req.profile': 'GET api…/profile da un’altra origine (CORS)',
   'lab.flow.diagram': 'Flusso della richiesta',
   'lab.flow.node.browser': 'Browser virtuale',
   'lab.flow.node.waf': 'WAF',
@@ -145,28 +145,28 @@ export const learningIt: Catalog = {
   'lab.flow.obs.csp.inlineAllowed':
     'La CSP consente script inline: non limita il contenuto riflesso.',
   'lab.flow.obs.csp.inlineBlocked':
-    "La CSP bloccherebbe script inline, ma il contenuto resta non codificato nella pagina: la CSP non sostituisce la codifica dell'output.",
+    'La CSP bloccherebbe script inline, ma il contenuto resta non codificato nella pagina: la CSP non sostituisce la codifica dell’output.',
   'lab.flow.obs.reflect.raw':
     'Il parametro è riflesso senza codifica: il browser lo interpreterebbe come markup.',
   'lab.flow.obs.reflect.escaped':
     'Il parametro è riflesso come testo (codifica contestuale).',
   'lab.flow.obs.cors.reflects':
-    "Il server riflette qualsiasi origine con credenziali: una pagina di un'altra origine potrebbe leggere la risposta.",
+    'Il server riflette qualsiasi origine con credenziali: una pagina di un’altra origine potrebbe leggere la risposta.',
   'lab.flow.obs.cors.allowlisted':
-    "Solo l'origine in elenco può leggere la risposta; il server ha comunque elaborato la richiesta.",
+    'Solo l’origine in elenco può leggere la risposta; il server ha comunque elaborato la richiesta.',
   'lab.flow.obs.cors.none':
     'Nessuna intestazione CORS: il browser non permette la lettura cross-origin, ma il server ha comunque elaborato la richiesta.',
   'lab.flow.obs.waf.off':
     'Il WAF è spento: nessuna traccia della richiesta con marcatore.',
   'lab.flow.obs.waf.logged':
-    "Il WAF ha registrato la richiesta ma non l'ha fermata: un segnale non prova un exploit riuscito.",
+    'Il WAF ha registrato la richiesta ma non l’ha fermata: un segnale non prova un exploit riuscito.',
   'lab.flow.obs.waf.blocked':
-    "Il WAF ha bloccato la richiesta prima del server: il difetto dell'applicazione, se esiste, resta.",
+    'Il WAF ha bloccato la richiesta prima del server: il difetto dell’applicazione, se esiste, resta.',
   'lab.flow.evidence': 'Evidenze osservabili',
   'lab.flow.noEvidence':
     'Nessuna evidenza per questa richiesta con la configurazione attuale.',
   'lab.flow.limit':
-    "Modello didattico: mostra cosa farebbe un browser o un server in un caso sintetico, non misura sistemi reali. Un'osservazione non prova da sola una vulnerabilità sfruttabile.",
+    'Modello didattico: mostra cosa farebbe un browser o un server in un caso sintetico, non misura sistemi reali. Un’osservazione non prova da sola una vulnerabilità sfruttabile.',
   'lab.flow.inert':
     'Nessuna richiesta di rete viene inviata: indirizzi e intestazioni sono solo testo.',
   'lab.flow.nb.hyp': 'Nuova ipotesi',
@@ -191,7 +191,7 @@ export const learningIt: Catalog = {
   'lab.flow.rep.none': 'Nessuna voce',
   'lab.flow.rep.limits': 'Limiti',
   'lab.flow.rep.limitsText':
-    "Le osservazioni derivano da un modello; l'assenza di evidenza non è prova di assenza.",
+    'Le osservazioni derivano da un modello; l’assenza di evidenza non è prova di assenza.',
   'lab.flow.rep.confidence': 'confidenza',
   'lab.flow.rep.preview': 'Anteprima del report',
   'lab.flow.rep.copy': 'Copia report',
@@ -199,7 +199,7 @@ export const learningIt: Catalog = {
     'Browser virtuale, WAF e server simulati: cambia i controlli e osserva le differenze. Nessun traffico reale.',
   'lab.access.title': 'Controllo degli accessi: IDOR',
   'lab.access.intro':
-    "Un'API sintetica restituisce fatture. Scegli la policy del server, chi chiama e quale oggetto richiede, prevedi se i dati verranno divulgati e verifica. Nessuna richiesta reale: è solo il modello della decisione del server.",
+    'Un’API sintetica restituisce fatture. Scegli la policy del server, chi chiama e quale oggetto richiede, prevedi se i dati verranno divulgati e verifica. Nessuna richiesta reale: è solo il modello della decisione del server.',
   'lab.access.policy': 'Policy del server',
   'lab.access.policy.ui-only': 'Solo interfaccia (link nascosto)',
   'lab.access.policy.authn-only': 'Solo autenticazione',
@@ -210,7 +210,7 @@ export const learningIt: Catalog = {
   'lab.access.predict': 'Il server divulgherà la fattura?',
   'lab.access.reason.not-found': 'Oggetto inesistente: 404, nessun dato.',
   'lab.access.reason.no-session': 'Nessuna sessione valida: 401.',
-  'lab.access.reason.owner': "Il chiamante è il proprietario dell'oggetto.",
+  'lab.access.reason.owner': 'Il chiamante è il proprietario dell’oggetto.',
   'lab.access.reason.admin':
     'Il chiamante ha ruolo amministrativo, ammesso dalla policy.',
   'lab.access.reason.ui-hidden-only':
@@ -303,7 +303,7 @@ export const learningIt: Catalog = {
   'section.glossary': 'Glossario',
   'section.assessment': 'Verifica',
   'hint.overview':
-    "Parti da qui: il percorso didattico, la copertura dei contenuti e l'accesso rapido agli strumenti.",
+    'Parti da qui: il percorso didattico, la copertura dei contenuti e l’accesso rapido agli strumenti.',
   'hint.glossary':
     'Termini di sicurezza web in ordine alfabetico: cerca, filtra per categoria e salta al modulo di studio collegato.',
   'hint.assessment':
@@ -428,7 +428,7 @@ export const learningIt: Catalog = {
   'lab.cookie.reason.hostOnly':
     'Nessun Domain: il cookie resta legato al solo host che lo ha impostato.',
   'lab.cookie.note':
-    "Il laboratorio descrive il comportamento dei browser moderni (RFC 6265bis); i dettagli variano per browser e versione. È una simulazione didattica: non prova la sicurezza di un'applicazione reale.",
+    'Il laboratorio descrive il comportamento dei browser moderni (RFC 6265bis); i dettagli variano per browser e versione. È una simulazione didattica: non prova la sicurezza di un’applicazione reale.',
 
   // --- guida (collegamenti) ---
   'study.openLab': 'Laboratorio',
@@ -448,7 +448,7 @@ export const learningIt: Catalog = {
   'assess.hashing-trust.o3':
     'Sì, perché il digest è calcolato con SHA-256, un algoritmo robusto',
   'assess.hashing-trust.w3':
-    "La robustezza dell'algoritmo non dice chi ha fornito il riferimento: un valore non autenticato può essere sostituito insieme al file.",
+    'La robustezza dell’algoritmo non dice chi ha fornito il riferimento: un valore non autenticato può essere sostituito insieme al file.',
   'assess.hashing-collision.o0': 'SHA-256 con riferimento autenticato',
   'assess.hashing-collision.w0':
     'Algoritmo e riferimento sono entrambi rilevanti.',
@@ -456,7 +456,7 @@ export const learningIt: Catalog = {
   'assess.hashing-collision.w1': 'MD5 ha collisioni note.',
   'assess.hashing-collision.o2': 'SHA-256 senza riferimento autenticato',
   'assess.hashing-collision.w2':
-    "Senza un riferimento autenticato chi altera il file può ricalcolare e sostituire anche il digest: l'algoritmo da solo non basta.",
+    'Senza un riferimento autenticato chi altera il file può ricalcolare e sostituire anche il digest: l’algoritmo da solo non basta.',
   'assess.hashing-collision.o3': 'SHA-1 con riferimento autenticato',
   'assess.hashing-collision.w3':
     'SHA-1 ha collisioni pratiche dimostrate: non è adatto contro un avversario, anche con un riferimento autenticato.',
@@ -470,13 +470,13 @@ export const learningIt: Catalog = {
   'assess.http-host.o3': 'Richiesta non valida',
   'assess.http-host.w3': 'HTTP/1.1 richiede un solo Host.',
   'assess.http-framing.o0':
-    "Sì: un framing ambiguo prova da solo che c'è stato un incidente",
+    'Sì: un framing ambiguo prova da solo che c’è stato un incidente',
   'assess.http-framing.w0': 'Manca evidenza del comportamento reale.',
   'assess.http-framing.o1':
     'Dati insufficienti: servono evidenze autorizzate su proxy e server',
   'assess.http-framing.w1': 'Servono evidenze autorizzate del proxy e server.',
   'assess.http-framing.o2':
-    "No: un framing ambiguo non comporta alcun rischio per l'applicazione",
+    'No: un framing ambiguo non comporta alcun rischio per l’applicazione',
   'assess.http-framing.w2': 'Il rischio non è escluso.',
   'assess.http-framing.o3':
     'Sì: Content-Length e Transfer-Encoding insieme provano lo smuggling',
@@ -485,13 +485,13 @@ export const learningIt: Catalog = {
   'assess.cookie-httponly.o0':
     'Che un attaccante ha già rubato la sessione usando uno script iniettato.',
   'assess.cookie-httponly.w0':
-    "L'header descrive una configurazione, non un evento. Per parlare di furto servono log di uso anomalo della sessione.",
+    'L’header descrive una configurazione, non un evento. Per parlare di furto servono log di uso anomalo della sessione.',
   'assess.cookie-httponly.o1':
     'Che uno script nella pagina può leggere il cookie con document.cookie.',
   'assess.cookie-httponly.w1':
-    "HttpOnly è assente: la configurazione espone il cookie agli script. È un'esposizione, non la prova di un furto.",
+    'HttpOnly è assente: la configurazione espone il cookie agli script. È un’esposizione, non la prova di un furto.',
   'assess.cookie-httponly.o2':
-    "Che il cookie è sicuro perché Path=/ ne limita l'uso a tutto il sito.",
+    'Che il cookie è sicuro perché Path=/ ne limita l’uso a tutto il sito.',
   'assess.cookie-httponly.w2':
     'Path limita a quali percorsi viene inviato il cookie, ma non è un controllo di sicurezza contro lettura o intercettazione.',
   'assess.cookie-httponly.o3':
@@ -506,7 +506,7 @@ export const learningIt: Catalog = {
     'SameSite riguarda le richieste tra siti diversi, non la cifratura del canale.',
   'assess.cookie-secure.o2': 'SameSite=Strict.',
   'assess.cookie-secure.w2':
-    "Strict limita l'invio nelle richieste tra siti, ma un link http:// verso lo stesso sito può ancora inviare il cookie in chiaro.",
+    'Strict limita l’invio nelle richieste tra siti, ma un link http:// verso lo stesso sito può ancora inviare il cookie in chiaro.',
   'assess.cookie-secure.o3': 'Secure.',
   'assess.cookie-secure.w3':
     'Secure fa inviare il cookie solo su connessioni HTTPS. Va unito a HSTS per ridurre i link in chiaro.',
@@ -521,7 +521,7 @@ export const learningIt: Catalog = {
   'assess.cookie-lax-post.o2':
     'Dipende da HttpOnly, che controlla se il cookie accompagna le richieste.',
   'assess.cookie-lax-post.w2':
-    "HttpOnly riguarda la lettura da script, non l'invio del cookie nelle richieste.",
+    'HttpOnly riguarda la lettura da script, non l’invio del cookie nelle richieste.',
   'assess.cookie-lax-post.o3':
     'No: Lax blocca il cookie anche nelle navigazioni GET che arrivano da un altro sito.',
   'assess.cookie-lax-post.w3':
@@ -533,11 +533,11 @@ export const learningIt: Catalog = {
   'assess.cookie-host-limits.o1':
     'Nulla: i dati sono insufficienti anche per valutare la configurazione del cookie.',
   'assess.cookie-host-limits.w1':
-    "Per valutare gli attributi del cookie i dati bastano: sono tutti nell'header. Mancano invece evidenze sul resto dell'applicazione.",
+    'Per valutare gli attributi del cookie i dati bastano: sono tutti nell’header. Mancano invece evidenze sul resto dell’applicazione.',
   'assess.cookie-host-limits.o2':
-    "Che il cookie è ben configurato, ma non si può dedurre che l'intera applicazione sia sicura.",
+    'Che il cookie è ben configurato, ma non si può dedurre che l’intera applicazione sia sicura.',
   'assess.cookie-host-limits.w2':
-    "Corretto: la configurazione è valutabile e solida, ma non si può estendere la conclusione all'intera applicazione.",
+    'Corretto: la configurazione è valutabile e solida, ma non si può estendere la conclusione all’intera applicazione.',
   'assess.cookie-host-limits.o3':
     'Che il prefisso __Host- rende la sessione immune da XSS e da ogni uso non autorizzato.',
   'assess.cookie-host-limits.w3':
@@ -549,29 +549,29 @@ export const learningIt: Catalog = {
   'assess.jwt-alg-none.o1':
     'Che è la modalità più sicura, perché non dipende dalla custodia di alcuna chiave.',
   'assess.jwt-alg-none.w1':
-    "Senza firma nessuno può garantire chi ha emesso il token: è l'opposto di sicuro.",
+    'Senza firma nessuno può garantire chi ha emesso il token: è l’opposto di sicuro.',
   'assess.jwt-alg-none.o2':
     'Che il token è firmato con una chiave vuota, quindi vale solo per i test.',
   'assess.jwt-alg-none.w2':
-    "Con alg=none non c'è né firma né chiave: un segreto vuoto con HS256 sarebbe un difetto diverso e andrebbe mostrato dall'header.",
+    'Con alg=none non c’è né firma né chiave: un segreto vuoto con HS256 sarebbe un difetto diverso e andrebbe mostrato dall’header.',
   'assess.jwt-alg-none.o3':
-    "Che il token non è firmato: chi lo accetta non può verificarne l'autenticità.",
+    'Che il token non è firmato: chi lo accetta non può verificarne l’autenticità.',
   'assess.jwt-alg-none.w3':
     'Corretto. I server devono rifiutare alg=none e accettare solo gli algoritmi attesi.',
   'assess.jwt-decode-not-verify.o0':
     'Sì: se il payload si legge, il token è autentico e non è stato alterato.',
   'assess.jwt-decode-not-verify.w0':
-    "Il payload è solo codificato: chiunque può leggerlo o costruirne uno uguale. Non prova l'autenticità.",
+    'Il payload è solo codificato: chiunque può leggerlo o costruirne uno uguale. Non prova l’autenticità.',
   'assess.jwt-decode-not-verify.o1':
-    "No: decodificare non verifica la firma; serve la chiave dell'emittente.",
+    'No: decodificare non verifica la firma; serve la chiave dell’emittente.',
   'assess.jwt-decode-not-verify.w1':
     'Corretto. La verifica della firma è un passaggio distinto, fatto con la chiave giusta.',
   'assess.jwt-decode-not-verify.o2':
-    "Solo se l'algoritmo è HS256, perché usa un segreto condiviso.",
+    'Solo se l’algoritmo è HS256, perché usa un segreto condiviso.',
   'assess.jwt-decode-not-verify.w2':
     'Qualunque algoritmo richiede una verifica esplicita; leggere il payload non la sostituisce mai.',
   'assess.jwt-decode-not-verify.o3':
-    "Sì, se il claim iss corrisponde all'emittente che ci si aspetta.",
+    'Sì, se il claim iss corrisponde all’emittente che ci si aspetta.',
   'assess.jwt-decode-not-verify.w3':
     'iss lo scrive anche chi falsifica il token: senza verifica della firma non prova alcuna provenienza.',
   'assess.jwt-expired-ok.o0':
@@ -581,13 +581,13 @@ export const learningIt: Catalog = {
   'assess.jwt-expired-ok.o1':
     'Che il token è stato rubato e riutilizzato da un attaccante dopo la scadenza.',
   'assess.jwt-expired-ok.w1':
-    "Un token scaduto non indica un furto; il log non contiene alcuna prova sull'origine del token.",
+    'Un token scaduto non indica un furto; il log non contiene alcuna prova sull’origine del token.',
   'assess.jwt-expired-ok.o2':
-    "Che i dati non bastano: manca la richiesta completa e non si sa se l'endpoint richieda login.",
+    'Che i dati non bastano: manca la richiesta completa e non si sa se l’endpoint richieda login.',
   'assess.jwt-expired-ok.w2':
     'Corretto: non si dichiara una vulnerabilità senza evidenze. Si indicano i dati mancanti e come verificarli in un ambiente di test.',
   'assess.jwt-expired-ok.o3':
-    "Che l'endpoint usa quasi certamente una cache che risponde ignorando del tutto l'autenticazione.",
+    'Che l’endpoint usa quasi certamente una cache che risponde ignorando del tutto l’autenticazione.',
   'assess.jwt-expired-ok.w3':
     'Una cache è una spiegazione possibile, non dimostrata: il log non mostra alcun header di cache.',
   'assess.csp-unsafe-inline.o0':
@@ -607,9 +607,9 @@ export const learningIt: Catalog = {
   'assess.csp-unsafe-inline.w3':
     "connect-src ricade su default-src 'self' e consente le richieste verso la stessa origine: non vengono bloccate.",
   'assess.csp-nonce.o0':
-    "Un nonce casuale per risposta (o l'hash dello script) in script-src.",
+    'Un nonce casuale per risposta (o l’hash dello script) in script-src.',
   'assess.csp-nonce.w0':
-    "Corretto: solo lo script con il nonce (o l'hash) atteso viene eseguito.",
+    'Corretto: solo lo script con il nonce (o l’hash) atteso viene eseguito.',
   'assess.csp-nonce.o1':
     'Aggiungere * a script-src, così lo script inline viene eseguito.',
   'assess.csp-nonce.w1':
@@ -617,15 +617,15 @@ export const learningIt: Catalog = {
   'assess.csp-nonce.o2':
     'Disattivare la CSP su quella pagina, così lo script non viene bloccato.',
   'assess.csp-nonce.w2':
-    "Senza CSP perdi un livello di difesa per l'intera pagina.",
+    'Senza CSP perdi un livello di difesa per l’intera pagina.',
   'assess.csp-nonce.o3':
-    "Un nonce fisso scritto nell'HTML e riusato a ogni risposta della pagina.",
+    'Un nonce fisso scritto nell’HTML e riusato a ogni risposta della pagina.',
   'assess.csp-nonce.w3':
     'Un nonce prevedibile o riusato può essere copiato in uno script iniettato: deve essere casuale per ogni risposta.',
   'assess.csp-redirect.o0':
-    "Dichiari la pagina vulnerabile a XSS, perché l'analizzatore non ha trovato alcuna CSP.",
+    'Dichiari la pagina vulnerabile a XSS, perché l’analizzatore non ha trovato alcuna CSP.',
   'assess.csp-redirect.w0':
-    "L'assenza di CSP non è di per sé una vulnerabilità e qui non hai nemmeno la risposta rilevante.",
+    'L’assenza di CSP non è di per sé una vulnerabilità e qui non hai nemmeno la risposta rilevante.',
   'assess.csp-redirect.o1':
     'Ignori il segnale: gli analizzatori automatici producono molti falsi positivi.',
   'assess.csp-redirect.w1':
@@ -633,9 +633,9 @@ export const learningIt: Catalog = {
   'assess.csp-redirect.o2':
     'Controlli la risposta finale HTML: la policy può trovarsi sul 200, non sul redirect.',
   'assess.csp-redirect.w2':
-    "Corretto: serve l'evidenza giusta prima di concludere, poi si valuta se manca davvero la difesa.",
+    'Corretto: serve l’evidenza giusta prima di concludere, poi si valuta se manca davvero la difesa.',
   'assess.csp-redirect.o3':
-    "Aggiungi subito la CSP alla risposta 301 così da chiudere la segnalazione dell'analizzatore.",
+    'Aggiungi subito la CSP alla risposta 301 così da chiudere la segnalazione dell’analizzatore.',
   'assess.csp-redirect.w3':
     'La CSP protegge il documento HTML che il browser renderizza: su un 301 non si applica alla pagina finale.',
   'assess.cors-sop-default.o0':
@@ -654,19 +654,19 @@ export const learningIt: Catalog = {
   'assess.cors-sop-default.w3':
     'La preflight riguarda le richieste non semplici: un GET semplice parte senza e solo la lettura viene bloccata.',
   'assess.cors-reflection.o0':
-    "Nessun rischio: l'origine combacia con quella della richiesta, quindi è un'allowlist corretta.",
+    'Nessun rischio: l’origine combacia con quella della richiesta, quindi è un’allowlist corretta.',
   'assess.cors-reflection.w0':
     'Da un solo scambio la riflessione è indistinguibile da un’allowlist: con le credenziali va evitata.',
   'assess.cors-reflection.o1':
-    "Il browser ignora sempre le credenziali nelle richieste CORS, quindi non c'è esposizione.",
+    'Il browser ignora sempre le credenziali nelle richieste CORS, quindi non c’è esposizione.',
   'assess.cors-reflection.w1':
     'Le credenziali sono condivise proprio quando Access-Control-Allow-Credentials è true.',
   'assess.cors-reflection.o2':
-    "Il rischio è teorico: il browser rifiuta ogni valore che non sia un'origine configurata.",
+    'Il rischio è teorico: il browser rifiuta ogni valore che non sia un’origine configurata.',
   'assess.cors-reflection.w2':
-    "Il browser non sa come il server ha scelto il valore: accetta l'origine riflessa se coincide con quella della richiesta.",
+    'Il browser non sa come il server ha scelto il valore: accetta l’origine riflessa se coincide con quella della richiesta.',
   'assess.cors-reflection.o3':
-    "Riflettere l'origine con le credenziali autorizza ogni sito a leggere risposte autenticate.",
+    'Riflettere l’origine con le credenziali autorizza ogni sito a leggere risposte autenticate.',
   'assess.cors-reflection.w3':
     'Corretto: la riflessione autorizza ogni origine, perché ciascuna vede la propria rimandata indietro.',
   'assess.cors-wildcard-scope.o0':
@@ -674,7 +674,7 @@ export const learningIt: Catalog = {
   'assess.cors-wildcard-scope.w0':
     'Non è automatico: su dati pubblici il jolly senza credenziali è spesso accettabile.',
   'assess.cors-wildcard-scope.o1':
-    "Dipende: senza credenziali conta la sensibilità dei dati che l'endpoint espone.",
+    'Dipende: senza credenziali conta la sensibilità dei dati che l’endpoint espone.',
   'assess.cors-wildcard-scope.w1':
     'Corretto: serve conoscere la sensibilità dei dati prima di concludere.',
   'assess.cors-wildcard-scope.o2':
@@ -682,7 +682,7 @@ export const learningIt: Catalog = {
   'assess.cors-wildcard-scope.w2':
     'Non è garantito: se l’endpoint restituisce dati non pubblici il jolly li espone a chiunque.',
   'assess.cors-wildcard-scope.o3':
-    "Sì: con * il browser invia comunque i cookie dell'utente verso qualsiasi sito.",
+    'Sì: con * il browser invia comunque i cookie dell’utente verso qualsiasi sito.',
   'assess.cors-wildcard-scope.w3':
     'Con Access-Control-Allow-Origin: * il browser non consente le richieste con credenziali: la combinazione è vietata da Fetch.',
   'assess.encoding-base64.o0':
@@ -696,11 +696,11 @@ export const learningIt: Catalog = {
   'assess.encoding-base64.o2':
     'Solo se è la variante URL-safe, che usa un alfabeto diverso e più sicuro.',
   'assess.encoding-base64.w2':
-    "La variante URL-safe cambia l'alfabeto, non la natura della trasformazione.",
+    'La variante URL-safe cambia l’alfabeto, non la natura della trasformazione.',
   'assess.encoding-base64.o3':
     'No: Base64 con padding corretto è una cifratura debole, simile a ROT13.',
   'assess.encoding-base64.w3':
-    "Né Base64 né ROT13 sono cifrature: senza chiave non c'è riservatezza, anche se il testo sembra offuscato.",
+    'Né Base64 né ROT13 sono cifrature: senza chiave non c’è riservatezza, anche se il testo sembra offuscato.',
   'assess.encoding-double.o0':
     'Un errore del database che ha restituito il testo già codificato due volte.',
   'assess.encoding-double.w0':
@@ -718,9 +718,9 @@ export const learningIt: Catalog = {
   'assess.encoding-double.w3':
     'Corretto: la doppia codifica è usata per aggirare filtri che decodificano una volta sola.',
   'assess.encoding-canonical.o0':
-    "Aggiungere un'altra decodifica nel filtro, per coprire anche la seconda.",
+    'Aggiungere un’altra decodifica nel filtro, per coprire anche la seconda.',
   'assess.encoding-canonical.w0':
-    "Decodifiche aggiuntive nel filtro non garantiscono di coincidere con quelle dell'applicazione.",
+    'Decodifiche aggiuntive nel filtro non garantiscono di coincidere con quelle dell’applicazione.',
   'assess.encoding-canonical.o1':
     'Vietare il carattere %, per impedire a monte ogni sequenza codificata.',
   'assess.encoding-canonical.w1':
@@ -730,12 +730,12 @@ export const learningIt: Catalog = {
   'assess.encoding-canonical.w2':
     'Corretto: si valida ciò che verrà davvero usato, dopo una normalizzazione unica e prevedibile.',
   'assess.encoding-canonical.o3':
-    "Eliminare la validazione e affidarsi alla sola decodifica dell'applicazione.",
+    'Eliminare la validazione e affidarsi alla sola decodifica dell’applicazione.',
   'assess.encoding-canonical.w3':
-    "Senza validazione l'input non è controllato: il difetto è la discordanza tra le due decodifiche, non il controllo in sé.",
+    'Senza validazione l’input non è controllato: il difetto è la discordanza tra le due decodifiche, non il controllo in sé.',
   'assess.title': 'Verifica',
   'assess.intro':
-    "Ogni esercizio parte da un'evidenza sintetica. Rispondere «dati insufficienti» è corretto quando le evidenze non bastano.",
+    'Ogni esercizio parte da un’evidenza sintetica. Rispondere «dati insufficienti» è corretto quando le evidenze non bastano.',
   'assess.module': 'Modulo',
   'assess.all': 'Tutti i moduli',
   'assess.answer': 'Rispondi',
@@ -750,7 +750,7 @@ export const learningIt: Catalog = {
   'assess.openGuide': 'Guida',
   'assess.reset': 'Azzera',
   'assess.privacy':
-    "I progressi salvano solo id dell'esercizio, esito e giorno, in questo browser. Nessun invio.",
+    'I progressi salvano solo id dell’esercizio, esito e giorno, in questo browser. Nessun invio.',
   'assess.kind.concept': 'Concetto',
   'assess.kind.evidence': 'Evidenza',
   'assess.kind.decision': 'Decisione',
@@ -761,7 +761,7 @@ export const learningIt: Catalog = {
     'Un servizio imposta il cookie di sessione con: Set-Cookie: sid=demo123; Path=/. Cosa dimostra questo header?',
 
   'assess.cookie-secure.q':
-    "Il sito è raggiungibile in HTTPS, ma alcuni vecchi link usano ancora http://. Quale attributo impedisce l'invio del cookie di sessione su HTTP in chiaro?",
+    'Il sito è raggiungibile in HTTPS, ma alcuni vecchi link usano ancora http://. Quale attributo impedisce l’invio del cookie di sessione su HTTP in chiaro?',
 
   'assess.cookie-lax-post.q':
     'Un form su un altro sito invia una POST al tuo sito. Il cookie di sessione ha SameSite=Lax. Il browser invia il cookie?',
@@ -770,7 +770,7 @@ export const learningIt: Catalog = {
     'Hai solo questo header: __Host-sid=x; Path=/; Secure; HttpOnly; SameSite=Strict. Un collega afferma: «quindi le sessioni sono al sicuro da ogni attacco». Cosa puoi sostenere?',
 
   'assess.jwt-alg-none.q':
-    'L\'header decodificato di un token è {"alg":"none","typ":"JWT"} e la parte della firma è vuota. Cosa indica?',
+    'L’header decodificato di un token è {"alg":"none","typ":"JWT"} e la parte della firma è vuota. Cosa indica?',
 
   'assess.jwt-decode-not-verify.q':
     'Hai questo token (dati sintetici): eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwicm9sZSI6ImFkbWluIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSJ9.Xk3p9aQ2mYw7Lr0tVb5NcHd8EfGhJiKl. Decodifichi il secondo segmento da Base64URL e leggi {"sub":"user-42","role":"admin","iss":"https://idp.example"}. Questo dimostra che la firma è valida?',
@@ -785,7 +785,7 @@ export const learningIt: Catalog = {
     "Devi consentire un solo script inline, senza usare 'unsafe-inline'. Quale meccanismo scegli?",
 
   'assess.csp-redirect.q':
-    "Un analizzatore automatico segnala «CSP assente». Hai solo l'header di una risposta 301 (redirect). Cosa fai?",
+    'Un analizzatore automatico segnala «CSP assente». Hai solo l’header di una risposta 301 (redirect). Cosa fai?',
 
   'assess.cors-sop-default.q':
     'Una pagina su https://a.example esegue fetch(\'https://b.example/api/profile\'). b.example risponde «HTTP/1.1 200 OK», Content-Type: application/json, corpo {"name":"demo"}, senza alcun header Access-Control-*. Cosa succede nel browser?',
@@ -803,7 +803,7 @@ export const learningIt: Catalog = {
     'Nei log compare la stringa %253Cb%253E. Cosa è successo?',
 
   'assess.encoding-canonical.q':
-    "Un filtro decodifica l'input una volta e lo controlla; l'applicazione lo decodifica una seconda volta dopo il controllo. Quale principio corregge il difetto?",
+    'Un filtro decodifica l’input una volta e lo controlla; l’applicazione lo decodifica una seconda volta dopo il controllo. Quale principio corregge il difetto?',
 };
 
 export const learningEn: Catalog = {
@@ -848,7 +848,7 @@ export const learningEn: Catalog = {
   'lab.term.debrief.c1':
     'That the file is malicious: inconsistent type and hash are strong evidence but not a behavioral analysis.',
   'lab.term.debrief.c2':
-    "That the domain is trustworthy because it has a valid certificate: TLS proves encryption and name identity, not the site's honesty.",
+    'That the domain is trustworthy because it has a valid certificate: TLS proves encryption and name identity, not the site’s honesty.',
   'lab.term.debrief.c3':
     'That the IP found in the file is a live server or attributable to anyone without other sources.',
   'lab.term.next':
@@ -1235,7 +1235,7 @@ export const learningEn: Catalog = {
     'A modification of the content in transit is proven',
   'assess.hashing-trust.w1': 'A match does not prove modification.',
   'assess.hashing-trust.o2':
-    "No: a match is not enough, the reference's provenance must be verified",
+    'No: a match is not enough, the reference’s provenance must be verified',
   'assess.hashing-trust.w2': 'Verify reference provenance.',
   'assess.hashing-trust.o3':
     'Yes, because the digest is computed with SHA-256, a strong algorithm',
@@ -1322,7 +1322,7 @@ export const learningEn: Catalog = {
   'assess.cookie-host-limits.w0':
     'A solid configuration reduces specific risks; there is no "safe from every attack" and a header does not prove it.',
   'assess.cookie-host-limits.o1':
-    "Nothing: the data is insufficient even to assess the cookie's configuration.",
+    'Nothing: the data is insufficient even to assess the cookie’s configuration.',
   'assess.cookie-host-limits.w1':
     'The data is enough to assess the cookie attributes: they are all in the header. What is missing is evidence about the rest of the application.',
   'assess.cookie-host-limits.o2':
@@ -1354,7 +1354,7 @@ export const learningEn: Catalog = {
   'assess.jwt-decode-not-verify.w0':
     'The payload is merely encoded: anyone can read it or build an identical one. It does not prove authenticity.',
   'assess.jwt-decode-not-verify.o1':
-    "No: decoding does not verify the signature; the issuer's key is needed.",
+    'No: decoding does not verify the signature; the issuer’s key is needed.',
   'assess.jwt-decode-not-verify.w1':
     'Correct. Signature verification is a separate step, done with the right key.',
   'assess.jwt-decode-not-verify.o2':
@@ -1374,7 +1374,7 @@ export const learningEn: Catalog = {
   'assess.jwt-expired-ok.w1':
     'An expired token does not indicate theft; the log holds no evidence about where the token came from.',
   'assess.jwt-expired-ok.o2':
-    "That the data is not enough: the full request and the endpoint's authentication needs are unknown.",
+    'That the data is not enough: the full request and the endpoint’s authentication needs are unknown.',
   'assess.jwt-expired-ok.w2':
     'Correct: a vulnerability is not declared without evidence. You list the missing data and how to check it in a test environment.',
   'assess.jwt-expired-ok.o3':
@@ -1392,13 +1392,13 @@ export const learningEn: Catalog = {
   'assess.csp-unsafe-inline.o2':
     "'self' allows scripts coming from any domain, including external ones.",
   'assess.csp-unsafe-inline.w2':
-    "'self' means the page's own origin only, not any domain.",
+    "'self' means the page’s own origin only, not any domain.",
   'assess.csp-unsafe-inline.o3':
-    "That 'self' also blocks fetch requests to the same site's APIs.",
+    "That 'self' also blocks fetch requests to the same site’s APIs.",
   'assess.csp-unsafe-inline.w3':
     "connect-src falls back to default-src 'self' and allows requests to the same origin: they are not blocked.",
   'assess.csp-nonce.o0':
-    "A random per-response nonce (or the script's hash) in script-src.",
+    'A random per-response nonce (or the script’s hash) in script-src.',
   'assess.csp-nonce.w0':
     'Correct: only the script carrying the expected nonce (or hash) runs.',
   'assess.csp-nonce.o1':
@@ -1426,7 +1426,7 @@ export const learningEn: Catalog = {
   'assess.csp-redirect.w2':
     'Correct: get the right evidence before concluding, then judge whether the defense is really missing.',
   'assess.csp-redirect.o3':
-    "You immediately add the CSP to the 301 response to close the scanner's finding.",
+    'You immediately add the CSP to the 301 response to close the scanner’s finding.',
   'assess.csp-redirect.w3':
     'CSP protects the HTML document the browser renders: on a 301 it does not apply to the final page.',
   'assess.cors-sop-default.o0':
@@ -1445,7 +1445,7 @@ export const learningEn: Catalog = {
   'assess.cors-sop-default.w3':
     'Preflight applies to non-simple requests: a simple GET is sent without it and only the reading is blocked.',
   'assess.cors-reflection.o0':
-    "No risk: the origin matches the request's, so it is a proper allowlist.",
+    'No risk: the origin matches the request’s, so it is a proper allowlist.',
   'assess.cors-reflection.w0':
     'From a single exchange reflection is indistinguishable from an allowlist: with credentials it must be avoided.',
   'assess.cors-reflection.o1':
@@ -1455,7 +1455,7 @@ export const learningEn: Catalog = {
   'assess.cors-reflection.o2':
     'The risk is theoretical: the browser rejects any value that is not a configured origin.',
   'assess.cors-reflection.w2':
-    "The browser cannot know how the server chose the value: it accepts the reflected origin when it matches the request's.",
+    'The browser cannot know how the server chose the value: it accepts the reflected origin when it matches the request’s.',
   'assess.cors-reflection.o3':
     'Reflecting the origin with credentials lets every site read authenticated responses.',
   'assess.cors-reflection.w3':
@@ -1473,7 +1473,7 @@ export const learningEn: Catalog = {
   'assess.cors-wildcard-scope.w2':
     'Not guaranteed: if the endpoint returns non-public data the wildcard exposes it to anyone.',
   'assess.cors-wildcard-scope.o3':
-    "Yes: with * the browser still sends the user's cookies to any requesting site.",
+    'Yes: with * the browser still sends the user’s cookies to any requesting site.',
   'assess.cors-wildcard-scope.w3':
     'With Access-Control-Allow-Origin: * the browser does not allow credentialed requests: Fetch forbids that combination.',
   'assess.encoding-base64.o0':
@@ -1510,7 +1510,7 @@ export const learningEn: Catalog = {
   'assess.encoding-canonical.o0':
     'Add one more decoding step in the filter, to cover the second one too.',
   'assess.encoding-canonical.w0':
-    "Extra decoding steps in the filter do not guarantee matching the application's own decoding.",
+    'Extra decoding steps in the filter do not guarantee matching the application’s own decoding.',
   'assess.encoding-canonical.o1':
     'Ban the % character, to stop any encoded sequence upstream.',
   'assess.encoding-canonical.w1':
@@ -1520,7 +1520,7 @@ export const learningEn: Catalog = {
   'assess.encoding-canonical.w2':
     'Correct: you validate what will really be used, after a single, predictable normalisation.',
   'assess.encoding-canonical.o3':
-    "Drop validation and rely only on the application's own decoding step.",
+    'Drop validation and rely only on the application’s own decoding step.',
   'assess.encoding-canonical.w3':
     'Without validation the input is unchecked: the flaw is the mismatch between the two decodings, not the check itself.',
   'assess.title': 'Assessment',
@@ -1567,7 +1567,7 @@ export const learningEn: Catalog = {
     'You have this token (synthetic data): eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwicm9sZSI6ImFkbWluIiwiaXNzIjoiaHR0cHM6Ly9pZHAuZXhhbXBsZSJ9.Xk3p9aQ2mYw7Lr0tVb5NcHd8EfGhJiKl. You decode the second segment from Base64URL and read {"sub":"user-42","role":"admin","iss":"https://idp.example"}. Does that prove the signature is valid?',
 
   'assess.jwt-expired-ok.q':
-    'A token\'s exp claim is in the past. A log only shows "GET /api/status 200" for that request, with no other detail. What do you conclude?',
+    'A token’s exp claim is in the past. A log only shows "GET /api/status 200" for that request, with no other detail. What do you conclude?',
 
   'assess.csp-unsafe-inline.q':
     "A page replies with: Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'. What is the main limitation?",
