@@ -84,3 +84,18 @@ SOC Analyst L1 · Email Security Analyst · Web Security Analyst · Identity Sec
 ## 6. Collegamento tra applicazioni (dataset trasversale facoltativo)
 
 Azienda interamente fittizia **CyberLab Enterprise** (dominio `cyberlab.example`), con ID di scenario ed evidenza coerenti: BITERADAR (ricezione e triage del messaggio), HEXSMITH (evidenze HTTP del portale), CRACKLAB (anomalie di autenticazione), OSI-CYBER-EXPLORER (flussi di rete), Security+ (classificazione, risposta, ripristino). Nessuna dipendenza obbligatoria, nessuna trasmissione di input, nessuna autenticazione condivisa: solo link in uscita verificati e identificativi di scenario condivisi per convenzione. I collegamenti desiderati ma non ancora disponibili sono documentati, non simulati.
+
+## 7. Mappa di progressione per argomenti (QA-FORM-05)
+
+La catena della §1 (Guida → Strumento → Laboratorio → Simulazione → Verifica → Ripasso) descrive il percorso **dentro** un modulo. Questa mappa descrive invece l'ordine **fra** i moduli: la progressione tecnica richiesta dal vincolo formativo di [AGENTS.md](../AGENTS.md) («Progressione reale»), dalla rappresentazione dei dati fino alle vulnerabilità e agli artefatti. La difficoltà cresce per complessità del problema, non per numero di operazioni; i livelli base/avanzato restano interni a ciascun modulo e un utente esperto può entrare da qualunque punto.
+
+Fonte dichiarativa e verificabile: [`src/content/progression.ts`](../src/content/progression.ts) (`PROGRESSION_STAGES`, `MODULE_STAGE`, `LAB_STAGE`), con integrità controllata da `src/content/progression.test.ts` (ogni modulo e ogni laboratorio ha uno stadio valido; nessun id pendente; ogni stadio coperto). Le etichette leggibili vivono qui finché la mappa non sarà esposta nell'interfaccia (EV-05), quando passeranno ai cataloghi i18n.
+
+| # | Stadio | Dominio | Moduli di studio | Laboratori |
+|---|---|---|---|---|
+| 1 | `data` | Rappresentazione, trasformazione e integrità dei dati | `encoding`, `hashing` | `hashing`, `hmac` |
+| 2 | `protocols` | Protocolli e comunicazioni web | `http` | `http` |
+| 3 | `controls` | Sessioni, identità, header e controlli di sicurezza | `cookie`, `jwt`, `csp`, `cors` | `cookie`, `playground` |
+| 4 | `vulnerabilities` | Vulnerabilità applicative e analisi degli artefatti | — | `flow`, `access`, `terminal` |
+
+Lettura didattica: prima si impara **come i dati sono rappresentati e che l'integrità non è protezione** (encoding, hashing/HMAC); poi **come viaggiano** (HTTP, confini di fiducia); poi **come si governano sessioni e accessi** (cookie, JWT, CSP, CORS, con i messaggi «decodifica ≠ verifica», «CSP ≠ sanitizzazione», «CORS ≠ autorizzazione»); infine si **interpretano vulnerabilità e artefatti** in ambienti con conseguenze (flusso browser → WAF → server, controllo accessi/IDOR, terminale su artefatti sintetici), dove un singolo indicatore non prova un exploit. Lo stadio `vulnerabilities` non ha moduli di studio dedicati: è coperto dai laboratori ed è tracciato in [COVERAGE_MATRIX.md](COVERAGE_MATRIX.md) per la guida mancante (XSS/SQLi/CSRF, artefatti), da sviluppare senza dichiararla presente.
