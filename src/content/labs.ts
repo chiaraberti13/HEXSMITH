@@ -100,6 +100,12 @@ export const LABS: readonly LabDef[] = [
     glossary: [],
   },
   {
+    id: 'csrf',
+    i18nBase: 'lab.csrf',
+    toolIds: [],
+    glossary: ['samesite', 'session-cookie', 'origin-header'],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

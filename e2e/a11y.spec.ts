@@ -16,6 +16,7 @@ const VIEWS: Array<[string, string]> = [
   ['artifact explorer', '#/labs/artifact'],
   ['web security lab', '#/labs/websec'],
   ['sqli lab', '#/labs/sqli'],
+  ['csrf lab', '#/labs/csrf'],
   ['playground', '#/labs/playground'],
   ['simulations', '#/simulations'],
   ['simulation with real tool', '#/simulations/hashing'],

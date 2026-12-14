@@ -406,6 +406,67 @@ export const learningIt: Catalog = {
     'Che l’assenza di iniezione qui valga ovunque: servono test per ogni contesto e ogni dialetto.',
   'lab.sqli.limit':
     'Modello didattico su dati sintetici: un tokenizer SQL a insieme chiuso valuta la struttura della query, non esegue nulla e non sostituisce un test su un database reale.',
+  'hint.lab.csrf':
+    'Scegli da dove parte una richiesta di stato e quale difesa è attiva, e osserva se viene onorata con l’autorità della vittima. Nessun server reale.',
+  'lab.csrf.title': 'Laboratorio CSRF: autorità ambientale e difese',
+  'lab.csrf.intro':
+    'Il CSRF sfrutta l’autorità ambientale: il cookie di sessione che il browser allega automaticamente. Qui si modella una richiesta che cambia stato, partita dal sito reale o da una pagina attaccante, e si decide — dalle regole reali dei cookie e dal controllo anti-CSRF del server — se viene onorata. Nessuna richiesta viene inviata: non esiste alcun server, si modella la decisione.',
+  'lab.csrf.sim': 'Simulazione',
+  'lab.csrf.origin': 'Origine della richiesta',
+  'lab.csrf.origin.same-site': 'Stesso sito (app reale)',
+  'lab.csrf.origin.cross-site': 'Sito attaccante',
+  'lab.csrf.vector': 'Vettore',
+  'lab.csrf.vector.form-post': 'POST da form',
+  'lab.csrf.vector.link-get': 'GET da link (navigazione)',
+  'lab.csrf.defense': 'Difesa',
+  'lab.csrf.def.none': 'Nessuna',
+  'lab.csrf.def.csrf-token': 'Token CSRF',
+  'lab.csrf.def.origin-check': 'Verifica Origin',
+  'lab.csrf.def.samesite-lax': 'SameSite=Lax',
+  'lab.csrf.def.samesite-strict': 'SameSite=Strict',
+  'lab.csrf.predict': 'La richiesta sarà onorata con l’autorità della vittima?',
+  'lab.csrf.request': 'Richiesta modellata',
+  'lab.csrf.cookie': 'Cookie di sessione allegato',
+  'lab.csrf.accepts': 'Il server accetta (controllo anti-CSRF)',
+  'lab.csrf.verdict.vuln':
+    'Vulnerabile: una richiesta cross-site forgiata viene onorata con l’autorità della vittima.',
+  'lab.csrf.verdict.safe':
+    'Protetta: la richiesta cross-site forgiata non viene onorata.',
+  'lab.csrf.verdict.legit':
+    'Richiesta legittima dallo stesso sito: è l’app che funziona, non un CSRF.',
+  'lab.csrf.reason.legit-same-site':
+    'La richiesta parte dall’app stessa: cookie allegato e controllo superato. È il flusso normale.',
+  'lab.csrf.reason.vulnerable-no-defense':
+    'Nessuna difesa: il browser allega il cookie cross-site e il server accetta senza verifiche.',
+  'lab.csrf.reason.vulnerable-lax-get-gap':
+    'SameSite=Lax blocca il POST cross-site ma allega comunque il cookie su una GET top-level: un endpoint di stato che accetta GET resta esposto.',
+  'lab.csrf.reason.blocked-token':
+    'Il token sincronizzatore non è leggibile da un altro sito (SOP): la richiesta forgiata non può includerlo e viene rifiutata.',
+  'lab.csrf.reason.blocked-origin':
+    'Il server confronta l’header Origin: un’origine cross-site viene rifiutata.',
+  'lab.csrf.reason.blocked-samesite':
+    'Il cookie ha SameSite che ne impedisce l’invio cross-site: la richiesta arriva senza autorità.',
+  'lab.csrf.appropriate.yes': 'La difesa è robusta per un endpoint di stato.',
+  'lab.csrf.appropriate.no':
+    'Attenzione: questa difesa non è robusta da sola. Nessuna difesa espone l’endpoint; SameSite=Lax lascia scoperta la GET top-level. Usa un token CSRF o una verifica dell’Origin (e non instradare cambi di stato via GET).',
+  'lab.csrf.reco': 'Difese robuste per un endpoint di stato:',
+  'lab.csrf.debrief': 'Debrief',
+  'lab.csrf.debrief.observed': 'Cosa hai osservato',
+  'lab.csrf.observed.o1':
+    'Il CSRF dipende dall’autorità ambientale: il cookie allegato in automatico, non da credenziali lette dall’attaccante.',
+  'lab.csrf.observed.o2':
+    'Un token o una verifica dell’Origin rifiutano la richiesta anche quando il cookie è allegato.',
+  'lab.csrf.observed.o3':
+    'SameSite=Lax non copre una GET top-level che cambia stato: i verbi vanno usati correttamente (niente stato via GET).',
+  'lab.csrf.debrief.cannot': 'Cosa NON puoi concludere',
+  'lab.csrf.cannot.c1':
+    'Che l’app sia sicura: ogni endpoint che cambia stato va protetto e verificato singolarmente.',
+  'lab.csrf.cannot.c2':
+    'Che il cookie sia l’unica autorità: token nel body, header o CORS possono cambiare il quadro in casi reali.',
+  'lab.csrf.cannot.c3':
+    'Che il comportamento modellato valga per ogni browser e configurazione: i default SameSite e le eccezioni variano.',
+  'lab.csrf.limit':
+    'Modello didattico su dati sintetici: riproduce le regole dei cookie e il controllo del server per un insieme chiuso di casi, non invia richieste e non sostituisce un test reale.',
   'lab.hmac.title': 'HMAC: autenticità',
   'lab.hmac.intro':
     'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
@@ -1383,6 +1444,69 @@ export const learningEn: Catalog = {
     'That no injection here holds everywhere: every context and dialect needs its own test.',
   'lab.sqli.limit':
     'Teaching model on synthetic data: a closed-set SQL tokenizer evaluates the query structure, executes nothing, and is no substitute for a test on a real database.',
+  'hint.lab.csrf':
+    'Choose where a state-changing request comes from and which defense is active, and watch whether it is honoured with the victim’s authority. No real server.',
+  'lab.csrf.title': 'CSRF lab: ambient authority and defenses',
+  'lab.csrf.intro':
+    'CSRF abuses ambient authority: the session cookie the browser attaches automatically. Here a state-changing request is modelled, coming from the real site or an attacker page, and the outcome is decided from real cookie rules and the server anti-CSRF check. Nothing is sent: there is no server, the decision is modelled.',
+  'lab.csrf.sim': 'Simulation',
+  'lab.csrf.origin': 'Request origin',
+  'lab.csrf.origin.same-site': 'Same site (real app)',
+  'lab.csrf.origin.cross-site': 'Attacker site',
+  'lab.csrf.vector': 'Vector',
+  'lab.csrf.vector.form-post': 'Form POST',
+  'lab.csrf.vector.link-get': 'Link GET (navigation)',
+  'lab.csrf.defense': 'Defense',
+  'lab.csrf.def.none': 'None',
+  'lab.csrf.def.csrf-token': 'CSRF token',
+  'lab.csrf.def.origin-check': 'Origin check',
+  'lab.csrf.def.samesite-lax': 'SameSite=Lax',
+  'lab.csrf.def.samesite-strict': 'SameSite=Strict',
+  'lab.csrf.predict':
+    'Will the request be honoured with the victim’s authority?',
+  'lab.csrf.request': 'Modelled request',
+  'lab.csrf.cookie': 'Session cookie attached',
+  'lab.csrf.accepts': 'Server accepts (anti-CSRF check)',
+  'lab.csrf.verdict.vuln':
+    'Vulnerable: a forged cross-site request is honoured with the victim’s authority.',
+  'lab.csrf.verdict.safe':
+    'Protected: the forged cross-site request is not honoured.',
+  'lab.csrf.verdict.legit':
+    'Legitimate same-site request: the app working, not a CSRF.',
+  'lab.csrf.reason.legit-same-site':
+    'The request comes from the app itself: cookie attached and check passed. This is the normal flow.',
+  'lab.csrf.reason.vulnerable-no-defense':
+    'No defense: the browser attaches the cookie cross-site and the server accepts with no check.',
+  'lab.csrf.reason.vulnerable-lax-get-gap':
+    'SameSite=Lax blocks a cross-site POST but still attaches the cookie on a top-level GET: a state-changing endpoint that accepts GET stays exposed.',
+  'lab.csrf.reason.blocked-token':
+    'The synchroniser token is not readable from another site (SOP): the forged request cannot include it and is rejected.',
+  'lab.csrf.reason.blocked-origin':
+    'The server compares the Origin header: a cross-site origin is rejected.',
+  'lab.csrf.reason.blocked-samesite':
+    'The cookie has a SameSite value that prevents cross-site sending: the request arrives with no authority.',
+  'lab.csrf.appropriate.yes':
+    'This defense is robust for a state-changing endpoint.',
+  'lab.csrf.appropriate.no':
+    'Careful: this defense is not robust on its own. None exposes the endpoint; SameSite=Lax leaves the top-level GET uncovered. Use a CSRF token or an Origin check (and do not route state changes through GET).',
+  'lab.csrf.reco': 'Robust defenses for a state-changing endpoint:',
+  'lab.csrf.debrief': 'Debrief',
+  'lab.csrf.debrief.observed': 'What you observed',
+  'lab.csrf.observed.o1':
+    'CSRF relies on ambient authority: the automatically attached cookie, not credentials read by the attacker.',
+  'lab.csrf.observed.o2':
+    'A token or an Origin check rejects the request even when the cookie is attached.',
+  'lab.csrf.observed.o3':
+    'SameSite=Lax does not cover a top-level GET that changes state: use verbs correctly (no state via GET).',
+  'lab.csrf.debrief.cannot': 'What you can NOT conclude',
+  'lab.csrf.cannot.c1':
+    'That the app is safe: every state-changing endpoint must be protected and checked individually.',
+  'lab.csrf.cannot.c2':
+    'That the cookie is the only authority: a body token, headers or CORS can change the picture in real cases.',
+  'lab.csrf.cannot.c3':
+    'That the modelled behaviour holds for every browser and setup: SameSite defaults and exceptions vary.',
+  'lab.csrf.limit':
+    'Teaching model on synthetic data: it reproduces cookie rules and the server check for a closed set of cases, sends no request, and is no substitute for a real test.',
   'lab.hmac.title': 'HMAC: authenticity',
   'lab.hmac.intro':
     'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',

@@ -32,6 +32,7 @@ import { AccessLab } from './components/AccessLab.tsx';
 import { ArtifactExplorer } from './components/ArtifactExplorer.tsx';
 import { WebSecLab } from './components/WebSecLab.tsx';
 import { SqliLab } from './components/SqliLab.tsx';
+import { CsrfLab } from './components/CsrfLab.tsx';
 import { HashLab } from './components/HashLab.tsx';
 import { HttpLab } from './components/HttpLab.tsx';
 import { CookieLab } from './components/CookieLab.tsx';
@@ -386,6 +387,7 @@ export default function App() {
                     {labId === 'artifact' && <ArtifactExplorer lang={lang} />}
                     {labId === 'websec' && <WebSecLab lang={lang} />}
                     {labId === 'sqli' && <SqliLab lang={lang} />}
+                    {labId === 'csrf' && <CsrfLab lang={lang} />}
                     {labId === 'playground' && (
                       <DefensePlayground lang={lang} />
                     )}
