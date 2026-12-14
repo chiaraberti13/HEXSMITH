@@ -1,0 +1,166 @@
+import { digestHex } from './hash.ts';
+import { md5Hex } from './md5.ts';
+import { detectFileType, extractStrings } from './vterm.ts';
+
+/**
+ * Artifact Explorer engine (EV-04-ART / HS-G02): REAL analysis of synthetic bytes.
+ *
+ * Every value here is computed from the bytes with the same primitives the virtual
+ * terminal uses (`file`, `xxd`, `strings`, `sha256sum`/`md5sum`): magic-byte
+ * signature detection, declared-extension comparison, cryptographic hashes, printable
+ * strings and indicator extraction. Nothing is pre-written. The data is always
+ * synthetic (reserved `.example` names, RFC 5737 addresses); no file is ever opened,
+ * executed or fetched — the explorer only reads the bytes it is given.
+ *
+ * Teaching intent: the declared extension is not evidence of the content (a `.pdf`
+ * can be a PE32), and an extracted indicator (a URL, an IP, a `C2=` label) is an
+ * observation to verify, never by itself proof of malicious behaviour.
+ */
+
+export type IocKind = 'url' | 'ipv4' | 'domain';
+
+export interface ArtifactIoc {
+  kind: IocKind;
+  value: string;
+}
+
+export interface ArtifactReport {
+  name: string;
+  size: number;
+  /** First bytes as lowercase hex pairs, e.g. "4d 5a 90 00". */
+  magicHex: string;
+  /** Human description from the magic bytes (same as `file`). */
+  detectedType: string;
+  /** Extension claimed by the file name, lowercase without dot, or null. */
+  claimedExtension: string | null;
+  /** Extension the magic bytes imply, or null when the signature is unknown. */
+  signatureExtension: string | null;
+  /**
+   * true/false when the signature is known and can be compared with the claimed
+   * extension; null when the signature is unknown (plain text or opaque data), so
+   * the UI says "cannot decide from the signature" rather than implying a match.
+   */
+  extensionMatches: boolean | null;
+  hashes: { md5: string; sha1: string; sha256: string };
+  /** Printable runs (same as `strings`), capped for display. */
+  strings: string[];
+  /** Indicators extracted from the printable strings (synthetic data only). */
+  iocs: ArtifactIoc[];
+}
+
+/** Magic-byte signatures → the extension that content normally carries. */
+const SIGNATURES: readonly {
+  sig: readonly number[];
+  extension: string;
+}[] = [
+  { sig: [0x4d, 0x5a], extension: 'exe' },
+  { sig: [0x25, 0x50, 0x44, 0x46], extension: 'pdf' },
+  { sig: [0x89, 0x50, 0x4e, 0x47], extension: 'png' },
+  { sig: [0x50, 0x4b, 0x03, 0x04], extension: 'zip' },
+  { sig: [0x7f, 0x45, 0x4c, 0x46], extension: 'elf' },
+];
+
+function signatureExtension(bytes: Uint8Array): string | null {
+  for (const { sig, extension } of SIGNATURES) {
+    if (sig.every((v, i) => bytes[i] === v)) return extension;
+  }
+  return null;
+}
+
+function claimedExtension(name: string): string | null {
+  const dot = name.lastIndexOf('.');
+  if (dot <= 0 || dot === name.length - 1) return null;
+  return name.slice(dot + 1).toLowerCase();
+}
+
+const URL_RE = /\bhttps?:\/\/[^\s'"<>]+/gi;
+const IPV4_RE = /\b(?:\d{1,3}\.){3}\d{1,3}\b/g;
+const DOMAIN_RE = /\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi;
+
+const isByteValue = (n: number) => Number.isInteger(n) && n >= 0 && n <= 255;
+const isIpv4 = (v: string) =>
+  v.split('.').length === 4 &&
+  v.split('.').every((p) => p !== '' && isByteValue(Number(p)));
+
+/**
+ * Extract indicators from printable text. Order and de-duplication are deterministic.
+ * Domains that are the host of an already-listed URL, and bare IPv4 strings, are not
+ * repeated as separate domain indicators.
+ */
+export function extractIocs(text: string): ArtifactIoc[] {
+  const seen = new Set<string>();
+  const out: ArtifactIoc[] = [];
+  const add = (kind: IocKind, value: string) => {
+    const key = `${kind}:${value}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ kind, value });
+  };
+
+  const urls = text.match(URL_RE) ?? [];
+  const urlHosts = new Set<string>();
+  for (const raw of urls) {
+    const value = raw.replace(/[.,;)]+$/, '');
+    add('url', value);
+    try {
+      urlHosts.add(new URL(value).hostname.toLowerCase());
+    } catch {
+      /* not a parseable URL host; still reported as a url indicator */
+    }
+  }
+
+  for (const v of text.match(IPV4_RE) ?? []) if (isIpv4(v)) add('ipv4', v);
+
+  for (const raw of text.match(DOMAIN_RE) ?? []) {
+    const value = raw.toLowerCase().replace(/\.$/, '');
+    if (isIpv4(value)) continue; // an IPv4 is reported as ipv4, not domain
+    if (urlHosts.has(value)) continue; // already covered by its url
+    add('domain', value);
+  }
+
+  return out;
+}
+
+export async function analyzeArtifact(
+  name: string,
+  bytes: Uint8Array,
+): Promise<ArtifactReport> {
+  const magic = Array.from(bytes.slice(0, 8), (b) =>
+    b.toString(16).padStart(2, '0'),
+  ).join(' ');
+  const sigExt = signatureExtension(bytes);
+  const claimed = claimedExtension(name);
+  const extensionMatches =
+    sigExt === null ? null : claimed === sigExt || aliasMatch(claimed, sigExt);
+
+  const strings = extractStrings(bytes);
+  const iocs = extractIocs(strings.join('\n'));
+
+  const [sha1, sha256] = await Promise.all([
+    digestHex('SHA-1', bytes),
+    digestHex('SHA-256', bytes),
+  ]);
+
+  return {
+    name,
+    size: bytes.length,
+    magicHex: magic,
+    detectedType: detectFileType(bytes),
+    claimedExtension: claimed,
+    signatureExtension: sigExt,
+    extensionMatches,
+    hashes: { md5: md5Hex(bytes), sha1, sha256 },
+    strings,
+    iocs,
+  };
+}
+
+/** A few benign extension aliases so a real match is not flagged as a mismatch. */
+function aliasMatch(claimed: string | null, sigExt: string): boolean {
+  if (!claimed) return false;
+  const aliases: Readonly<Record<string, readonly string[]>> = {
+    zip: ['jar', 'apk', 'docx', 'xlsx', 'pptx'],
+    exe: ['dll', 'sys'],
+  };
+  return (aliases[sigExt] ?? []).includes(claimed);
+}

@@ -29,6 +29,7 @@ import { HmacLab } from './components/HmacLab.tsx';
 import { VirtualTerminal } from './components/VirtualTerminal.tsx';
 import { HttpFlowLab } from './components/HttpFlowLab.tsx';
 import { AccessLab } from './components/AccessLab.tsx';
+import { ArtifactExplorer } from './components/ArtifactExplorer.tsx';
 import { HashLab } from './components/HashLab.tsx';
 import { HttpLab } from './components/HttpLab.tsx';
 import { CookieLab } from './components/CookieLab.tsx';
@@ -380,6 +381,7 @@ export default function App() {
                     {labId === 'terminal' && <VirtualTerminal lang={lang} />}
                     {labId === 'flow' && <HttpFlowLab lang={lang} />}
                     {labId === 'access' && <AccessLab lang={lang} />}
+                    {labId === 'artifact' && <ArtifactExplorer lang={lang} />}
                     {labId === 'playground' && (
                       <DefensePlayground lang={lang} />
                     )}

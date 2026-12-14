@@ -82,6 +82,12 @@ export const LABS: readonly LabDef[] = [
     glossary: [],
   },
   {
+    id: 'artifact',
+    i18nBase: 'lab.artifact',
+    toolIds: ['sha-256', 'md5'],
+    glossary: ['hex', 'digest', 'sha256', 'md5', 'checksum'],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

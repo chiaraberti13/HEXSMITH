@@ -227,6 +227,54 @@ export const learningIt: Catalog = {
     'Modello didattico: non prova che un sistema reale sia sicuro; richiede anche log, limiti di frequenza e test di regressione.',
   'hint.lab.access':
     'Confronta policy lato server su oggetti sintetici. Nessun endpoint reale.',
+  'hint.lab.artifact':
+    'Analizza artefatti sintetici con strumenti reali: firma, hash, stringhe, indicatori.',
+  'lab.artifact.title': 'Esploratore di artefatti',
+  'lab.artifact.intro':
+    'Un esploratore di artefatti che calcola davvero: legge i byte, riconosce il tipo dalla firma, calcola gli hash ed estrae le stringhe e gli indicatori. Solo file inventati; nessun file viene aperto, eseguito o scaricato.',
+  'lab.artifact.sim': 'Simulazione',
+  'lab.artifact.pick': 'Artefatto',
+  'lab.artifact.overview': 'Panoramica',
+  'lab.artifact.size': 'Dimensione',
+  'lab.artifact.bytes': '{n} byte',
+  'lab.artifact.type': 'Tipo rilevato (dalla firma)',
+  'lab.artifact.magic': 'Byte iniziali (magic)',
+  'lab.artifact.ext': 'Estensione dichiarata vs firma',
+  'lab.artifact.ext.claimed': 'Estensione del nome',
+  'lab.artifact.ext.signature': 'Estensione attesa dalla firma',
+  'lab.artifact.ext.match':
+    'Coerenti: la firma corrisponde all’estensione dichiarata.',
+  'lab.artifact.ext.mismatch':
+    'Discordanti: i byte iniziali non corrispondono all’estensione del nome. L’estensione è solo un’etichetta.',
+  'lab.artifact.ext.unknown':
+    'Firma non riconosciuta: non si può decidere dall’estensione soltanto.',
+  'lab.artifact.ext.note':
+    'L’estensione e il nome sono scelti da chi crea il file: non sono una prova del contenuto. La firma descrive i byte, ma non il comportamento.',
+  'lab.artifact.hashes': 'Impronte (hash)',
+  'lab.artifact.strings': 'Stringhe leggibili',
+  'lab.artifact.strings.empty': 'Nessuna sequenza stampabile significativa.',
+  'lab.artifact.iocs': 'Indicatori estratti',
+  'lab.artifact.iocs.empty': 'Nessun indicatore riconosciuto nelle stringhe.',
+  'lab.artifact.iocs.note':
+    'Un indicatore è un’osservazione da verificare, non la prova di un comportamento malevolo: un URL o un IP presenti nei byte non dimostrano una connessione avvenuta.',
+  'lab.artifact.ioc.url': 'URL',
+  'lab.artifact.ioc.ipv4': 'IPv4',
+  'lab.artifact.ioc.domain': 'Dominio',
+  'lab.artifact.debrief': 'Debrief',
+  'lab.artifact.debrief.observed': 'Cosa hai osservato',
+  'lab.artifact.observed.o1':
+    'Il tipo reale deriva dai byte iniziali, non dall’estensione del nome.',
+  'lab.artifact.observed.o2':
+    'Gli hash identificano i byte esatti e permettono il confronto con un riferimento autenticato.',
+  'lab.artifact.observed.o3':
+    'Le stringhe possono contenere URL, domini o IP sintetici, estratti come indicatori.',
+  'lab.artifact.debrief.cannot': 'Cosa NON puoi concludere',
+  'lab.artifact.cannot.c1':
+    'Che il file sia malevolo: un’estensione discordante o un indicatore non lo dimostrano.',
+  'lab.artifact.cannot.c2':
+    'Che una connessione sia avvenuta: un URL o un IP nei byte sono solo potenziali, da verificare altrove.',
+  'lab.artifact.cannot.c3':
+    'Che il file sia autentico: serve confrontare l’hash con un riferimento di cui ti fidi.',
   'lab.hmac.title': 'HMAC: autenticità',
   'lab.hmac.intro':
     'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
@@ -1026,6 +1074,54 @@ export const learningEn: Catalog = {
     'Teaching model: it does not prove a real system is safe; it also needs logging, rate limits and regression tests.',
   'hint.lab.access':
     'Compare server-side policies on synthetic objects. No real endpoint.',
+  'hint.lab.artifact':
+    'Analyse synthetic artifacts with real tools: signature, hashes, strings, indicators.',
+  'lab.artifact.title': 'Artifact explorer',
+  'lab.artifact.intro':
+    'An artifact explorer that really computes: it reads the bytes, recognises the type from the signature, computes the hashes and extracts strings and indicators. Invented files only; no file is opened, executed or fetched.',
+  'lab.artifact.sim': 'Simulation',
+  'lab.artifact.pick': 'Artifact',
+  'lab.artifact.overview': 'Overview',
+  'lab.artifact.size': 'Size',
+  'lab.artifact.bytes': '{n} bytes',
+  'lab.artifact.type': 'Detected type (from the signature)',
+  'lab.artifact.magic': 'Leading bytes (magic)',
+  'lab.artifact.ext': 'Declared extension vs signature',
+  'lab.artifact.ext.claimed': 'Name extension',
+  'lab.artifact.ext.signature': 'Extension implied by the signature',
+  'lab.artifact.ext.match':
+    'Consistent: the signature matches the declared extension.',
+  'lab.artifact.ext.mismatch':
+    'Mismatch: the leading bytes do not match the name extension. The extension is only a label.',
+  'lab.artifact.ext.unknown':
+    'Unknown signature: it cannot be decided from the extension alone.',
+  'lab.artifact.ext.note':
+    'The extension and name are chosen by whoever makes the file: they are not evidence of the content. The signature describes the bytes, but not the behaviour.',
+  'lab.artifact.hashes': 'Fingerprints (hashes)',
+  'lab.artifact.strings': 'Readable strings',
+  'lab.artifact.strings.empty': 'No meaningful printable run.',
+  'lab.artifact.iocs': 'Extracted indicators',
+  'lab.artifact.iocs.empty': 'No indicator recognised in the strings.',
+  'lab.artifact.iocs.note':
+    'An indicator is an observation to verify, not proof of malicious behaviour: a URL or IP present in the bytes does not prove a connection took place.',
+  'lab.artifact.ioc.url': 'URL',
+  'lab.artifact.ioc.ipv4': 'IPv4',
+  'lab.artifact.ioc.domain': 'Domain',
+  'lab.artifact.debrief': 'Debrief',
+  'lab.artifact.debrief.observed': 'What you observed',
+  'lab.artifact.observed.o1':
+    'The real type comes from the leading bytes, not from the name extension.',
+  'lab.artifact.observed.o2':
+    'Hashes identify the exact bytes and allow comparison with an authenticated reference.',
+  'lab.artifact.observed.o3':
+    'Strings may contain synthetic URLs, domains or IPs, extracted as indicators.',
+  'lab.artifact.debrief.cannot': 'What you can NOT conclude',
+  'lab.artifact.cannot.c1':
+    'That the file is malicious: a mismatched extension or an indicator does not prove it.',
+  'lab.artifact.cannot.c2':
+    'That a connection happened: a URL or IP in the bytes is only potential, to verify elsewhere.',
+  'lab.artifact.cannot.c3':
+    'That the file is authentic: you must compare the hash with a reference you trust.',
   'lab.hmac.title': 'HMAC: authenticity',
   'lab.hmac.intro':
     'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',

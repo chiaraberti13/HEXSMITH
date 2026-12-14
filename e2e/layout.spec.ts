@@ -21,6 +21,7 @@ const ROUTES = [
   'labs/flow',
   'labs/terminal',
   'labs/access',
+  'labs/artifact',
   'labs/playground',
   'simulations',
   'simulations/hashing',

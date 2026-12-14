@@ -13,6 +13,7 @@ const VIEWS: Array<[string, string]> = [
   ['http flow lab', '#/labs/flow'],
   ['virtual terminal', '#/labs/terminal'],
   ['access lab', '#/labs/access'],
+  ['artifact explorer', '#/labs/artifact'],
   ['playground', '#/labs/playground'],
   ['simulations', '#/simulations'],
   ['simulation with real tool', '#/simulations/hashing'],

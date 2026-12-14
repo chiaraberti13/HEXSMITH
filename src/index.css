@@ -1812,3 +1812,69 @@ body {
 .wf-study__controls {
   overflow-x: clip;
 }
+
+/* ---- Artifact Explorer (EV-04-ART): layout only, DS tokens; verdict reuses .wf-verdict ---- */
+.wf-artifact__facts {
+  margin: 0;
+  display: grid;
+  gap: 0.4rem 1rem;
+}
+
+.wf-artifact__facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  align-items: baseline;
+}
+
+@media (max-width: 560px) {
+  .wf-artifact__facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.wf-artifact__facts dt {
+  font-weight: 600;
+  color: var(--wf-muted);
+}
+
+.wf-artifact__facts dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.wf-artifact__hash {
+  word-break: break-all;
+}
+
+.wf-artifact__verdictrow {
+  margin: 0.6rem 0 0.3rem;
+}
+
+.wf-artifact__strings {
+  max-height: 16rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wf-artifact__iocs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wf-artifact__iocs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.wf-artifact__iocs code {
+  word-break: break-all;
+}
