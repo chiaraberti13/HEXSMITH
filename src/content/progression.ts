@@ -57,6 +57,7 @@ export const LAB_STAGE: Readonly<Record<string, ProgressionStage>> = {
   terminal: 'vulnerabilities',
   artifact: 'vulnerabilities',
   websec: 'vulnerabilities',
+  sqli: 'vulnerabilities',
 };
 
 /** Stadio di un modulo di studio, se definito. */

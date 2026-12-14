@@ -94,6 +94,12 @@ export const LABS: readonly LabDef[] = [
     glossary: ['html-entity', 'csp', 'unsafe-inline', 'script-src', 'nonce'],
   },
   {
+    id: 'sqli',
+    i18nBase: 'lab.sqli',
+    toolIds: [],
+    glossary: [],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

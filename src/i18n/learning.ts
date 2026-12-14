@@ -345,6 +345,67 @@ export const learningIt: Catalog = {
     'Che l’assenza di esecuzione qui valga ovunque: servono test per ogni contesto e ogni payload.',
   'lab.websec.limit':
     'Modello didattico su dati sintetici: riproduce le regole di parsing del browser per un insieme chiuso di casi, non esegue codice e non sostituisce un test reale.',
+  'hint.lab.sqli':
+    'Inserisci un valore in una query, con o senza difesa, e osserva se ne cambia la struttura. Nessun database reale.',
+  'lab.sqli.title': 'Laboratorio SQLi: struttura e parametri',
+  'lab.sqli.intro':
+    'Un valore controllato dall’utente entra in una query. Con la concatenazione di stringhe il valore può diventare codice e cambiare la struttura della query; una query parametrica lo lega come dato. Qui la query è costruita davvero e un tokenizer SQL reale decide se la struttura è cambiata rispetto a un valore benigno; non esiste alcun database e nulla viene eseguito.',
+  'lab.sqli.sim': 'Simulazione',
+  'lab.sqli.context': 'Contesto del parametro',
+  'lab.sqli.ctx.string': 'Letterale stringa',
+  'lab.sqli.ctx.numeric': 'Posizione numerica',
+  'lab.sqli.payload': 'Valore immesso (sintetico)',
+  'lab.sqli.pl.benign-string': 'Valore benigno',
+  'lab.sqli.pl.tautology': 'Tautologia OR',
+  'lab.sqli.pl.comment': 'Commento (--)',
+  'lab.sqli.pl.union': 'UNION SELECT',
+  'lab.sqli.pl.stacked': 'Query concatenata (;)',
+  'lab.sqli.pl.benign-numeric': 'ID benigno',
+  'lab.sqli.pl.numeric-tautology': 'Tautologia numerica',
+  'lab.sqli.defense': 'Difesa',
+  'lab.sqli.def.none': 'Nessuna (concat)',
+  'lab.sqli.def.escape': 'Escape apici',
+  'lab.sqli.def.parameterized': 'Query parametrica',
+  'lab.sqli.predict': 'La query sarà iniettabile?',
+  'lab.sqli.query': 'Query che il database riceverebbe',
+  'lab.sqli.bound': 'Parametro associato',
+  'lab.sqli.verdict.inj':
+    'Iniettabile: il valore cambia la struttura della query.',
+  'lab.sqli.verdict.safe':
+    'Non iniettabile: il valore resta dato, la struttura non cambia.',
+  'lab.sqli.effect.none':
+    'Il valore è trattato come dato: la query ha la stessa struttura del caso benigno.',
+  'lab.sqli.effect.tautology':
+    'Condizione sempre vera iniettata (OR …=…): il filtro WHERE viene aggirato e seleziona righe non previste.',
+  'lab.sqli.effect.comment':
+    'Un commento (--) tronca il resto della query: i controlli successivi (es. la password) vengono ignorati.',
+  'lab.sqli.effect.union':
+    'Una UNION SELECT aggiunge righe scelte dall’attaccante: possibile esfiltrazione di dati da altre tabelle.',
+  'lab.sqli.effect.stacked':
+    'Una seconda istruzione viene concatenata (;): può eseguire comandi distinti come DROP TABLE.',
+  'lab.sqli.effect.structure':
+    'Il valore ha alterato la struttura della query in modo non previsto.',
+  'lab.sqli.appropriate.yes': 'La difesa è robusta per questo contesto.',
+  'lab.sqli.appropriate.no':
+    'Attenzione: questa difesa non è quella robusta. L’escape degli apici può bastare in un letterale stringa ma è fragile e non fa nulla in un contesto numerico; solo la query parametrica (o una validazione di tipo rigorosa) è affidabile.',
+  'lab.sqli.reco': 'Difesa robusta per questo contesto:',
+  'lab.sqli.debrief': 'Debrief',
+  'lab.sqli.debrief.observed': 'Cosa hai osservato',
+  'lab.sqli.observed.o1':
+    'La query parametrica lega il valore come dato: la struttura resta fissa con qualsiasi payload.',
+  'lab.sqli.observed.o2':
+    'L’escape degli apici neutralizza l’uscita dal letterale, ma non protegge un parametro numerico.',
+  'lab.sqli.observed.o3':
+    'L’iniezione è un cambiamento di struttura della query, non la semplice presenza di parole come OR o UNION.',
+  'lab.sqli.debrief.cannot': 'Cosa NON puoi concludere',
+  'lab.sqli.cannot.c1':
+    'Che l’applicazione sia sicura: ogni query e ogni punto di input vanno verificati singolarmente.',
+  'lab.sqli.cannot.c2':
+    'Che il payload funzioni su un database reale: dialetto, permessi e schema cambiano l’esito.',
+  'lab.sqli.cannot.c3':
+    'Che l’assenza di iniezione qui valga ovunque: servono test per ogni contesto e ogni dialetto.',
+  'lab.sqli.limit':
+    'Modello didattico su dati sintetici: un tokenizer SQL a insieme chiuso valuta la struttura della query, non esegue nulla e non sostituisce un test su un database reale.',
   'lab.hmac.title': 'HMAC: autenticità',
   'lab.hmac.intro':
     'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
@@ -1262,6 +1323,66 @@ export const learningEn: Catalog = {
     'That no execution here holds everywhere: every context and payload needs its own test.',
   'lab.websec.limit':
     'Teaching model on synthetic data: it reproduces the browser parsing rules for a closed set of cases, does not run code, and is no substitute for a real test.',
+  'hint.lab.sqli':
+    'Put a value into a query, with or without a defense, and watch whether it changes the query structure. No real database.',
+  'lab.sqli.title': 'SQLi lab: structure and parameters',
+  'lab.sqli.intro':
+    'A user-controlled value enters a query. With string concatenation the value can become code and change the query structure; a parameterised query binds it as data. Here the query is really built and a real SQL tokenizer decides whether the structure changed against a benign value; there is no database and nothing is executed.',
+  'lab.sqli.sim': 'Simulation',
+  'lab.sqli.context': 'Parameter context',
+  'lab.sqli.ctx.string': 'String literal',
+  'lab.sqli.ctx.numeric': 'Numeric position',
+  'lab.sqli.payload': 'Injected value (synthetic)',
+  'lab.sqli.pl.benign-string': 'Benign value',
+  'lab.sqli.pl.tautology': 'OR tautology',
+  'lab.sqli.pl.comment': 'Comment (--)',
+  'lab.sqli.pl.union': 'UNION SELECT',
+  'lab.sqli.pl.stacked': 'Stacked query (;)',
+  'lab.sqli.pl.benign-numeric': 'Benign id',
+  'lab.sqli.pl.numeric-tautology': 'Numeric tautology',
+  'lab.sqli.defense': 'Defense',
+  'lab.sqli.def.none': 'None (concat)',
+  'lab.sqli.def.escape': 'Quote escaping',
+  'lab.sqli.def.parameterized': 'Parameterised query',
+  'lab.sqli.predict': 'Will the query be injectable?',
+  'lab.sqli.query': 'Query the database would receive',
+  'lab.sqli.bound': 'Bound parameter',
+  'lab.sqli.verdict.inj': 'Injectable: the value changes the query structure.',
+  'lab.sqli.verdict.safe':
+    'Not injectable: the value stays data, the structure does not change.',
+  'lab.sqli.effect.none':
+    'The value is treated as data: the query has the same structure as the benign case.',
+  'lab.sqli.effect.tautology':
+    'An always-true condition is injected (OR …=…): the WHERE filter is bypassed and selects unintended rows.',
+  'lab.sqli.effect.comment':
+    'A comment (--) truncates the rest of the query: later checks (e.g. the password) are ignored.',
+  'lab.sqli.effect.union':
+    'A UNION SELECT appends attacker-chosen rows: possible data exfiltration from other tables.',
+  'lab.sqli.effect.stacked':
+    'A second statement is concatenated (;): it can run distinct commands such as DROP TABLE.',
+  'lab.sqli.effect.structure':
+    'The value altered the query structure in an unintended way.',
+  'lab.sqli.appropriate.yes': 'This defense is robust for this context.',
+  'lab.sqli.appropriate.no':
+    'Careful: this is not the robust defense. Quote-escaping may suffice inside a string literal but is fragile and does nothing in a numeric context; only a parameterised query (or strict type validation) is reliable.',
+  'lab.sqli.reco': 'Robust defense for this context:',
+  'lab.sqli.debrief': 'Debrief',
+  'lab.sqli.debrief.observed': 'What you observed',
+  'lab.sqli.observed.o1':
+    'A parameterised query binds the value as data: the structure stays fixed with any payload.',
+  'lab.sqli.observed.o2':
+    'Quote-escaping neutralises a literal breakout, but does not protect a numeric parameter.',
+  'lab.sqli.observed.o3':
+    'Injection is a change in query structure, not the mere presence of words like OR or UNION.',
+  'lab.sqli.debrief.cannot': 'What you can NOT conclude',
+  'lab.sqli.cannot.c1':
+    'That the application is safe: every query and input point must be checked individually.',
+  'lab.sqli.cannot.c2':
+    'That the payload works on a real database: dialect, privileges and schema change the outcome.',
+  'lab.sqli.cannot.c3':
+    'That no injection here holds everywhere: every context and dialect needs its own test.',
+  'lab.sqli.limit':
+    'Teaching model on synthetic data: a closed-set SQL tokenizer evaluates the query structure, executes nothing, and is no substitute for a test on a real database.',
   'lab.hmac.title': 'HMAC: authenticity',
   'lab.hmac.intro':
     'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',
