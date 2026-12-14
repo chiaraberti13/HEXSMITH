@@ -88,6 +88,12 @@ export const LABS: readonly LabDef[] = [
     glossary: ['hex', 'digest', 'sha256', 'md5', 'checksum'],
   },
   {
+    id: 'websec',
+    i18nBase: 'lab.websec',
+    toolIds: [],
+    glossary: ['html-entity', 'csp', 'unsafe-inline', 'script-src', 'nonce'],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

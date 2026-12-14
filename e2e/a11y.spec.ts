@@ -14,6 +14,7 @@ const VIEWS: Array<[string, string]> = [
   ['virtual terminal', '#/labs/terminal'],
   ['access lab', '#/labs/access'],
   ['artifact explorer', '#/labs/artifact'],
+  ['web security lab', '#/labs/websec'],
   ['playground', '#/labs/playground'],
   ['simulations', '#/simulations'],
   ['simulation with real tool', '#/simulations/hashing'],

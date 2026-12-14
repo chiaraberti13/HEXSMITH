@@ -279,6 +279,72 @@ export const learningIt: Catalog = {
     'Che una connessione sia avvenuta: un URL o un IP nei byte sono solo potenziali, da verificare altrove.',
   'lab.artifact.cannot.c3':
     'Che il file sia autentico: serve confrontare l’hash con un riferimento di cui ti fidi.',
+  'hint.lab.websec':
+    'Rifletti un valore sintetico in quattro contesti e osserva quale difesa lo rende inerte. Nessuna esecuzione.',
+  'lab.websec.title': 'Laboratorio XSS: contesto e difesa',
+  'lab.websec.intro':
+    'Un valore controllato dall’attaccante viene riflesso in una pagina. La difesa giusta dipende dal contesto: lo stesso encoder può bloccare l’esecuzione in un punto e lasciarla intatta in un altro. Qui le codifiche sono reali e applicate a payload inventati; nulla viene eseguito, inviato o salvato: il laboratorio modella il parsing del browser, non lo esegue.',
+  'lab.websec.sim': 'Simulazione',
+  'lab.websec.context': 'Contesto di riflessione',
+  'lab.websec.ctx.html': 'Corpo HTML — <section>…VALORE…</section>',
+  'lab.websec.ctx.attr': 'Attributo tra virgolette — value="…VALORE…"',
+  'lab.websec.ctx.js': 'Stringa JavaScript — const q = "…VALORE…"',
+  'lab.websec.ctx.url': 'URL in href — <a href="…VALORE…">',
+  'lab.websec.payload': 'Valore immesso (sintetico)',
+  'lab.websec.pl.script': 'Tag script — <script>alert(1)</script>',
+  'lab.websec.pl.attr-breakout': 'Uscita da attributo — "><script>…',
+  'lab.websec.pl.js-breakout': 'Uscita da stringa JS — ";alert(1);//',
+  'lab.websec.pl.url-scheme': 'Schema pericoloso — javascript:alert(1)',
+  'lab.websec.pl.benign': 'Valore benigno — Mario <b>Rossi</b>',
+  'lab.websec.defense': 'Difesa (codifica dell’output)',
+  'lab.websec.def.none': 'Nessuna (inserimento grezzo)',
+  'lab.websec.def.html-encode': 'Codifica entità HTML (& < > " \')',
+  'lab.websec.def.js-encode': 'Escape stringa JavaScript (\\xHH)',
+  'lab.websec.def.url-validate': 'Validazione schema URL (http/https)',
+  'lab.websec.def.sanitize': 'Sanitizzazione allowlist (modello)',
+  'lab.websec.predict': 'Il valore verrà eseguito come codice?',
+  'lab.websec.rendered': 'Sorgente che il browser interpreterebbe',
+  'lab.websec.verdict.exec':
+    'Eseguibile: il valore viene interpretato come codice in questo contesto.',
+  'lab.websec.verdict.safe':
+    'Inerte: il valore resta dato, non diventa codice.',
+  'lab.websec.reason.exec-script':
+    'Il valore introduce un nuovo elemento <script> o un gestore di evento: viene eseguito nel corpo della pagina.',
+  'lab.websec.reason.exec-attr':
+    'Una virgolette non codificata chiude l’attributo e consente di iniettare un tag o un gestore.',
+  'lab.websec.reason.exec-js':
+    'Una virgolette o la sequenza </script> esce dalla stringa o dall’elemento <script>, aprendo l’iniezione.',
+  'lab.websec.reason.exec-url-scheme':
+    'L’URL usa uno schema pericoloso (javascript:): all’attivazione del link esegue codice.',
+  'lab.websec.reason.blocked-encode':
+    'La codifica ha trasformato i metacaratteri del contesto (es. " → &quot;, < → &lt;): non possono più chiudere o aprire costrutti.',
+  'lab.websec.reason.blocked-sanitize':
+    'Il sanitizer ha rimosso il costrutto pericoloso (script/gestore): resta solo marcatura consentita.',
+  'lab.websec.reason.blocked-url':
+    'La validazione ha rifiutato lo schema non consentito e ha sostituito l’URL.',
+  'lab.websec.reason.inert':
+    'In questo contesto il valore non forma un costrutto eseguibile: resta dato.',
+  'lab.websec.appropriate.yes': 'La difesa è adatta a questo contesto.',
+  'lab.websec.appropriate.no':
+    'Attenzione: questa difesa non è quella giusta per il contesto. Anche quando sembra funzionare, può fallire con un altro payload o corrompere il dato.',
+  'lab.websec.reco': 'Codifica adatta a questo contesto:',
+  'lab.websec.debrief': 'Debrief',
+  'lab.websec.debrief.observed': 'Cosa hai osservato',
+  'lab.websec.observed.o1':
+    'La stessa difesa cambia effetto a seconda del contesto: la codifica entità HTML non neutralizza un URL javascript:.',
+  'lab.websec.observed.o2':
+    'Una difesa può bloccare l’esecuzione pur essendo lo strumento sbagliato per il contesto.',
+  'lab.websec.observed.o3':
+    'Non ogni <tag> nell’input è XSS: un valore benigno resta inerte anche senza difesa.',
+  'lab.websec.debrief.cannot': 'Cosa NON puoi concludere',
+  'lab.websec.cannot.c1':
+    'Che l’applicazione sia sicura: un contesto corretto non garantisce gli altri punti di output.',
+  'lab.websec.cannot.c2':
+    'Che il sanitizer di questo modello sia completo: una sanitizzazione reale richiede una libreria mantenuta e testata.',
+  'lab.websec.cannot.c3':
+    'Che l’assenza di esecuzione qui valga ovunque: servono test per ogni contesto e ogni payload.',
+  'lab.websec.limit':
+    'Modello didattico su dati sintetici: riproduce le regole di parsing del browser per un insieme chiuso di casi, non esegue codice e non sostituisce un test reale.',
   'lab.hmac.title': 'HMAC: autenticità',
   'lab.hmac.intro':
     'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
@@ -1130,6 +1196,72 @@ export const learningEn: Catalog = {
     'That a connection happened: a URL or IP in the bytes is only potential, to verify elsewhere.',
   'lab.artifact.cannot.c3':
     'That the file is authentic: you must compare the hash with a reference you trust.',
+  'hint.lab.websec':
+    'Reflect a synthetic value into four contexts and watch which defense makes it inert. Nothing runs.',
+  'lab.websec.title': 'XSS lab: context and defense',
+  'lab.websec.intro':
+    'An attacker-controlled value is reflected into a page. The right defense depends on the context: the same encoder can block execution in one sink and leave it intact in another. Here the encoders are real and applied to invented payloads; nothing is executed, sent, or stored — the lab models browser parsing, it does not run it.',
+  'lab.websec.sim': 'Simulation',
+  'lab.websec.context': 'Reflection context',
+  'lab.websec.ctx.html': 'HTML body — <section>…VALUE…</section>',
+  'lab.websec.ctx.attr': 'Quoted attribute — value="…VALUE…"',
+  'lab.websec.ctx.js': 'JavaScript string — const q = "…VALUE…"',
+  'lab.websec.ctx.url': 'URL in href — <a href="…VALUE…">',
+  'lab.websec.payload': 'Injected value (synthetic)',
+  'lab.websec.pl.script': 'Script tag — <script>alert(1)</script>',
+  'lab.websec.pl.attr-breakout': 'Attribute breakout — "><script>…',
+  'lab.websec.pl.js-breakout': 'JS string breakout — ";alert(1);//',
+  'lab.websec.pl.url-scheme': 'Dangerous scheme — javascript:alert(1)',
+  'lab.websec.pl.benign': 'Benign value — Mario <b>Rossi</b>',
+  'lab.websec.defense': 'Defense (output encoding)',
+  'lab.websec.def.none': 'None (raw insertion)',
+  'lab.websec.def.html-encode': 'HTML-entity encoding (& < > " \')',
+  'lab.websec.def.js-encode': 'JavaScript string escape (\\xHH)',
+  'lab.websec.def.url-validate': 'URL scheme validation (http/https)',
+  'lab.websec.def.sanitize': 'Allowlist sanitizer (model)',
+  'lab.websec.predict': 'Will the value run as code?',
+  'lab.websec.rendered': 'Source the browser would parse',
+  'lab.websec.verdict.exec':
+    'Executable: the value is interpreted as code in this context.',
+  'lab.websec.verdict.safe':
+    'Inert: the value stays data, it does not become code.',
+  'lab.websec.reason.exec-script':
+    'The value introduces a new <script> element or an event handler: it runs in the page body.',
+  'lab.websec.reason.exec-attr':
+    'An unencoded double quote closes the attribute and lets a tag or handler be injected.',
+  'lab.websec.reason.exec-js':
+    'A double quote or the </script> sequence breaks out of the string or the <script> element, opening injection.',
+  'lab.websec.reason.exec-url-scheme':
+    'The URL uses a dangerous scheme (javascript:): it runs code when the link is activated.',
+  'lab.websec.reason.blocked-encode':
+    'The encoder transformed the context metacharacters (e.g. " → &quot;, < → &lt;): they can no longer close or open constructs.',
+  'lab.websec.reason.blocked-sanitize':
+    'The sanitizer removed the dangerous construct (script/handler): only allowed markup remains.',
+  'lab.websec.reason.blocked-url':
+    'Validation rejected the disallowed scheme and replaced the URL.',
+  'lab.websec.reason.inert':
+    'In this context the value does not form an executable construct: it stays data.',
+  'lab.websec.appropriate.yes': 'This defense fits the context.',
+  'lab.websec.appropriate.no':
+    'Careful: this defense is not the right one for the context. Even when it seems to work, it can fail with another payload or corrupt the data.',
+  'lab.websec.reco': 'Encoding that fits this context:',
+  'lab.websec.debrief': 'Debrief',
+  'lab.websec.debrief.observed': 'What you observed',
+  'lab.websec.observed.o1':
+    'The same defense behaves differently by context: HTML-entity encoding does not neutralise a javascript: URL.',
+  'lab.websec.observed.o2':
+    'A defense can block execution while still being the wrong tool for the context.',
+  'lab.websec.observed.o3':
+    'Not every <tag> in the input is XSS: a benign value stays inert even with no defense.',
+  'lab.websec.debrief.cannot': 'What you can NOT conclude',
+  'lab.websec.cannot.c1':
+    'That the application is safe: one correct context does not guarantee the other output points.',
+  'lab.websec.cannot.c2':
+    'That this model sanitizer is complete: real sanitisation needs a maintained, tested library.',
+  'lab.websec.cannot.c3':
+    'That no execution here holds everywhere: every context and payload needs its own test.',
+  'lab.websec.limit':
+    'Teaching model on synthetic data: it reproduces the browser parsing rules for a closed set of cases, does not run code, and is no substitute for a real test.',
   'lab.hmac.title': 'HMAC: authenticity',
   'lab.hmac.intro':
     'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',
