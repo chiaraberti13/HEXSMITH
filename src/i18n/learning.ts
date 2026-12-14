@@ -348,6 +348,7 @@ export const learningIt: Catalog = {
   'glossary.count': '{n} termini',
   'glossary.empty': 'Nessun termine corrisponde alla ricerca.',
   'glossary.related': 'Moduli collegati',
+  'glossary.standards': 'Standard di riferimento',
   'glossary.openModule': 'Guida',
 
   // --- laboratori ---
@@ -1145,6 +1146,7 @@ export const learningEn: Catalog = {
   'glossary.count': '{n} terms',
   'glossary.empty': 'No term matches your search.',
   'glossary.related': 'Related modules',
+  'glossary.standards': 'Reference standards',
   'glossary.openModule': 'Guide',
 
   // --- labs ---

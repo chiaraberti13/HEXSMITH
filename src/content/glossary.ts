@@ -253,3 +253,22 @@ export const GLOSSARY: readonly GlossaryTerm[] = IDS.map((id) => ({
 export const GLOSSARY_BY_ID: ReadonlyMap<string, GlossaryTerm> = new Map(
   GLOSSARY.map((term) => [term.id, term]),
 );
+
+/**
+ * Mappa categoria → famiglia del registro referenze (`references.ts`), per
+ * mostrare su ogni voce gli standard pertinenti (collegamento bidirezionale
+ * glossario ↔ standard). Le categorie senza famiglia registrata (`dns`, `tls`)
+ * non mostrano standard: non si inventano referenze non ancora verificate.
+ */
+export const GLOSSARY_CATEGORY_FAMILY: Readonly<
+  Partial<Record<GlossaryCategory, string>>
+> = {
+  hashing: 'hashing',
+  crypto: 'hashing',
+  http: 'http',
+  token: 'jwt',
+  cookie: 'cookie',
+  csp: 'csp',
+  cors: 'cors',
+  encoding: 'encoding',
+};

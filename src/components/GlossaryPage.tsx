@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 import {
   GLOSSARY,
   GLOSSARY_CATEGORIES,
+  GLOSSARY_CATEGORY_FAMILY,
   type GlossaryCategory,
 } from '../content/glossary.ts';
 import { STUDY_MODULES } from '../content/study.ts';
 import { LABS } from '../content/labs.ts';
+import { referencesForFamily } from '../content/references.ts';
 import { translate, type Lang } from '../i18n/index.ts';
 import type { Route } from '../navigation.ts';
 
@@ -42,6 +44,10 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
         m.glossary.includes(term.id as never),
       ),
       labs: LABS.filter((l) => l.glossary.includes(term.id as never)),
+      refs: (() => {
+        const family = GLOSSARY_CATEGORY_FAMILY[term.category];
+        return family ? referencesForFamily(family) : [];
+      })(),
     })).sort((a, b) => collator.compare(a.title, b.title));
   }, [lang]);
 
@@ -107,7 +113,7 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
             {letter}
           </h3>
           <dl className="wf-glossary__list">
-            {items.map(({ term, title, def, modules, labs }) => (
+            {items.map(({ term, title, def, modules, labs, refs }) => (
               <div
                 key={term.id}
                 id={`wf-term-${term.id}`}
@@ -152,6 +158,21 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
                         >
                           {t('overview.col.lab')}
                         </button>
+                      ))}
+                    </p>
+                  )}
+                  {refs.length > 0 && (
+                    <p className="wf-glossary__standards">
+                      <span className="wf-panel__label">
+                        {t('glossary.standards')}
+                      </span>{' '}
+                      {refs.map((ref, index) => (
+                        <span key={ref.id}>
+                          {index > 0 ? ' · ' : ''}
+                          <span className="wf-chip" title={ref.title}>
+                            {ref.code}
+                          </span>
+                        </span>
                       ))}
                     </p>
                   )}

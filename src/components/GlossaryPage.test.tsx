@@ -57,6 +57,17 @@ describe('GlossaryPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows reference standards for a term with a known family', () => {
+    render(<GlossaryPage lang="it" onNavigate={vi.fn()} />);
+    fireEvent.change(screen.getByLabelText(t('glossary.search')), {
+      target: { value: '__Host-' },
+    });
+    expect(screen.getByText(t('glossary.standards'))).toBeInTheDocument();
+    // La categoria cookie mappa alla famiglia `cookie` del registro referenze.
+    expect(screen.getByText('RFC 6265')).toBeInTheDocument();
+    expect(screen.getByText('CWE-1004')).toBeInTheDocument();
+  });
+
   it('links a term to its study module and lab', () => {
     const onNavigate = vi.fn();
     render(<GlossaryPage lang="it" onNavigate={onNavigate} />);
