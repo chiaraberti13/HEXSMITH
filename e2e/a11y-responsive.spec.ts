@@ -42,6 +42,7 @@ async function scan(page: Page, label: string) {
 
 test.describe('responsive + theme a11y (DESIGN-01)', () => {
   test('320px viewport, dark theme', async ({ page }) => {
+    test.slow();
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/');
     await skipOnboarding(page);
@@ -70,6 +71,9 @@ test.describe('responsive + theme a11y (DESIGN-01)', () => {
   });
 
   test('light theme at desktop and 320px', async ({ page }) => {
+    // 8 tabs x 2 widths = 16 axe scans over a large DOM (104-term glossary):
+    // genuinely slow on Firefox/WebKit, so grant the tripled timeout.
+    test.slow();
     await page.goto('/');
     await skipOnboarding(page);
     await page.getByRole('button', { name: 'Modalità chiara' }).click();

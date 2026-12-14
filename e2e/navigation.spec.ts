@@ -126,8 +126,12 @@ test('glossary: search, filter and jump to the study module', async ({
 }) => {
   await page.goto('/#/glossary');
   await page.getByLabel('Cerca un termine').fill('samesite');
-  await expect(page.getByText('1 termini')).toBeVisible();
-  await page.getByRole('button', { name: /^Guida: / }).click();
+  // Search narrows the list: the SameSite term stays, an unrelated term (digest) goes.
+  const sameSite = page.locator('#wf-term-samesite');
+  await expect(sameSite).toBeVisible();
+  await expect(page.locator('#wf-term-digest')).toHaveCount(0);
+  // Jump to the study module from that term's own card (stable as the glossary grows).
+  await sameSite.getByRole('button', { name: /^Guida/ }).click();
   await expect(page).toHaveURL(/#\/guide\/cookie$/);
 });
 

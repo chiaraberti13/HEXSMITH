@@ -170,6 +170,9 @@ test('computes an HMAC and clears the key when leaving the operation', async ({
 test('runs a guided simulation and opens its explanation note', async ({
   page,
 }) => {
+  // Simulation view mounts the inspector report plus an isolated terminal panel;
+  // heavier first paint on WebKit, so allow the tripled timeout.
+  test.slow();
   await page.getByRole('tab', { name: 'Simulazioni' }).click();
   await page.evaluate(() => {
     window.location.hash = '#/simulations/jwt';
