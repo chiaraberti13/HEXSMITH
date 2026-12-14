@@ -1813,6 +1813,12 @@ body {
   overflow-x: clip;
 }
 
+/* Same WebKit <select> intrinsic-width behaviour in the lab control panels
+   (e.g. labs/websec at 320–390px): clip horizontally, no scroll container. */
+.wf-lab__controls {
+  overflow-x: clip;
+}
+
 /* ---- Artifact Explorer (EV-04-ART): layout only, DS tokens; verdict reuses .wf-verdict ---- */
 .wf-artifact__facts {
   margin: 0;
