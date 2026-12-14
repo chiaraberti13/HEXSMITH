@@ -8,6 +8,7 @@ import {
   STUDY_CHECKLIST_SECTIONS,
 } from './study.ts';
 import { GLOSSARY, GLOSSARY_BY_ID } from './glossary.ts';
+import { LABS } from './labs.ts';
 import { SIMULATIONS, SIMULATION_BY_ID } from './simulations.ts';
 import { OPERATION_BY_ID } from './operations.ts';
 import { catalogKeys } from '../i18n/index.ts';
@@ -83,6 +84,9 @@ describe('study guide catalogue', () => {
       expect(ids.has(term.id), `duplicate glossary ${term.id}`).toBe(false);
       ids.add(term.id);
     }
+    // Una voce è "usata" se referenziata da un modulo di studio o da un
+    // laboratorio: entrambe le superfici collegano il glossario (chip nei
+    // moduli, pulsanti "correlati" nella pagina Glossario).
     const used = new Set<string>();
     for (const m of STUDY_MODULES) {
       for (const g of m.glossary) {
@@ -90,6 +94,14 @@ describe('study guide catalogue', () => {
           GLOSSARY_BY_ID.has(g),
           `module ${m.id} → unknown term ${g}`,
         ).toBe(true);
+        used.add(g);
+      }
+    }
+    for (const lab of LABS) {
+      for (const g of lab.glossary) {
+        expect(GLOSSARY_BY_ID.has(g), `lab ${lab.id} → unknown term ${g}`).toBe(
+          true,
+        );
         used.add(g);
       }
     }

@@ -78,6 +78,8 @@
 
 **Tranche armonizzazione tipografica apostrofo (2026-12-13).** Convenzione unica: apostrofo tipografico `’` in tutti i cataloghi i18n. Convertiti i 90 apostrofi di elisione ASCII residui in `src/i18n/learning.ts` (88 grezzi + 2 con escape, es. `l'input→l’input`, `dell'→dell’`, contrazioni EN `don't→don’t`), senza toccare i delimitatori di stringa JS né gli apici ASCII della sintassi CSP (`'self'`/`'none'`/`'unsafe-inline'` verificati intatti: 12/6 in learning.ts); `index.ts` e `study.ts` erano già conformi. Conteggio apostrofi ASCII di elisione nei tre cataloghi dopo l'intervento: **0**. Verifiche: `tsc -b` pulito, **285** unit test verdi, lint 0, `prettier --check` verde; parità chiavi/segnaposto invariata. Chiude la voce «armonizzazione cosmetica dell'apostrofo» della nota C11; resta solo la revisione madrelingua umana indipendente (QA-01).
 
+**Tranche EV-04-GLO — espansione del glossario (2026-12-14).** Portata a **PARTIAL** la voce glossario (da 28 a **104 voci**, verso il target ~180; «qualità prima della quantità»). Prospettive del team: Terminology Specialist, Subject Matter Expert (SY0-701), Instructional Designer, Italian/English Language Specialist. Approfondite le 7 categorie esistenti e aggiunte 3 categorie **radicate in ciò che il prodotto già insegna** (modulo hashing integrità‑vs‑cifratura; laboratorio `terminal` con `dig`/`openssl s_client`): `crypto` (14 voci: salt, pepper, KDF, HMAC, cifratura simmetrica/asimmetrica, chiave pubblica/privata, firma digitale, testo cifrato/in chiaro, entropia, codifica‑vs‑cifratura), `tls` (10: TLS, handshake, certificato, CA, catena di fiducia, SNI, cipher suite, autofirmato, X.509, SAN), `dns` (6: DNS, record A/AAAA, CNAME, TXT, resolver, TTL). Definizioni **sintetiche, tecnicamente corrette, senza URL inventati** (IT+EN, parità garantita). **Collegamenti bidirezionali**: ogni nuova voce è agganciata al modulo pertinente (`src/content/study.ts`, chip «termini chiave» nella Guida) o al laboratorio `terminal` (`src/content/labs.ts`, pulsanti «correlati» nella pagina Glossario). Invariante del test `study.test.ts` rafforzato (voce «usata» = referenziata da un modulo **o** un laboratorio) e test `GlossaryPage.test.tsx` resi derivati da `GLOSSARY` (niente conteggi hardcoded). Verifiche: `tsc -b` pulito, **285** unit/component test verdi, lint 0, `prettier --check`, **build PWA** verde. Decisione del team (Roadmap Strategist, Technical Lead): tranche a basso rischio di conflitto (solo contenuti/dati + test, nessuna modifica a `App.tsx`/DS/CSS della sessione parallela). **Resta EV-04-GLO:** ulteriore crescita verso ~180 con categorie `session`/`api`/`vuln` quando i relativi laboratori saranno disponibili, e popover/tooltip aggiuntivi.
+
 **Riconciliazione mandato 2026-12-06 (verificata nel codice).** P0 già coperti: parità chiavi/segnaposto IT-EN automatizzata (`i18n/index.test.ts`); link ricetta senza input né segreti, con limiti all'ingresso (`recipes.test.ts`: serializzazione, allowlist, decompression bomb); HMAC fuori dal catalogo ricette. Da verificare ancora: preview isolata e timeout regex con test dedicati, stato HASH-01 (FEATURE_DONE in tabella operativa, PARTIAL nel testo storico: vale la tabella).
 
 **Nuovi requisiti registrati sotto EV-04 (ID stabili, tutti TODO salvo indicato).**
@@ -90,7 +92,7 @@
 | EV-04-TRF | TODO | P1 | Traffic Inspector (DNS/TLS/HTTP sintetici, timeline) | dati sintetici, nessuna cattura |
 | EV-04-ART | TODO | P1 | Artifact Explorer (hex, MIME/firma/estensione, hash, IOC, redazione) | HS-G02; nessuna apertura automatica |
 | EV-04-WEB | TODO | P1 | Web Security Lab: XSS, SQLi, CSRF con modello chiuso vulnerabile/sicuro | nessuna esecuzione offensiva |
-| EV-04-GLO | TODO | P1 | Glossario verso ~180 voci IT/EN (oggi 24 circa), categorie, popover | qualità prima della quantità |
+| EV-04-GLO | PARTIAL | P1 | Glossario verso ~180 voci IT/EN (oggi **104**, da 28; 10 categorie), categorie, popover | qualità prima della quantità; collegamenti bidirezionali a moduli/laboratori attivi |
 | EV-04-G01..G03 | TODO | P1 | Casi golden HS-G01 (browser virtuale), HS-G02 (artefatto), HS-G03 (ricetta) con e2e | HS-G03 in parte coperto da unit test |
 
 **Verifica di aderenza alla progettazione (chat «Brainstorming Repo Cybersecurity», 2026-12-06).** Il mandato `HEXSMITH-CHECKLIST` ne è la trascrizione: nessun requisito della chat risulta omesso, ma il codice ne realizza solo una parte. Confronto verificato con ricerche nel codice (nessuna occorrenza = assente).
@@ -110,7 +112,7 @@
 | Threat/Defense Explorer, Virtual Desktop | assenti | EV-05 |
 | Report Builder | PARTIAL: report Markdown del taccuino nel laboratorio `flow` (anteprima, copia, escaping); `ReportView` per le operazioni; manca export JSON/stampa | EV-05 |
 | Skill Matrix, Daily Challenge, Instructor Mode, Workshop Kit, Portfolio Mode | assenti | EV-05 |
-| Glossario ~180 voci | 28 voci (verificate in `glossary.ts`) | EV-04-GLO |
+| Glossario ~180 voci | 104 voci su 10 categorie (verificate in `glossary.ts`); backlink a moduli/laboratori | EV-04-GLO |
 | Persistenza progressi (IndexedDB) | non necessaria finora: solo preferenze e progressi minimi | EV-05 (ADR) |
 | Livelli Awareness/Foundation/Practitioner/Analyst, ricerca globale, filtri | assenti o parziali | EV-05 |
 | Case study interoperabile CE-001 | assente (P2) | EV-06 |

@@ -336,6 +336,254 @@ export const studyIt: Catalog = {
   'glossary.canonicalization.term': 'Canonicalizzazione',
   'glossary.canonicalization.def':
     'Riduzione di un input alla sua forma normale prima dei controlli; decodifiche multiple incoerenti la aggirano.',
+
+  // --- Espansione glossario (hashing) ---
+  'glossary.preimage-resistance.term': 'Resistenza alla preimmagine',
+  'glossary.preimage-resistance.def':
+    'Proprietà per cui, dato un digest, è computazionalmente impraticabile trovare un input che lo produca.',
+  'glossary.second-preimage.term': 'Seconda preimmagine',
+  'glossary.second-preimage.def':
+    'Proprietà per cui, dato un input, è impraticabile trovarne un altro con lo stesso digest; distinta dalla resistenza alle collisioni.',
+  'glossary.md5.term': 'MD5',
+  'glossary.md5.def':
+    'Funzione hash a 128 bit con collisioni pratiche note: inadatta a controlli di integrità avversariale o a firme.',
+  'glossary.sha256.term': 'SHA-256',
+  'glossary.sha256.def':
+    'Funzione hash della famiglia SHA-2 con digest a 256 bit, usata qui per i confronti didattici di integrità.',
+  'glossary.sha1.term': 'SHA-1',
+  'glossary.sha1.def':
+    'Funzione hash a 160 bit con collisioni dimostrate: deprecata per firme e certificati.',
+  'glossary.checksum.term': 'Checksum',
+  'glossary.checksum.def':
+    'Valore di controllo per rilevare errori accidentali; a differenza di un hash crittografico non resiste a manomissioni intenzionali.',
+
+  // --- Crittografia (crypto) ---
+  'glossary.salt.term': 'Salt',
+  'glossary.salt.def':
+    'Valore casuale unico aggiunto a una password prima dell’hashing per impedire tabelle precalcolate e rendere unici digest uguali.',
+  'glossary.pepper.term': 'Pepper',
+  'glossary.pepper.def':
+    'Segreto applicativo, non memorizzato accanto all’hash, combinato con la password; integra ma non sostituisce il salt.',
+  'glossary.kdf.term': 'KDF (Key Derivation Function)',
+  'glossary.kdf.def':
+    'Funzione che deriva chiavi da un segreto; per le password usa costo e memoria elevati (bcrypt, scrypt, Argon2, PBKDF2) per rallentare gli attacchi.',
+  'glossary.hmac.term': 'HMAC',
+  'glossary.hmac.def':
+    'Codice di autenticazione del messaggio basato su hash e chiave segreta: fornisce integrità e autenticità, non riservatezza.',
+  'glossary.symmetric-encryption.term': 'Cifratura simmetrica',
+  'glossary.symmetric-encryption.def':
+    'Cifratura in cui la stessa chiave segreta cifra e decifra (es. AES); richiede uno scambio sicuro della chiave.',
+  'glossary.asymmetric-encryption.term': 'Cifratura asimmetrica',
+  'glossary.asymmetric-encryption.def':
+    'Schema con coppia di chiavi: la chiave pubblica cifra o verifica, quella privata decifra o firma (es. RSA, curve ellittiche).',
+  'glossary.public-key.term': 'Chiave pubblica',
+  'glossary.public-key.def':
+    'Parte distribuibile di una coppia asimmetrica; verifica le firme o cifra i messaggi destinati al detentore della chiave privata.',
+  'glossary.private-key.term': 'Chiave privata',
+  'glossary.private-key.def':
+    'Parte segreta di una coppia asimmetrica; firma o decifra e non va mai divulgata.',
+  'glossary.digital-signature.term': 'Firma digitale',
+  'glossary.digital-signature.def':
+    'Valore prodotto con una chiave privata che prova origine e integrità di un dato e si verifica con la chiave pubblica.',
+  'glossary.ciphertext.term': 'Testo cifrato',
+  'glossary.ciphertext.def':
+    'Dato risultante dalla cifratura; senza la chiave corretta non rivela il contenuto originale.',
+  'glossary.plaintext.term': 'Testo in chiaro',
+  'glossary.plaintext.def':
+    'Dato leggibile prima della cifratura o dopo la decifratura.',
+  'glossary.entropy.term': 'Entropia',
+  'glossary.entropy.def':
+    'Misura dell’imprevedibilità di un valore; chiavi, token e nonce deboli hanno entropia insufficiente e sono indovinabili.',
+  'glossary.encoding-vs-encryption.term': 'Codifica vs cifratura',
+  'glossary.encoding-vs-encryption.def':
+    'La codifica (Base64, esadecimale) è reversibile senza chiave e non protegge; la cifratura richiede una chiave segreta per tornare al chiaro.',
+
+  // --- HTTP ---
+  'glossary.http-method.term': 'Metodo HTTP',
+  'glossary.http-method.def':
+    'Verbo della richiesta (GET, POST, PUT, DELETE…) che indica l’azione; non è un controllo di sicurezza di per sé.',
+  'glossary.status-code.term': 'Codice di stato',
+  'glossary.status-code.def':
+    'Numero a tre cifre dell’esito della risposta: 2xx successo, 3xx reindirizzamento, 4xx errore del client, 5xx errore del server.',
+  'glossary.request-header.term': 'Header di richiesta',
+  'glossary.request-header.def':
+    'Campo inviato dal client (es. Host, Cookie, Authorization) che qualifica la richiesta; molti sono controllabili dall’utente.',
+  'glossary.response-header.term': 'Header di risposta',
+  'glossary.response-header.def':
+    'Campo inviato dal server (es. Set-Cookie, Content-Security-Policy) che istruisce il browser sul trattamento della risposta.',
+  'glossary.content-type.term': 'Content-Type',
+  'glossary.content-type.def':
+    'Header che dichiara il tipo di media del corpo; un valore errato può portare il browser a interpretare i dati in modo pericoloso.',
+  'glossary.location-header.term': 'Location',
+  'glossary.location-header.def':
+    'Header di risposta che indica la destinazione di un reindirizzamento 3xx; un valore controllato dall’utente può generare open redirect.',
+  'glossary.cache-control.term': 'Cache-Control',
+  'glossary.cache-control.def':
+    'Header che regola la memorizzazione nelle cache; risposte sensibili senza no-store possono essere conservate e riesposte.',
+  'glossary.redirect.term': 'Reindirizzamento',
+  'glossary.redirect.def':
+    'Risposta che invia il client a un’altra URL (3xx + Location); va limitato a destinazioni attese per evitare abusi.',
+  'glossary.idempotency.term': 'Idempotenza',
+  'glossary.idempotency.def':
+    'Proprietà per cui ripetere la stessa richiesta non cambia ulteriormente lo stato; GET, PUT e DELETE sono idempotenti, POST no.',
+
+  // --- Token ---
+  'glossary.rs256.term': 'RS256',
+  'glossary.rs256.def':
+    'Firma JWT asimmetrica RSA con SHA-256: si verifica con la chiave pubblica. Confonderla con HS256 abilita attacchi di key confusion.',
+  'glossary.jws.term': 'JWS (JSON Web Signature)',
+  'glossary.jws.def':
+    'Struttura che racchiude payload e firma di un JWT; definisce come header, payload e firma sono codificati e protetti.',
+  'glossary.bearer-token.term': 'Bearer token',
+  'glossary.bearer-token.def':
+    'Token che concede accesso a chiunque lo presenti, senza ulteriore prova di possesso; va protetto in transito e a riposo.',
+  'glossary.access-token.term': 'Access token',
+  'glossary.access-token.def':
+    'Credenziale di breve durata che autorizza l’accesso a una risorsa; limitarne la validità riduce l’impatto di una fuga.',
+  'glossary.refresh-token.term': 'Refresh token',
+  'glossary.refresh-token.def':
+    'Credenziale di lunga durata usata per ottenere nuovi access token; la sua compromissione è più grave e richiede revoca.',
+  'glossary.aud.term': 'aud (audience)',
+  'glossary.aud.def':
+    'Claim che indica i destinatari previsti del token; non validarlo permette di riusare un token su un servizio diverso.',
+  'glossary.iss.term': 'iss (issuer)',
+  'glossary.iss.def':
+    'Claim che identifica l’emittente del token; va confrontato con un emittente atteso prima di fidarsi dei claim.',
+  'glossary.iat.term': 'iat (issued at)',
+  'glossary.iat.def':
+    'Claim con l’istante di emissione del token; utile per politiche di freschezza insieme a exp e nbf.',
+  'glossary.kid.term': 'kid (key id)',
+  'glossary.kid.def':
+    'Header JWS che seleziona la chiave di verifica; se controllato senza validazione può indirizzare verso chiavi arbitrarie.',
+  'glossary.jwks.term': 'JWKS',
+  'glossary.jwks.def':
+    'Insieme di chiavi pubbliche pubblicato dall’emittente per verificare le firme; va recuperato da una fonte fidata.',
+
+  // --- Cookie ---
+  'glossary.set-cookie.term': 'Set-Cookie',
+  'glossary.set-cookie.def':
+    'Header di risposta che crea o aggiorna un cookie e ne definisce gli attributi (Secure, HttpOnly, SameSite, scadenza).',
+  'glossary.session-cookie.term': 'Cookie di sessione',
+  'glossary.session-cookie.def':
+    'Cookie senza scadenza esplicita, rimosso alla chiusura del contesto del browser; tipico identificatore di sessione.',
+  'glossary.domain-attribute.term': 'Attributo Domain',
+  'glossary.domain-attribute.def':
+    'Attributo che estende il cookie ai sottodomini; ampliarlo troppo aumenta la superficie di esposizione.',
+  'glossary.path-attribute.term': 'Attributo Path',
+  'glossary.path-attribute.def':
+    'Attributo che limita l’invio del cookie a un percorso; è un confine di raggruppamento, non un controllo di sicurezza robusto.',
+
+  // --- CSP ---
+  'glossary.script-src.term': 'script-src',
+  'glossary.script-src.def':
+    'Direttiva CSP che elenca le origini da cui è lecito caricare script; sostituisce default-src per gli script.',
+  'glossary.frame-ancestors.term': 'frame-ancestors',
+  'glossary.frame-ancestors.def':
+    'Direttiva CSP che indica chi può incorniciare la pagina; difende dal clickjacking al posto di X-Frame-Options.',
+  'glossary.object-src-none.term': "object-src 'none'",
+  'glossary.object-src-none.def':
+    'Direttiva che blocca plugin e oggetti incorporati, riducendo una classe di vettori legacy.',
+  'glossary.strict-dynamic.term': 'strict-dynamic',
+  'glossary.strict-dynamic.def':
+    'Parola chiave che propaga la fiducia da uno script con nonce o hash agli script che carica, ignorando le allowlist di host.',
+  'glossary.report-uri.term': 'report-uri / report-to',
+  'glossary.report-uri.def':
+    'Meccanismi che inviano segnalazioni di violazione CSP a un endpoint; aiutano a tarare la policy in modalità report-only.',
+  'glossary.unsafe-eval.term': 'unsafe-eval',
+  'glossary.unsafe-eval.def':
+    'Parola chiave che consente eval e costrutti equivalenti; abilitarla indebolisce le protezioni della CSP.',
+
+  // --- CORS ---
+  'glossary.origin-header.term': 'Origin (header)',
+  'glossary.origin-header.def':
+    'Header inviato dal browser nelle richieste cross-origin; il server decide la risposta CORS ma non deve fidarsene come identità.',
+  'glossary.acam.term': 'Access-Control-Allow-Methods',
+  'glossary.acam.def':
+    'Header di risposta al preflight che elenca i metodi HTTP ammessi per la richiesta cross-origin effettiva.',
+  'glossary.acah.term': 'Access-Control-Allow-Headers',
+  'glossary.acah.def':
+    'Header di risposta al preflight che elenca gli header di richiesta non semplici ammessi.',
+  'glossary.simple-request.term': 'Richiesta semplice',
+  'glossary.simple-request.def':
+    'Richiesta cross-origin che non richiede preflight perché usa metodi e header entro un insieme ristretto.',
+  'glossary.null-origin.term': 'Origin: null',
+  'glossary.null-origin.def':
+    'Valore di origine in contesti sandbox o opachi; rifletterlo insieme alle credenziali è una configurazione insicura.',
+  'glossary.vary-origin.term': 'Vary: Origin',
+  'glossary.vary-origin.def':
+    'Header che indica alle cache che la risposta dipende dall’origine; omesso con ACAO dinamico può causare avvelenamento della cache.',
+
+  // --- Codifiche ---
+  'glossary.url-encoding.term': 'URL encoding',
+  'glossary.url-encoding.def':
+    'Rappresentazione percent-encoding dei caratteri non sicuri in una URL; va applicata e validata in modo coerente.',
+  'glossary.html-entity.term': 'Entità HTML',
+  'glossary.html-entity.def':
+    'Sequenza (es. &lt;) che rappresenta un carattere in HTML; l’escaping contestuale previene l’interpretazione come markup.',
+  'glossary.base64url.term': 'Base64url',
+  'glossary.base64url.def':
+    'Variante di Base64 sicura per URL e nomi file, che sostituisce + e / e omette il padding; usata nei JWT.',
+  'glossary.utf8.term': 'UTF-8',
+  'glossary.utf8.def':
+    'Codifica a lunghezza variabile di Unicode; interpretazioni errate dei byte possono aggirare filtri basati su stringhe.',
+  'glossary.double-encoding.term': 'Doppia codifica',
+  'glossary.double-encoding.def':
+    'Codificare due volte un input (es. %252e) per superare un controllo che decodifica una sola volta prima della validazione.',
+  'glossary.unicode-normalization.term': 'Normalizzazione Unicode',
+  'glossary.unicode-normalization.def':
+    'Riduzione di sequenze Unicode equivalenti a una forma canonica; se manca o è incoerente, caratteri diversi possono collassare o eludere i controlli.',
+
+  // --- DNS ---
+  'glossary.dns.term': 'DNS',
+  'glossary.dns.def':
+    'Sistema che traduce nomi di dominio in indirizzi e altri record; di base non autentica le risposte.',
+  'glossary.a-record.term': 'Record A / AAAA',
+  'glossary.a-record.def':
+    'Record che associa un nome a un indirizzo IPv4 (A) o IPv6 (AAAA).',
+  'glossary.cname.term': 'Record CNAME',
+  'glossary.cname.def':
+    'Alias che punta un nome verso un altro nome canonico; un alias verso un servizio non più controllato può favorire il takeover del sottodominio.',
+  'glossary.txt-record.term': 'Record TXT',
+  'glossary.txt-record.def':
+    'Record di testo usato per verifiche di proprietà e politiche (es. SPF, DKIM); va trattato come dato pubblico.',
+  'glossary.dns-resolver.term': 'Resolver DNS',
+  'glossary.dns-resolver.def':
+    'Componente che risolve le query interrogando la gerarchia DNS; la cache riduce le latenze ma può servire dati obsoleti.',
+  'glossary.ttl-dns.term': 'TTL (DNS)',
+  'glossary.ttl-dns.def':
+    'Tempo di vita di un record in cache prima di una nuova risoluzione; valori alti ritardano la propagazione dei cambiamenti.',
+
+  // --- TLS e certificati ---
+  'glossary.tls.term': 'TLS',
+  'glossary.tls.def':
+    'Protocollo che fornisce riservatezza, integrità e autenticazione del server a HTTP e altri protocolli; HTTPS è HTTP su TLS.',
+  'glossary.tls-handshake.term': 'Handshake TLS',
+  'glossary.tls-handshake.def':
+    'Scambio iniziale che negozia versione e cifrari, autentica il server tramite certificato e stabilisce le chiavi di sessione.',
+  'glossary.certificate.term': 'Certificato',
+  'glossary.certificate.def':
+    'Documento firmato che lega una chiave pubblica a un’identità (nome host) e a una validità temporale.',
+  'glossary.ca.term': 'Certification Authority (CA)',
+  'glossary.ca.def':
+    'Entità fidata che emette e firma i certificati; la fiducia nel certificato deriva dalla fiducia nella CA emittente.',
+  'glossary.chain-of-trust.term': 'Catena di fiducia',
+  'glossary.chain-of-trust.def':
+    'Sequenza di certificati dalla foglia alla radice attendibile; la validazione verifica ogni firma e la validità di ciascun anello.',
+  'glossary.sni.term': 'SNI (Server Name Indication)',
+  'glossary.sni.def':
+    'Estensione del ClientHello che indica il nome host richiesto; nel TLS classico viaggia in chiaro.',
+  'glossary.cipher-suite.term': 'Cipher suite',
+  'glossary.cipher-suite.def':
+    'Combinazione di algoritmi negoziata per scambio di chiavi, cifratura e integrità; suite obsolete vanno disabilitate.',
+  'glossary.self-signed.term': 'Certificato autofirmato',
+  'glossary.self-signed.def':
+    'Certificato non emesso da una CA riconosciuta; il browser avverte perché l’identità non è verificabile tramite una radice fidata.',
+  'glossary.x509.term': 'X.509',
+  'glossary.x509.def':
+    'Formato standard dei certificati a chiave pubblica usato in TLS, che definisce campi come soggetto, emittente e validità.',
+  'glossary.san.term': 'SAN (Subject Alternative Name)',
+  'glossary.san.def':
+    'Estensione del certificato che elenca i nomi host validi; i browser moderni usano il SAN, non più il solo Common Name.',
 };
 
 export const studyEn: Catalog = {
@@ -661,4 +909,252 @@ export const studyEn: Catalog = {
   'glossary.canonicalization.term': 'Canonicalization',
   'glossary.canonicalization.def':
     'Reducing an input to its normal form before checks; inconsistent multiple decodes bypass it.',
+
+  // --- Glossary expansion (hashing) ---
+  'glossary.preimage-resistance.term': 'Preimage resistance',
+  'glossary.preimage-resistance.def':
+    'Property whereby, given a digest, it is computationally infeasible to find an input that produces it.',
+  'glossary.second-preimage.term': 'Second preimage',
+  'glossary.second-preimage.def':
+    'Property whereby, given an input, it is infeasible to find another with the same digest; distinct from collision resistance.',
+  'glossary.md5.term': 'MD5',
+  'glossary.md5.def':
+    'A 128-bit hash function with known practical collisions: unfit for adversarial integrity checks or signatures.',
+  'glossary.sha256.term': 'SHA-256',
+  'glossary.sha256.def':
+    'A SHA-2 family hash function with a 256-bit digest, used here for educational integrity comparisons.',
+  'glossary.sha1.term': 'SHA-1',
+  'glossary.sha1.def':
+    'A 160-bit hash function with demonstrated collisions: deprecated for signatures and certificates.',
+  'glossary.checksum.term': 'Checksum',
+  'glossary.checksum.def':
+    'A control value to detect accidental errors; unlike a cryptographic hash it does not resist intentional tampering.',
+
+  // --- Cryptography (crypto) ---
+  'glossary.salt.term': 'Salt',
+  'glossary.salt.def':
+    'A unique random value added to a password before hashing to defeat precomputed tables and make equal passwords hash differently.',
+  'glossary.pepper.term': 'Pepper',
+  'glossary.pepper.def':
+    'An application secret, not stored next to the hash, combined with the password; it complements but does not replace the salt.',
+  'glossary.kdf.term': 'KDF (Key Derivation Function)',
+  'glossary.kdf.def':
+    'A function that derives keys from a secret; for passwords it uses high cost and memory (bcrypt, scrypt, Argon2, PBKDF2) to slow attacks.',
+  'glossary.hmac.term': 'HMAC',
+  'glossary.hmac.def':
+    'A hash-based message authentication code using a secret key: it provides integrity and authenticity, not confidentiality.',
+  'glossary.symmetric-encryption.term': 'Symmetric encryption',
+  'glossary.symmetric-encryption.def':
+    'Encryption where the same secret key encrypts and decrypts (e.g. AES); it requires a secure key exchange.',
+  'glossary.asymmetric-encryption.term': 'Asymmetric encryption',
+  'glossary.asymmetric-encryption.def':
+    'A key-pair scheme: the public key encrypts or verifies, the private key decrypts or signs (e.g. RSA, elliptic curves).',
+  'glossary.public-key.term': 'Public key',
+  'glossary.public-key.def':
+    'The shareable part of an asymmetric pair; it verifies signatures or encrypts messages for the private-key holder.',
+  'glossary.private-key.term': 'Private key',
+  'glossary.private-key.def':
+    'The secret part of an asymmetric pair; it signs or decrypts and must never be disclosed.',
+  'glossary.digital-signature.term': 'Digital signature',
+  'glossary.digital-signature.def':
+    'A value produced with a private key that proves a datum’s origin and integrity and is verified with the public key.',
+  'glossary.ciphertext.term': 'Ciphertext',
+  'glossary.ciphertext.def':
+    'The output of encryption; without the correct key it does not reveal the original content.',
+  'glossary.plaintext.term': 'Plaintext',
+  'glossary.plaintext.def':
+    'Readable data before encryption or after decryption.',
+  'glossary.entropy.term': 'Entropy',
+  'glossary.entropy.def':
+    'A measure of a value’s unpredictability; weak keys, tokens and nonces have insufficient entropy and are guessable.',
+  'glossary.encoding-vs-encryption.term': 'Encoding vs encryption',
+  'glossary.encoding-vs-encryption.def':
+    'Encoding (Base64, hex) is reversible without a key and offers no protection; encryption needs a secret key to return to plaintext.',
+
+  // --- HTTP ---
+  'glossary.http-method.term': 'HTTP method',
+  'glossary.http-method.def':
+    'The request verb (GET, POST, PUT, DELETE…) stating the action; it is not a security control on its own.',
+  'glossary.status-code.term': 'Status code',
+  'glossary.status-code.def':
+    'The three-digit response outcome: 2xx success, 3xx redirection, 4xx client error, 5xx server error.',
+  'glossary.request-header.term': 'Request header',
+  'glossary.request-header.def':
+    'A client-sent field (e.g. Host, Cookie, Authorization) qualifying the request; many are user-controllable.',
+  'glossary.response-header.term': 'Response header',
+  'glossary.response-header.def':
+    'A server-sent field (e.g. Set-Cookie, Content-Security-Policy) instructing the browser how to handle the response.',
+  'glossary.content-type.term': 'Content-Type',
+  'glossary.content-type.def':
+    'A header declaring the body’s media type; a wrong value can lead the browser to interpret data unsafely.',
+  'glossary.location-header.term': 'Location',
+  'glossary.location-header.def':
+    'A response header giving a 3xx redirect’s target; a user-controlled value can produce an open redirect.',
+  'glossary.cache-control.term': 'Cache-Control',
+  'glossary.cache-control.def':
+    'A header governing cache storage; sensitive responses without no-store may be retained and re-exposed.',
+  'glossary.redirect.term': 'Redirect',
+  'glossary.redirect.def':
+    'A response sending the client to another URL (3xx + Location); it should be limited to expected targets to prevent abuse.',
+  'glossary.idempotency.term': 'Idempotency',
+  'glossary.idempotency.def':
+    'The property whereby repeating the same request does not further change state; GET, PUT and DELETE are idempotent, POST is not.',
+
+  // --- Token ---
+  'glossary.rs256.term': 'RS256',
+  'glossary.rs256.def':
+    'An asymmetric RSA-with-SHA-256 JWT signature verified with the public key. Confusing it with HS256 enables key-confusion attacks.',
+  'glossary.jws.term': 'JWS (JSON Web Signature)',
+  'glossary.jws.def':
+    'The structure wrapping a JWT’s payload and signature; it defines how header, payload and signature are encoded and protected.',
+  'glossary.bearer-token.term': 'Bearer token',
+  'glossary.bearer-token.def':
+    'A token granting access to anyone who presents it, with no further proof of possession; it must be protected in transit and at rest.',
+  'glossary.access-token.term': 'Access token',
+  'glossary.access-token.def':
+    'A short-lived credential authorizing access to a resource; limiting its lifetime reduces the impact of a leak.',
+  'glossary.refresh-token.term': 'Refresh token',
+  'glossary.refresh-token.def':
+    'A long-lived credential used to obtain new access tokens; its compromise is more serious and requires revocation.',
+  'glossary.aud.term': 'aud (audience)',
+  'glossary.aud.def':
+    'A claim naming the token’s intended recipients; failing to validate it lets a token be reused against a different service.',
+  'glossary.iss.term': 'iss (issuer)',
+  'glossary.iss.def':
+    'A claim identifying the token’s issuer; it must be checked against an expected issuer before trusting the claims.',
+  'glossary.iat.term': 'iat (issued at)',
+  'glossary.iat.def':
+    'A claim with the token’s issuance time; useful for freshness policies alongside exp and nbf.',
+  'glossary.kid.term': 'kid (key id)',
+  'glossary.kid.def':
+    'A JWS header selecting the verification key; if attacker-controlled without validation it can point to arbitrary keys.',
+  'glossary.jwks.term': 'JWKS',
+  'glossary.jwks.def':
+    'A set of public keys published by the issuer to verify signatures; it must be fetched from a trusted source.',
+
+  // --- Cookie ---
+  'glossary.set-cookie.term': 'Set-Cookie',
+  'glossary.set-cookie.def':
+    'A response header that creates or updates a cookie and sets its attributes (Secure, HttpOnly, SameSite, expiry).',
+  'glossary.session-cookie.term': 'Session cookie',
+  'glossary.session-cookie.def':
+    'A cookie with no explicit expiry, cleared when the browser context closes; a typical session identifier.',
+  'glossary.domain-attribute.term': 'Domain attribute',
+  'glossary.domain-attribute.def':
+    'An attribute extending a cookie to subdomains; widening it too far increases the exposure surface.',
+  'glossary.path-attribute.term': 'Path attribute',
+  'glossary.path-attribute.def':
+    'An attribute limiting a cookie to a path; it is a grouping boundary, not a robust security control.',
+
+  // --- CSP ---
+  'glossary.script-src.term': 'script-src',
+  'glossary.script-src.def':
+    'A CSP directive listing the origins from which scripts may load; it overrides default-src for scripts.',
+  'glossary.frame-ancestors.term': 'frame-ancestors',
+  'glossary.frame-ancestors.def':
+    'A CSP directive stating who may frame the page; it defends against clickjacking in place of X-Frame-Options.',
+  'glossary.object-src-none.term': "object-src 'none'",
+  'glossary.object-src-none.def':
+    'A directive blocking plugins and embedded objects, removing a class of legacy vectors.',
+  'glossary.strict-dynamic.term': 'strict-dynamic',
+  'glossary.strict-dynamic.def':
+    'A keyword propagating trust from a nonce- or hash-approved script to the scripts it loads, ignoring host allowlists.',
+  'glossary.report-uri.term': 'report-uri / report-to',
+  'glossary.report-uri.def':
+    'Mechanisms that send CSP violation reports to an endpoint; they help tune a policy in report-only mode.',
+  'glossary.unsafe-eval.term': 'unsafe-eval',
+  'glossary.unsafe-eval.def':
+    'A keyword allowing eval and equivalent constructs; enabling it weakens CSP protections.',
+
+  // --- CORS ---
+  'glossary.origin-header.term': 'Origin (header)',
+  'glossary.origin-header.def':
+    'A browser-sent header on cross-origin requests; the server decides the CORS response but must not treat it as identity.',
+  'glossary.acam.term': 'Access-Control-Allow-Methods',
+  'glossary.acam.def':
+    'A preflight response header listing the HTTP methods allowed for the actual cross-origin request.',
+  'glossary.acah.term': 'Access-Control-Allow-Headers',
+  'glossary.acah.def':
+    'A preflight response header listing the non-simple request headers that are allowed.',
+  'glossary.simple-request.term': 'Simple request',
+  'glossary.simple-request.def':
+    'A cross-origin request that needs no preflight because it uses methods and headers within a restricted set.',
+  'glossary.null-origin.term': 'Origin: null',
+  'glossary.null-origin.def':
+    'An origin value in sandboxed or opaque contexts; reflecting it together with credentials is an insecure configuration.',
+  'glossary.vary-origin.term': 'Vary: Origin',
+  'glossary.vary-origin.def':
+    'A header telling caches the response depends on the origin; omitting it with dynamic ACAO can cause cache poisoning.',
+
+  // --- Encodings ---
+  'glossary.url-encoding.term': 'URL encoding',
+  'glossary.url-encoding.def':
+    'The percent-encoding representation of unsafe characters in a URL; it must be applied and validated consistently.',
+  'glossary.html-entity.term': 'HTML entity',
+  'glossary.html-entity.def':
+    'A sequence (e.g. &lt;) representing a character in HTML; contextual escaping prevents it being interpreted as markup.',
+  'glossary.base64url.term': 'Base64url',
+  'glossary.base64url.def':
+    'A URL- and filename-safe Base64 variant that replaces + and / and drops padding; used in JWTs.',
+  'glossary.utf8.term': 'UTF-8',
+  'glossary.utf8.def':
+    'A variable-length encoding of Unicode; mis-interpreting its bytes can bypass string-based filters.',
+  'glossary.double-encoding.term': 'Double encoding',
+  'glossary.double-encoding.def':
+    'Encoding an input twice (e.g. %252e) to slip past a check that decodes only once before validating.',
+  'glossary.unicode-normalization.term': 'Unicode normalization',
+  'glossary.unicode-normalization.def':
+    'Reducing equivalent Unicode sequences to a canonical form; if missing or inconsistent, different characters may collapse or evade checks.',
+
+  // --- DNS ---
+  'glossary.dns.term': 'DNS',
+  'glossary.dns.def':
+    'The system that translates domain names into addresses and other records; by default it does not authenticate answers.',
+  'glossary.a-record.term': 'A / AAAA record',
+  'glossary.a-record.def':
+    'A record mapping a name to an IPv4 (A) or IPv6 (AAAA) address.',
+  'glossary.cname.term': 'CNAME record',
+  'glossary.cname.def':
+    'An alias pointing a name to another canonical name; an alias to a no-longer-controlled service can enable subdomain takeover.',
+  'glossary.txt-record.term': 'TXT record',
+  'glossary.txt-record.def':
+    'A text record used for ownership verification and policies (e.g. SPF, DKIM); treat it as public data.',
+  'glossary.dns-resolver.term': 'DNS resolver',
+  'glossary.dns-resolver.def':
+    'A component that resolves queries by walking the DNS hierarchy; caching cuts latency but can serve stale data.',
+  'glossary.ttl-dns.term': 'TTL (DNS)',
+  'glossary.ttl-dns.def':
+    'How long a record is cached before re-resolution; high values delay the propagation of changes.',
+
+  // --- TLS and certificates ---
+  'glossary.tls.term': 'TLS',
+  'glossary.tls.def':
+    'A protocol giving HTTP and others confidentiality, integrity and server authentication; HTTPS is HTTP over TLS.',
+  'glossary.tls-handshake.term': 'TLS handshake',
+  'glossary.tls-handshake.def':
+    'The initial exchange that negotiates version and ciphers, authenticates the server via its certificate and establishes session keys.',
+  'glossary.certificate.term': 'Certificate',
+  'glossary.certificate.def':
+    'A signed document binding a public key to an identity (hostname) and a validity period.',
+  'glossary.ca.term': 'Certification Authority (CA)',
+  'glossary.ca.def':
+    'A trusted entity that issues and signs certificates; trust in the certificate derives from trust in the issuing CA.',
+  'glossary.chain-of-trust.term': 'Chain of trust',
+  'glossary.chain-of-trust.def':
+    'The sequence of certificates from the leaf to a trusted root; validation checks each signature and each link’s validity.',
+  'glossary.sni.term': 'SNI (Server Name Indication)',
+  'glossary.sni.def':
+    'A ClientHello extension indicating the requested hostname; in classic TLS it travels in cleartext.',
+  'glossary.cipher-suite.term': 'Cipher suite',
+  'glossary.cipher-suite.def':
+    'A negotiated combination of algorithms for key exchange, encryption and integrity; obsolete suites must be disabled.',
+  'glossary.self-signed.term': 'Self-signed certificate',
+  'glossary.self-signed.def':
+    'A certificate not issued by a recognized CA; the browser warns because the identity cannot be verified against a trusted root.',
+  'glossary.x509.term': 'X.509',
+  'glossary.x509.def':
+    'The standard format for public-key certificates used in TLS, defining fields such as subject, issuer and validity.',
+  'glossary.san.term': 'SAN (Subject Alternative Name)',
+  'glossary.san.def':
+    'A certificate extension listing the valid hostnames; modern browsers use the SAN, no longer the Common Name alone.',
 };

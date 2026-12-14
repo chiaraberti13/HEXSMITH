@@ -7,6 +7,22 @@ import { translate } from '../i18n/index.ts';
 const t = (key: string, params?: Record<string, string | number>) =>
   translate('it', key, params);
 
+/** Replica la normalizzazione di ricerca della pagina (minuscole, senza diacritici). */
+const fold = (value: string): string =>
+  value.toLocaleLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+/** Conta le voci che corrispondono a un needle su titolo+definizione (IT). */
+const countMatching = (needle: string): number =>
+  GLOSSARY.filter((term) =>
+    fold(`${t(`${term.i18nBase}.term`)} ${t(`${term.i18nBase}.def`)}`).includes(
+      fold(needle),
+    ),
+  ).length;
+
+/** Conta le voci di una categoria. */
+const countCategory = (category: string): number =>
+  GLOSSARY.filter((term) => term.category === category).length;
+
 describe('GlossaryPage', () => {
   it('shows every term, sorted, with its definition', () => {
     render(<GlossaryPage lang="it" onNavigate={vi.fn()} />);
@@ -24,7 +40,9 @@ describe('GlossaryPage', () => {
     render(<GlossaryPage lang="it" onNavigate={vi.fn()} />);
     const input = screen.getByLabelText(t('glossary.search'));
     fireEvent.change(input, { target: { value: 'HTTPONLY' } });
-    expect(screen.getByText(t('glossary.count', { n: 1 }))).toBeInTheDocument();
+    expect(
+      screen.getByText(t('glossary.count', { n: countMatching('httponly') })),
+    ).toBeInTheDocument();
     fireEvent.change(input, { target: { value: 'zzzz-nessuno' } });
     expect(screen.getByText(t('glossary.empty'))).toBeInTheDocument();
   });
@@ -34,14 +52,16 @@ describe('GlossaryPage', () => {
     fireEvent.click(
       screen.getByRole('button', { name: t('glossary.cat.csp') }),
     );
-    expect(screen.getByText(t('glossary.count', { n: 4 }))).toBeInTheDocument();
+    expect(
+      screen.getByText(t('glossary.count', { n: countCategory('csp') })),
+    ).toBeInTheDocument();
   });
 
   it('links a term to its study module and lab', () => {
     const onNavigate = vi.fn();
     render(<GlossaryPage lang="it" onNavigate={onNavigate} />);
     fireEvent.change(screen.getByLabelText(t('glossary.search')), {
-      target: { value: 'httponly' },
+      target: { value: '__Host-' },
     });
     fireEvent.click(
       screen.getByRole('button', {
