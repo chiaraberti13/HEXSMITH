@@ -106,6 +106,18 @@ export function ArtifactExplorer({ lang }: { lang: Lang }) {
                   <code>{report.signatureExtension ?? '—'}</code>
                 </dd>
               </div>
+              <div>
+                <dt>{t('lab.artifact.mime.extension')}</dt>
+                <dd>
+                  <code>{report.extensionMime ?? '—'}</code>
+                </dd>
+              </div>
+              <div>
+                <dt>{t('lab.artifact.mime.signature')}</dt>
+                <dd>
+                  <code>{report.signatureMime ?? '—'}</code>
+                </dd>
+              </div>
             </dl>
             <p
               className="wf-artifact__verdictrow"
@@ -125,6 +137,7 @@ export function ArtifactExplorer({ lang }: { lang: Lang }) {
               </span>
             </p>
             <p className="wf-sim__note">{t('lab.artifact.ext.note')}</p>
+            <p className="wf-sim__note">{t('lab.artifact.mime.note')}</p>
           </section>
 
           <section className="wf-panel" aria-labelledby="wf-artifact-hash">

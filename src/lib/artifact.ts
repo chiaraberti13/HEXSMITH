@@ -41,6 +41,10 @@ export interface ArtifactReport {
    * the UI says "cannot decide from the signature" rather than implying a match.
    */
   extensionMatches: boolean | null;
+  /** MIME the magic bytes imply (what a browser would sniff), or null if unknown. */
+  signatureMime: string | null;
+  /** MIME the declared extension suggests, or null when the extension is unknown. */
+  extensionMime: string | null;
   hashes: { md5: string; sha1: string; sha256: string };
   /** Printable runs (same as `strings`), capped for display. */
   strings: string[];
@@ -48,21 +52,42 @@ export interface ArtifactReport {
   iocs: ArtifactIoc[];
 }
 
-/** Magic-byte signatures → the extension that content normally carries. */
+/** Magic-byte signatures → the extension and MIME that content normally carries. */
 const SIGNATURES: readonly {
   sig: readonly number[];
   extension: string;
+  mime: string;
 }[] = [
-  { sig: [0x4d, 0x5a], extension: 'exe' },
-  { sig: [0x25, 0x50, 0x44, 0x46], extension: 'pdf' },
-  { sig: [0x89, 0x50, 0x4e, 0x47], extension: 'png' },
-  { sig: [0x50, 0x4b, 0x03, 0x04], extension: 'zip' },
-  { sig: [0x7f, 0x45, 0x4c, 0x46], extension: 'elf' },
+  { sig: [0x4d, 0x5a], extension: 'exe', mime: 'application/x-msdownload' },
+  { sig: [0x25, 0x50, 0x44, 0x46], extension: 'pdf', mime: 'application/pdf' },
+  { sig: [0x89, 0x50, 0x4e, 0x47], extension: 'png', mime: 'image/png' },
+  { sig: [0x50, 0x4b, 0x03, 0x04], extension: 'zip', mime: 'application/zip' },
+  {
+    sig: [0x7f, 0x45, 0x4c, 0x46],
+    extension: 'elf',
+    mime: 'application/x-executable',
+  },
 ];
 
-function signatureExtension(bytes: Uint8Array): string | null {
-  for (const { sig, extension } of SIGNATURES) {
-    if (sig.every((v, i) => bytes[i] === v)) return extension;
+/** Declared extension → the MIME a server would usually label it with. */
+const EXTENSION_MIME: Readonly<Record<string, string>> = {
+  pdf: 'application/pdf',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  gif: 'image/gif',
+  zip: 'application/zip',
+  exe: 'application/x-msdownload',
+  txt: 'text/plain',
+  json: 'application/json',
+  jwt: 'application/jwt',
+  html: 'text/html',
+  csv: 'text/csv',
+};
+
+function signatureOf(bytes: Uint8Array): (typeof SIGNATURES)[number] | null {
+  for (const entry of SIGNATURES) {
+    if (entry.sig.every((v, i) => bytes[i] === v)) return entry;
   }
   return null;
 }
@@ -128,7 +153,8 @@ export async function analyzeArtifact(
   const magic = Array.from(bytes.slice(0, 8), (b) =>
     b.toString(16).padStart(2, '0'),
   ).join(' ');
-  const sigExt = signatureExtension(bytes);
+  const sig = signatureOf(bytes);
+  const sigExt = sig?.extension ?? null;
   const claimed = claimedExtension(name);
   const extensionMatches =
     sigExt === null ? null : claimed === sigExt || aliasMatch(claimed, sigExt);
@@ -149,6 +175,8 @@ export async function analyzeArtifact(
     claimedExtension: claimed,
     signatureExtension: sigExt,
     extensionMatches,
+    signatureMime: sig?.mime ?? null,
+    extensionMime: claimed ? (EXTENSION_MIME[claimed] ?? null) : null,
     hashes: { md5: md5Hex(bytes), sha1, sha256 },
     strings,
     iocs,

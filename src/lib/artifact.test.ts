@@ -12,6 +12,15 @@ describe('analyzeArtifact (EV-04-ART)', () => {
     expect(r.extensionMatches).toBe(false);
     expect(r.detectedType).toMatch(/PE32/);
     expect(r.magicHex.startsWith('4d 5a')).toBe(true);
+    // MIME sniffing: the extension says PDF but the bytes sniff as an executable.
+    expect(r.extensionMime).toBe('application/pdf');
+    expect(r.signatureMime).toBe('application/x-msdownload');
+  });
+
+  it('leaves the signature MIME null for plain text and still maps the extension MIME', async () => {
+    const r = await analyzeArtifact('note.txt', FILES['note.txt']!);
+    expect(r.signatureMime).toBeNull();
+    expect(r.extensionMime).toBe('text/plain');
   });
 
   it('computes hashes that match an independent implementation', async () => {

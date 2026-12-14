@@ -250,6 +250,10 @@ export const learningIt: Catalog = {
     'Firma non riconosciuta: non si può decidere dall’estensione soltanto.',
   'lab.artifact.ext.note':
     'L’estensione e il nome sono scelti da chi crea il file: non sono una prova del contenuto. La firma descrive i byte, ma non il comportamento.',
+  'lab.artifact.mime.extension': 'MIME atteso dall’estensione',
+  'lab.artifact.mime.signature': 'MIME dedotto dalla firma (sniffing)',
+  'lab.artifact.mime.note':
+    'Un browser può “annusare” (sniffing) il tipo dai byte e ignorare il Content-Type dichiarato: se i due MIME divergono, il contenuto può essere interpretato in modo inatteso. L’header di risposta X-Content-Type-Options: nosniff disattiva lo sniffing.',
   'lab.artifact.hashes': 'Impronte (hash)',
   'lab.artifact.strings': 'Stringhe leggibili',
   'lab.artifact.strings.empty': 'Nessuna sequenza stampabile significativa.',
@@ -1097,6 +1101,10 @@ export const learningEn: Catalog = {
     'Unknown signature: it cannot be decided from the extension alone.',
   'lab.artifact.ext.note':
     'The extension and name are chosen by whoever makes the file: they are not evidence of the content. The signature describes the bytes, but not the behaviour.',
+  'lab.artifact.mime.extension': 'MIME expected from the extension',
+  'lab.artifact.mime.signature': 'MIME inferred from the signature (sniffing)',
+  'lab.artifact.mime.note':
+    'A browser may “sniff” the type from the bytes and ignore the declared Content-Type: when the two MIME types diverge, the content can be interpreted in an unexpected way. The response header X-Content-Type-Options: nosniff turns sniffing off.',
   'lab.artifact.hashes': 'Fingerprints (hashes)',
   'lab.artifact.strings': 'Readable strings',
   'lab.artifact.strings.empty': 'No meaningful printable run.',
