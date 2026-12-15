@@ -183,6 +183,37 @@ export async function analyzeArtifact(
   };
 }
 
+/**
+ * Indicator redaction for safe sharing. Two real, standard transforms applied
+ * to the (synthetic) indicator values:
+ *  - 'defang' neutralises the indicator so it is not clickable or auto-fetched
+ *    in a recipient's tools (`http`→`hxxp`, every `.`→`[.]`), the convention
+ *    used in threat-intel reports.
+ *  - 'mask' removes the value entirely, keeping only its kind, for a report
+ *    shared outside a trust boundary.
+ * 'none' leaves the value as observed. Nothing here fetches or resolves the
+ * indicator; it is pure text transformation.
+ */
+export type RedactionMode = 'none' | 'defang' | 'mask';
+
+export function defangValue(value: string): string {
+  return value.replace(/^https?/i, (m) => (m.length === 5 ? 'hxxps' : 'hxxp'));
+}
+
+export function redactIoc(ioc: ArtifactIoc, mode: RedactionMode): string {
+  if (mode === 'mask') return `[redacted:${ioc.kind}]`;
+  if (mode === 'defang') return defangValue(ioc.value).replace(/\./g, '[.]');
+  return ioc.value;
+}
+
+/** A copy-ready block of the indicators under the chosen redaction mode. */
+export function redactedIocReport(
+  iocs: readonly ArtifactIoc[],
+  mode: RedactionMode,
+): string {
+  return iocs.map((ioc) => `${ioc.kind}\t${redactIoc(ioc, mode)}`).join('\n');
+}
+
 /** A few benign extension aliases so a real match is not flagged as a mismatch. */
 function aliasMatch(claimed: string | null, sigExt: string): boolean {
   if (!claimed) return false;

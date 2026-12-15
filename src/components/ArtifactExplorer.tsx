@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { FILES, FILE_NAMES } from '../lib/vterm.ts';
-import { analyzeArtifact, type ArtifactReport } from '../lib/artifact.ts';
+import {
+  analyzeArtifact,
+  redactIoc,
+  redactedIocReport,
+  type ArtifactReport,
+  type RedactionMode,
+} from '../lib/artifact.ts';
 import { translate, type Lang } from '../i18n/index.ts';
 
 /**
@@ -17,6 +23,7 @@ export function ArtifactExplorer({ lang }: { lang: Lang }) {
     translate(lang, key, params);
   const [name, setName] = useState<string>(FILE_NAMES[0] ?? '');
   const [report, setReport] = useState<ArtifactReport | null>(null);
+  const [redaction, setRedaction] = useState<RedactionMode>('none');
 
   useEffect(() => {
     let active = true;
@@ -181,20 +188,49 @@ export function ArtifactExplorer({ lang }: { lang: Lang }) {
               {t('lab.artifact.iocs')}
             </h3>
             {report.iocs.length > 0 ? (
-              <ul className="wf-artifact__iocs">
-                {report.iocs.map((ioc) => (
-                  <li key={`${ioc.kind}:${ioc.value}`}>
-                    <span className="wf-chip">
-                      {t(`lab.artifact.ioc.${ioc.kind}`)}
-                    </span>{' '}
-                    <code>{ioc.value}</code>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <label className="wf-lab__select">
+                  <span>{t('lab.artifact.redact')}</span>
+                  <select
+                    className="wf-select"
+                    value={redaction}
+                    onChange={(e) =>
+                      setRedaction(e.target.value as RedactionMode)
+                    }
+                  >
+                    {(['none', 'defang', 'mask'] as const).map((m) => (
+                      <option key={m} value={m}>
+                        {t(`lab.artifact.redact.${m}`)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <ul className="wf-artifact__iocs">
+                  {report.iocs.map((ioc) => (
+                    <li key={`${ioc.kind}:${ioc.value}`}>
+                      <span className="wf-chip">
+                        {t(`lab.artifact.ioc.${ioc.kind}`)}
+                      </span>{' '}
+                      <code>{redactIoc(ioc, redaction)}</code>
+                    </li>
+                  ))}
+                </ul>
+                {redaction !== 'none' && (
+                  <>
+                    <h4 className="wf-study__h">
+                      {t('lab.artifact.redact.report')}
+                    </h4>
+                    <pre className="wf-output wf-lab__header">
+                      <code>{redactedIocReport(report.iocs, redaction)}</code>
+                    </pre>
+                  </>
+                )}
+              </>
             ) : (
               <p className="wf-sim__note">{t('lab.artifact.iocs.empty')}</p>
             )}
             <p className="wf-sim__note">{t('lab.artifact.iocs.note')}</p>
+            <p className="wf-sim__note">{t('lab.artifact.redact.note')}</p>
           </section>
 
           <section className="wf-panel" role="note">

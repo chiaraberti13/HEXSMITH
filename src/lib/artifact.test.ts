@@ -2,7 +2,14 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { textToBytes } from '../core/index.ts';
 import { FILES } from './vterm.ts';
-import { analyzeArtifact, extractIocs } from './artifact.ts';
+import {
+  analyzeArtifact,
+  defangValue,
+  extractIocs,
+  redactIoc,
+  redactedIocReport,
+  type ArtifactIoc,
+} from './artifact.ts';
 
 describe('analyzeArtifact (EV-04-ART)', () => {
   it('flags the extension/signature mismatch of the synthetic invoice.pdf (a PE32)', async () => {
@@ -102,5 +109,48 @@ describe('extractIocs', () => {
       false,
     );
     expect(iocs).toContainEqual({ kind: 'ipv4', value: '10.0.0.1' });
+  });
+});
+
+describe('indicator redaction (EV-04-ART)', () => {
+  const url: ArtifactIoc = {
+    kind: 'url',
+    value: 'https://consegna-demo.example/update.bin',
+  };
+  const ip: ArtifactIoc = { kind: 'ipv4', value: '198.51.100.7' };
+  const domain: ArtifactIoc = {
+    kind: 'domain',
+    value: 'consegna-demo.example',
+  };
+
+  it('defang neutralises the scheme and every dot', () => {
+    expect(defangValue('https://a.example')).toBe('hxxps://a.example');
+    expect(defangValue('http://a.example')).toBe('hxxp://a.example');
+    expect(redactIoc(url, 'defang')).toBe(
+      'hxxps://consegna-demo[.]example/update[.]bin',
+    );
+    expect(redactIoc(ip, 'defang')).toBe('198[.]51[.]100[.]7');
+    // a defanged indicator is no longer a clickable/fetchable URL
+    expect(redactIoc(url, 'defang')).not.toContain('https://');
+  });
+
+  it('mask removes the value and keeps only the kind', () => {
+    expect(redactIoc(url, 'mask')).toBe('[redacted:url]');
+    expect(redactIoc(domain, 'mask')).toBe('[redacted:domain]');
+    expect(redactIoc(ip, 'mask')).not.toContain('198');
+  });
+
+  it('none leaves the observed value unchanged', () => {
+    expect(redactIoc(url, 'none')).toBe(url.value);
+  });
+
+  it('builds a copy-ready block under the chosen mode', () => {
+    const report = redactedIocReport([url, ip], 'defang');
+    expect(report).toBe(
+      'url\thxxps://consegna-demo[.]example/update[.]bin\nipv4\t198[.]51[.]100[.]7',
+    );
+    expect(redactedIocReport([url, ip], 'mask')).toBe(
+      'url\t[redacted:url]\nipv4\t[redacted:ipv4]',
+    );
   });
 });

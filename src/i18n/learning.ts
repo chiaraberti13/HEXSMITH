@@ -264,6 +264,13 @@ export const learningIt: Catalog = {
   'lab.artifact.ioc.url': 'URL',
   'lab.artifact.ioc.ipv4': 'IPv4',
   'lab.artifact.ioc.domain': 'Dominio',
+  'lab.artifact.redact': 'Redazione degli indicatori',
+  'lab.artifact.redact.none': 'Nessuna',
+  'lab.artifact.redact.defang': 'Defang',
+  'lab.artifact.redact.mask': 'Mascheratura',
+  'lab.artifact.redact.report': 'Indicatori da condividere',
+  'lab.artifact.redact.note':
+    'Il defang neutralizza l’indicatore (hxxp, [.]) così non è cliccabile o recuperato dagli strumenti di chi legge; la mascheratura rimuove il valore e tiene solo il tipo. Trasformazioni locali su dati sintetici.',
   'lab.artifact.debrief': 'Debrief',
   'lab.artifact.debrief.observed': 'Cosa hai osservato',
   'lab.artifact.observed.o1':
@@ -1304,6 +1311,13 @@ export const learningEn: Catalog = {
   'lab.artifact.ioc.url': 'URL',
   'lab.artifact.ioc.ipv4': 'IPv4',
   'lab.artifact.ioc.domain': 'Domain',
+  'lab.artifact.redact': 'Indicator redaction',
+  'lab.artifact.redact.none': 'None',
+  'lab.artifact.redact.defang': 'Defang',
+  'lab.artifact.redact.mask': 'Mask',
+  'lab.artifact.redact.report': 'Indicators to share',
+  'lab.artifact.redact.note':
+    'Defang neutralises the indicator (hxxp, [.]) so it is not clickable or fetched by a reader’s tools; masking removes the value and keeps only the kind. Local transforms on synthetic data.',
   'lab.artifact.debrief': 'Debrief',
   'lab.artifact.debrief.observed': 'What you observed',
   'lab.artifact.observed.o1':

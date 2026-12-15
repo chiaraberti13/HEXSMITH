@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { ArtifactExplorer } from './ArtifactExplorer.tsx';
 
 describe('ArtifactExplorer', () => {
@@ -25,5 +25,21 @@ describe('ArtifactExplorer', () => {
     });
     const verdict = await screen.findByRole('status');
     expect(verdict).toHaveAttribute('data-verdict', 'unknown');
+  });
+
+  it('defangs indicators for safe sharing when redaction is enabled', async () => {
+    const { container } = render(<ArtifactExplorer lang="en" />);
+    await screen.findByRole('status');
+    fireEvent.change(screen.getByLabelText('Indicator redaction'), {
+      target: { value: 'defang' },
+    });
+    // Scope to the indicator list (the raw URL also appears in the strings block).
+    const iocs = within(container.querySelector('.wf-artifact__iocs')!);
+    expect(
+      iocs.getByText('hxxp://consegna-demo[.]example/update[.]bin'),
+    ).toBeInTheDocument();
+    expect(
+      iocs.queryByText('http://consegna-demo.example/update.bin'),
+    ).toBeNull();
   });
 });

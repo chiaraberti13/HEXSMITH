@@ -28,6 +28,12 @@ test('artifact explorer: real analysis of a synthetic file, no external network'
   ).toBeVisible();
   await expect(iocs.getByText('198.51.100.7')).toBeVisible();
 
+  // redaction: defang neutralises the indicators for safe sharing
+  await page.getByLabel('Redazione degli indicatori').selectOption('defang');
+  await expect(
+    iocs.getByText('hxxp://consegna-demo[.]example/update[.]bin'),
+  ).toBeVisible();
+
   // a plain-text artifact: the signature cannot decide a match
   await page.getByLabel('Artefatto').selectOption('note.txt');
   await expect(verdict).toHaveAttribute('data-verdict', 'unknown');
