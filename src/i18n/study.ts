@@ -584,6 +584,24 @@ export const studyIt: Catalog = {
   'glossary.san.term': 'SAN (Subject Alternative Name)',
   'glossary.san.def':
     'Estensione del certificato che elenca i nomi host validi; i browser moderni usano il SAN, non più il solo Common Name.',
+  'glossary.xss.term': 'XSS (Cross-Site Scripting)',
+  'glossary.xss.def':
+    'Vulnerabilità in cui un valore controllato dall’attaccante viene interpretato come codice (script o gestore di evento) nel browser della vittima. La difesa primaria è la codifica dell’output adatta al contesto; CSP è una mitigazione a più livelli, non una sanitizzazione. CWE-79.',
+  'glossary.sqli.term': 'SQL injection (SQLi)',
+  'glossary.sqli.def':
+    'Vulnerabilità in cui l’input dell’utente altera la struttura di una query SQL (tautologia, commento, UNION, istruzione concatenata). La difesa robusta è la query parametrica; l’escape degli apici è fragile e inutile in contesto numerico. CWE-89 / OWASP A03:2021.',
+  'glossary.csrf.term': 'CSRF (Cross-Site Request Forgery)',
+  'glossary.csrf.def':
+    'Vulnerabilità in cui una richiesta cross-site forgiata sfrutta l’autorità ambientale della vittima (il cookie allegato automaticamente) per eseguire un’azione di stato. Difese: token sincronizzatore, verifica dell’Origin, cookie SameSite. CWE-352 / OWASP A01:2021.',
+  'glossary.output-encoding.term': 'Codifica dell’output',
+  'glossary.output-encoding.def':
+    'Trasformazione di un dato secondo le regole dei metacaratteri del contesto di destinazione (corpo HTML, attributo, stringa JavaScript, URL) affinché resti dato e non diventi codice. È la difesa principale contro l’XSS e dipende dal contesto; è cosa diversa dalla validazione dell’input.',
+  'glossary.parameterized-query.term': 'Query parametrica',
+  'glossary.parameterized-query.def':
+    'Query con segnaposto associati (prepared statement) in cui il valore è legato come dato e non entra mai nella struttura SQL. È la difesa robusta contro la SQL injection, diversa e più sicura del semplice escape dei caratteri.',
+  'glossary.synchronizer-token.term': 'Token sincronizzatore (anti-CSRF)',
+  'glossary.synchronizer-token.def':
+    'Valore segreto e imprevedibile, legato alla sessione o alla richiesta, che il server pretende e che un altro sito non può leggere (per la Same-Origin Policy): una richiesta cross-site forgiata non può includerlo e viene rifiutata.',
 };
 
 export const studyEn: Catalog = {
@@ -1157,4 +1175,22 @@ export const studyEn: Catalog = {
   'glossary.san.term': 'SAN (Subject Alternative Name)',
   'glossary.san.def':
     'A certificate extension listing the valid hostnames; modern browsers use the SAN, no longer the Common Name alone.',
+  'glossary.xss.term': 'XSS (Cross-Site Scripting)',
+  'glossary.xss.def':
+    'A vulnerability where an attacker-controlled value is interpreted as code (a script or an event handler) in the victim’s browser. The primary defense is context-aware output encoding; CSP is a defense-in-depth mitigation, not sanitisation. CWE-79.',
+  'glossary.sqli.term': 'SQL injection (SQLi)',
+  'glossary.sqli.def':
+    'A vulnerability where user input changes the structure of an SQL query (tautology, comment, UNION, stacked statement). The robust defense is a parameterised query; quote-escaping is fragile and useless in a numeric context. CWE-89 / OWASP A03:2021.',
+  'glossary.csrf.term': 'CSRF (Cross-Site Request Forgery)',
+  'glossary.csrf.def':
+    'A vulnerability where a forged cross-site request abuses the victim’s ambient authority (the automatically attached cookie) to perform a state-changing action. Defenses: synchroniser token, Origin check, SameSite cookies. CWE-352 / OWASP A01:2021.',
+  'glossary.output-encoding.term': 'Output encoding',
+  'glossary.output-encoding.def':
+    'Transforming a value to the metacharacter rules of its destination context (HTML body, attribute, JavaScript string, URL) so it stays data and does not become code. It is the main defense against XSS and is context-dependent; it is distinct from input validation.',
+  'glossary.parameterized-query.term': 'Parameterised query',
+  'glossary.parameterized-query.def':
+    'A query with bound placeholders (a prepared statement) where the value is bound as data and never enters the SQL structure. It is the robust defense against SQL injection, distinct from and safer than simply escaping characters.',
+  'glossary.synchronizer-token.term': 'Synchroniser token (anti-CSRF)',
+  'glossary.synchronizer-token.def':
+    'A secret, unpredictable value tied to the session or request that the server requires and another site cannot read (due to the Same-Origin Policy): a forged cross-site request cannot include it and is rejected.',
 };

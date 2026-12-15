@@ -23,6 +23,7 @@ export const GLOSSARY_CATEGORIES = [
   'encoding',
   'dns',
   'tls',
+  'vuln',
 ] as const;
 export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number];
 
@@ -132,6 +133,12 @@ const CATEGORY_OF: Readonly<Record<string, GlossaryCategory>> = {
   'self-signed': 'tls',
   x509: 'tls',
   san: 'tls',
+  xss: 'vuln',
+  sqli: 'vuln',
+  csrf: 'vuln',
+  'output-encoding': 'vuln',
+  'parameterized-query': 'vuln',
+  'synchronizer-token': 'vuln',
 };
 
 const IDS = [
@@ -240,6 +247,12 @@ const IDS = [
   'self-signed',
   'x509',
   'san',
+  'xss',
+  'sqli',
+  'csrf',
+  'output-encoding',
+  'parameterized-query',
+  'synchronizer-token',
 ] as const;
 
 export type GlossaryId = (typeof IDS)[number];
