@@ -120,6 +120,12 @@ export const LABS: readonly LabDef[] = [
     ],
   },
   {
+    id: 'traffic',
+    i18nBase: 'lab.traffic',
+    toolIds: [],
+    glossary: ['dns', 'a-record', 'sni', 'tls', 'tls-handshake', 'http-host'],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

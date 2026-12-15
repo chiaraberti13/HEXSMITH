@@ -474,6 +474,74 @@ export const learningIt: Catalog = {
     'Che il comportamento modellato valga per ogni browser e configurazione: i default SameSite e le eccezioni variano.',
   'lab.csrf.limit':
     'Modello didattico su dati sintetici: riproduce le regole dei cookie e il controllo del server per un insieme chiuso di casi, non invia richieste e non sostituisce un test reale.',
+  'hint.lab.traffic':
+    'Scorri una cattura sintetica di due flussi e seleziona un frame: i dissettori reali decodificano i byte (DNS, SNI TLS, intestazioni HTTP) su dati inventati. Nessuna cattura e nessuna rete reale.',
+  'lab.traffic.title': 'Ispettore del traffico: cosa si vede sul filo',
+  'lab.traffic.intro':
+    'Una vista tipo Wireshark su una cattura sintetica di due flussi. I dissettori qui sotto sono parser reali dei formati di rete (messaggio DNS, estensione SNI del TLS, intestazioni HTTP) applicati solo a dati inventati (host `.example`, indirizzi RFC 5737). Niente viene catturato né inviato: non c’è rete. L’unico ingresso sono i byte della cattura.',
+  'lab.traffic.sim': 'Simulazione',
+  'lab.traffic.timeline': 'Linea temporale dei frame',
+  'lab.traffic.flow': 'Flusso',
+  'lab.traffic.kind.dns-query': 'Query DNS',
+  'lab.traffic.kind.dns-response': 'Risposta DNS',
+  'lab.traffic.kind.tls-clienthello': 'TLS ClientHello',
+  'lab.traffic.kind.tls-appdata': 'TLS Application Data',
+  'lab.traffic.kind.http-request': 'Richiesta HTTP',
+  'lab.traffic.kind.http-response': 'Risposta HTTP',
+  'lab.traffic.detail': 'Dettaglio del frame',
+  'lab.traffic.opaque':
+    'Record cifrato: il contenuto è opaco. Da questa cattura non si può dissezionare il payload: il TLS protegge i dati applicativi.',
+  'lab.traffic.computed': 'calcolato dai byte',
+  'lab.traffic.given': 'metadato',
+  'lab.traffic.field.dns.qname': 'Nome richiesto (QNAME)',
+  'lab.traffic.field.dns.qtype': 'Tipo di record',
+  'lab.traffic.field.dns.answer': 'Indirizzo risolto',
+  'lab.traffic.field.dns.ttl': 'TTL',
+  'lab.traffic.field.tls.sni': 'SNI (server_name)',
+  'lab.traffic.field.tls.version': 'Versione TLS',
+  'lab.traffic.field.tls.cipher': 'Cifrario negoziato',
+  'lab.traffic.field.http.method': 'Metodo',
+  'lab.traffic.field.http.target': 'Percorso richiesto',
+  'lab.traffic.field.http.host': 'Host',
+  'lab.traffic.field.http.cookie': 'Cookie',
+  'lab.traffic.field.http.status': 'Stato',
+  'lab.traffic.field.http.ctype': 'Content-Type',
+  'lab.traffic.analysis': 'Cosa è osservabile per flusso',
+  'lab.traffic.host': 'Host di destinazione',
+  'lab.traffic.sources': 'Dove trapela il nome',
+  'lab.traffic.src.dns': 'Query DNS',
+  'lab.traffic.src.sni': 'SNI TLS',
+  'lab.traffic.src.http-host': 'Header Host',
+  'lab.traffic.scheme.https': 'HTTPS (payload cifrato)',
+  'lab.traffic.scheme.http': 'HTTP in chiaro',
+  'lab.traffic.payload': 'Payload leggibile dalla cattura',
+  'lab.traffic.payload.yes':
+    'Sì: la richiesta e la risposta sono in chiaro sul filo (percorso, header, cookie compresi).',
+  'lab.traffic.payload.no':
+    'No: i dati applicativi sono cifrati; si vedono solo i metadati dell’handshake (SNI, certificato).',
+  'lab.traffic.predict':
+    'Puoi leggere il percorso della richiesta HTTPS (flusso A) da questa cattura?',
+  'lab.traffic.verdict.opaque':
+    'No: il payload del flusso A è cifrato. Il nome host trapela comunque da DNS e SNI, ma percorso, header e cookie restano opachi.',
+  'lab.traffic.verdict.observable':
+    'Sì: in questa cattura il payload è leggibile.',
+  'lab.traffic.debrief': 'Debrief',
+  'lab.traffic.debrief.observed': 'Cosa hai osservato',
+  'lab.traffic.observed.o1':
+    'Il nome di destinazione di un flusso HTTPS è in chiaro nella query DNS e nell’SNI del ClientHello, prima che la cifratura entri in funzione.',
+  'lab.traffic.observed.o2':
+    'Il frame TLS Application Data è opaco: i dissettori non ricavano nulla dai byte cifrati.',
+  'lab.traffic.observed.o3':
+    'Sul flusso HTTP in chiaro il parser legge metodo, percorso, header e cookie direttamente dal testo del messaggio.',
+  'lab.traffic.debrief.cannot': 'Cosa NON puoi concludere',
+  'lab.traffic.cannot.c1':
+    'Che il TLS nasconda la destinazione: protegge il payload, non i metadati (DNS, SNI) che rivelano l’host.',
+  'lab.traffic.cannot.c2':
+    'Che un host nella cattura sia stato visitato di proposito: potrebbe derivare da prefetch, risorse di terze parti o traffico in background.',
+  'lab.traffic.cannot.c3':
+    'Che il cookie o il percorso osservati siano sensibili o validi: sono dati inventati; servono altre fonti per attribuire o valutare il rischio.',
+  'lab.traffic.limit':
+    'Modello didattico su byte sintetici: i dissettori parsano formati reali (DNS, SNI, HTTP) su dati inventati, non catturano traffico e non sostituiscono un’analisi su una cattura reale.',
   'lab.hmac.title': 'HMAC: autenticità',
   'lab.hmac.intro':
     'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
@@ -1522,6 +1590,74 @@ export const learningEn: Catalog = {
     'That the modelled behaviour holds for every browser and setup: SameSite defaults and exceptions vary.',
   'lab.csrf.limit':
     'Teaching model on synthetic data: it reproduces cookie rules and the server check for a closed set of cases, sends no request, and is no substitute for a real test.',
+  'hint.lab.traffic':
+    'Scroll a synthetic capture of two flows and select a frame: the real dissectors decode the bytes (DNS, TLS SNI, HTTP headers) on invented data. Nothing is captured and there is no real network.',
+  'lab.traffic.title': 'Traffic Inspector: what shows on the wire',
+  'lab.traffic.intro':
+    'A Wireshark-like view over a synthetic capture of two flows. The dissectors below are real parsers of the wire formats (DNS message, TLS SNI extension, HTTP message head) applied only to invented data (`.example` hosts, RFC 5737 addresses). Nothing is captured and nothing is sent: there is no network. The capture bytes are the only input.',
+  'lab.traffic.sim': 'Simulation',
+  'lab.traffic.timeline': 'Frame timeline',
+  'lab.traffic.flow': 'Flow',
+  'lab.traffic.kind.dns-query': 'DNS query',
+  'lab.traffic.kind.dns-response': 'DNS response',
+  'lab.traffic.kind.tls-clienthello': 'TLS ClientHello',
+  'lab.traffic.kind.tls-appdata': 'TLS Application Data',
+  'lab.traffic.kind.http-request': 'HTTP request',
+  'lab.traffic.kind.http-response': 'HTTP response',
+  'lab.traffic.detail': 'Frame detail',
+  'lab.traffic.opaque':
+    'Encrypted record: the content is opaque. The payload cannot be dissected from this capture — TLS protects the application data.',
+  'lab.traffic.computed': 'computed from bytes',
+  'lab.traffic.given': 'metadata',
+  'lab.traffic.field.dns.qname': 'Queried name (QNAME)',
+  'lab.traffic.field.dns.qtype': 'Record type',
+  'lab.traffic.field.dns.answer': 'Resolved address',
+  'lab.traffic.field.dns.ttl': 'TTL',
+  'lab.traffic.field.tls.sni': 'SNI (server_name)',
+  'lab.traffic.field.tls.version': 'TLS version',
+  'lab.traffic.field.tls.cipher': 'Negotiated cipher',
+  'lab.traffic.field.http.method': 'Method',
+  'lab.traffic.field.http.target': 'Request target',
+  'lab.traffic.field.http.host': 'Host',
+  'lab.traffic.field.http.cookie': 'Cookie',
+  'lab.traffic.field.http.status': 'Status',
+  'lab.traffic.field.http.ctype': 'Content-Type',
+  'lab.traffic.analysis': 'What is observable per flow',
+  'lab.traffic.host': 'Destination host',
+  'lab.traffic.sources': 'Where the name leaks',
+  'lab.traffic.src.dns': 'DNS query',
+  'lab.traffic.src.sni': 'TLS SNI',
+  'lab.traffic.src.http-host': 'Host header',
+  'lab.traffic.scheme.https': 'HTTPS (encrypted payload)',
+  'lab.traffic.scheme.http': 'plain HTTP',
+  'lab.traffic.payload': 'Payload readable from the capture',
+  'lab.traffic.payload.yes':
+    'Yes: the request and response are in cleartext on the wire (path, headers, cookies included).',
+  'lab.traffic.payload.no':
+    'No: the application data is encrypted; only the handshake metadata (SNI, certificate) is visible.',
+  'lab.traffic.predict':
+    'Can you read the HTTPS request path (flow A) from this capture?',
+  'lab.traffic.verdict.opaque':
+    'No: flow A’s payload is encrypted. The hostname still leaks via DNS and SNI, but the path, headers and cookies stay opaque.',
+  'lab.traffic.verdict.observable':
+    'Yes: the payload is readable in this capture.',
+  'lab.traffic.debrief': 'Debrief',
+  'lab.traffic.debrief.observed': 'What you observed',
+  'lab.traffic.observed.o1':
+    'The destination name of an HTTPS flow is in cleartext in the DNS query and the ClientHello SNI, before encryption takes effect.',
+  'lab.traffic.observed.o2':
+    'The TLS Application Data frame is opaque: the dissectors derive nothing from the encrypted bytes.',
+  'lab.traffic.observed.o3':
+    'On the plain-HTTP flow the parser reads the method, path, headers and cookie straight from the message text.',
+  'lab.traffic.debrief.cannot': 'What you CANNOT conclude',
+  'lab.traffic.cannot.c1':
+    'That TLS hides the destination: it protects the payload, not the metadata (DNS, SNI) that reveal the host.',
+  'lab.traffic.cannot.c2':
+    'That a host in the capture was visited on purpose: it could come from prefetch, third-party resources or background traffic.',
+  'lab.traffic.cannot.c3':
+    'That the observed cookie or path is sensitive or valid: these are invented data; attribution and risk need other sources.',
+  'lab.traffic.limit':
+    'A teaching model on synthetic bytes: the dissectors parse real formats (DNS, SNI, HTTP) on invented data, do not capture traffic and do not replace analysis on a real capture.',
   'lab.hmac.title': 'HMAC: authenticity',
   'lab.hmac.intro':
     'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',

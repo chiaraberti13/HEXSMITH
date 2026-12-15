@@ -25,6 +25,7 @@ const ROUTES = [
   'labs/websec',
   'labs/sqli',
   'labs/csrf',
+  'labs/traffic',
   'labs/playground',
   'simulations',
   'simulations/hashing',
