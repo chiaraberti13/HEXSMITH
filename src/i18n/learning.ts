@@ -702,6 +702,23 @@ export const learningIt: Catalog = {
   'overview.planned': 'Pianificato',
   'overview.coverage':
     '{modules} moduli di studio · {labs} laboratori · {sims} casi di simulazione · {items} esercizi di verifica.',
+  'progression.title': 'Percorso di apprendimento',
+  'progression.desc':
+    'Un ordine didattico reale: dai dati ai protocolli, poi ai controlli di sicurezza, fino alle vulnerabilità applicative. Ogni stadio poggia sul precedente; apri moduli e laboratori nell’ordine proposto.',
+  'progression.modules': 'Moduli:',
+  'progression.labs': 'Laboratori:',
+  'progression.stage.data': 'Dati: rappresentazione e integrità',
+  'progression.stage.data.desc':
+    'Come i dati sono rappresentati e trasformati (codifiche, hashing) e cosa prova davvero un digest: la base per tutto il resto.',
+  'progression.stage.protocols': 'Protocolli e comunicazioni web',
+  'progression.stage.protocols.desc':
+    'Come viaggiano le richieste: HTTP, DNS e TLS, cosa è in chiaro sul filo e cosa è protetto.',
+  'progression.stage.controls': 'Sessioni, identità e controlli',
+  'progression.stage.controls.desc':
+    'Cookie, token, header e policy: i meccanismi che autenticano, autorizzano e limitano ciò che il browser può fare.',
+  'progression.stage.vulnerabilities': 'Vulnerabilità e artefatti',
+  'progression.stage.vulnerabilities.desc':
+    'Come nascono XSS, SQLi e CSRF, come si confrontano configurazioni sicure e insicure, e come si analizzano artefatti e traffico.',
   'overview.tools.title': 'Accesso rapido agli strumenti',
   'overview.privacy':
     'Nessun input lascia il browser: niente account, niente invii, niente tracciamento.',
@@ -1876,6 +1893,23 @@ export const learningEn: Catalog = {
   'overview.planned': 'Planned',
   'overview.coverage':
     '{modules} study modules · {labs} labs · {sims} simulation cases · {items} assessment exercises.',
+  'progression.title': 'Learning path',
+  'progression.desc':
+    'A real teaching order: from data to protocols, then security controls, up to application vulnerabilities. Each stage builds on the previous one; open the modules and labs in the order shown.',
+  'progression.modules': 'Modules:',
+  'progression.labs': 'Labs:',
+  'progression.stage.data': 'Data: representation and integrity',
+  'progression.stage.data.desc':
+    'How data is represented and transformed (encodings, hashing) and what a digest actually proves: the foundation for everything else.',
+  'progression.stage.protocols': 'Protocols and web communication',
+  'progression.stage.protocols.desc':
+    'How requests travel: HTTP, DNS and TLS, what is in cleartext on the wire and what is protected.',
+  'progression.stage.controls': 'Sessions, identity and controls',
+  'progression.stage.controls.desc':
+    'Cookies, tokens, headers and policies: the mechanisms that authenticate, authorise and limit what the browser can do.',
+  'progression.stage.vulnerabilities': 'Vulnerabilities and artifacts',
+  'progression.stage.vulnerabilities.desc':
+    'How XSS, SQLi and CSRF arise, how secure and insecure configurations compare, and how to analyse artifacts and traffic.',
   'overview.tools.title': 'Quick access to the tools',
   'overview.privacy':
     'No input leaves the browser: no accounts, no uploads, no tracking.',

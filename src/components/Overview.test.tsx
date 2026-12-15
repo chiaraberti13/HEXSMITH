@@ -30,6 +30,23 @@ describe('Overview', () => {
     });
   });
 
+  it('shows the four learning-path stages and opens a lab from one', () => {
+    const onNavigate = vi.fn();
+    render(<Overview lang="it" onNavigate={onNavigate} />);
+    for (const stage of ['data', 'protocols', 'controls', 'vulnerabilities']) {
+      expect(
+        screen.getByText(t(`progression.stage.${stage}`)),
+      ).toBeInTheDocument();
+    }
+    fireEvent.click(
+      screen.getByRole('button', { name: t('lab.traffic.title') }),
+    );
+    expect(onNavigate).toHaveBeenCalledWith({
+      section: 'labs',
+      item: 'traffic',
+    });
+  });
+
   it('offers quick access to every tool', () => {
     const onNavigate = vi.fn();
     render(<Overview lang="it" onNavigate={onNavigate} />);

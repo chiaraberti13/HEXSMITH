@@ -1,7 +1,13 @@
 import { ShieldCheck } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
 import { STUDY_MODULES } from '../content/study.ts';
-import { LABS } from '../content/labs.ts';
+import { LABS, LAB_BY_ID } from '../content/labs.ts';
+import {
+  PROGRESSION_STAGES,
+  labsInStage,
+  modulesInStage,
+  stageIndex,
+} from '../content/progression.ts';
 import { SIMULATIONS } from '../content/simulations.ts';
 import {
   ASSESSMENT_ITEMS,
@@ -124,6 +130,86 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
             items: ASSESSMENT_ITEMS.length,
           })}
         </p>
+      </section>
+
+      <section className="wf-panel" aria-labelledby="wf-overview-progress">
+        <h3 id="wf-overview-progress" className="wf-study__h">
+          {t('progression.title')}
+        </h3>
+        <p className="wf-op__description">{t('progression.desc')}</p>
+        <ol className="wf-progression">
+          {PROGRESSION_STAGES.map((stage) => {
+            const mods = modulesInStage(stage);
+            const stageLabs = labsInStage(stage);
+            return (
+              <li
+                key={stage}
+                className="wf-progression__stage"
+                data-stage={stage}
+              >
+                <div className="wf-progression__head">
+                  <span className="wf-progression__num">
+                    {stageIndex(stage) + 1}
+                  </span>
+                  <h4 className="wf-progression__name">
+                    {t(`progression.stage.${stage}`)}
+                  </h4>
+                </div>
+                <p className="wf-progression__desc">
+                  {t(`progression.stage.${stage}.desc`)}
+                </p>
+                {mods.length > 0 && (
+                  <div className="wf-progression__row">
+                    <span className="wf-progression__label">
+                      {t('progression.modules')}
+                    </span>
+                    {mods.map((id) => {
+                      const mod = STUDY_MODULES.find((m) => m.id === id);
+                      if (!mod) return null;
+                      const title = translate(lang, `${mod.i18nBase}.title`);
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          className="ds-btn ds-btn--sm"
+                          onClick={() =>
+                            onNavigate({ section: 'guide', item: id })
+                          }
+                        >
+                          {title}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+                {stageLabs.length > 0 && (
+                  <div className="wf-progression__row">
+                    <span className="wf-progression__label">
+                      {t('progression.labs')}
+                    </span>
+                    {stageLabs.map((id) => {
+                      const lab = LAB_BY_ID.get(id);
+                      if (!lab) return null;
+                      const title = translate(lang, `${lab.i18nBase}.title`);
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          className="ds-btn ds-btn--sm"
+                          onClick={() =>
+                            onNavigate({ section: 'labs', item: id })
+                          }
+                        >
+                          {title}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       <section className="wf-panel" aria-labelledby="wf-overview-tools">

@@ -1963,3 +1963,61 @@ body {
   width: 100%;
   font-family: var(--ds-font-mono, monospace);
 }
+
+.wf-progression {
+  list-style: none;
+  margin: var(--ds-space-3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ds-space-3);
+}
+
+.wf-progression__stage {
+  padding: var(--ds-space-3);
+  border: 1px solid var(--wf-border);
+  border-left: 3px solid var(--ds-accent);
+  border-radius: var(--wf-radius-sm);
+  background: var(--wf-surface);
+}
+
+.wf-progression__head {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.wf-progression__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--wf-radius-pill);
+  background: var(--ds-accent);
+  color: var(--wf-bg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wf-progression__name {
+  margin: 0;
+  font-size: var(--ds-text-base, 1rem);
+}
+
+.wf-progression__desc {
+  margin: var(--ds-space-2) 0;
+  color: var(--wf-muted);
+}
+
+.wf-progression__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1);
+  margin-top: var(--ds-space-1);
+}
+
+.wf-progression__label {
+  color: var(--wf-muted);
+  margin-right: var(--ds-space-1);
+}
