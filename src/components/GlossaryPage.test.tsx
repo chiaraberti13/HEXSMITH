@@ -68,6 +68,21 @@ describe('GlossaryPage', () => {
     expect(screen.getByText('CWE-1004')).toBeInTheDocument();
   });
 
+  it('scrolls the focused term into view on a deep link', () => {
+    const scroll = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scroll;
+    try {
+      render(<GlossaryPage lang="it" focusId="waf" onNavigate={vi.fn()} />);
+      const entry = document.getElementById('wf-term-waf');
+      expect(entry).not.toBeNull();
+      expect(entry).toHaveAttribute('data-focused', 'true');
+      expect(scroll).toHaveBeenCalled();
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
+  });
+
   it('links a term to its study module and lab', () => {
     const onNavigate = vi.fn();
     render(<GlossaryPage lang="it" onNavigate={onNavigate} />);

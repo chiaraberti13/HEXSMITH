@@ -134,7 +134,7 @@
 | Skill Matrix, Daily Challenge, Instructor Mode, Workshop Kit, Portfolio Mode | assenti | EV-05 |
 | Glossario ~180 voci | 117 voci su 11 categorie (verificate in `glossary.ts`); backlink a moduli/laboratori | EV-04-GLO |
 | Persistenza progressi (IndexedDB) | non necessaria finora: solo preferenze e progressi minimi | EV-05 (ADR) |
-| Livelli Awareness/Foundation/Practitioner/Analyst, ricerca globale, filtri | **ricerca globale fatta (2026-12-15)** nella Panoramica (indice su moduli/laboratori/glossario/strumenti, match AND insensibile ai diacritici, navigazione diretta ai risultati); livelli e filtri avanzati ancora assenti | EV-05 |
+| Livelli Awareness/Foundation/Practitioner/Analyst, ricerca globale, filtri | **ricerca globale fatta (2026-12-15)** nella Panoramica (indice su moduli/laboratori/glossario/strumenti, match AND insensibile ai diacritici, navigazione diretta ai risultati); deep-link al termine di glossario con **scroll automatico** al termine messo a fuoco (completa la ricerca→glossario); livelli e filtri avanzati ancora assenti | EV-05 |
 | Case study interoperabile CE-001 | assente (P2) | EV-06 |
 
 Priorità P0 residua: preview isolata e timeout regex (test), controlli sicurezza ricetta già verificati in unit test.

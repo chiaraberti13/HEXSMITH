@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   GLOSSARY,
   GLOSSARY_CATEGORIES,
@@ -33,6 +33,14 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
     translate(lang, key, params);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<GlossaryCategory | 'all'>('all');
+
+  // Deep link (e.g. from the global search): bring the focused term into view.
+  // Guarded for environments without scrollIntoView (jsdom in tests).
+  useEffect(() => {
+    if (!focusId) return;
+    const el = document.getElementById(`wf-term-${focusId}`);
+    el?.scrollIntoView?.({ block: 'center' });
+  }, [focusId]);
 
   const entries = useMemo(() => {
     const collator = new Intl.Collator(lang);
