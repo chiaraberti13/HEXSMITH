@@ -1,5 +1,11 @@
-import { ShieldCheck } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ShieldCheck, Search } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
+import {
+  buildSearchEntries,
+  searchEntries,
+  type SearchKind,
+} from '../lib/search.ts';
 import { STUDY_MODULES } from '../content/study.ts';
 import { LABS, LAB_BY_ID } from '../content/labs.ts';
 import {
@@ -31,6 +37,29 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
   const t = (key: string, params?: Record<string, string | number>) =>
     translate(lang, key, params);
 
+  const [query, setQuery] = useState('');
+  const entries = useMemo(
+    () => buildSearchEntries((key) => translate(lang, key)),
+    [lang],
+  );
+  const results = useMemo(
+    () => searchEntries(entries, query),
+    [entries, query],
+  );
+
+  const searchRoute = (kind: SearchKind, id: string): Route => {
+    switch (kind) {
+      case 'module':
+        return { section: 'guide', item: id };
+      case 'lab':
+        return { section: 'labs', item: id };
+      case 'glossary':
+        return { section: 'glossary', item: id };
+      case 'tool':
+        return { section: 'tools', item: id };
+    }
+  };
+
   const cell = (route: Route | null, label: string) =>
     route ? (
       <button
@@ -54,6 +83,47 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
         </div>
         <p className="wf-overview__lead">{t('overview.lead')}</p>
         <p className="wf-detect__hint">{t('overview.privacy')}</p>
+      </section>
+
+      <section className="wf-panel" aria-labelledby="wf-overview-search">
+        <h3 id="wf-overview-search" className="wf-study__h">
+          {t('search.title')}
+        </h3>
+        <div className="wf-search">
+          <Search aria-hidden="true" className="wf-search__icon" />
+          <input
+            type="search"
+            className="wf-select wf-search__input"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('search.placeholder')}
+            aria-label={t('search.title')}
+            spellCheck={false}
+          />
+        </div>
+        {query.trim() !== '' &&
+          (results.length === 0 ? (
+            <p className="wf-detect__hint" role="status">
+              {t('search.empty')}
+            </p>
+          ) : (
+            <ul className="wf-search__results" aria-label={t('search.results')}>
+              {results.map((r) => (
+                <li key={`${r.kind}:${r.id}`}>
+                  <button
+                    type="button"
+                    className="wf-search__hit"
+                    onClick={() => onNavigate(searchRoute(r.kind, r.id))}
+                  >
+                    <span className="wf-chip">
+                      {t(`search.kind.${r.kind}`)}
+                    </span>
+                    <span className="wf-search__label">{r.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ))}
       </section>
 
       <section className="wf-panel" aria-labelledby="wf-overview-chain">

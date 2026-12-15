@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Overview } from './Overview.tsx';
 import { STUDY_MODULES } from '../content/study.ts';
 import { translate } from '../i18n/index.ts';
@@ -41,6 +41,21 @@ describe('Overview', () => {
     fireEvent.click(
       screen.getByRole('button', { name: t('lab.traffic.title') }),
     );
+    expect(onNavigate).toHaveBeenCalledWith({
+      section: 'labs',
+      item: 'traffic',
+    });
+  });
+
+  it('global search finds a lab and navigates to it', () => {
+    const onNavigate = vi.fn();
+    render(<Overview lang="it" onNavigate={onNavigate} />);
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: 'traffic' },
+    });
+    const list = screen.getByRole('list', { name: t('search.results') });
+    const hit = within(list).getByText(t('lab.traffic.title'));
+    fireEvent.click(hit);
     expect(onNavigate).toHaveBeenCalledWith({
       section: 'labs',
       item: 'traffic',

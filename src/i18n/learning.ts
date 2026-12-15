@@ -702,6 +702,14 @@ export const learningIt: Catalog = {
   'overview.planned': 'Pianificato',
   'overview.coverage':
     '{modules} moduli di studio · {labs} laboratori · {sims} casi di simulazione · {items} esercizi di verifica.',
+  'search.title': 'Ricerca',
+  'search.placeholder': 'Cerca moduli, laboratori, termini, strumenti…',
+  'search.results': 'Risultati della ricerca',
+  'search.empty': 'Nessun risultato. Prova un altro termine.',
+  'search.kind.module': 'Modulo',
+  'search.kind.lab': 'Laboratorio',
+  'search.kind.glossary': 'Glossario',
+  'search.kind.tool': 'Strumento',
   'progression.title': 'Percorso di apprendimento',
   'progression.desc':
     'Un ordine didattico reale: dai dati ai protocolli, poi ai controlli di sicurezza, fino alle vulnerabilità applicative. Ogni stadio poggia sul precedente; apri moduli e laboratori nell’ordine proposto.',
@@ -1898,6 +1906,14 @@ export const learningEn: Catalog = {
   'overview.planned': 'Planned',
   'overview.coverage':
     '{modules} study modules · {labs} labs · {sims} simulation cases · {items} assessment exercises.',
+  'search.title': 'Search',
+  'search.placeholder': 'Search modules, labs, terms, tools…',
+  'search.results': 'Search results',
+  'search.empty': 'No results. Try another term.',
+  'search.kind.module': 'Module',
+  'search.kind.lab': 'Lab',
+  'search.kind.glossary': 'Glossary',
+  'search.kind.tool': 'Tool',
   'progression.title': 'Learning path',
   'progression.desc':
     'A real teaching order: from data to protocols, then security controls, up to application vulnerabilities. Each stage builds on the previous one; open the modules and labs in the order shown.',
