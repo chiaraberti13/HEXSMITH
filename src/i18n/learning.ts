@@ -1135,6 +1135,11 @@ export const learningIt: Catalog = {
   'assess.module': 'Modulo',
   'assess.all': 'Tutti i moduli',
   'assess.answer': 'Rispondi',
+  'assess.explain.title': 'Perché hai sbagliato',
+  'assess.explain.you': 'La tua risposta',
+  'assess.explain.correct': 'Risposta corretta',
+  'assess.explain.method':
+    'Confronta la tua scelta con quella corretta: spesso l’errore nasce da una confusione ricorrente (codifica/cifratura, hashing/integrità, autenticazione/autorizzazione, indizio/prova). Rileggi l’evidenza e verifica le condizioni prima di concludere.',
   'assess.retry': 'Riprova',
   'assess.correct': 'Corretto',
   'assess.wrong': 'Da rivedere',
@@ -2322,6 +2327,11 @@ export const learningEn: Catalog = {
   'assess.module': 'Module',
   'assess.all': 'All modules',
   'assess.answer': 'Answer',
+  'assess.explain.title': 'Why you were wrong',
+  'assess.explain.you': 'Your answer',
+  'assess.explain.correct': 'Correct answer',
+  'assess.explain.method':
+    'Compare your choice with the correct one: mistakes often come from a recurring confusion (encoding/encryption, hashing/integrity, authentication/authorisation, indicator/proof). Re-read the evidence and check the conditions before concluding.',
   'assess.retry': 'Retry',
   'assess.correct': 'Correct',
   'assess.wrong': 'Review',

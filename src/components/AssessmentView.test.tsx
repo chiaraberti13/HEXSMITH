@@ -64,6 +64,47 @@ describe('AssessmentView', () => {
     ).toBeInTheDocument();
   });
 
+  it('explains the mistake: contrasts the chosen option with the correct one', () => {
+    render(<AssessmentView lang="it" moduleId="cookie" onNavigate={vi.fn()} />);
+    const wrongIndex = (first.correct + 1) % 3;
+    fireEvent.click(
+      screen.getByRole('radio', {
+        name: t(`assess.${first.id}.o${wrongIndex}`),
+      }),
+    );
+    fireEvent.click(
+      within(section().closest('section')!).getByRole('button', {
+        name: t('assess.answer'),
+      }),
+    );
+    const explain = within(section().closest('section')!)
+      .getByText(t('assess.explain.title'))
+      .closest('[data-explain="mistake"]')!;
+    expect(explain).toBeInTheDocument();
+    const scope = within(explain as HTMLElement);
+    expect(
+      scope.getByText(t(`assess.${first.id}.o${wrongIndex}`)),
+    ).toBeInTheDocument();
+    expect(
+      scope.getByText(t(`assess.${first.id}.o${first.correct}`)),
+    ).toBeInTheDocument();
+  });
+
+  it('shows no mistake explanation when the answer is correct', () => {
+    render(<AssessmentView lang="it" moduleId="cookie" onNavigate={vi.fn()} />);
+    fireEvent.click(
+      screen.getByRole('radio', {
+        name: t(`assess.${first.id}.o${first.correct}`),
+      }),
+    );
+    fireEvent.click(
+      within(section().closest('section')!).getByRole('button', {
+        name: t('assess.answer'),
+      }),
+    );
+    expect(screen.queryByText(t('assess.explain.title'))).toBeNull();
+  });
+
   it('stores only id, outcome and day (no answers, no free text)', () => {
     render(<AssessmentView lang="it" moduleId="cookie" onNavigate={vi.fn()} />);
     fireEvent.click(

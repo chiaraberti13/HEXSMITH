@@ -123,7 +123,11 @@ export function AssessmentView({
               {OPTION_INDEXES.map((index) => {
                 const isCorrect = index === item.correct;
                 return (
-                  <div key={index} className="wf-assess__option">
+                  <div
+                    key={index}
+                    className="wf-assess__option"
+                    data-chosen={shown && choice === index ? 'true' : 'false'}
+                  >
                     <label className="wf-lab__radio">
                       <input
                         type="radio"
@@ -151,6 +155,28 @@ export function AssessmentView({
                 );
               })}
             </fieldset>
+            {shown && choice !== undefined && choice !== item.correct && (
+              <div
+                className="wf-assess__explain"
+                role="note"
+                data-explain="mistake"
+              >
+                <h4 className="wf-study__h">{t('assess.explain.title')}</h4>
+                <p>
+                  <strong>{t('assess.explain.you')} · </strong>
+                  <span>{t(`assess.${item.id}.o${choice}`)}</span>
+                  {' — '}
+                  {t(`assess.${item.id}.w${choice}`)}
+                </p>
+                <p>
+                  <strong>{t('assess.explain.correct')} · </strong>
+                  <span>{t(`assess.${item.id}.o${item.correct}`)}</span>
+                  {' — '}
+                  {t(`assess.${item.id}.w${item.correct}`)}
+                </p>
+                <p className="wf-detect__hint">{t('assess.explain.method')}</p>
+              </div>
+            )}
             <div className="wf-lab__actions">
               {!shown ? (
                 <button

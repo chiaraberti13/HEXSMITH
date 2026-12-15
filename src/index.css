@@ -2021,3 +2021,23 @@ body {
   color: var(--wf-muted);
   margin-right: var(--ds-space-1);
 }
+
+.wf-assess__option[data-chosen='true'] {
+  border-left: 3px solid var(--ds-accent);
+  padding-left: var(--ds-space-2);
+}
+
+.wf-assess__explain {
+  margin-top: var(--ds-space-2);
+  padding: var(--ds-space-3);
+  border: 1px solid var(--wf-border);
+  border-left: 3px solid var(--ds-accent);
+  border-radius: var(--wf-radius-sm);
+  background: var(--wf-surface-2);
+  display: grid;
+  gap: var(--ds-space-1);
+}
+
+.wf-assess__explain h4 {
+  margin: 0;
+}
