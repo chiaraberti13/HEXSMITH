@@ -602,6 +602,27 @@ export const studyIt: Catalog = {
   'glossary.synchronizer-token.term': 'Token sincronizzatore (anti-CSRF)',
   'glossary.synchronizer-token.def':
     'Valore segreto e imprevedibile, legato alla sessione o alla richiesta, che il server pretende e che un altro sito non può leggere (per la Same-Origin Policy): una richiesta cross-site forgiata non può includerlo e viene rifiutata.',
+  'glossary.waf.term': 'WAF (Web Application Firewall)',
+  'glossary.waf.def':
+    'Controllo che ispeziona le richieste HTTP e blocca quelle che corrispondono a regole o firme. È una mitigazione a più livelli, non una correzione del codice vulnerabile dietro: può essere eluso (p. es. con la codifica) e può generare falsi positivi. Va abbinato alla normalizzazione dell’input e alla difesa in profondità.',
+  'glossary.signature-detection.term': 'Rilevamento a firme',
+  'glossary.signature-detection.def':
+    'Tecnica che confronta un input con pattern noti (parole chiave, espressioni regolari). Dipende da ciò che ispeziona: se non normalizza prima, una stessa struttura d’attacco codificata la elude; se le firme sono grossolane, aggancia input legittimi (falso positivo). Riconosce pattern, non prova l’exploit.',
+  'glossary.defense-in-depth.term': 'Difesa in profondità',
+  'glossary.defense-in-depth.def':
+    'Principio per cui più controlli indipendenti e a più livelli (p. es. query parametrica nel codice e WAF davanti) si sommano, così il fallimento di uno non compromette l’intero sistema. Un WAF non sostituisce la correzione del codice: è uno dei livelli.',
+  'glossary.false-positive.term': 'Falso positivo',
+  'glossary.false-positive.def':
+    'Allarme generato da un controllo (p. es. una firma WAF) su un input in realtà benigno. Firme troppo grossolane sovra-bloccano traffico legittimo; un blocco non è di per sé prova di un attacco e va interpretato nel contesto.',
+  'glossary.dns-cache.term': 'Cache DNS',
+  'glossary.dns-cache.def':
+    'Memorizzazione temporanea delle risposte DNS per la durata del TTL, così le richieste successive non interrogano di nuovo il server autoritativo. Un nome presente in cattura o in cache non prova una visita intenzionale né recente: può derivare da prefetch o traffico in background.',
+  'glossary.tls-record.term': 'Record TLS',
+  'glossary.tls-record.def':
+    'Unità del protocollo TLS che incapsula i dati sul filo: i record di handshake (ClientHello, certificato) sono in chiaro e ne rivelano i metadati (p. es. l’SNI), mentre i record Application Data sono cifrati e opachi a chi osserva la rete.',
+  'glossary.application-data.term': 'Application Data (TLS)',
+  'glossary.application-data.def':
+    'Il contenuto applicativo (p. es. la richiesta/risposta HTTP) trasportato dentro record TLS cifrati, dopo l’handshake. Da una cattura di rete non è dissezionabile: si vedono lunghezza e tempi, non percorso, header o corpo.',
 };
 
 export const studyEn: Catalog = {
@@ -1193,4 +1214,25 @@ export const studyEn: Catalog = {
   'glossary.synchronizer-token.term': 'Synchroniser token (anti-CSRF)',
   'glossary.synchronizer-token.def':
     'A secret, unpredictable value tied to the session or request that the server requires and another site cannot read (due to the Same-Origin Policy): a forged cross-site request cannot include it and is rejected.',
+  'glossary.waf.term': 'WAF (Web Application Firewall)',
+  'glossary.waf.def':
+    'A control that inspects HTTP requests and blocks those matching rules or signatures. It is a layered mitigation, not a fix for the vulnerable code behind it: it can be bypassed (e.g. via encoding) and can raise false positives. Pair it with input normalisation and defence in depth.',
+  'glossary.signature-detection.term': 'Signature detection',
+  'glossary.signature-detection.def':
+    'A technique that matches an input against known patterns (keywords, regular expressions). It depends on what it inspects: without normalising first, the same attack structure encoded evades it; crude signatures catch legitimate input (false positive). It recognises patterns, it does not prove an exploit.',
+  'glossary.defense-in-depth.term': 'Defence in depth',
+  'glossary.defense-in-depth.def':
+    'The principle that several independent, layered controls (e.g. a parameterized query in the code and a WAF in front) add up, so one failing does not compromise the whole system. A WAF does not replace fixing the code: it is one of the layers.',
+  'glossary.false-positive.term': 'False positive',
+  'glossary.false-positive.def':
+    'An alert raised by a control (e.g. a WAF signature) on input that is actually benign. Overly crude signatures over-block legitimate traffic; a block is not in itself proof of an attack and must be read in context.',
+  'glossary.dns-cache.term': 'DNS cache',
+  'glossary.dns-cache.def':
+    'Temporary storage of DNS answers for the length of the TTL, so later requests do not query the authoritative server again. A name seen in a capture or cache does not prove an intentional or recent visit: it may come from prefetch or background traffic.',
+  'glossary.tls-record.term': 'TLS record',
+  'glossary.tls-record.def':
+    'The TLS protocol unit that frames data on the wire: handshake records (ClientHello, certificate) are in cleartext and reveal metadata (e.g. the SNI), whereas Application Data records are encrypted and opaque to a network observer.',
+  'glossary.application-data.term': 'Application Data (TLS)',
+  'glossary.application-data.def':
+    'The application content (e.g. the HTTP request/response) carried inside encrypted TLS records after the handshake. It cannot be dissected from a network capture: lengths and timing are visible, not the path, headers or body.',
 };

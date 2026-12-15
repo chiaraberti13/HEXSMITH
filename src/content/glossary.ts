@@ -139,6 +139,13 @@ const CATEGORY_OF: Readonly<Record<string, GlossaryCategory>> = {
   'output-encoding': 'vuln',
   'parameterized-query': 'vuln',
   'synchronizer-token': 'vuln',
+  waf: 'vuln',
+  'signature-detection': 'vuln',
+  'defense-in-depth': 'vuln',
+  'false-positive': 'vuln',
+  'dns-cache': 'dns',
+  'tls-record': 'tls',
+  'application-data': 'tls',
 };
 
 const IDS = [
@@ -253,6 +260,13 @@ const IDS = [
   'output-encoding',
   'parameterized-query',
   'synchronizer-token',
+  'waf',
+  'signature-detection',
+  'defense-in-depth',
+  'false-positive',
+  'dns-cache',
+  'tls-record',
+  'application-data',
 ] as const;
 
 export type GlossaryId = (typeof IDS)[number];
