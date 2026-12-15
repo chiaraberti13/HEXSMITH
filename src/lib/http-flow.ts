@@ -407,3 +407,42 @@ export function buildFlowReport(
     labels.limitsText,
   ].join('\n\n');
 }
+
+export interface FlowReportMeta {
+  title: string;
+  scopeText: string;
+  limitsText: string;
+}
+
+/**
+ * Structured (JSON) report of the notebook, for a machine-readable export.
+ * Deterministic and dependency-free; facts and hypotheses stay apart, each with
+ * its evidence reference and confidence. No escaping gymnastics are needed —
+ * JSON.stringify quotes the synthetic text safely. Keys are stable so the shape
+ * can be relied on (schema version included).
+ */
+export function buildFlowReportJson(
+  entries: readonly NotebookEntry[],
+  meta: FlowReportMeta,
+): string {
+  const pick = (kind: NoteKind) =>
+    entries
+      .filter((e) => e.kind === kind)
+      .map((e) => ({
+        text: e.text,
+        evidenceId: e.evidenceId || null,
+        confidence: e.confidence,
+      }));
+  return JSON.stringify(
+    {
+      schema: 'hexsmith.flow-report/1',
+      title: meta.title,
+      scope: meta.scopeText,
+      facts: pick('fact'),
+      hypotheses: pick('hypothesis'),
+      limits: meta.limitsText,
+    },
+    null,
+    2,
+  );
+}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   buildFlowReport,
+  buildFlowReportJson,
   DEFAULT_FLOW_CONFIG,
   diffFlow,
   evaluateFlow,
@@ -31,6 +32,7 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
   const [nextId, setNextId] = useState(1);
   const [draft, setDraft] = useState('');
   const [confidence, setConfidence] = useState<Confidence>('low');
+  const [reportFormat, setReportFormat] = useState<'md' | 'json'>('md');
 
   const outcome = useMemo(
     () => evaluateFlow(config, requestId),
@@ -81,6 +83,12 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
     limitsText: t('lab.flow.rep.limitsText'),
     confidence: t('lab.flow.rep.confidence'),
   });
+  const reportJson = buildFlowReportJson(entries, {
+    title: t('lab.flow.rep.title'),
+    scopeText: t('lab.flow.rep.scopeText'),
+    limitsText: t('lab.flow.rep.limitsText'),
+  });
+  const reportText = reportFormat === 'json' ? reportJson : report;
   const sel = (
     label: string,
     value: string,
@@ -394,13 +402,29 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
                 <h4 className="wf-devtools__heading">
                   {t('lab.flow.rep.preview')}
                 </h4>
+                <fieldset className="wf-lab__controls">
+                  <legend>{t('lab.flow.rep.format')}</legend>
+                  {(['md', 'json'] as const).map((fmt) => (
+                    <label key={fmt} className="wf-lab__check">
+                      <input
+                        type="radio"
+                        name="flow-report-format"
+                        checked={reportFormat === fmt}
+                        onChange={() => setReportFormat(fmt)}
+                      />
+                      {t(`lab.flow.rep.format.${fmt}`)}
+                    </label>
+                  ))}
+                </fieldset>
                 <pre className="wf-output wf-lab__header">
-                  <code>{report}</code>
+                  <code data-format={reportFormat}>{reportText}</code>
                 </pre>
                 <button
                   type="button"
                   className="ds-btn"
-                  onClick={() => void navigator.clipboard?.writeText(report)}
+                  onClick={() =>
+                    void navigator.clipboard?.writeText(reportText)
+                  }
                 >
                   {t('lab.flow.rep.copy')}
                 </button>

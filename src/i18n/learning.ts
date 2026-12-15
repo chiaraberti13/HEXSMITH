@@ -194,6 +194,9 @@ export const learningIt: Catalog = {
     'Le osservazioni derivano da un modello; l’assenza di evidenza non è prova di assenza.',
   'lab.flow.rep.confidence': 'confidenza',
   'lab.flow.rep.preview': 'Anteprima del report',
+  'lab.flow.rep.format': 'Formato',
+  'lab.flow.rep.format.md': 'Markdown',
+  'lab.flow.rep.format.json': 'JSON',
   'lab.flow.rep.copy': 'Copia report',
   'hint.lab.flow':
     'Browser virtuale, WAF e server simulati: cambia i controlli e osserva le differenze. Nessun traffico reale.',
@@ -1400,6 +1403,9 @@ export const learningEn: Catalog = {
     'Observations come from a model; absence of evidence is not evidence of absence.',
   'lab.flow.rep.confidence': 'confidence',
   'lab.flow.rep.preview': 'Report preview',
+  'lab.flow.rep.format': 'Format',
+  'lab.flow.rep.format.md': 'Markdown',
+  'lab.flow.rep.format.json': 'JSON',
   'lab.flow.rep.copy': 'Copy report',
   'hint.lab.flow':
     'Simulated virtual browser, WAF and server: change controls and observe differences. No real traffic.',

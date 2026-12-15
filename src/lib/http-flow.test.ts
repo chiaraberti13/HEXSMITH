@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildFlowReport,
+  buildFlowReportJson,
   DEFAULT_FLOW_CONFIG,
   diffFlow,
   evaluateFlow,
@@ -112,5 +113,43 @@ describe('http flow lab', () => {
     expect(md.indexOf('## F')).toBeLessThan(md.indexOf('## H'));
     expect(md).not.toContain('<b>');
     expect(md).not.toContain('[a](');
+  });
+
+  it('JSON report is structured, parses, and keeps facts and hypotheses apart', () => {
+    const entries: NotebookEntry[] = [
+      {
+        id: 1,
+        kind: 'fact',
+        text: 'Observed <b>header</b>',
+        evidenceId: 'account:cookie',
+        confidence: 'high',
+      },
+      {
+        id: 2,
+        kind: 'hypothesis',
+        text: 'maybe weak',
+        evidenceId: '',
+        confidence: 'low',
+      },
+    ];
+    const json = buildFlowReportJson(entries, {
+      title: 'T',
+      scopeText: 'S',
+      limitsText: 'L',
+    });
+    const parsed = JSON.parse(json) as {
+      schema: string;
+      facts: { text: string; evidenceId: string | null; confidence: string }[];
+      hypotheses: { evidenceId: string | null }[];
+    };
+    expect(parsed.schema).toBe('hexsmith.flow-report/1');
+    expect(parsed.facts).toHaveLength(1);
+    expect(parsed.facts[0]).toEqual({
+      text: 'Observed <b>header</b>',
+      evidenceId: 'account:cookie',
+      confidence: 'high',
+    });
+    expect(parsed.hypotheses).toHaveLength(1);
+    expect(parsed.hypotheses[0]!.evidenceId).toBeNull();
   });
 });
