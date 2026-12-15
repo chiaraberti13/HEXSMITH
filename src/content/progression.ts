@@ -60,6 +60,7 @@ export const LAB_STAGE: Readonly<Record<string, ProgressionStage>> = {
   sqli: 'vulnerabilities',
   csrf: 'vulnerabilities',
   traffic: 'protocols',
+  proxy: 'vulnerabilities',
 };
 
 /** Stadio di un modulo di studio, se definito. */

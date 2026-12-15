@@ -542,6 +542,65 @@ export const learningIt: Catalog = {
     'Che il cookie o il percorso osservati siano sensibili o validi: sono dati inventati; servono altre fonti per attribuire o valutare il rischio.',
   'lab.traffic.limit':
     'Modello didattico su byte sintetici: i dissettori parsano formati reali (DNS, SNI, HTTP) su dati inventati, non catturano traffico e non sostituiscono un’analisi su una cattura reale.',
+  'hint.lab.proxy':
+    'Modifica una richiesta sintetica, scegli la modalità del WAF e osserva le firme reali ispezionare i byte (grezzi o normalizzati); poi il server simulato instrada ciò che passa. Nessun server reale.',
+  'lab.proxy.title': 'Console proxy e WAF: intercetta, modifica, osserva',
+  'lab.proxy.intro':
+    'Un proxy intercettante su un mondo chiuso. Modifichi una richiesta sintetica; un WAF con un insieme chiuso di firme reali la ispeziona (sui byte grezzi o dopo normalizzazione), poi un server simulato instrada ciò che passa. Niente viene inviato: non c’è server né rete. Le firme sono grossolane — basate su parole chiave, come nei WAF deboli — così una codifica le elude e un testo benigno con una parola chiave genera un falso positivo.',
+  'lab.proxy.sim': 'Simulazione',
+  'lab.proxy.presets': 'Esempi',
+  'lab.proxy.preset.benign': 'Benigno',
+  'lab.proxy.preset.sqli-raw': 'SQLi in chiaro',
+  'lab.proxy.preset.sqli-encoded': 'SQLi codificato',
+  'lab.proxy.preset.admin': 'Rotta protetta',
+  'lab.proxy.request': 'Richiesta da inoltrare',
+  'lab.proxy.method': 'Metodo',
+  'lab.proxy.path': 'Percorso',
+  'lab.proxy.auth': 'Token di sessione',
+  'lab.proxy.auth.none': 'Assente',
+  'lab.proxy.auth.valid': 'Valido',
+  'lab.proxy.auth.invalid': 'Non valido',
+  'lab.proxy.wafmode': 'Modalità WAF',
+  'lab.proxy.mode.off': 'Spento',
+  'lab.proxy.mode.naive': 'Grezzo',
+  'lab.proxy.mode.normalizing': 'Normalizzante',
+  'lab.proxy.query': 'Parametro (controllato dall’utente)',
+  'lab.proxy.predict': 'Il WAF bloccherà questa richiesta?',
+  'lab.proxy.inspected': 'Stringa ispezionata dal WAF:',
+  'lab.proxy.matched': 'Firme attivate:',
+  'lab.proxy.nomatch': 'nessuna',
+  'lab.proxy.verdict.blocked': 'Bloccata dal WAF',
+  'lab.proxy.verdict.allowed': 'Inoltrata al server',
+  'lab.proxy.verdict.bypass': 'Inoltrata: il WAF è stato eluso',
+  'lab.proxy.reason.waf-blocked':
+    'Il WAF ha trovato una firma e ha restituito 403 senza inoltrare la richiesta.',
+  'lab.proxy.reason.auth-required':
+    'Il WAF ha lasciato passare, ma la rotta protetta richiede un token valido: il server risponde 401.',
+  'lab.proxy.reason.ok':
+    'Il WAF ha lasciato passare e il server ha elaborato la richiesta (200).',
+  'lab.proxy.flag.bypass':
+    'Evasione: il payload è realmente malevolo (struttura di attacco nella query decodificata) ma il WAF grezzo non lo ha visto. Normalizza prima di confrontare.',
+  'lab.proxy.flag.fp':
+    'Falso positivo: la richiesta è benigna ma una firma grossolana ha agganciato una parola chiave. Le firme a sole parole chiave sovra-bloccano.',
+  'lab.proxy.flag.sink':
+    'Il payload ha raggiunto il sink applicativo: il WAF non ha bloccato e dietro c’è ancora codice vulnerabile. Il WAF è una mitigazione, non una correzione.',
+  'lab.proxy.debrief': 'Debrief',
+  'lab.proxy.debrief.observed': 'Cosa hai osservato',
+  'lab.proxy.observed.o1':
+    'Un WAF a firme confronta stringhe: ciò che ispeziona (grezzo o normalizzato) decide cosa riesce a vedere.',
+  'lab.proxy.observed.o2':
+    'La stessa struttura d’attacco, percent-encoded, elude il confronto grezzo ma viene colta dopo la decodifica.',
+  'lab.proxy.observed.o3':
+    'Una firma grossolana blocca testo benigno che contiene una parola chiave (falso positivo); lasciare passare non rende l’app sicura (il sink resta vulnerabile).',
+  'lab.proxy.debrief.cannot': 'Cosa NON puoi concludere',
+  'lab.proxy.cannot.c1':
+    'Che un 200 significhi sicurezza: il WAF non corregge il codice dietro, dove il payload può comunque fare danno.',
+  'lab.proxy.cannot.c2':
+    'Che un blocco provi un attacco: una firma può agganciare input legittimi; servono contesto e verifica.',
+  'lab.proxy.cannot.c3':
+    'Che questo WAF valga per ogni evasione: normalizzazioni, codifiche multiple e varianti di protocollo cambiano il quadro nei WAF reali.',
+  'lab.proxy.limit':
+    'Modello didattico su dati sintetici: firme chiuse e decodifica reali su una query inventata; non inoltra richieste, non è un WAF di produzione e non sostituisce un test reale.',
   'lab.hmac.title': 'HMAC: autenticità',
   'lab.hmac.intro':
     'Confronta HMAC-SHA-256 su messaggi e chiavi dimostrativi. Nessun segreto reale.',
@@ -1658,6 +1717,65 @@ export const learningEn: Catalog = {
     'That the observed cookie or path is sensitive or valid: these are invented data; attribution and risk need other sources.',
   'lab.traffic.limit':
     'A teaching model on synthetic bytes: the dissectors parse real formats (DNS, SNI, HTTP) on invented data, do not capture traffic and do not replace analysis on a real capture.',
+  'hint.lab.proxy':
+    'Edit a synthetic request, choose the WAF mode and watch the real signatures inspect the bytes (raw or normalised); then the simulated server routes what gets through. No real server.',
+  'lab.proxy.title': 'Proxy & WAF console: intercept, modify, observe',
+  'lab.proxy.intro':
+    'An intercepting proxy over a closed world. You edit a synthetic request; a WAF with a closed set of real signatures inspects it (on the raw bytes or after normalisation), then a simulated server routes what gets through. Nothing is sent: there is no server and no network. The signatures are crude — keyword-based, as weak WAFs are — so an encoding evades them and a benign text containing a keyword triggers a false positive.',
+  'lab.proxy.sim': 'Simulation',
+  'lab.proxy.presets': 'Presets',
+  'lab.proxy.preset.benign': 'Benign',
+  'lab.proxy.preset.sqli-raw': 'SQLi raw',
+  'lab.proxy.preset.sqli-encoded': 'SQLi encoded',
+  'lab.proxy.preset.admin': 'Protected route',
+  'lab.proxy.request': 'Request to forward',
+  'lab.proxy.method': 'Method',
+  'lab.proxy.path': 'Path',
+  'lab.proxy.auth': 'Session token',
+  'lab.proxy.auth.none': 'None',
+  'lab.proxy.auth.valid': 'Valid',
+  'lab.proxy.auth.invalid': 'Invalid',
+  'lab.proxy.wafmode': 'WAF mode',
+  'lab.proxy.mode.off': 'Off',
+  'lab.proxy.mode.naive': 'Raw',
+  'lab.proxy.mode.normalizing': 'Normalizing',
+  'lab.proxy.query': 'Parameter (user-controlled)',
+  'lab.proxy.predict': 'Will the WAF block this request?',
+  'lab.proxy.inspected': 'String the WAF inspected:',
+  'lab.proxy.matched': 'Signatures fired:',
+  'lab.proxy.nomatch': 'none',
+  'lab.proxy.verdict.blocked': 'Blocked by the WAF',
+  'lab.proxy.verdict.allowed': 'Forwarded to the server',
+  'lab.proxy.verdict.bypass': 'Forwarded: the WAF was bypassed',
+  'lab.proxy.reason.waf-blocked':
+    'The WAF found a signature and returned 403 without forwarding the request.',
+  'lab.proxy.reason.auth-required':
+    'The WAF let it through, but the protected route needs a valid token: the server returns 401.',
+  'lab.proxy.reason.ok':
+    'The WAF let it through and the server processed the request (200).',
+  'lab.proxy.flag.bypass':
+    'Evasion: the payload is genuinely malicious (attack structure in the decoded query) but the raw WAF did not see it. Normalise before matching.',
+  'lab.proxy.flag.fp':
+    'False positive: the request is benign but a crude signature caught a keyword. Keyword-only signatures over-block.',
+  'lab.proxy.flag.sink':
+    'The payload reached the app sink: the WAF did not block and vulnerable code still sits behind it. A WAF is a mitigation, not a fix.',
+  'lab.proxy.debrief': 'Debrief',
+  'lab.proxy.debrief.observed': 'What you observed',
+  'lab.proxy.observed.o1':
+    'A signature WAF matches strings: what it inspects (raw or normalised) decides what it can see.',
+  'lab.proxy.observed.o2':
+    'The same attack structure, percent-encoded, evades the raw match but is caught after decoding.',
+  'lab.proxy.observed.o3':
+    'A crude signature blocks benign text that contains a keyword (false positive); letting a request through does not make the app safe (the sink is still vulnerable).',
+  'lab.proxy.debrief.cannot': 'What you CANNOT conclude',
+  'lab.proxy.cannot.c1':
+    'That a 200 means safety: the WAF does not fix the code behind it, where the payload can still do harm.',
+  'lab.proxy.cannot.c2':
+    'That a block proves an attack: a signature can catch legitimate input; context and verification are needed.',
+  'lab.proxy.cannot.c3':
+    'That this WAF holds for every evasion: normalisations, multiple encodings and protocol variants change the picture in real WAFs.',
+  'lab.proxy.limit':
+    'A teaching model on synthetic data: real closed signatures and decoding over an invented query; it does not forward requests, is not a production WAF and does not replace a real test.',
   'lab.hmac.title': 'HMAC: authenticity',
   'lab.hmac.intro':
     'Compare HMAC-SHA-256 using demo messages and keys. No real secrets.',

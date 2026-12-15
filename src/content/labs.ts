@@ -126,6 +126,17 @@ export const LABS: readonly LabDef[] = [
     glossary: ['dns', 'a-record', 'sni', 'tls', 'tls-handshake', 'http-host'],
   },
   {
+    id: 'proxy',
+    i18nBase: 'lab.proxy',
+    toolIds: [],
+    glossary: [
+      'sqli',
+      'percent-encoding',
+      'double-encoding',
+      'canonicalization',
+    ],
+  },
+  {
     id: 'playground',
     i18nBase: 'lab.playground',
     toolIds: [],

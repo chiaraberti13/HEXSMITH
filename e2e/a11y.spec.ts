@@ -18,6 +18,7 @@ const VIEWS: Array<[string, string]> = [
   ['sqli lab', '#/labs/sqli'],
   ['csrf lab', '#/labs/csrf'],
   ['traffic inspector', '#/labs/traffic'],
+  ['proxy waf console', '#/labs/proxy'],
   ['playground', '#/labs/playground'],
   ['simulations', '#/simulations'],
   ['simulation with real tool', '#/simulations/hashing'],

@@ -34,6 +34,7 @@ import { WebSecLab } from './components/WebSecLab.tsx';
 import { SqliLab } from './components/SqliLab.tsx';
 import { CsrfLab } from './components/CsrfLab.tsx';
 import { TrafficInspector } from './components/TrafficInspector.tsx';
+import { ProxyWafConsole } from './components/ProxyWafConsole.tsx';
 import { HashLab } from './components/HashLab.tsx';
 import { HttpLab } from './components/HttpLab.tsx';
 import { CookieLab } from './components/CookieLab.tsx';
@@ -390,6 +391,7 @@ export default function App() {
                     {labId === 'sqli' && <SqliLab lang={lang} />}
                     {labId === 'csrf' && <CsrfLab lang={lang} />}
                     {labId === 'traffic' && <TrafficInspector lang={lang} />}
+                    {labId === 'proxy' && <ProxyWafConsole lang={lang} />}
                     {labId === 'playground' && (
                       <DefensePlayground lang={lang} />
                     )}

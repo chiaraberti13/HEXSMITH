@@ -26,6 +26,7 @@ const ROUTES = [
   'labs/sqli',
   'labs/csrf',
   'labs/traffic',
+  'labs/proxy',
   'labs/playground',
   'simulations',
   'simulations/hashing',
