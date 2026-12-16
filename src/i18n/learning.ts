@@ -733,6 +733,28 @@ export const learningIt: Catalog = {
   'overview.tools.title': 'Accesso rapido agli strumenti',
   'overview.privacy':
     'Nessun input lascia il browser: niente account, niente invii, niente tracciamento.',
+  'overview.eyebrow': 'Hexsmith',
+  'overview.subtitle':
+    'Impara a leggere i dati del web, a capire cosa dimostrano davvero e quale difesa serve — tutto nel browser, con dati sintetici.',
+  'overview.hero.eyebrow': 'Inizia qui',
+  'overview.hero.title': 'Benvenuta in Hexsmith',
+  'overview.hero.ctaPrimary': 'Inizia il percorso',
+  'overview.hero.ctaSecondary': 'Apri la guida',
+  'overview.how.title': 'Come funziona',
+  'overview.how.studia.title': 'Studia',
+  'overview.how.studia.desc':
+    'Brevi lezioni su due livelli, collegate al glossario e a una verifica commentata.',
+  'overview.how.sperimenta.title': 'Sperimenta',
+  'overview.how.sperimenta.desc':
+    'Strumenti reali nel browser: codifiche, hash, ispettori di token e header.',
+  'overview.how.simula.title': 'Simula',
+  'overview.how.simula.desc':
+    'Casi guidati su dati sintetici: osservi richieste, risposte e artefatti reali.',
+  'overview.how.verifica.title': 'Verifica',
+  'overview.how.verifica.desc':
+    'Esercizi che spiegano ogni opzione e il metodo di ragionamento.',
+  'overview.coverageNote':
+    'Alcuni moduli non hanno ancora un laboratorio dedicato: nella guida sono indicati come «pianificati», mai simulati.',
 
   // --- glossario ---
   'glossary.title': 'Glossario',
@@ -1940,6 +1962,28 @@ export const learningEn: Catalog = {
   'overview.tools.title': 'Quick access to the tools',
   'overview.privacy':
     'No input leaves the browser: no accounts, no uploads, no tracking.',
+  'overview.eyebrow': 'Hexsmith',
+  'overview.subtitle':
+    'Learn to read the data of the web, to understand what it really proves and which defence it takes — all in the browser, with synthetic data.',
+  'overview.hero.eyebrow': 'Start here',
+  'overview.hero.title': 'Welcome to Hexsmith',
+  'overview.hero.ctaPrimary': 'Start the path',
+  'overview.hero.ctaSecondary': 'Open the guide',
+  'overview.how.title': 'How it works',
+  'overview.how.studia.title': 'Study',
+  'overview.how.studia.desc':
+    'Short lessons on two levels, linked to the glossary and a commented assessment.',
+  'overview.how.sperimenta.title': 'Experiment',
+  'overview.how.sperimenta.desc':
+    'Real tools in the browser: encodings, hashes, token and header inspectors.',
+  'overview.how.simula.title': 'Simulate',
+  'overview.how.simula.desc':
+    'Guided cases on synthetic data: inspect real requests, responses and artifacts.',
+  'overview.how.verifica.title': 'Check',
+  'overview.how.verifica.desc':
+    'Exercises that explain every option and the reasoning method.',
+  'overview.coverageNote':
+    'Some modules do not yet have a dedicated lab: in the guide they are marked as "planned", never simulated.',
 
   // --- glossary ---
   'glossary.title': 'Glossary',

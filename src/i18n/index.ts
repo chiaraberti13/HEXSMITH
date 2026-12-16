@@ -54,7 +54,6 @@ const it: Catalog = {
   'hmac.enterKey':
     'Inserisci una chiave per calcolare il codice di autenticazione.',
   // --- chrome ---
-  'app.tagline': 'Offensive Web Toolkit — contesto → trasformazione → difesa',
   'intro.lead':
     'Decodifica, trasforma e capisci le stringhe e i token del web — tutto nel tuo browser. Ogni tecnica è spiegata e accompagnata dalla sua difesa.',
   'intro.local.title': 'Tutto in locale',
@@ -952,7 +951,6 @@ const en: Catalog = {
   'sim.http.missing.cannot': 'The reason is unknown.',
   'sim.http.missing.action': 'Check the original capture.',
   'hmac.enterKey': 'Enter a key to compute the authentication code.',
-  'app.tagline': 'Offensive Web Toolkit — context → transformation → defense',
   'intro.lead':
     'Decode, transform and understand web strings and tokens — all in your browser. Every technique comes with a plain explanation and its defense.',
   'intro.local.title': 'Fully local',

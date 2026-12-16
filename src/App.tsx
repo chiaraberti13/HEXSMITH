@@ -225,7 +225,6 @@ export default function App() {
 
       <div className="wf-app">
         <div className="wf-toolbar">
-          <p className="wf-toolbar__tagline">{t('app.tagline')}</p>
           <button
             type="button"
             className="ds-btn"
@@ -255,7 +254,9 @@ export default function App() {
             ))}
           </div>
         </div>
-        {mode === 'guided' && <p className="wf-guide">{hint}</p>}
+        {mode === 'guided' && section !== 'overview' && (
+          <p className="wf-guide">{hint}</p>
+        )}
 
         <main className="wf-main">
           {toolsVisited && (

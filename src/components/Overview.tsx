@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react';
-import { ShieldCheck, Search } from 'lucide-react';
+import {
+  BookOpen,
+  Wrench,
+  MonitorPlay,
+  ClipboardCheck,
+  Search,
+  type LucideIcon,
+} from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
 import {
   buildSearchEntries,
@@ -15,23 +22,33 @@ import {
   stageIndex,
 } from '../content/progression.ts';
 import { SIMULATIONS } from '../content/simulations.ts';
-import {
-  ASSESSMENT_ITEMS,
-  ASSESSMENT_BY_MODULE,
-} from '../content/assessment.ts';
-import { OPERATION_BY_ID } from '../content/operations.ts';
-import { TOOL_TABS, type Route } from '../navigation.ts';
+import { ASSESSMENT_ITEMS } from '../content/assessment.ts';
+import { TOOL_TABS, type Route, type Section } from '../navigation.ts';
 
 interface OverviewProps {
   lang: Lang;
   onNavigate: (route: Route) => void;
 }
 
+/** Una card «Come funziona»: porta a una sezione, con icona, numero e testo. */
+interface HowCard {
+  key: string;
+  icon: LucideIcon;
+  section: Section;
+}
+
+const HOW_CARDS: readonly HowCard[] = [
+  { key: 'studia', icon: BookOpen, section: 'guide' },
+  { key: 'sperimenta', icon: Wrench, section: 'tools' },
+  { key: 'simula', icon: MonitorPlay, section: 'simulations' },
+  { key: 'verifica', icon: ClipboardCheck, section: 'assessment' },
+];
+
 /**
- * Panoramica: identità del prodotto, catena didattica con la copertura reale (ogni
- * cella è un link solo se il contenuto esiste, altrimenti «Pianificato») e accesso
- * rapido agli strumenti. La tabella è derivata dai cataloghi: non può dichiarare
- * contenuti che non ci sono.
+ * Panoramica: identità del prodotto e punto di partenza del percorso, nello stile
+ * del design system Studio (occhiello + titolo + sottotitolo, hero «Inizia qui» con
+ * azioni, card «Come funziona», ricerca, percorso ordinato e accesso agli strumenti).
+ * Tutto deriva dai cataloghi: nessun contenuto dichiarato che non esista davvero.
  */
 export function Overview({ lang, onNavigate }: OverviewProps) {
   const t = (key: string, params?: Record<string, string | number>) =>
@@ -60,29 +77,80 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
     }
   };
 
-  const cell = (route: Route | null, label: string) =>
-    route ? (
-      <button
-        type="button"
-        className="ds-btn ds-btn--sm"
-        aria-label={label}
-        onClick={() => onNavigate(route)}
-      >
-        {t('overview.open')}
-      </button>
-    ) : (
-      <span className="wf-chip">{t('overview.planned')}</span>
+  // «Inizia il percorso»: primo modulo del primo stadio didattico.
+  const firstModule = modulesInStage(PROGRESSION_STAGES[0])[0];
+  const startPath = () =>
+    onNavigate(
+      firstModule
+        ? { section: 'guide', item: firstModule }
+        : { section: 'guide' },
     );
 
   return (
     <div className="wf-overview">
-      <section className="wf-panel wf-overview__hero">
-        <div className="wf-overview__heading">
-          <ShieldCheck aria-hidden="true" className="wf-overview__icon" />
-          <h2 className="wf-overview__title">{t('overview.title')}</h2>
-        </div>
-        <p className="wf-overview__lead">{t('overview.lead')}</p>
+      <header className="wf-pagehead">
+        <p className="wf-eyebrow">{t('overview.eyebrow')}</p>
+        <h2 className="wf-pagehead__title">{t('section.overview')}</h2>
+        <p className="wf-pagehead__sub">{t('overview.subtitle')}</p>
+      </header>
+
+      <section className="wf-panel wf-hero" aria-labelledby="wf-hero-title">
+        <p className="wf-eyebrow">{t('overview.hero.eyebrow')}</p>
+        <h3 id="wf-hero-title" className="wf-hero__title">
+          {t('overview.hero.title')}
+        </h3>
+        <p className="wf-hero__lead">{t('overview.lead')}</p>
         <p className="wf-detect__hint">{t('overview.privacy')}</p>
+        <div className="wf-hero__cta">
+          <button
+            type="button"
+            className="ds-btn ds-btn-primary"
+            onClick={startPath}
+          >
+            {t('overview.hero.ctaPrimary')}
+          </button>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => onNavigate({ section: 'guide' })}
+          >
+            {t('overview.hero.ctaSecondary')}
+          </button>
+        </div>
+      </section>
+
+      <section aria-labelledby="wf-overview-how">
+        <h3 id="wf-overview-how" className="wf-study__h">
+          {t('overview.how.title')}
+        </h3>
+        <div className="wf-features">
+          {HOW_CARDS.map((card, index) => {
+            const CardIcon = card.icon;
+            return (
+              <button
+                key={card.key}
+                type="button"
+                className="wf-feature"
+                onClick={() => onNavigate({ section: card.section })}
+              >
+                <span className="wf-feature__top">
+                  <span className="wf-feature__icon">
+                    <CardIcon aria-hidden="true" />
+                  </span>
+                  <span className="wf-feature__num">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </span>
+                <span className="wf-feature__title">
+                  {t(`overview.how.${card.key}.title`)}
+                </span>
+                <span className="wf-feature__desc">
+                  {t(`overview.how.${card.key}.desc`)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       <section className="wf-panel" aria-labelledby="wf-overview-search">
@@ -124,82 +192,6 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
               ))}
             </ul>
           ))}
-      </section>
-
-      <section className="wf-panel" aria-labelledby="wf-overview-chain">
-        <h3 id="wf-overview-chain" className="wf-study__h">
-          {t('overview.chain.title')}
-        </h3>
-        <p className="wf-op__description">{t('overview.chain.desc')}</p>
-        <div
-          className="wf-table-wrap"
-          role="region"
-          aria-labelledby="wf-overview-chain"
-          tabIndex={0}
-        >
-          <table className="wf-overview__table">
-            <thead>
-              <tr>
-                <th scope="col">{t('overview.col.module')}</th>
-                <th scope="col">{t('overview.col.guide')}</th>
-                <th scope="col">{t('overview.col.tool')}</th>
-                <th scope="col">{t('overview.col.lab')}</th>
-                <th scope="col">{t('overview.col.sim')}</th>
-                <th scope="col">{t('overview.col.assess')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {STUDY_MODULES.map((module) => {
-                const title = translate(lang, `${module.i18nBase}.title`);
-                const lab = module.labIds[0];
-                const firstTool = module.toolIds[0];
-                const toolTab = firstTool ? toolRouteFor(firstTool) : null;
-                return (
-                  <tr key={module.id}>
-                    <th scope="row">{title}</th>
-                    <td>
-                      {cell(
-                        { section: 'guide', item: module.id },
-                        `${t('overview.col.guide')} — ${title}`,
-                      )}
-                    </td>
-                    <td>
-                      {cell(toolTab, `${t('overview.col.tool')} — ${title}`)}
-                    </td>
-                    <td>
-                      {cell(
-                        lab ? { section: 'labs', item: lab } : null,
-                        `${t('overview.col.lab')} — ${title}`,
-                      )}
-                    </td>
-                    <td>
-                      {cell(
-                        { section: 'simulations', item: module.simulationId },
-                        `${t('overview.col.sim')} — ${title}`,
-                      )}
-                    </td>
-                    <td>
-                      {cell(
-                        ASSESSMENT_BY_MODULE.has(module.id)
-                          ? { section: 'assessment', item: module.id }
-                          : null,
-                        `${t('overview.col.assess')} — ${title}`,
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        <p className="wf-detect__hint">
-          {t('overview.coverage', {
-            modules: STUDY_MODULES.length,
-            labs: LABS.length,
-            sims: SIMULATIONS.reduce((n, s) => n + s.cases.length, 0),
-            items: ASSESSMENT_ITEMS.length,
-          })}
-        </p>
       </section>
 
       <section className="wf-panel" aria-labelledby="wf-overview-progress">
@@ -299,14 +291,16 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
           ))}
         </div>
       </section>
+
+      <p className="wf-overview__coverage wf-detect__hint">
+        {t('overview.coverage', {
+          modules: STUDY_MODULES.length,
+          labs: LABS.length,
+          sims: SIMULATIONS.reduce((n, s) => n + s.cases.length, 0),
+          items: ASSESSMENT_ITEMS.length,
+        })}{' '}
+        {t('overview.coverageNote')}
+      </p>
     </div>
   );
-}
-
-/** Strumento della sezione Strumenti che copre un'operazione del catalogo. */
-function toolRouteFor(opId: string): Route | null {
-  const meta = OPERATION_BY_ID.get(opId);
-  if (!meta) return null;
-  // Gli ispettori (JWT, cookie, CSP, HTTP) e le codifiche si usano dal Workbench.
-  return { section: 'tools', item: 'transform' };
 }

@@ -133,19 +133,9 @@ body {
   gap: var(--ds-space-2);
 }
 
-.wf-toolbar__tagline {
-  flex: 1 1 16rem;
-  margin: 0;
-  color: var(--wf-muted);
-  font-size: 14px;
-}
-
-/* Phones: the tagline takes its own row, the two actions share the next one and the
-   mode switch spans the full width, so nothing ends up ragged or right-aligned. */
+/* Phones: the two actions share a row and the mode switch spans the full width,
+   so nothing ends up ragged or right-aligned. */
 @media (max-width: 639.98px) {
-  .wf-toolbar__tagline {
-    flex-basis: 100%;
-  }
   .wf-toolbar > .ds-btn {
     flex: 1 1 0;
     min-width: 0;
@@ -1494,6 +1484,193 @@ body {
   gap: var(--ds-space-2);
 }
 
+/* ---- Pattern di pagina allineati al design system Studio ---- */
+
+/* Occhiello: piccola etichetta teal, maiuscola, con trattino iniziale. */
+.wf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0 0 var(--ds-space-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-accent);
+}
+
+.wf-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+/* Intestazione di pagina: occhiello + titolo + sottotitolo. */
+.wf-pagehead {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wf-pagehead__title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 30px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--wf-fg);
+}
+
+.wf-pagehead__sub {
+  margin: var(--ds-space-2) 0 0;
+  max-width: 72ch;
+  color: var(--wf-muted);
+  font-size: 15px;
+}
+
+/* Hero «Inizia qui»: bordo teal a sinistra, titolo grande, azioni. */
+.wf-hero {
+  position: relative;
+  overflow: hidden;
+  border-left: 3px solid var(--ds-primary);
+  background: radial-gradient(
+    circle at 1px 1px,
+    var(--ds-accent-soft) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  background-position: top right;
+}
+
+.wf-hero > * {
+  position: relative;
+}
+
+.wf-hero__title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--wf-fg);
+}
+
+.wf-hero__lead {
+  margin: 0;
+  max-width: 74ch;
+  color: var(--wf-fg);
+}
+
+.wf-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+  margin-top: var(--ds-space-2);
+}
+
+/* Riga di card «Come funziona»: icona, numero, titolo, descrizione. */
+.wf-features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ds-space-4);
+  margin-top: var(--ds-space-3);
+}
+
+@media (max-width: 900px) {
+  .wf-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .wf-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wf-feature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-5);
+  text-align: left;
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-top: 2px solid var(--ds-primary);
+  border-radius: var(--ds-radius-card);
+  cursor: pointer;
+  transition:
+    border-color var(--wf-transition),
+    transform var(--wf-transition);
+}
+
+.wf-feature:hover {
+  border-color: var(--ds-accent);
+  transform: translateY(-2px);
+}
+
+.wf-feature:focus-visible {
+  outline: var(--wf-ring);
+  outline-offset: 2px;
+}
+
+.wf-feature__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wf-feature__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+}
+
+.wf-feature__icon svg {
+  width: var(--ds-icon-md, 20px);
+  height: var(--ds-icon-md, 20px);
+}
+
+.wf-feature__num {
+  font-family: var(--wf-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--wf-muted);
+}
+
+.wf-feature__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--wf-fg);
+}
+
+.wf-feature__desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--wf-muted);
+}
+
+/* Etichetta-sezione interna a una card (Obiettivo, Concetti essenziali…). */
+.wf-minilabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wf-fg);
+}
+
+.wf-overview__coverage {
+  margin: 0;
+}
+
 .wf-table-wrap {
   overflow-x: auto;
 }
@@ -1675,6 +1852,11 @@ body {
 
 /* ---- Footer ---- */
 .wf-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-2) var(--ds-space-4);
   border-top: 1px solid var(--wf-border);
   padding-top: 1rem;
   color: var(--wf-muted);
@@ -1682,7 +1864,11 @@ body {
 }
 
 .wf-footer p {
-  margin: 0.2rem 0;
+  margin: 0;
+}
+
+.wf-footer__author {
+  margin-left: auto;
 }
 
 /* HTTP flow lab: accessible request-flow diagram (ordered list, no colour-only cues). */

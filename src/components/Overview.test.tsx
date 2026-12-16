@@ -1,33 +1,35 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Overview } from './Overview.tsx';
-import { STUDY_MODULES } from '../content/study.ts';
 import { translate } from '../i18n/index.ts';
+import { PROGRESSION_STAGES, modulesInStage } from '../content/progression.ts';
 
 const t = (key: string) => translate('it', key);
 
 describe('Overview', () => {
-  it('marks as planned only the steps that do not exist', () => {
-    render(<Overview lang="it" onNavigate={vi.fn()} />);
-    const withoutLab = STUDY_MODULES.filter(
-      (m) => m.labIds.length === 0,
-    ).length;
-    expect(screen.getAllByText(t('overview.planned'))).toHaveLength(withoutLab);
-  });
-
-  it('opens the lab of a module that has one', () => {
+  it('starts the path from the first module of the first stage', () => {
     const onNavigate = vi.fn();
     render(<Overview lang="it" onNavigate={onNavigate} />);
-    const title = translate('it', 'study.cookie.title');
+    const first = modulesInStage(PROGRESSION_STAGES[0])[0];
     fireEvent.click(
-      screen.getByRole('button', {
-        name: `${t('overview.col.lab')} — ${title}`,
-      }),
+      screen.getByRole('button', { name: t('overview.hero.ctaPrimary') }),
     );
-    expect(onNavigate).toHaveBeenCalledWith({
-      section: 'labs',
-      item: 'cookie',
-    });
+    expect(onNavigate).toHaveBeenCalledWith({ section: 'guide', item: first });
+  });
+
+  it('the "how it works" cards navigate to their section', () => {
+    const onNavigate = vi.fn();
+    render(<Overview lang="it" onNavigate={onNavigate} />);
+    const card = screen
+      .getByText(t('overview.how.simula.title'))
+      .closest('button');
+    fireEvent.click(card!);
+    expect(onNavigate).toHaveBeenCalledWith({ section: 'simulations' });
+  });
+
+  it('keeps the honest "planned" note about modules without a lab', () => {
+    render(<Overview lang="it" onNavigate={vi.fn()} />);
+    expect(screen.getByText(/pianificati/)).toBeInTheDocument();
   });
 
   it('shows the four learning-path stages and opens a lab from one', () => {

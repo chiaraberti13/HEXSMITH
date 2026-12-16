@@ -6,15 +6,25 @@ test.beforeEach(async ({ page }) => {
   await skipOnboarding(page);
 });
 
-test('opens on the overview with the real coverage table', async ({ page }) => {
+test('opens on the overview with the start-here hero and learning path', async ({
+  page,
+}) => {
   await expect(
     page.getByRole('tab', { name: 'Panoramica', exact: true }),
   ).toHaveAttribute('aria-selected', 'true');
+  // the start-here hero and its primary call to action
   await expect(
-    page.getByRole('heading', { name: 'Percorso didattico' }),
+    page.getByRole('heading', { name: 'Benvenuta in Hexsmith' }),
   ).toBeVisible();
-  // the modules without a lab are announced as planned, never simulated
-  await expect(page.getByText('Pianificato').first()).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Inizia il percorso' }),
+  ).toBeVisible();
+  // the ordered learning path is the centrepiece
+  await expect(
+    page.getByRole('heading', { name: 'Percorso di apprendimento' }),
+  ).toBeVisible();
+  // honesty preserved: modules without a lab are still called out as planned
+  await expect(page.getByText(/pianificati/)).toBeVisible();
 });
 
 test('every legacy tab id still opens its new destination', async ({
