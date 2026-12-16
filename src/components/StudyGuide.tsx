@@ -11,6 +11,7 @@ import {
 } from '../content/study.ts';
 import { OPERATION_BY_ID } from '../content/operations.ts';
 import { ASSESSMENT_BY_MODULE } from '../content/assessment.ts';
+import { moduleSteps } from '../content/module-path.ts';
 import { translate, type Lang } from '../i18n/index.ts';
 import { ICONS, Icon } from '../ds';
 
@@ -53,13 +54,17 @@ export function StudyGuide({
   const t = (key: string) => translate(lang, key);
   const [level, setLevel] = useState<StudyLevel>('base');
   const [openTerm, setOpenTerm] = useState<string | null>(null);
+  const [stepIndex, setStepIndex] = useState(0);
   const glossaryRef = useRef<HTMLElement>(null);
 
   const module = STUDY_BY_ID.get(moduleId) ?? STUDY_MODULES[0];
 
-  // Cambiando modulo, chiudi la definizione aperta del glossario.
+  // Cambiando modulo, chiudi il glossario e riporta il percorso all'inizio.
+  // La posizione è solo stato di sessione: nessun progresso viene registrato.
   useEffect(() => {
     setOpenTerm(null);
+    setStepIndex(0);
+    setLevel('base');
   }, [moduleId]);
 
   // Il pannello del glossario si chiude con Esc o con un clic fuori dall'area.
@@ -82,6 +87,35 @@ export function StudyGuide({
 
   if (!module) return null;
   const base = module.i18nBase;
+
+  // Percorso ordinato del modulo (teoria → simulazione → lab → verifica).
+  const steps = moduleSteps(module);
+  const lastStep = steps.length - 1;
+
+  // Esegue il passo i: sposta il puntatore e compie l'azione corrispondente.
+  // Teoria e avanzato restano nella pagina; gli altri passi navigano alla pratica.
+  const runStep = (i: number) => {
+    const step = steps[i];
+    if (!step) return;
+    setStepIndex(i);
+    switch (step.kind) {
+      case 'theory-base':
+        setLevel('base');
+        break;
+      case 'theory-advanced':
+        setLevel('advanced');
+        break;
+      case 'simulation':
+        onOpenSimulation(module.simulationId);
+        break;
+      case 'lab':
+        if (step.labId) onOpenLab(step.labId);
+        break;
+      case 'assessment':
+        onOpenAssessment(module.id);
+        break;
+    }
+  };
 
   const sections =
     level === 'base'
@@ -125,7 +159,10 @@ export function StudyGuide({
                 type="button"
                 className="ds-btn ds-btn--sm"
                 aria-pressed={level === value}
-                onClick={() => setLevel(value)}
+                onClick={() => {
+                  setLevel(value);
+                  setStepIndex(value === 'base' ? 0 : 1);
+                }}
               >
                 {t(`study.level.${value}`)}
               </button>
@@ -170,6 +207,70 @@ export function StudyGuide({
             ))}
           </span>
         </div>
+      </section>
+
+      <section
+        className="wf-panel wf-study__path"
+        aria-label={t('study.path.title')}
+      >
+        <div className="wf-study__path-head">
+          <span className="wf-panel__label">{t('study.path.title')}</span>
+          <span className="wf-study__path-pos" data-step-total={steps.length}>
+            {translate(lang, 'study.path.position', {
+              n: stepIndex + 1,
+              total: steps.length,
+            })}
+          </span>
+        </div>
+        <p className="wf-detect__hint">{t('study.path.intro')}</p>
+        <ol className="wf-study__path-list">
+          {steps.map((step) => {
+            const state =
+              step.index === stepIndex
+                ? 'current'
+                : step.index < stepIndex
+                  ? 'behind'
+                  : 'ahead';
+            const label =
+              step.kind === 'lab' && step.labId
+                ? `${t('study.path.step.lab')}: ${t(`lab.${step.labId}.title`)}`
+                : t(`study.path.step.${step.kind}`);
+            return (
+              <li
+                key={`${step.kind}-${step.labId ?? step.index}`}
+                className="wf-study__path-item"
+                data-step-state={state}
+              >
+                <button
+                  type="button"
+                  className="ds-btn wf-study__path-btn"
+                  data-step-kind={step.kind}
+                  aria-current={state === 'current' ? 'step' : undefined}
+                  onClick={() => runStep(step.index)}
+                >
+                  <span className="wf-study__path-num" aria-hidden="true">
+                    {step.index + 1}
+                  </span>
+                  <span className="wf-study__path-label">{label}</span>
+                  {state === 'current' && (
+                    <span className="ds-sr-only">
+                      {t('study.path.current')}
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <button
+          type="button"
+          className="ds-btn ds-btn-primary wf-study__path-next"
+          onClick={() => runStep(Math.min(stepIndex + 1, lastStep))}
+          disabled={stepIndex >= lastStep}
+        >
+          {t('study.path.next')}
+          <Icon icon={ICONS.next} size="sm" />
+        </button>
       </section>
 
       <article className="wf-panel wf-study__content">

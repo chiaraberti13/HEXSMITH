@@ -52,4 +52,47 @@ describe('StudyGuide', () => {
     fireEvent.click(screen.getByRole('button', { name: t('study.openSim') }));
     expect(props.onOpenSimulation).toHaveBeenCalledWith('jwt');
   });
+
+  it('shows an ordered module path and marks the current step', () => {
+    renderGuide();
+    const path = screen.getByRole('region', { name: t('study.path.title') });
+    // jwt has no labs and an assessment: base → advanced → simulation → assessment.
+    const kinds = Array.from(path.querySelectorAll('[data-step-kind]')).map(
+      (el) => el.getAttribute('data-step-kind'),
+    );
+    expect(kinds).toEqual([
+      'theory-base',
+      'theory-advanced',
+      'simulation',
+      'assessment',
+    ]);
+    // First step is current by default.
+    const current = path.querySelector('[aria-current="step"]');
+    expect(current?.getAttribute('data-step-kind')).toBe('theory-base');
+  });
+
+  it('advances to advanced theory when "next step" is pressed', () => {
+    renderGuide();
+    expect(screen.queryByText(t('study.section.internals'))).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: t('study.path.next') }));
+    // The advanced content is now shown and the pointer moved.
+    expect(screen.getByText(t('study.section.internals'))).toBeInTheDocument();
+    const path = screen.getByRole('region', { name: t('study.path.title') });
+    expect(
+      path
+        .querySelector('[aria-current="step"]')
+        ?.getAttribute('data-step-kind'),
+    ).toBe('theory-advanced');
+  });
+
+  it('a path step triggers its linked practice', () => {
+    const { props } = renderGuide({ moduleId: 'hashing' });
+    const path = screen.getByRole('region', { name: t('study.path.title') });
+    const labBtn = path.querySelector(
+      '[data-step-kind="lab"]',
+    ) as HTMLElement | null;
+    expect(labBtn).not.toBeNull();
+    fireEvent.click(labBtn!);
+    expect(props.onOpenLab).toHaveBeenCalledWith('hashing');
+  });
 });

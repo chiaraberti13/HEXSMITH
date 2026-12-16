@@ -198,8 +198,28 @@ test('study guide: switches level, uses the glossary and links to practice', asy
   await expect(page.getByText('Obiettivi di apprendimento')).toBeVisible();
   await expect(page.getByText('Meccanismi interni')).toHaveCount(0);
 
+  // the module path is shown and its first step is the base theory
+  const path = page.getByRole('region', { name: 'Percorso del modulo' });
+  await expect(path).toBeVisible();
+  await expect(path.locator('[aria-current="step"]')).toHaveAttribute(
+    'data-step-kind',
+    'theory-base',
+  );
+
+  // "next step" advances the path to the advanced theory and reveals its content
+  await path.getByRole('button', { name: 'Prossimo passo' }).click();
+  await expect(path.locator('[aria-current="step"]')).toHaveAttribute(
+    'data-step-kind',
+    'theory-advanced',
+  );
+  await expect(page.getByText('Meccanismi interni')).toBeVisible();
+
+  // the level control stays in sync with the path
+  await page.getByRole('button', { name: 'Base', exact: true }).click();
+  await expect(page.getByText('Meccanismi interni')).toHaveCount(0);
+
   // switch to the advanced track
-  await page.getByRole('button', { name: 'Avanzato' }).click();
+  await page.getByRole('button', { name: 'Avanzato', exact: true }).click();
   await expect(page.getByText('Meccanismi interni')).toBeVisible();
 
   // open a glossary term and read its definition, then close with Escape
