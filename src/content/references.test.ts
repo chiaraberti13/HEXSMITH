@@ -63,17 +63,19 @@ describe('standards reference registry (QA-FORM-04)', () => {
     }
   });
 
-  it('leaves exactly the OWASP entries unverified (site bot wall)', () => {
+  it('leaves exactly the OWASP Top 10 2021 entries unverified (site bot wall)', () => {
     const blocked = REFERENCES.filter((r) => r.verificationBlocked).map(
       (r) => r.id,
     );
+    // owasp.org is bot-walled; the four Top 10 2021 chapters cannot be verified
+    // (the repo no longer serves 2021 sources). API1:2023 was confirmed on the
+    // official OWASP GitHub source, so it is not blocked.
     expect(blocked.sort()).toEqual(
-      ['owasp-a01', 'owasp-a02', 'owasp-a03', 'owasp-a05', 'owasp-api1'].sort(),
+      ['owasp-a01', 'owasp-a02', 'owasp-a03', 'owasp-a05'].sort(),
     );
-    // Every blocked entry is an OWASP reference, and vice versa.
+    // Every blocked entry is an OWASP Top 10 reference.
     for (const ref of REFERENCES) {
-      const isOwasp = ref.kind === 'owasp' || ref.kind === 'owasp-api';
-      expect(ref.verificationBlocked === true, ref.id).toBe(isOwasp);
+      if (ref.verificationBlocked) expect(ref.kind, ref.id).toBe('owasp');
     }
   });
 

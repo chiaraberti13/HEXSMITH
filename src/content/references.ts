@@ -15,10 +15,16 @@ import { LABS } from './labs.ts';
  *    datatracker.ietf.org), titoli combacianti;
  *  - 10 CWE su cwe.mitre.org (catalogo 5.1), titoli combacianti;
  *  - CSP Level 3 (w3.org) e Fetch Standard (whatwg.org), titoli combacianti.
- * Le 5 voci OWASP NON sono auto-verificabili in sessione: owasp.org risponde
- * 403 «Vercel Security Checkpoint» (protezione anti-bot lato sito) a ogni client
- * automatico. Il loro URL canonico è registrato con `verificationBlocked: true`
- * e resta da confermare manualmente: non si dichiara verificato ciò che non lo è.
+ * OWASP: owasp.org risponde 403 «Vercel Security Checkpoint» (anti-bot lato
+ * sito) a ogni client automatico, quindi l'URL canonico non è verificabile
+ * direttamente. `API1:2023` è stato comunque **confermato sulla fonte ufficiale
+ * OWASP su GitHub** (repo `OWASP/API-Security`, titolo combaciante) e porta
+ * `verifiedOn`. Le 4 voci del **Top 10 2021** (A01/A02/A03/A05) restano
+ * `verificationBlocked: true`: owasp.org è bloccato e il repo `OWASP/Top10` non
+ * serve più i sorgenti dei capitoli 2021 (edizione **superata dal Top 10 2025**,
+ * cfr. README ufficiale 2026-12). Da confermare manualmente, oppure da rivedere
+ * migrando le citazioni all'edizione 2025 (voce di backlog, non in questa
+ * tranche). Non si dichiara verificato ciò che non lo è.
  * Un RFC è immutabile (il numero è la versione); CWE espone la versione di
  * catalogo; CSP3 è un Working Draft e Fetch un Living Standard (senza versione
  * puntuale), perciò si registra la data di verifica.
@@ -335,7 +341,10 @@ export const REFERENCES: readonly StandardReference[] = [
       'Autorizzazione per oggetto: un id valido non implica il diritto di accesso.',
     families: ['access'],
     url: 'https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/',
-    verificationBlocked: true,
+    // Canonical owasp.org page is bot-walled; identity confirmed on the official
+    // OWASP/API-Security GitHub source (heading "API1:2023 Broken Object Level
+    // Authorization").
+    verifiedOn: VERIFIED_ON,
   },
   {
     id: 'owasp-a03',
