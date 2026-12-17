@@ -254,7 +254,7 @@ export default function App() {
             ))}
           </div>
         </div>
-        {mode === 'guided' && section !== 'overview' && (
+        {mode === 'guided' && section !== 'overview' && section !== 'guide' && (
           <p className="wf-guide">{hint}</p>
         )}
 

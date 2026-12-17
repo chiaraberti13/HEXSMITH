@@ -127,7 +127,11 @@ export function StudyGuide({
 
   return (
     <div className="wf-study">
-      <p className="wf-xss__intro">{t('study.intro')}</p>
+      <header className="wf-pagehead">
+        <p className="wf-eyebrow">{t('overview.eyebrow')}</p>
+        <h2 className="wf-pagehead__title">{t('study.pageTitle')}</h2>
+        <p className="wf-pagehead__sub">{t('study.intro')}</p>
+      </header>
 
       <section className="wf-panel wf-study__controls">
         <label className="wf-panel__label" htmlFor="wf-study-module">
