@@ -145,6 +145,20 @@ test('glossary: search, filter and jump to the study module', async ({
   await expect(page).toHaveURL(/#\/guide\/cookie$/);
 });
 
+test('glossary: a search with no match shows the coherent empty state', async ({
+  page,
+}) => {
+  await page.goto('/#/glossary');
+  await page.getByLabel('Cerca un termine').fill('zzzz-nessun-termine');
+  const empty = page.locator('.wf-empty');
+  await expect(empty).toBeVisible();
+  await expect(empty).toContainText('Nessun termine trovato');
+  // The guided hint tells the user what to try next, not just that it is empty.
+  await expect(empty).toContainText(/Cambia la ricerca/);
+  // No term cards remain on screen.
+  await expect(page.locator('[id^="wf-term-"]')).toHaveCount(0);
+});
+
 test('assessment: wrong answer explains every option and feeds the review', async ({
   page,
 }) => {

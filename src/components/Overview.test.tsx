@@ -64,6 +64,18 @@ describe('Overview', () => {
     });
   });
 
+  it('shows a coherent empty state when the search finds nothing', () => {
+    render(<Overview lang="it" onNavigate={vi.fn()} />);
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: 'zzzz-nessuno' },
+    });
+    expect(
+      screen.queryByRole('list', { name: t('search.results') }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText(t('search.empty'))).toBeInTheDocument();
+    expect(screen.getByText(t('search.emptyHint'))).toBeInTheDocument();
+  });
+
   it('offers quick access to every tool', () => {
     const onNavigate = vi.fn();
     render(<Overview lang="it" onNavigate={onNavigate} />);

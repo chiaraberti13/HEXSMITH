@@ -5,9 +5,11 @@ import {
   MonitorPlay,
   ClipboardCheck,
   Search,
+  SearchX,
   type LucideIcon,
 } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
+import { EmptyState } from './EmptyState.tsx';
 import {
   buildSearchEntries,
   searchEntries,
@@ -171,9 +173,11 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
         </div>
         {query.trim() !== '' &&
           (results.length === 0 ? (
-            <p className="wf-detect__hint" role="status">
-              {t('search.empty')}
-            </p>
+            <EmptyState
+              icon={SearchX}
+              title={t('search.empty')}
+              hint={t('search.emptyHint')}
+            />
           ) : (
             <ul className="wf-search__results" aria-label={t('search.results')}>
               {results.map((r) => (

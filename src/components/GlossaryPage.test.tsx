@@ -45,6 +45,8 @@ describe('GlossaryPage', () => {
     ).toBeInTheDocument();
     fireEvent.change(input, { target: { value: 'zzzz-nessuno' } });
     expect(screen.getByText(t('glossary.empty'))).toBeInTheDocument();
+    // Lo stato vuoto usa il pattern coerente: titolo + suggerimento guidato.
+    expect(screen.getByText(t('glossary.emptyHint'))).toBeInTheDocument();
   });
 
   it('offers an A–Z index that jumps present letters and dims empty ones', () => {

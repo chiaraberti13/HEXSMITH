@@ -8,7 +8,9 @@ import {
 import { STUDY_MODULES } from '../content/study.ts';
 import { LABS } from '../content/labs.ts';
 import { referencesForFamily } from '../content/references.ts';
+import { SearchX } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
+import { EmptyState } from './EmptyState.tsx';
 import type { Route } from '../navigation.ts';
 
 interface GlossaryPageProps {
@@ -115,12 +117,20 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
             </button>
           ))}
         </div>
-        <p className="wf-detect__hint" role="status">
-          {visible.length > 0
-            ? t('glossary.count', { n: visible.length })
-            : t('glossary.empty')}
-        </p>
+        {visible.length > 0 && (
+          <p className="wf-detect__hint" role="status">
+            {t('glossary.count', { n: visible.length })}
+          </p>
+        )}
       </section>
+
+      {visible.length === 0 && (
+        <EmptyState
+          icon={SearchX}
+          title={t('glossary.empty')}
+          hint={t('glossary.emptyHint')}
+        />
+      )}
 
       {visible.length > 0 && (
         <nav className="wf-glossary__index" aria-label={t('glossary.index')}>
