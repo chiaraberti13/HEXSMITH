@@ -1701,6 +1701,59 @@ body {
   box-sizing: border-box;
 }
 
+/* Indice A–Z: salto rapido ai gruppi di lettera (117 voci su una pagina lunga). */
+.wf-glossary__index {
+  position: sticky;
+  top: calc(var(--ds-header-h) + var(--ds-space-2));
+  z-index: var(--ds-z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-2);
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--ds-radius-card);
+}
+
+.wf-glossary__index-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 var(--ds-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-control);
+  background: none;
+  font-family: var(--wf-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ds-accent);
+  cursor: pointer;
+}
+
+button.wf-glossary__index-link:hover {
+  border-color: var(--ds-accent);
+  background: var(--ds-accent-soft);
+}
+
+button.wf-glossary__index-link:focus-visible {
+  outline: var(--wf-ring);
+  outline-offset: 2px;
+}
+
+.wf-glossary__index-link[data-empty='true'] {
+  color: var(--wf-muted);
+  opacity: 0.4;
+  cursor: default;
+}
+
+.wf-glossary__group,
+[id^='wf-glossary-letter-'] {
+  /* Lo scroll dall'indice non deve finire sotto header e indice sticky. */
+  scroll-margin-top: calc(var(--ds-header-h) + 4rem);
+}
+
 .wf-glossary__list {
   display: flex;
   flex-direction: column;
@@ -1747,8 +1800,10 @@ body {
 .wf-lab__actions,
 .wf-lab__links {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-start;
   gap: var(--ds-space-3);
 }
 

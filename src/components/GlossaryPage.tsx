@@ -72,6 +72,17 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
     groups.set(letter, [...(groups.get(letter) ?? []), entry]);
   }
 
+  // Indice A–Z: le lettere presenti sono link che scorrono al gruppo; le assenti
+  // restano come riferimento visivo attenuato. Guardato per jsdom (senza scroll).
+  const present = new Set(groups.keys());
+  const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  const extra = [...present].filter((l) => !alphabet.includes(l)).sort();
+  const indexLetters = [...alphabet, ...extra];
+  const jumpTo = (letter: string) =>
+    document
+      .getElementById(`wf-glossary-letter-${letter}`)
+      ?.scrollIntoView?.({ block: 'start' });
+
   return (
     <div className="wf-glossary">
       <section className="wf-panel wf-glossary__controls">
@@ -110,6 +121,32 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
             : t('glossary.empty')}
         </p>
       </section>
+
+      {visible.length > 0 && (
+        <nav className="wf-glossary__index" aria-label={t('glossary.index')}>
+          {indexLetters.map((letter) =>
+            present.has(letter) ? (
+              <button
+                key={letter}
+                type="button"
+                className="wf-glossary__index-link"
+                onClick={() => jumpTo(letter)}
+              >
+                {letter}
+              </button>
+            ) : (
+              <span
+                key={letter}
+                className="wf-glossary__index-link"
+                data-empty="true"
+                aria-hidden="true"
+              >
+                {letter}
+              </span>
+            ),
+          )}
+        </nav>
+      )}
 
       {[...groups.entries()].map(([letter, items]) => (
         <section

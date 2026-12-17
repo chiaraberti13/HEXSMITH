@@ -179,8 +179,6 @@ export function SimulationExplorer({
 
   return (
     <div className="wf-sim">
-      <p className="wf-xss__intro">{t('sim.intro')}</p>
-
       <section className="wf-panel wf-sim__controls">
         <label className="wf-panel__label" htmlFor="wf-sim-scenario">
           {t('sim.scenario')}

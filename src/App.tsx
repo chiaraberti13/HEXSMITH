@@ -24,6 +24,7 @@ import { RegexTester } from './components/RegexTester.tsx';
 import { SimulationExplorer } from './components/SimulationExplorer.tsx';
 import { StudyGuide } from './components/StudyGuide.tsx';
 import { Overview } from './components/Overview.tsx';
+import { PageHeader } from './components/PageHeader.tsx';
 import { GlossaryPage } from './components/GlossaryPage.tsx';
 import { HmacLab } from './components/HmacLab.tsx';
 import { VirtualTerminal } from './components/VirtualTerminal.tsx';
@@ -254,10 +255,6 @@ export default function App() {
             ))}
           </div>
         </div>
-        {mode === 'guided' && section !== 'overview' && section !== 'guide' && (
-          <p className="wf-guide">{hint}</p>
-        )}
-
         <main className="wf-main">
           {toolsVisited && (
             <section
@@ -267,6 +264,11 @@ export default function App() {
               tabIndex={0}
               hidden={section !== 'tools'}
             >
+              <PageHeader
+                eyebrow={t('overview.eyebrow')}
+                title={t('section.tools')}
+                subtitle={t(`guide.${toolTab}`)}
+              />
               <SubTabs
                 label={t('nav.subsections')}
                 items={TOOL_TABS.map((id) => ({ id, label: t(`tab.${id}`) }))}
@@ -341,6 +343,17 @@ export default function App() {
               aria-labelledby={`wf-tab-${section}`}
               tabIndex={0}
             >
+              {(section === 'labs' ||
+                section === 'simulations' ||
+                section === 'glossary' ||
+                section === 'assessment') && (
+                <PageHeader
+                  eyebrow={t('overview.eyebrow')}
+                  title={t(`section.${section}`)}
+                  subtitle={hint}
+                />
+              )}
+
               {section === 'overview' && (
                 <Overview lang={lang} onNavigate={navigate} />
               )}

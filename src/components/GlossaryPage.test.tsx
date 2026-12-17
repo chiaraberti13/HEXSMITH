@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { GlossaryPage } from './GlossaryPage.tsx';
 import { GLOSSARY } from '../content/glossary.ts';
 import { translate } from '../i18n/index.ts';
@@ -45,6 +45,24 @@ describe('GlossaryPage', () => {
     ).toBeInTheDocument();
     fireEvent.change(input, { target: { value: 'zzzz-nessuno' } });
     expect(screen.getByText(t('glossary.empty'))).toBeInTheDocument();
+  });
+
+  it('offers an A–Z index that jumps present letters and dims empty ones', () => {
+    render(<GlossaryPage lang="it" onNavigate={vi.fn()} />);
+    const index = screen.getByRole('navigation', { name: t('glossary.index') });
+    // "A" is present (Access token…) so it is a real jump button.
+    const a = within(index).getByText('A');
+    expect(a.tagName).toBe('BUTTON');
+    const scroll = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scroll;
+    fireEvent.click(a);
+    expect(scroll).toHaveBeenCalled();
+    Element.prototype.scrollIntoView = original;
+    // No term starts with "Z": it is shown but not a button, and hidden from AT.
+    const z = within(index).getByText('Z');
+    expect(z.tagName).not.toBe('BUTTON');
+    expect(z).toHaveAttribute('data-empty', 'true');
   });
 
   it('filters by category', () => {

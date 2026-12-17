@@ -759,6 +759,7 @@ export const learningIt: Catalog = {
   // --- glossario ---
   'glossary.title': 'Glossario',
   'glossary.search': 'Cerca un termine',
+  'glossary.index': 'Vai alla lettera',
   'glossary.category': 'Categoria',
   'glossary.all': 'Tutte',
   'glossary.cat.token': 'Token',
@@ -1988,6 +1989,7 @@ export const learningEn: Catalog = {
   // --- glossary ---
   'glossary.title': 'Glossary',
   'glossary.search': 'Search for a term',
+  'glossary.index': 'Jump to letter',
   'glossary.category': 'Category',
   'glossary.all': 'All',
   'glossary.cat.token': 'Tokens',

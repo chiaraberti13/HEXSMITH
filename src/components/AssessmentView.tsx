@@ -59,8 +59,6 @@ export function AssessmentView({
 
   return (
     <div className="wf-assess">
-      <p className="wf-xss__intro">{t('assess.intro')}</p>
-
       <section className="wf-panel wf-assess__controls">
         <label className="wf-panel__label" htmlFor="wf-assess-module">
           {t('assess.module')}
