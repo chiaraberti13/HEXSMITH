@@ -43,6 +43,7 @@ import { AssessmentView } from './components/AssessmentView.tsx';
 import { SubPanel, SubTabs } from './components/SubTabs.tsx';
 import { SIMULATIONS } from './content/simulations.ts';
 import { LABS } from './content/labs.ts';
+import { PROGRESSION_STAGES, labsInStage } from './content/progression.ts';
 import { STUDY_MODULES, STUDY_BY_SIMULATION } from './content/study.ts';
 import {
   SECTIONS,
@@ -377,9 +378,15 @@ export default function App() {
                 <>
                   <SubTabs
                     label={t('nav.subsections')}
-                    items={LABS.map((lab) => ({
-                      id: lab.id,
-                      label: t(`${lab.i18nBase}.title`),
+                    groups={PROGRESSION_STAGES.map((stage) => ({
+                      id: stage,
+                      label: t(`progression.stage.${stage}`),
+                      items: labsInStage(stage).map((id) => ({
+                        id,
+                        label: t(
+                          `${LABS.find((lab) => lab.id === id)?.i18nBase ?? ''}.title`,
+                        ),
+                      })),
                     }))}
                     current={labId}
                     onSelect={(id) => navigate({ section: 'labs', item: id })}

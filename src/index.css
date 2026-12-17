@@ -1477,6 +1477,51 @@ body {
   white-space: normal;
 }
 
+/* Sottomenu Laboratori: gruppi per stadio di progressione, ciascuno con
+   un'intestazione a occhiello e la propria tablist (gerarchia esplicita). */
+.wf-labnav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+.wf-labnav__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+}
+
+.wf-labnav__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ds-accent);
+}
+
+.wf-labnav__label::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+/* Dentro i gruppi le schede si dimensionano al contenuto e vanno a capo
+   allineate a sinistra, come un menu, invece di stirarsi su tutta la riga. */
+.wf-labnav .wf-subtabs {
+  justify-content: flex-start;
+}
+
+.wf-labnav .wf-subtabs .ds-subtab {
+  flex: 0 1 auto;
+}
+
 .wf-subpanel[hidden] {
   display: none;
 }

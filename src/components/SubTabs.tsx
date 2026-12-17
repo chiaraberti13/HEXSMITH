@@ -5,20 +5,49 @@ export interface SubTabItem {
   label: string;
 }
 
-interface SubTabsProps {
+export interface SubTabGroup {
+  /** Identificatore del gruppo (usato per l'id dell'etichetta). */
+  id: string;
+  /** Etichetta visibile del gruppo (intestazione). */
   label: string;
   items: readonly SubTabItem[];
+}
+
+interface SubTabsProps {
+  label: string;
+  /** Elenco piatto di schede (modalità non raggruppata). */
+  items?: readonly SubTabItem[];
+  /** Schede raggruppate per tema: ogni gruppo è una tablist con intestazione. */
+  groups?: readonly SubTabGroup[];
   current: string;
   onSelect: (id: string) => void;
 }
 
+interface SubTabListProps {
+  items: readonly SubTabItem[];
+  current: string;
+  onSelect: (id: string) => void;
+  /** Nome accessibile: `aria-label` esplicito… */
+  label?: string;
+  /** …oppure riferimento a un'intestazione visibile. */
+  labelledBy?: string;
+}
+
 /**
- * Seconda riga di schede dentro una sezione (es. gli strumenti di Strumenti): stesso
- * contratto ARIA delle schede principali (frecce, Home, End, tabindex a rotazione) e
- * pannello collegato `wf-subpanel-<id>` (vedi `SubPanel`).
+ * Una singola tablist di sotto-schede: contratto ARIA delle schede principali
+ * (frecce, Home, End, tabindex a rotazione) e pannello collegato
+ * `wf-subpanel-<id>` (vedi `SubPanel`). Se nessuna scheda del gruppo è quella
+ * attiva, la prima resta raggiungibile da tastiera (tabindex 0).
  */
-export function SubTabs({ label, items, current, onSelect }: SubTabsProps) {
+function SubTabList({
+  items,
+  current,
+  onSelect,
+  label,
+  labelledBy,
+}: SubTabListProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const hasSelected = items.some((item) => item.id === current);
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number;
@@ -46,7 +75,12 @@ export function SubTabs({ label, items, current, onSelect }: SubTabsProps) {
   }
 
   return (
-    <div className="ds-subtabs wf-subtabs" role="tablist" aria-label={label}>
+    <div
+      className="ds-subtabs wf-subtabs"
+      role="tablist"
+      aria-label={labelledBy ? undefined : label}
+      aria-labelledby={labelledBy}
+    >
       {items.map((item, index) => {
         const selected = item.id === current;
         return (
@@ -61,7 +95,7 @@ export function SubTabs({ label, items, current, onSelect }: SubTabsProps) {
             className="ds-subtab"
             aria-selected={selected}
             aria-controls={`wf-subpanel-${item.id}`}
-            tabIndex={selected ? 0 : -1}
+            tabIndex={selected || (!hasSelected && index === 0) ? 0 : -1}
             onClick={() => onSelect(item.id)}
             onKeyDown={(event) => onKeyDown(event, index)}
           >
@@ -70,6 +104,53 @@ export function SubTabs({ label, items, current, onSelect }: SubTabsProps) {
         );
       })}
     </div>
+  );
+}
+
+/**
+ * Seconda riga di schede dentro una sezione. In modalità piatta (`items`) è una
+ * sola tablist (es. gli strumenti di Strumenti). In modalità raggruppata
+ * (`groups`) ogni gruppo tematico è una tablist autonoma con intestazione
+ * visibile, così il sottomenu resta gerarchizzato anche con molte voci.
+ */
+export function SubTabs({
+  label,
+  items,
+  groups,
+  current,
+  onSelect,
+}: SubTabsProps) {
+  if (groups) {
+    return (
+      <div className="wf-labnav" role="group" aria-label={label}>
+        {groups.map((group) => {
+          if (group.items.length === 0) return null;
+          const headingId = `wf-subtabs-${group.id}`;
+          return (
+            <div className="wf-labnav__group" key={group.id}>
+              <p className="wf-labnav__label" id={headingId}>
+                {group.label}
+              </p>
+              <SubTabList
+                items={group.items}
+                current={current}
+                onSelect={onSelect}
+                labelledBy={headingId}
+              />
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  return (
+    <SubTabList
+      items={items ?? []}
+      current={current}
+      onSelect={onSelect}
+      label={label}
+    />
   );
 }
 
