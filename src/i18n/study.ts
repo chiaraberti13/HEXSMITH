@@ -635,6 +635,19 @@ export const studyIt: Catalog = {
   'glossary.application-data.term': 'Application Data (TLS)',
   'glossary.application-data.def':
     'Il contenuto applicativo (p. es. la richiesta/risposta HTTP) trasportato dentro record TLS cifrati, dopo l’handshake. Da una cattura di rete non è dissezionabile: si vedono lunghezza e tempi, non percorso, header o corpo.',
+  'glossary.access-control.term': 'Controllo degli accessi',
+  'glossary.access-control.def':
+    'Decisione, da applicare lato server a ogni richiesta, su quali risorse e azioni un utente autenticato può effettivamente usare. Il suo fallimento è il Broken Access Control: il controllo nascosto nell’interfaccia o fatto solo lato client non protegge. OWASP A01:2025.',
+  'glossary.idor.term': 'IDOR (Insecure Direct Object Reference)',
+  'glossary.idor.def':
+    'Difetto in cui una chiave controllata dall’utente (un id in URL o parametro) riferisce direttamente un oggetto senza un controllo di autorizzazione lato server: cambiando l’id si accede ai dati altrui. Un id valido non è un diritto di accesso. CWE-639.',
+  'glossary.bola.term': 'BOLA (Broken Object Level Authorization)',
+  'glossary.bola.def':
+    'La controparte lato API dell’IDOR: l’endpoint legge l’identificativo dell’oggetto dalla richiesta ma non verifica che il chiamante ne sia il titolare. È la prima voce della OWASP API Security Top 10. OWASP API1:2023.',
+  'glossary.authorization-vs-authentication.term':
+    'Autorizzazione vs autenticazione',
+  'glossary.authorization-vs-authentication.def':
+    'Autenticazione (authN) = provare chi sei; autorizzazione (authZ) = decidere cosa puoi fare. Essere autenticati non implica essere autorizzati: il Broken Access Control è un fallimento di autorizzazione, non di autenticazione. Confonderle è un errore frequente.',
 };
 
 export const studyEn: Catalog = {
@@ -1259,4 +1272,17 @@ export const studyEn: Catalog = {
   'glossary.application-data.term': 'Application Data (TLS)',
   'glossary.application-data.def':
     'The application content (e.g. the HTTP request/response) carried inside encrypted TLS records after the handshake. It cannot be dissected from a network capture: lengths and timing are visible, not the path, headers or body.',
+  'glossary.access-control.term': 'Access control',
+  'glossary.access-control.def':
+    'The decision — to be enforced server-side on every request — about which resources and actions an authenticated user may actually use. Its failure is Broken Access Control: a check hidden in the UI or done only client-side does not protect. OWASP A01:2025.',
+  'glossary.idor.term': 'IDOR (Insecure Direct Object Reference)',
+  'glossary.idor.def':
+    'A flaw where a user-controlled key (an id in a URL or parameter) directly references an object with no server-side authorization check: changing the id reaches someone else’s data. A valid id is not a right of access. CWE-639.',
+  'glossary.bola.term': 'BOLA (Broken Object Level Authorization)',
+  'glossary.bola.def':
+    'The API-side counterpart of IDOR: the endpoint reads the object identifier from the request but does not verify the caller owns it. It is the first entry of the OWASP API Security Top 10. OWASP API1:2023.',
+  'glossary.authorization-vs-authentication.term':
+    'Authorization vs authentication',
+  'glossary.authorization-vs-authentication.def':
+    'Authentication (authN) = proving who you are; authorization (authZ) = deciding what you may do. Being authenticated does not imply being authorized: Broken Access Control is an authorization failure, not an authentication one. Confusing the two is a common mistake.',
 };

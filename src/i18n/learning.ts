@@ -772,6 +772,7 @@ export const learningIt: Catalog = {
   'glossary.cat.dns': 'DNS',
   'glossary.cat.tls': 'TLS',
   'glossary.cat.vuln': 'Vulnerabilità',
+  'glossary.cat.access': 'Controllo accessi',
   'glossary.count': '{n} termini',
   'glossary.empty': 'Nessun termine trovato',
   'glossary.emptyHint':
@@ -2005,6 +2006,7 @@ export const learningEn: Catalog = {
   'glossary.cat.dns': 'DNS',
   'glossary.cat.tls': 'TLS',
   'glossary.cat.vuln': 'Vulnerabilities',
+  'glossary.cat.access': 'Access control',
   'glossary.count': '{n} terms',
   'glossary.empty': 'No term found',
   'glossary.emptyHint':

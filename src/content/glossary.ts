@@ -24,6 +24,7 @@ export const GLOSSARY_CATEGORIES = [
   'dns',
   'tls',
   'vuln',
+  'access',
 ] as const;
 export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number];
 
@@ -146,6 +147,10 @@ const CATEGORY_OF: Readonly<Record<string, GlossaryCategory>> = {
   'dns-cache': 'dns',
   'tls-record': 'tls',
   'application-data': 'tls',
+  'access-control': 'access',
+  idor: 'access',
+  bola: 'access',
+  'authorization-vs-authentication': 'access',
 };
 
 const IDS = [
@@ -267,6 +272,10 @@ const IDS = [
   'dns-cache',
   'tls-record',
   'application-data',
+  'access-control',
+  'idor',
+  'bola',
+  'authorization-vs-authentication',
 ] as const;
 
 export type GlossaryId = (typeof IDS)[number];
@@ -298,4 +307,5 @@ export const GLOSSARY_CATEGORY_FAMILY: Readonly<
   csp: 'csp',
   cors: 'cors',
   encoding: 'encoding',
+  access: 'access',
 };

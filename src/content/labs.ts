@@ -79,7 +79,12 @@ export const LABS: readonly LabDef[] = [
     id: 'access',
     i18nBase: 'lab.access',
     toolIds: [],
-    glossary: [],
+    glossary: [
+      'access-control',
+      'idor',
+      'bola',
+      'authorization-vs-authentication',
+    ],
   },
   {
     id: 'artifact',

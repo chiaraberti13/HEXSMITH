@@ -354,6 +354,17 @@ export const REFERENCES: readonly StandardReference[] = [
     verifiedOn: VERIFIED_ON,
   },
   {
+    id: 'cwe639',
+    kind: 'cwe',
+    code: 'CWE-639',
+    title: 'Authorization Bypass Through User-Controlled Key',
+    claim:
+      'IDOR: una chiave controllata dall’utente senza controllo di accesso.',
+    families: ['access'],
+    url: 'https://cwe.mitre.org/data/definitions/639.html',
+    verifiedOn: VERIFIED_ON,
+  },
+  {
     // id stabile (chiave interna); nel Top 10 2025 la categoria è A05.
     id: 'owasp-a03',
     kind: 'owasp',
