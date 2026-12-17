@@ -15,7 +15,7 @@ export type AnyOperation = Operation<Record<string, unknown>>;
 export interface DefenseRef {
   /** es. 'CWE-116' */
   cwe?: string;
-  /** es. 'A03:2021' (OWASP Top 10) */
+  /** es. 'A05:2025' (OWASP Top 10) */
   owasp?: string;
 }
 

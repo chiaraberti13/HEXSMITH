@@ -23,7 +23,7 @@ describe('DefensePanel', () => {
   it('shows CWE/OWASP references and the inert-payload disclaimer', () => {
     render(<DefensePanel subject={meta} lang="en" />);
     expect(screen.getByText(/CWE-116/)).toBeInTheDocument();
-    expect(screen.getByText(/A03:2021/)).toBeInTheDocument();
+    expect(screen.getByText(/A05:2025/)).toBeInTheDocument();
     expect(
       screen.getByText(translate('en', 'defense.disclaimer')),
     ).toBeInTheDocument();

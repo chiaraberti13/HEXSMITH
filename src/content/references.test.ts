@@ -10,7 +10,7 @@ import {
 const CODE_PATTERN: Record<ReferenceKind, RegExp> = {
   rfc: /^RFC \d+(bis)?$/,
   cwe: /^CWE-\d+$/,
-  owasp: /^A\d{2}:2021$/,
+  owasp: /^A\d{2}:2025$/,
   'owasp-api': /^API\d:2023$/,
   spec: /\S/,
 };
@@ -63,19 +63,20 @@ describe('standards reference registry (QA-FORM-04)', () => {
     }
   });
 
-  it('leaves exactly the OWASP Top 10 2021 entries unverified (site bot wall)', () => {
-    const blocked = REFERENCES.filter((r) => r.verificationBlocked).map(
-      (r) => r.id,
-    );
-    // owasp.org is bot-walled; the four Top 10 2021 chapters cannot be verified
-    // (the repo no longer serves 2021 sources). API1:2023 was confirmed on the
-    // official OWASP GitHub source, so it is not blocked.
-    expect(blocked.sort()).toEqual(
-      ['owasp-a01', 'owasp-a02', 'owasp-a03', 'owasp-a05'].sort(),
-    );
-    // Every blocked entry is an OWASP Top 10 reference.
+  it('verifies every reference, including the OWASP Top 10 (migrated to 2025)', () => {
+    // owasp.org is bot-walled, but the same content is published on the official
+    // OWASP GitHub source, where every citation was confirmed. The Top 10 2021
+    // edition is superseded, so its four chapters were migrated to the 2025
+    // edition; no reference remains blocked.
+    const blocked = REFERENCES.filter((r) => r.verificationBlocked);
+    expect(blocked.map((r) => r.id)).toEqual([]);
     for (const ref of REFERENCES) {
-      if (ref.verificationBlocked) expect(ref.kind, ref.id).toBe('owasp');
+      if (ref.kind !== 'owasp') continue;
+      expect(ref.code, ref.id).toMatch(/^A\d{2}:2025$/);
+      expect(ref.url, ref.id).toMatch(
+        /^https:\/\/owasp\.org\/Top10\/2025\/A\d{2}_2025-/,
+      );
+      expect(typeof ref.verifiedOn, ref.id).toBe('string');
     }
   });
 

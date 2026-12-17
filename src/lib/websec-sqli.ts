@@ -10,7 +10,7 @@
  * benign baseline. Nothing is ever executed against a database — there is no
  * database; the lab models how a parser would read the string.
  *
- * Teaching core (OWASP A03:2021 / CWE-89): a parameterised query binds the
+ * Teaching core (OWASP A05:2025 / CWE-89): a parameterised query binds the
  * value as data so structure is fixed; string concatenation lets the value
  * become code. Quote-escaping can neutralise a string-literal breakout but is
  * fragile and does NOTHING in a numeric context — only parameterisation (or

@@ -135,7 +135,7 @@ export const studyIt: Catalog = {
   'study.jwt.advanced.internals':
     'Il formato è la JWS Compact Serialization: BASE64URL(header).BASE64URL(payload).BASE64URL(signature). L’header alg seleziona l’algoritmo (HS256 = HMAC-SHA256 con chiave simmetrica, RS256 = RSA con coppia di chiavi). Il valore none indica una JWS non protetta, priva di firma.',
   'study.jwt.advanced.standards':
-    'Riferimenti reali: RFC 7519 (JWT), RFC 7515 (JWS, incluse le JWS non protette con alg none), RFC 2104 (HMAC). Categoria di debolezza: CWE-347 (verifica impropria della firma); OWASP A02:2021.',
+    'Riferimenti reali: RFC 7519 (JWT), RFC 7515 (JWS, incluse le JWS non protette con alg none), RFC 2104 (HMAC). Categoria di debolezza: CWE-347 (verifica impropria della firma); OWASP A04:2025.',
   'study.jwt.advanced.edge':
     'Confusione di algoritmo: un server che accetta sia RS256 sia HS256 può essere indotto a verificare un RS256 come HS256 usando la chiave pubblica come segreto.\nalg: none accettato solo da implementazioni mal configurate.\nDeriva dell’orologio: exp, nbf e iat vanno confrontati con una tolleranza ragionevole.\nkid non validato: può puntare a una chiave controllata dall’attaccante.',
   'study.jwt.advanced.correlation':
@@ -166,7 +166,7 @@ export const studyIt: Catalog = {
   'study.cookie.advanced.internals':
     'Gli attributi sono definiti nella sintassi Set-Cookie: Secure limita l’invio ai canali sicuri, HttpOnly nega l’accesso da document.cookie, SameSite controlla l’invio nelle richieste cross-site. Il prefisso __Host- è valido solo con Secure, Path=/ e senza Domain, legando il cookie all’host esatto.',
   'study.cookie.advanced.standards':
-    'Riferimenti reali: RFC 6265 e l’aggiornamento 6265bis (attributi SameSite e prefissi __Host-/__Secure-). Categoria di debolezza: CWE-1004 (cookie sensibile senza HttpOnly); OWASP A05:2021.',
+    'Riferimenti reali: RFC 6265 e l’aggiornamento 6265bis (attributi SameSite e prefissi __Host-/__Secure-). Categoria di debolezza: CWE-1004 (cookie sensibile senza HttpOnly); OWASP A02:2025.',
   'study.cookie.advanced.edge':
     'SameSite=None con Secure è legittimo per scenari cross-site (es. SSO), ma allarga la superficie CSRF: va valutato nel contesto.\nDomain impostato amplia la condivisione del cookie a più sottodomini.\nL’assenza di Expires o Max-Age rende il cookie di sessione, non persistente.',
   'study.cookie.advanced.correlation':
@@ -197,7 +197,7 @@ export const studyIt: Catalog = {
   'study.csp.advanced.internals':
     'La CSP è valutata per direttiva: in assenza di una direttiva specifica (es. script-src) si applica default-src. Le fonti consentite includono keyword (self, none, unsafe-inline), origini, schemi e meccanismi basati su nonce- e hash- per gli inline legittimi.',
   'study.csp.advanced.standards':
-    'Riferimento reale: Content Security Policy Level 3 (W3C). Categoria di debolezza: CWE-693 (fallimento del meccanismo di protezione); OWASP A05:2021.',
+    'Riferimento reale: Content Security Policy Level 3 (W3C). Categoria di debolezza: CWE-693 (fallimento del meccanismo di protezione); OWASP A02:2025.',
   'study.csp.advanced.edge':
     'img-src con carattere jolly allarga solo le fonti immagine: non esegue script, ma può abilitare tracciamento o esfiltrazione tramite richieste d’immagine.\nUn nonce riusato o prevedibile annulla il beneficio dei nonce.\ndefault-src self senza object-src none può lasciare aperti plugin ed embed.',
   'study.csp.advanced.correlation':
@@ -228,7 +228,7 @@ export const studyIt: Catalog = {
   'study.cors.advanced.internals':
     'Il browser confronta l’Origin della richiesta con Access-Control-Allow-Origin. Con le credenziali il jolly * non è ammesso: servono l’origine esatta e Access-Control-Allow-Credentials: true. Le richieste non semplici attivano un preflight OPTIONS che negozia metodi e header prima della richiesta vera.',
   'study.cors.advanced.standards':
-    'Riferimento reale: Fetch Standard (WHATWG) e RFC 6454 (The Web Origin Concept). Categoria di debolezza: CWE-942 (Permissive Cross-domain Policy); OWASP A05:2021.',
+    'Riferimento reale: Fetch Standard (WHATWG) e RFC 6454 (The Web Origin Concept). Categoria di debolezza: CWE-942 (Permissive Cross-domain Policy); OWASP A02:2025.',
   'study.cors.advanced.edge':
     'Origine null: generata da iframe sandbox o data URI; accettarla equivale quasi a un jolly.\nVary: Origin assente con allowlist dinamica: le cache possono servire l’header sbagliato ad altre origini.\nUn’allowlist che combacia con l’origine della richiesta è indistinguibile dalla riflessione in un singolo scambio.',
   'study.cors.advanced.correlation':
@@ -601,10 +601,10 @@ export const studyIt: Catalog = {
     'Vulnerabilità in cui un valore controllato dall’attaccante viene interpretato come codice (script o gestore di evento) nel browser della vittima. La difesa primaria è la codifica dell’output adatta al contesto; CSP è una mitigazione a più livelli, non una sanitizzazione. CWE-79.',
   'glossary.sqli.term': 'SQL injection (SQLi)',
   'glossary.sqli.def':
-    'Vulnerabilità in cui l’input dell’utente altera la struttura di una query SQL (tautologia, commento, UNION, istruzione concatenata). La difesa robusta è la query parametrica; l’escape degli apici è fragile e inutile in contesto numerico. CWE-89 / OWASP A03:2021.',
+    'Vulnerabilità in cui l’input dell’utente altera la struttura di una query SQL (tautologia, commento, UNION, istruzione concatenata). La difesa robusta è la query parametrica; l’escape degli apici è fragile e inutile in contesto numerico. CWE-89 / OWASP A05:2025.',
   'glossary.csrf.term': 'CSRF (Cross-Site Request Forgery)',
   'glossary.csrf.def':
-    'Vulnerabilità in cui una richiesta cross-site forgiata sfrutta l’autorità ambientale della vittima (il cookie allegato automaticamente) per eseguire un’azione di stato. Difese: token sincronizzatore, verifica dell’Origin, cookie SameSite. CWE-352 / OWASP A01:2021.',
+    'Vulnerabilità in cui una richiesta cross-site forgiata sfrutta l’autorità ambientale della vittima (il cookie allegato automaticamente) per eseguire un’azione di stato. Difese: token sincronizzatore, verifica dell’Origin, cookie SameSite. CWE-352 / OWASP A01:2025.',
   'glossary.output-encoding.term': 'Codifica dell’output',
   'glossary.output-encoding.def':
     'Trasformazione di un dato secondo le regole dei metacaratteri del contesto di destinazione (corpo HTML, attributo, stringa JavaScript, URL) affinché resti dato e non diventi codice. È la difesa principale contro l’XSS e dipende dal contesto; è cosa diversa dalla validazione dell’input.',
@@ -759,7 +759,7 @@ export const studyEn: Catalog = {
   'study.jwt.advanced.internals':
     'The format is the JWS Compact Serialization: BASE64URL(header).BASE64URL(payload).BASE64URL(signature). The header alg selects the algorithm (HS256 = HMAC-SHA256 with a symmetric key, RS256 = RSA with a key pair). The value none marks an unsecured JWS, with no signature.',
   'study.jwt.advanced.standards':
-    'Real references: RFC 7519 (JWT), RFC 7515 (JWS, including unsecured JWS with alg none), RFC 2104 (HMAC). Weakness category: CWE-347 (improper signature verification); OWASP A02:2021.',
+    'Real references: RFC 7519 (JWT), RFC 7515 (JWS, including unsecured JWS with alg none), RFC 2104 (HMAC). Weakness category: CWE-347 (improper signature verification); OWASP A04:2025.',
   'study.jwt.advanced.edge':
     'Algorithm confusion: a server that accepts both RS256 and HS256 can be tricked into verifying an RS256 token as HS256 using the public key as the secret.\nalg: none is accepted only by misconfigured implementations.\nClock skew: exp, nbf and iat must be compared with a reasonable tolerance.\nUnvalidated kid: it can point to a key the attacker controls.',
   'study.jwt.advanced.correlation':
@@ -790,7 +790,7 @@ export const studyEn: Catalog = {
   'study.cookie.advanced.internals':
     'The attributes are defined in the Set-Cookie syntax: Secure restricts sending to secure channels, HttpOnly denies access from document.cookie, SameSite controls sending on cross-site requests. The __Host- prefix is valid only with Secure, Path=/ and no Domain, binding the cookie to the exact host.',
   'study.cookie.advanced.standards':
-    'Real references: RFC 6265 and its 6265bis update (SameSite attribute and __Host-/__Secure- prefixes). Weakness category: CWE-1004 (sensitive cookie without HttpOnly); OWASP A05:2021.',
+    'Real references: RFC 6265 and its 6265bis update (SameSite attribute and __Host-/__Secure- prefixes). Weakness category: CWE-1004 (sensitive cookie without HttpOnly); OWASP A02:2025.',
   'study.cookie.advanced.edge':
     'SameSite=None with Secure is legitimate for cross-site scenarios (e.g. SSO), but widens the CSRF surface: assess it in context.\nSetting Domain broadens cookie sharing across subdomains.\nThe absence of Expires or Max-Age makes the cookie a session cookie, not persistent.',
   'study.cookie.advanced.correlation':
@@ -821,7 +821,7 @@ export const studyEn: Catalog = {
   'study.csp.advanced.internals':
     'A CSP is evaluated per directive: when a specific directive (e.g. script-src) is missing, default-src applies. Allowed sources include keywords (self, none, unsafe-inline), origins, schemes and nonce- and hash- mechanisms for legitimate inline content.',
   'study.csp.advanced.standards':
-    'Real reference: Content Security Policy Level 3 (W3C). Weakness category: CWE-693 (protection mechanism failure); OWASP A05:2021.',
+    'Real reference: Content Security Policy Level 3 (W3C). Weakness category: CWE-693 (protection mechanism failure); OWASP A02:2025.',
   'study.csp.advanced.edge':
     'A wildcard img-src only broadens image sources: it runs no script, but can enable tracking or exfiltration via image requests.\nA reused or predictable nonce cancels the benefit of nonces.\ndefault-src self without object-src none can leave plugins and embeds open.',
   'study.csp.advanced.correlation':
@@ -852,7 +852,7 @@ export const studyEn: Catalog = {
   'study.cors.advanced.internals':
     'The browser compares the request Origin with Access-Control-Allow-Origin. With credentials the * wildcard is not allowed: the exact origin and Access-Control-Allow-Credentials: true are required. Non-simple requests trigger an OPTIONS preflight that negotiates methods and headers before the real request.',
   'study.cors.advanced.standards':
-    'Real reference: the Fetch Standard (WHATWG) and RFC 6454 (The Web Origin Concept). Weakness class: CWE-942 (Permissive Cross-domain Policy); OWASP A05:2021.',
+    'Real reference: the Fetch Standard (WHATWG) and RFC 6454 (The Web Origin Concept). Weakness class: CWE-942 (Permissive Cross-domain Policy); OWASP A02:2025.',
   'study.cors.advanced.edge':
     'Null origin: produced by sandboxed iframes or data URIs; accepting it is almost a wildcard.\nMissing Vary: Origin with a dynamic allowlist: caches may serve the wrong header to other origins.\nAn allowlist that matches the request origin is indistinguishable from reflection in a single exchange.',
   'study.cors.advanced.correlation':
@@ -1225,10 +1225,10 @@ export const studyEn: Catalog = {
     'A vulnerability where an attacker-controlled value is interpreted as code (a script or an event handler) in the victim’s browser. The primary defense is context-aware output encoding; CSP is a defense-in-depth mitigation, not sanitisation. CWE-79.',
   'glossary.sqli.term': 'SQL injection (SQLi)',
   'glossary.sqli.def':
-    'A vulnerability where user input changes the structure of an SQL query (tautology, comment, UNION, stacked statement). The robust defense is a parameterised query; quote-escaping is fragile and useless in a numeric context. CWE-89 / OWASP A03:2021.',
+    'A vulnerability where user input changes the structure of an SQL query (tautology, comment, UNION, stacked statement). The robust defense is a parameterised query; quote-escaping is fragile and useless in a numeric context. CWE-89 / OWASP A05:2025.',
   'glossary.csrf.term': 'CSRF (Cross-Site Request Forgery)',
   'glossary.csrf.def':
-    'A vulnerability where a forged cross-site request abuses the victim’s ambient authority (the automatically attached cookie) to perform a state-changing action. Defenses: synchroniser token, Origin check, SameSite cookies. CWE-352 / OWASP A01:2021.',
+    'A vulnerability where a forged cross-site request abuses the victim’s ambient authority (the automatically attached cookie) to perform a state-changing action. Defenses: synchroniser token, Origin check, SameSite cookies. CWE-352 / OWASP A01:2025.',
   'glossary.output-encoding.term': 'Output encoding',
   'glossary.output-encoding.def':
     'Transforming a value to the metacharacter rules of its destination context (HTML body, attribute, JavaScript string, URL) so it stays data and does not become code. It is the main defense against XSS and is context-dependent; it is distinct from input validation.',

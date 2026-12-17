@@ -35,7 +35,7 @@ const HMAC: OperationMeta = {
     },
   ],
   secretParams: [{ name: 'key', labelKey: 'op.param.hmacKey', default: '' }],
-  defense: { cwe: 'CWE-327', owasp: 'A02:2021' },
+  defense: { cwe: 'CWE-327', owasp: 'A04:2025' },
 };
 const WORKBENCH_OPERATIONS = [...OPERATIONS, HMAC];
 

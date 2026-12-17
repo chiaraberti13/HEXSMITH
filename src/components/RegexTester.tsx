@@ -7,7 +7,7 @@ import { DefensePanel } from './DefensePanel.tsx';
 const REGEX_DEFENSE: DefenseSubject = {
   id: 'regex',
   i18nBase: 'regex',
-  defense: { cwe: 'CWE-1333', owasp: 'A05:2021' },
+  defense: { cwe: 'CWE-1333', owasp: 'A02:2025' },
 };
 
 const FLAGS = ['g', 'i', 'm', 's'] as const;

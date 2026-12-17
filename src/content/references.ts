@@ -17,14 +17,19 @@ import { LABS } from './labs.ts';
  *  - CSP Level 3 (w3.org) e Fetch Standard (whatwg.org), titoli combacianti.
  * OWASP: owasp.org risponde 403 «Vercel Security Checkpoint» (anti-bot lato
  * sito) a ogni client automatico, quindi l'URL canonico non è verificabile
- * direttamente. `API1:2023` è stato comunque **confermato sulla fonte ufficiale
- * OWASP su GitHub** (repo `OWASP/API-Security`, titolo combaciante) e porta
- * `verifiedOn`. Le 4 voci del **Top 10 2021** (A01/A02/A03/A05) restano
- * `verificationBlocked: true`: owasp.org è bloccato e il repo `OWASP/Top10` non
- * serve più i sorgenti dei capitoli 2021 (edizione **superata dal Top 10 2025**,
- * cfr. README ufficiale 2026-12). Da confermare manualmente, oppure da rivedere
- * migrando le citazioni all'edizione 2025 (voce di backlog, non in questa
- * tranche). Non si dichiara verificato ciò che non lo è.
+ * tramite owasp.org direttamente. La verifica è fatta sulla **fonte ufficiale
+ * OWASP su GitHub**, che pubblica lo stesso contenuto:
+ *  - `API1:2023` confermato nel repo `OWASP/API-Security` (titolo combaciante);
+ *  - le 4 citazioni del Top 10 sono state **migrate all'edizione 2025** (il Top
+ *    10 2021 è ufficialmente superato, cfr. README `OWASP/Top10`). Ogni capitolo
+ *    è stato confermato sul branch `gh-pages` del repo `OWASP/Top10`
+ *    (`raw.githubusercontent.com/OWASP/Top10/gh-pages/2025/...`, HTTP 200,
+ *    intestazione «A0x:2025 …» combaciante) e l'URL canonico punta a
+ *    owasp.org/Top10/2025/. La rinumerazione 2021→2025: Broken Access Control
+ *    A01→A01, Cryptographic Failures A02→A04, Injection A03→A05, Security
+ *    Misconfiguration A05→A02. Gli `id` interni restano stabili.
+ * Tutte le 29 referenze portano ora `verifiedOn`. Non si dichiara verificato
+ * ciò che non lo è.
  * Un RFC è immutabile (il numero è la versione); CWE espone la versione di
  * catalogo; CSP3 è un Working Draft e Fetch un Living Standard (senza versione
  * puntuale), perciò si registra la data di verifica.
@@ -52,7 +57,7 @@ export interface StandardReference {
   /** Id stabile interno. */
   id: string;
   kind: ReferenceKind;
-  /** Codice autorevole: «RFC 4648», «CWE-79», «A03:2021», «API1:2023». */
+  /** Codice autorevole: «RFC 4648», «CWE-79», «A05:2025», «API1:2023». */
   code: string;
   /** Titolo breve e fattuale dello standard. */
   title: string;
@@ -250,14 +255,15 @@ export const REFERENCES: readonly StandardReference[] = [
     verifiedOn: VERIFIED_ON,
   },
   {
+    // id stabile (chiave interna); nel Top 10 2025 la categoria è A02.
     id: 'owasp-a05',
     kind: 'owasp',
-    code: 'A05:2021',
-    title: 'Security Misconfiguration (OWASP Top 10 2021)',
+    code: 'A02:2025',
+    title: 'Security Misconfiguration (OWASP Top 10 2025)',
     claim: 'Header e policy mal configurati come classe di rischio.',
     families: ['csp', 'cors'],
-    url: 'https://owasp.org/Top10/A05_2021-Security_Misconfiguration/',
-    verificationBlocked: true,
+    url: 'https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/',
+    verifiedOn: VERIFIED_ON,
   },
   {
     id: 'fetch-standard',
@@ -323,14 +329,15 @@ export const REFERENCES: readonly StandardReference[] = [
   },
   // — Vulnerabilità applicative —
   {
+    // id stabile (chiave interna); nel Top 10 2025 resta A01.
     id: 'owasp-a01',
     kind: 'owasp',
-    code: 'A01:2021',
-    title: 'Broken Access Control (OWASP Top 10 2021)',
+    code: 'A01:2025',
+    title: 'Broken Access Control (OWASP Top 10 2025)',
     claim: 'Controllo degli accessi lato server; classe dell’IDOR/BOLA.',
     families: ['access'],
-    url: 'https://owasp.org/Top10/A01_2021-Broken_Access_Control/',
-    verificationBlocked: true,
+    url: 'https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/',
+    verifiedOn: VERIFIED_ON,
   },
   {
     id: 'owasp-api1',
@@ -347,14 +354,15 @@ export const REFERENCES: readonly StandardReference[] = [
     verifiedOn: VERIFIED_ON,
   },
   {
+    // id stabile (chiave interna); nel Top 10 2025 la categoria è A05.
     id: 'owasp-a03',
     kind: 'owasp',
-    code: 'A03:2021',
-    title: 'Injection (OWASP Top 10 2021)',
+    code: 'A05:2025',
+    title: 'Injection (OWASP Top 10 2025)',
     claim: 'XSS e injection come classe; payload inerti a scopo didattico.',
     families: ['xss', 'payloads'],
-    url: 'https://owasp.org/Top10/A03_2021-Injection/',
-    verificationBlocked: true,
+    url: 'https://owasp.org/Top10/2025/A05_2025-Injection/',
+    verifiedOn: VERIFIED_ON,
   },
   {
     id: 'cwe79',
@@ -367,14 +375,15 @@ export const REFERENCES: readonly StandardReference[] = [
     verifiedOn: VERIFIED_ON,
   },
   {
+    // id stabile (chiave interna); nel Top 10 2025 la categoria è A04.
     id: 'owasp-a02',
     kind: 'owasp',
-    code: 'A02:2021',
-    title: 'Cryptographic Failures (OWASP Top 10 2021)',
+    code: 'A04:2025',
+    title: 'Cryptographic Failures (OWASP Top 10 2025)',
     claim: 'Uso errato di hashing/cifratura e protezione dei dati.',
     families: ['hashing', 'jwt'],
-    url: 'https://owasp.org/Top10/A02_2021-Cryptographic_Failures/',
-    verificationBlocked: true,
+    url: 'https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/',
+    verifiedOn: VERIFIED_ON,
   },
 ];
 

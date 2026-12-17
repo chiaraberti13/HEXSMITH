@@ -30,7 +30,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'base64-encode',
     op: asAnyOperation(base64EncodeOp),
     booleanParams: [urlSafeParam],
-    defense: { cwe: 'CWE-116', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-116', owasp: 'A05:2025' },
   },
   {
     id: 'base64-decode',
@@ -38,7 +38,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'base64-decode',
     op: asAnyOperation(base64DecodeOp),
     booleanParams: [urlSafeParam],
-    defense: { cwe: 'CWE-20', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-20', owasp: 'A05:2025' },
   },
   {
     id: 'url-encode',
@@ -48,7 +48,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     booleanParams: [
       { name: 'double', labelKey: 'op.param.double', default: false },
     ],
-    defense: { cwe: 'CWE-116', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-116', owasp: 'A05:2025' },
   },
   {
     id: 'url-decode',
@@ -58,7 +58,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     booleanParams: [
       { name: 'double', labelKey: 'op.param.double', default: false },
     ],
-    defense: { cwe: 'CWE-20', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-20', owasp: 'A05:2025' },
   },
   {
     id: 'html-encode',
@@ -66,7 +66,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'html-encode',
     op: asAnyOperation(htmlEncodeOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-79', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-79', owasp: 'A05:2025' },
   },
   {
     id: 'html-decode',
@@ -74,7 +74,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'html-decode',
     op: asAnyOperation(htmlDecodeOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-20', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-20', owasp: 'A05:2025' },
   },
   {
     id: 'hex-encode',
@@ -84,7 +84,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     booleanParams: [
       { name: 'spaced', labelKey: 'op.param.spaced', default: false },
     ],
-    defense: { cwe: 'CWE-116', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-116', owasp: 'A05:2025' },
   },
   {
     id: 'hex-decode',
@@ -92,7 +92,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'hex-decode',
     op: asAnyOperation(hexDecodeOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-20', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-20', owasp: 'A05:2025' },
   },
   {
     id: 'unicode-escape',
@@ -100,7 +100,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'unicode-escape',
     op: asAnyOperation(unicodeEscapeOp),
     booleanParams: [{ name: 'all', labelKey: 'op.param.all', default: false }],
-    defense: { cwe: 'CWE-116', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-116', owasp: 'A05:2025' },
   },
   {
     id: 'unicode-unescape',
@@ -108,7 +108,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'unicode-unescape',
     op: asAnyOperation(unicodeUnescapeOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-20', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-20', owasp: 'A05:2025' },
   },
   {
     id: 'md5',
@@ -116,7 +116,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'md5',
     op: asAnyOperation(md5Op),
     booleanParams: [],
-    defense: { cwe: 'CWE-327', owasp: 'A02:2021' },
+    defense: { cwe: 'CWE-327', owasp: 'A04:2025' },
   },
   {
     id: 'sha-1',
@@ -124,7 +124,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'sha-1',
     op: asAnyOperation(sha1Op),
     booleanParams: [],
-    defense: { cwe: 'CWE-327', owasp: 'A02:2021' },
+    defense: { cwe: 'CWE-327', owasp: 'A04:2025' },
   },
   {
     id: 'sha-256',
@@ -132,7 +132,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'sha-256',
     op: asAnyOperation(sha256Op),
     booleanParams: [],
-    defense: { cwe: 'CWE-916', owasp: 'A02:2021' },
+    defense: { cwe: 'CWE-916', owasp: 'A04:2025' },
   },
   {
     id: 'sha-384',
@@ -140,7 +140,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'sha-384',
     op: asAnyOperation(sha384Op),
     booleanParams: [],
-    defense: { cwe: 'CWE-916', owasp: 'A02:2021' },
+    defense: { cwe: 'CWE-916', owasp: 'A04:2025' },
   },
   {
     id: 'sha-512',
@@ -148,7 +148,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'sha-512',
     op: asAnyOperation(sha512Op),
     booleanParams: [],
-    defense: { cwe: 'CWE-916', owasp: 'A02:2021' },
+    defense: { cwe: 'CWE-916', owasp: 'A04:2025' },
   },
   {
     id: 'jwt-inspect',
@@ -156,7 +156,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'jwt-inspect',
     op: asAnyOperation(jwtInspectOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-347', owasp: 'A02:2021' },
+    defense: { cwe: 'CWE-347', owasp: 'A04:2025' },
   },
   {
     id: 'cookie-inspect',
@@ -164,7 +164,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'cookie-inspect',
     op: asAnyOperation(cookieInspectOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-1004', owasp: 'A05:2021' },
+    defense: { cwe: 'CWE-1004', owasp: 'A02:2025' },
   },
   {
     id: 'csp-analyze',
@@ -172,7 +172,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'csp-analyze',
     op: asAnyOperation(cspAnalyzeOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-693', owasp: 'A05:2021' },
+    defense: { cwe: 'CWE-693', owasp: 'A02:2025' },
   },
   {
     id: 'http-inspect',
@@ -180,7 +180,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'http-inspect',
     op: asAnyOperation(httpInspectOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-444', owasp: 'A05:2021' },
+    defense: { cwe: 'CWE-444', owasp: 'A02:2025' },
   },
   {
     id: 'cors-analyze',
@@ -188,7 +188,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     i18nBase: 'cors-analyze',
     op: asAnyOperation(corsAnalyzeOp),
     booleanParams: [],
-    defense: { cwe: 'CWE-942', owasp: 'A05:2021' },
+    defense: { cwe: 'CWE-942', owasp: 'A02:2025' },
   },
 ];
 

@@ -15,7 +15,7 @@ const PACKS: readonly PayloadPack[] = [
   {
     id: 'sqli',
     i18nBase: 'pack.sqli',
-    defense: { cwe: 'CWE-89', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-89', owasp: 'A05:2025' },
     payloads: [
       "' OR 1=1--",
       "' OR '1'='1",
@@ -54,7 +54,7 @@ const PACKS: readonly PayloadPack[] = [
   {
     id: 'ssti',
     i18nBase: 'pack.ssti',
-    defense: { cwe: 'CWE-94', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-94', owasp: 'A05:2025' },
     payloads: ['{{7*7}}', '${7*7}', '#{7*7}', '<%= 7*7 %>', "{{7*'7'}}"],
     remediation: [
       {
@@ -72,7 +72,7 @@ const PACKS: readonly PayloadPack[] = [
   {
     id: 'lfi',
     i18nBase: 'pack.lfi',
-    defense: { cwe: 'CWE-22', owasp: 'A01:2021' },
+    defense: { cwe: 'CWE-22', owasp: 'A01:2025' },
     payloads: [
       '../../../../etc/passwd',
       '..%2f..%2f..%2fetc%2fpasswd',
@@ -95,7 +95,7 @@ const PACKS: readonly PayloadPack[] = [
   {
     id: 'cmd-injection',
     i18nBase: 'pack.cmd-injection',
-    defense: { cwe: 'CWE-78', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-78', owasp: 'A05:2025' },
     payloads: ['; id', '| id', '$(id)', '`id`', '&& whoami'],
     remediation: [
       {
@@ -118,7 +118,7 @@ const PACKS: readonly PayloadPack[] = [
   {
     id: 'ssrf',
     i18nBase: 'pack.ssrf',
-    defense: { cwe: 'CWE-918', owasp: 'A10:2021' },
+    defense: { cwe: 'CWE-918', owasp: 'A01:2025' },
     payloads: [
       'http://127.0.0.1:80/',
       'http://169.254.169.254/latest/meta-data/',
@@ -141,7 +141,7 @@ const PACKS: readonly PayloadPack[] = [
   {
     id: 'open-redirect',
     i18nBase: 'pack.open-redirect',
-    defense: { cwe: 'CWE-601', owasp: 'A01:2021' },
+    defense: { cwe: 'CWE-601', owasp: 'A01:2025' },
     payloads: [
       '//evil.example',
       'https://evil.example',

@@ -16,7 +16,7 @@ export const XSS_CONTEXTS: readonly XssContext[] = [
   {
     id: 'html-body',
     i18nBase: 'xss.html-body',
-    defense: { cwe: 'CWE-79', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-79', owasp: 'A05:2025' },
     payloads: [
       '<script>alert(document.domain)</script>',
       '<img src=x onerror=alert(document.domain)>',
@@ -25,7 +25,7 @@ export const XSS_CONTEXTS: readonly XssContext[] = [
   {
     id: 'attribute',
     i18nBase: 'xss.attribute',
-    defense: { cwe: 'CWE-79', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-79', owasp: 'A05:2025' },
     payloads: [
       '"><script>alert(document.domain)</script>',
       '" onmouseover="alert(document.domain)',
@@ -34,19 +34,19 @@ export const XSS_CONTEXTS: readonly XssContext[] = [
   {
     id: 'js-string',
     i18nBase: 'xss.js-string',
-    defense: { cwe: 'CWE-79', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-79', owasp: 'A05:2025' },
     payloads: ["';alert(document.domain)//", "\\';alert(document.domain)//"],
   },
   {
     id: 'url',
     i18nBase: 'xss.url',
-    defense: { cwe: 'CWE-79', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-79', owasp: 'A05:2025' },
     payloads: ['javascript:alert(document.domain)'],
   },
   {
     id: 'svg',
     i18nBase: 'xss.svg',
-    defense: { cwe: 'CWE-79', owasp: 'A03:2021' },
+    defense: { cwe: 'CWE-79', owasp: 'A05:2025' },
     payloads: ['<svg onload=alert(document.domain)>'],
   },
 ];
