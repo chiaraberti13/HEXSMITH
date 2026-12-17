@@ -1522,6 +1522,14 @@ body {
   flex: 0 1 auto;
 }
 
+/* Switch d'area di «Pratica» (Strumenti · Laboratori · Simulazioni): usa il
+   segmented control del design system, collocato tra l'intestazione e il
+   contenuto dell'area attiva. Va a capo con ordine sugli schermi stretti. */
+.wf-areaseg {
+  margin: 0 0 var(--ds-space-5);
+  flex-wrap: wrap;
+}
+
 .wf-subpanel[hidden] {
   display: none;
 }

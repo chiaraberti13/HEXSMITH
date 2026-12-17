@@ -46,7 +46,6 @@ import { LABS } from './content/labs.ts';
 import { PROGRESSION_STAGES, labsInStage } from './content/progression.ts';
 import { STUDY_MODULES, STUDY_BY_SIMULATION } from './content/study.ts';
 import {
-  SECTIONS,
   TOOL_TABS,
   formatRoute,
   parseRoute,
@@ -82,6 +81,14 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
   assessment: ClipboardCheck,
 };
 
+/** «Pratica» accorpa questi tre spazi operativi in un'unica voce di menu di primo
+ *  livello, con uno switch d'area interno. Le rotte restano invariate (navigation.ts),
+ *  così i deep-link storici (#/tools/…, #/labs/…, #/simulations) continuano a funzionare. */
+const PRACTICE_SECTIONS = ['tools', 'labs', 'simulations'] as const;
+function isPracticeSection(s: Section): boolean {
+  return (PRACTICE_SECTIONS as readonly string[]).includes(s);
+}
+
 const FIRST_CONTEXT_ID = XSS_CONTEXTS[0]?.id ?? '';
 const FIRST_PACK_ID = PAYLOAD_PACKS[0]?.id ?? '';
 const FIRST_SCENARIO_ID = SIMULATIONS[0]?.id ?? '';
@@ -114,6 +121,10 @@ export default function App() {
     () => route.section === 'tools',
   );
   const [toolTab, setToolTab] = useState<ToolTab>(() => toolOf(route.item));
+  // Ricorda l'ultima area di «Pratica» visitata, così la voce di menu riapre dove si era.
+  const [lastPracticeSection, setLastPracticeSection] = useState<Section>(() =>
+    isPracticeSection(route.section) ? route.section : 'tools',
+  );
   const [wizardOpen, setWizardOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(!onboardingSeen);
   const [xssContextId, setXssContextId] = useState(FIRST_CONTEXT_ID);
@@ -121,6 +132,7 @@ export default function App() {
 
   const applyRoute = useCallback((next: Route) => {
     setRoute(next);
+    if (isPracticeSection(next.section)) setLastPracticeSection(next.section);
     if (next.section === 'tools') {
       setToolsVisited(true);
       setToolTab(toolOf(next.item));
@@ -190,7 +202,13 @@ export default function App() {
     return t(`hint.${section}`);
   })();
 
-  const navItems: NavItem[] = SECTIONS.map((id) => ({
+  const inPractice = isPracticeSection(section);
+  // Il pannello visibile dell'area «Pratica» attiva: Strumenti resta montato a parte
+  // (stato preservato), Laboratori e Simulazioni condividono il pannello comune.
+  const practicePanelId =
+    section === 'tools' ? 'wf-panel-tools' : `wf-panel-${section}`;
+
+  const simpleNavItem = (id: Section): NavItem => ({
     id,
     label: t(`section.${id}`),
     icon: SECTION_ICONS[id],
@@ -198,7 +216,54 @@ export default function App() {
     tabId: `wf-tab-${id}`,
     panelId: `wf-panel-${id}`,
     onSelect: () => navigate({ section: id }),
-  }));
+  });
+
+  // Menu principale snellito a 5 voci: Panoramica · Guida · Pratica · Glossario · Verifica.
+  const navItems: NavItem[] = [
+    simpleNavItem('overview'),
+    simpleNavItem('guide'),
+    {
+      id: 'practice',
+      label: t('section.practice'),
+      icon: FlaskConical,
+      current: inPractice,
+      tabId: 'wf-tab-practice',
+      panelId: inPractice ? practicePanelId : 'wf-panel-tools',
+      onSelect: () => navigate({ section: lastPracticeSection }),
+    },
+    simpleNavItem('glossary'),
+    simpleNavItem('assessment'),
+  ];
+
+  // Switch d'area interno a «Pratica» + intestazione comune, riusato dal pannello
+  // Strumenti (montato a parte) e dal pannello condiviso (Laboratori/Simulazioni).
+  const practiceHeader = (
+    <>
+      <PageHeader
+        eyebrow={t('section.practice')}
+        title={t(`section.${section}`)}
+        subtitle={hint}
+      />
+      <div
+        className="ds-seg wf-areaseg"
+        role="group"
+        aria-label={t('section.practice')}
+      >
+        {PRACTICE_SECTIONS.map((area) => (
+          <button
+            key={area}
+            type="button"
+            aria-pressed={section === area}
+            onClick={() => {
+              if (area !== section) navigate({ section: area });
+            }}
+          >
+            {t(`section.${area}`)}
+          </button>
+        ))}
+      </div>
+    </>
+  );
 
   // After choosing a section from the drawer, move focus to the section's content.
   function focusActivePanel() {
@@ -261,15 +326,11 @@ export default function App() {
             <section
               id="wf-panel-tools"
               role="tabpanel"
-              aria-labelledby="wf-tab-tools"
+              aria-labelledby="wf-tab-practice"
               tabIndex={0}
               hidden={section !== 'tools'}
             >
-              <PageHeader
-                eyebrow={t('overview.eyebrow')}
-                title={t('section.tools')}
-                subtitle={t(`guide.${toolTab}`)}
-              />
+              {practiceHeader}
               <SubTabs
                 label={t('nav.subsections')}
                 items={TOOL_TABS.map((id) => ({ id, label: t(`tab.${id}`) }))}
@@ -341,13 +402,14 @@ export default function App() {
             <section
               id={`wf-panel-${section}`}
               role="tabpanel"
-              aria-labelledby={`wf-tab-${section}`}
+              aria-labelledby={
+                inPractice ? 'wf-tab-practice' : `wf-tab-${section}`
+              }
               tabIndex={0}
             >
-              {(section === 'labs' ||
-                section === 'simulations' ||
-                section === 'glossary' ||
-                section === 'assessment') && (
+              {(section === 'labs' || section === 'simulations') &&
+                practiceHeader}
+              {(section === 'glossary' || section === 'assessment') && (
                 <PageHeader
                   eyebrow={t('overview.eyebrow')}
                   title={t(`section.${section}`)}
