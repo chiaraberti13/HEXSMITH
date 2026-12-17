@@ -45,9 +45,45 @@ describe('standards reference registry (QA-FORM-04)', () => {
     }
   });
 
-  it('does not register URLs (network verification deferred to EV-07)', () => {
+  it('gives every reference an https URL', () => {
     for (const ref of REFERENCES) {
-      expect(JSON.stringify(ref)).not.toMatch(/https?:\/\//);
+      expect(ref.url, ref.id).toMatch(/^https:\/\//);
+    }
+  });
+
+  it('records a verification state: network-verified XOR blocked', () => {
+    for (const ref of REFERENCES) {
+      const verified = typeof ref.verifiedOn === 'string';
+      const blocked = ref.verificationBlocked === true;
+      // Exactly one of the two must hold.
+      expect(verified !== blocked, ref.id).toBe(true);
+      if (verified) {
+        expect(ref.verifiedOn, ref.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+    }
+  });
+
+  it('leaves exactly the OWASP entries unverified (site bot wall)', () => {
+    const blocked = REFERENCES.filter((r) => r.verificationBlocked).map(
+      (r) => r.id,
+    );
+    expect(blocked.sort()).toEqual(
+      ['owasp-a01', 'owasp-a02', 'owasp-a03', 'owasp-a05', 'owasp-api1'].sort(),
+    );
+    // Every blocked entry is an OWASP reference, and vice versa.
+    for (const ref of REFERENCES) {
+      const isOwasp = ref.kind === 'owasp' || ref.kind === 'owasp-api';
+      expect(ref.verificationBlocked === true, ref.id).toBe(isOwasp);
+    }
+  });
+
+  it('points each CWE URL at its own definition number', () => {
+    for (const ref of REFERENCES) {
+      if (ref.kind !== 'cwe') continue;
+      const n = ref.code.replace('CWE-', '');
+      expect(ref.url, ref.id).toBe(
+        `https://cwe.mitre.org/data/definitions/${n}.html`,
+      );
     }
   });
 

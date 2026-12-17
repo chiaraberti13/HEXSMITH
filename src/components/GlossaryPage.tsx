@@ -224,9 +224,15 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
                       {refs.map((ref, index) => (
                         <span key={ref.id}>
                           {index > 0 ? ' · ' : ''}
-                          <span className="wf-chip" title={ref.title}>
+                          <a
+                            className="wf-chip"
+                            href={ref.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`${ref.title} — ${ref.url}`}
+                          >
                             {ref.code}
-                          </span>
+                          </a>
                         </span>
                       ))}
                     </p>
