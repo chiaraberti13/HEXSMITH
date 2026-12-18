@@ -680,6 +680,19 @@ export const learningIt: Catalog = {
   'section.simulations': 'Simulazioni',
   'section.glossary': 'Glossario',
   'section.assessment': 'Verifica',
+  'practice.lead':
+    'Tutto il lavoro pratico in un posto: strumenti, laboratori e simulazioni. Apri una scheda, lavora a pieno schermo e torna al catalogo quando vuoi.',
+  'practice.group.tools.desc':
+    'Trasforma, componi e ispeziona dati reali, tutto in locale.',
+  'practice.group.labs.desc':
+    'Un meccanismo alla volta: prevedi, prova e confronta col motore.',
+  'practice.group.sims.desc':
+    'Evidenze sintetiche da leggere: decidi e motiva la scelta.',
+  'practice.open': 'Apri',
+  'practice.back': 'Torna alla Pratica',
+  'practice.crumb': 'Pratica',
+  'hint.practice':
+    'Scegli una scheda: Strumenti per trasformare e ispezionare dati, Laboratori per capire un meccanismo, Simulazioni per decidere sulle evidenze. Da ogni scheda torni qui con un clic.',
   'hint.overview':
     'Parti da qui: il percorso didattico, la copertura dei contenuti e l’accesso rapido agli strumenti.',
   'hint.glossary':
@@ -1915,6 +1928,19 @@ export const learningEn: Catalog = {
   'section.simulations': 'Simulations',
   'section.glossary': 'Glossary',
   'section.assessment': 'Assessment',
+  'practice.lead':
+    'All the hands-on work in one place: tools, labs and simulations. Open a card, work full-screen and return to the catalogue whenever you like.',
+  'practice.group.tools.desc':
+    'Transform, compose and inspect real data, all locally.',
+  'practice.group.labs.desc':
+    'One mechanism at a time: predict, try and compare with the engine.',
+  'practice.group.sims.desc':
+    'Synthetic evidence to read: decide and justify your choice.',
+  'practice.open': 'Open',
+  'practice.back': 'Back to Practice',
+  'practice.crumb': 'Practice',
+  'hint.practice':
+    'Pick a card: Tools to transform and inspect data, Labs to understand a mechanism, Simulations to decide on evidence. Every card brings you back here with one click.',
   'hint.overview':
     'Start here: the learning path, content coverage and quick access to the tools.',
   'hint.glossary':

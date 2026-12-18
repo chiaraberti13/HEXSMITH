@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openSection, skipOnboarding } from './helpers.ts';
+import { openRoute, openSection, skipOnboarding } from './helpers.ts';
 
 /**
  * Gate di privacy (roadmap): l'app non deve fare richieste di rete inattese.
@@ -32,10 +32,11 @@ test('makes no unexpected network requests while in use', async ({ page }) => {
   await page.getByRole('button', { name: 'URL / href' }).click();
   await page.getByRole('tab', { name: 'Payload' }).click();
   await page.getByRole('tab', { name: 'Regex' }).click();
-  await openSection(page, 'Laboratori');
+  await openSection(page, 'Pratica');
+  await openRoute(page, '#/labs/cookie');
   await page.getByRole('button', { name: 'Solida' }).click();
   await page.getByRole('tab', { name: 'Defense Playground' }).click();
-  await openSection(page, 'Simulazioni');
+  await openRoute(page, '#/simulations');
   await openSection(page, 'Guida');
   await openSection(page, 'Glossario');
   await page.getByLabel('Cerca un termine').fill('cookie');

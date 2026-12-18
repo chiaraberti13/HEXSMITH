@@ -173,7 +173,8 @@ test('runs a guided simulation and opens its explanation note', async ({
   // Simulation view mounts the inspector report plus an isolated terminal panel;
   // heavier first paint on WebKit, so allow the tripled timeout.
   test.slow();
-  await page.getByRole('tab', { name: 'Simulazioni' }).click();
+  // Nav a 5 voci: la Pratica è il catalogo; si entra nelle simulazioni via rotta storica.
+  await page.getByRole('tab', { name: 'Pratica' }).click();
   await page.evaluate(() => {
     window.location.hash = '#/simulations/jwt';
   });
@@ -234,7 +235,7 @@ test('study guide: switches level, uses the glossary and links to practice', asy
 
   // theory → practice
   await page.getByRole('button', { name: 'Prova', exact: true }).click();
-  await expect(page.getByRole('tab', { name: 'Simulazioni' })).toHaveAttribute(
+  await expect(page.getByRole('tab', { name: 'Pratica' })).toHaveAttribute(
     'aria-selected',
     'true',
   );
@@ -250,7 +251,7 @@ test('study guide: switches level, uses the glossary and links to practice', asy
 test('the simulation mockup runs edited synthetic input on demand', async ({
   page,
 }) => {
-  await page.getByRole('tab', { name: 'Simulazioni' }).click();
+  await page.goto('/#/simulations');
   await page
     .getByRole('combobox', { name: 'Scenario' })
     .selectOption('encoding');
@@ -278,9 +279,13 @@ test('below 1280px the sections move into the hamburger drawer', async ({
   await menu.click();
   const drawer = page.getByRole('dialog');
   await expect(drawer).toBeVisible();
-  await drawer.getByRole('button', { name: 'Strumenti', exact: true }).click();
+  await drawer.getByRole('button', { name: 'Pratica', exact: true }).click();
   await expect(drawer).toBeHidden();
-  await expect(page.getByRole('tabpanel', { name: 'Strumenti' })).toBeFocused();
+  // Il catalogo della Pratica è ora il pannello attivo e raggiungibile da tastiera.
+  await expect(page.getByRole('tabpanel', { name: 'Pratica' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Pratica', level: 2 }),
+  ).toBeVisible();
   await menu.click();
   await expect(
     drawer.getByRole('button', { name: 'Chiudi il menu' }),

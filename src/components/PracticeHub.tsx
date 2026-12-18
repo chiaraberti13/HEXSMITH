@@ -1,0 +1,123 @@
+import { ChevronRight, FlaskConical, MonitorPlay, Wrench } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { translate, type Lang } from '../i18n/index.ts';
+import { TOOL_TABS, type Route } from '../navigation.ts';
+import { LABS } from '../content/labs.ts';
+import { SIMULATIONS } from '../content/simulations.ts';
+
+interface PracticeHubProps {
+  lang: Lang;
+  /** Apre l'elemento della Pratica a pieno schermo (rotte storiche tools/labs/simulations). */
+  onOpen: (route: Route) => void;
+}
+
+interface Entry {
+  route: Route;
+  title: string;
+}
+
+interface Group {
+  key: string;
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  entries: readonly Entry[];
+}
+
+/**
+ * Catalogo a schede della Pratica: Strumenti, Laboratori e Simulazioni in un'unica
+ * pagina scansionabile. Ogni scheda apre l'elemento a pieno schermo (rotta storica
+ * invariata); da lì si torna qui con il breadcrumb «Torna alla Pratica». Ordine dei
+ * gruppi stabile e condiviso fra i prodotti dell'ecosistema.
+ */
+export function PracticeHub({ lang, onOpen }: PracticeHubProps) {
+  const t = (key: string) => translate(lang, key);
+
+  const groups: readonly Group[] = [
+    {
+      key: 'tools',
+      icon: Wrench,
+      title: t('section.tools'),
+      desc: t('practice.group.tools.desc'),
+      entries: TOOL_TABS.map((id) => ({
+        route: { section: 'tools', item: id },
+        title: t(`tab.${id}`),
+      })),
+    },
+    {
+      key: 'labs',
+      icon: FlaskConical,
+      title: t('section.labs'),
+      desc: t('practice.group.labs.desc'),
+      entries: LABS.map((lab) => ({
+        route: { section: 'labs', item: lab.id },
+        title: t(`${lab.i18nBase}.title`),
+      })),
+    },
+    {
+      key: 'sims',
+      icon: MonitorPlay,
+      title: t('section.simulations'),
+      desc: t('practice.group.sims.desc'),
+      entries: SIMULATIONS.map((scenario) => ({
+        route: { section: 'simulations', item: scenario.id },
+        title: t(`${scenario.i18nBase}.label`),
+      })),
+    },
+  ];
+
+  return (
+    <div className="wf-practice">
+      <section className="wf-panel wf-practice__intro">
+        <h2 className="wf-practice__title">{t('section.practice')}</h2>
+        <p className="wf-practice__lead">{t('practice.lead')}</p>
+      </section>
+
+      {groups.map((group) => {
+        const GroupIcon = group.icon;
+        return (
+          <section
+            key={group.key}
+            className="wf-practice__group"
+            aria-labelledby={`wf-practice-${group.key}`}
+          >
+            <div className="wf-practice__grouphead">
+              <GroupIcon aria-hidden="true" className="wf-practice__groupicon" />
+              <div>
+                <h3
+                  id={`wf-practice-${group.key}`}
+                  className="wf-practice__grouptitle"
+                >
+                  {group.title}
+                </h3>
+                <p className="wf-practice__groupdesc">{group.desc}</p>
+              </div>
+              <span className="wf-chip wf-practice__count">
+                {group.entries.length}
+              </span>
+            </div>
+            <ul className="wf-practice__grid" role="list">
+              {group.entries.map((entry) => (
+                <li key={`${entry.route.section}-${entry.route.item}`}>
+                  <button
+                    type="button"
+                    className="ds-card ds-card--interactive wf-practice__card"
+                    onClick={() => onOpen(entry.route)}
+                  >
+                    <span className="wf-practice__cardtitle">
+                      {entry.title}
+                    </span>
+                    <span className="wf-practice__cardcta">
+                      {t('practice.open')}
+                      <ChevronRight aria-hidden="true" />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

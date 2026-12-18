@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   BookOpen,
+  ChevronLeft,
   ClipboardCheck,
   Compass,
   FlaskConical,
@@ -40,6 +41,7 @@ import { HashLab } from './components/HashLab.tsx';
 import { HttpLab } from './components/HttpLab.tsx';
 import { CookieLab } from './components/CookieLab.tsx';
 import { AssessmentView } from './components/AssessmentView.tsx';
+import { PracticeHub } from './components/PracticeHub.tsx';
 import { SubPanel, SubTabs } from './components/SubTabs.tsx';
 import { SIMULATIONS } from './content/simulations.ts';
 import { LABS } from './content/labs.ts';
@@ -74,6 +76,7 @@ function FangMark() {
 const SECTION_ICONS: Record<Section, LucideIcon> = {
   overview: LayoutGrid,
   guide: BookOpen,
+  practice: FlaskConical,
   tools: Wrench,
   labs: FlaskConical,
   simulations: MonitorPlay,
@@ -121,10 +124,6 @@ export default function App() {
     () => route.section === 'tools',
   );
   const [toolTab, setToolTab] = useState<ToolTab>(() => toolOf(route.item));
-  // Ricorda l'ultima area di «Pratica» visitata, così la voce di menu riapre dove si era.
-  const [lastPracticeSection, setLastPracticeSection] = useState<Section>(() =>
-    isPracticeSection(route.section) ? route.section : 'tools',
-  );
   const [wizardOpen, setWizardOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(!onboardingSeen);
   const [xssContextId, setXssContextId] = useState(FIRST_CONTEXT_ID);
@@ -132,7 +131,6 @@ export default function App() {
 
   const applyRoute = useCallback((next: Route) => {
     setRoute(next);
-    if (isPracticeSection(next.section)) setLastPracticeSection(next.section);
     if (next.section === 'tools') {
       setToolsVisited(true);
       setToolTab(toolOf(next.item));
@@ -226,10 +224,10 @@ export default function App() {
       id: 'practice',
       label: t('section.practice'),
       icon: FlaskConical,
-      current: inPractice,
+      current: inPractice || section === 'practice',
       tabId: 'wf-tab-practice',
-      panelId: inPractice ? practicePanelId : 'wf-panel-tools',
-      onSelect: () => navigate({ section: lastPracticeSection }),
+      panelId: inPractice ? practicePanelId : 'wf-panel-practice',
+      onSelect: () => navigate({ section: 'practice' }),
     },
     simpleNavItem('glossary'),
     simpleNavItem('assessment'),
@@ -239,29 +237,36 @@ export default function App() {
   // Strumenti (montato a parte) e dal pannello condiviso (Laboratori/Simulazioni).
   const practiceHeader = (
     <>
+      <div className="wf-crumb">
+        <button
+          type="button"
+          className="ds-btn ds-btn--sm wf-crumb__back"
+          onClick={() => navigate({ section: 'practice' })}
+        >
+          <Icon icon={ChevronLeft} />
+          <span>{t('practice.back')}</span>
+        </button>
+        <nav className="wf-crumb__trail" aria-label={t('practice.crumb')}>
+          <button
+            type="button"
+            className="wf-crumb__root"
+            onClick={() => navigate({ section: 'practice' })}
+          >
+            {t('practice.crumb')}
+          </button>
+          <span className="wf-crumb__sep" aria-hidden="true">
+            /
+          </span>
+          <span className="wf-crumb__here" aria-current="page">
+            {t(`section.${section}`)}
+          </span>
+        </nav>
+      </div>
       <PageHeader
         eyebrow={t('section.practice')}
         title={t(`section.${section}`)}
         subtitle={hint}
       />
-      <div
-        className="ds-seg wf-areaseg"
-        role="group"
-        aria-label={t('section.practice')}
-      >
-        {PRACTICE_SECTIONS.map((area) => (
-          <button
-            key={area}
-            type="button"
-            aria-pressed={section === area}
-            onClick={() => {
-              if (area !== section) navigate({ section: area });
-            }}
-          >
-            {t(`section.${area}`)}
-          </button>
-        ))}
-      </div>
     </>
   );
 
@@ -419,6 +424,10 @@ export default function App() {
 
               {section === 'overview' && (
                 <Overview lang={lang} onNavigate={navigate} />
+              )}
+
+              {section === 'practice' && (
+                <PracticeHub lang={lang} onOpen={navigate} />
               )}
 
               {section === 'guide' && (

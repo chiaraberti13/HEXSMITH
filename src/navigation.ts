@@ -12,6 +12,7 @@ import { LABS } from './content/labs.ts';
 export const SECTIONS = [
   'overview',
   'guide',
+  'practice',
   'tools',
   'labs',
   'simulations',

@@ -2497,3 +2497,143 @@ button.wf-glossary__index-link:focus-visible {
 .wf-search__label {
   min-width: 0;
 }
+
+/* ===== Pratica: catalogo a schede + breadcrumb di dettaglio ============================
+   Voce di menu canonica che raccoglie Strumenti, Laboratori e Simulazioni. Solo token
+   canonici del design system; nessun file ds/* modificato. */
+.wf-practice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
+.wf-practice__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+}
+.wf-practice__title {
+  margin: 0;
+}
+.wf-practice__lead {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--ds-ink-muted);
+}
+.wf-practice__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+}
+.wf-practice__grouphead {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+.wf-practice__groupicon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ds-accent);
+  flex: none;
+}
+.wf-practice__grouptitle {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.wf-practice__groupdesc {
+  margin: 0;
+  color: var(--ds-ink-muted);
+  font-size: 0.9rem;
+}
+.wf-practice__count {
+  margin-left: auto;
+}
+.wf-practice__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ds-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.wf-practice__card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  width: 100%;
+  min-height: var(--ds-control-min, 2.75rem);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ds-ink);
+  font: inherit;
+}
+.wf-practice__cardtitle {
+  font-weight: 600;
+}
+.wf-practice__cardcta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  color: var(--ds-ink-muted);
+  font-size: 0.85rem;
+  flex: none;
+}
+.wf-practice__cardcta svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--ds-ease);
+}
+@media (hover: hover) {
+  .wf-practice__card:hover .wf-practice__cardcta {
+    color: var(--ds-accent);
+  }
+  .wf-practice__card:hover .wf-practice__cardcta svg {
+    transform: translateX(2px);
+  }
+}
+
+/* Breadcrumb + ritorno al catalogo, in cima a ogni dettaglio della Pratica. */
+.wf-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+  margin-bottom: var(--ds-space-4);
+}
+.wf-crumb__back {
+  flex: none;
+}
+.wf-crumb__trail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-size: 0.9rem;
+  color: var(--ds-ink-muted);
+  min-width: 0;
+}
+.wf-crumb__root {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ds-ink-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .wf-crumb__root:hover {
+    color: var(--ds-accent);
+  }
+}
+.wf-crumb__sep {
+  color: var(--ds-stroke);
+}
+.wf-crumb__here {
+  color: var(--ds-ink);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
