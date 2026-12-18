@@ -51,7 +51,7 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState('');
 
-  const { outcomes } = useRecipeOutcomes(recipe, input);
+  const { outcomes, pending } = useRecipeOutcomes(recipe, input);
 
   const lastStep = recipe.steps[recipe.steps.length - 1];
   const lastMeta = lastStep ? OPERATION_BY_ID.get(lastStep.opId) : undefined;
@@ -230,8 +230,21 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
             const display = outcome?.result
               ? formatResult(outcome.result)
               : null;
+            const state = pending
+              ? 'pending'
+              : outcome?.error
+                ? 'error'
+                : display
+                  ? 'ready'
+                  : outcomes.length > 0
+                    ? 'skipped'
+                    : 'idle';
             return (
-              <li key={index} className="wf-step wf-panel">
+              <li
+                key={index}
+                className="wf-step wf-panel wf-compute-result"
+                data-state={state}
+              >
                 <div className="wf-step__head">
                   <span className="wf-panel__label">
                     {t('recipe.step', { n: index + 1 })}
@@ -303,8 +316,14 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
                   </label>
                 ))}
 
-                <span className="wf-panel__label">{t('recipe.result')}</span>
-                <output className="wf-output" aria-live="polite">
+                <span className="wf-panel__label">
+                  {t('recipe.result')} · {t(`app.compute.${state}`)}
+                </span>
+                <output
+                  className="wf-output"
+                  aria-live="polite"
+                  aria-busy={pending}
+                >
                   {outcome?.error ? (
                     <span className="wf-output__error" role="alert">
                       {translateError(lang, outcome.error)}

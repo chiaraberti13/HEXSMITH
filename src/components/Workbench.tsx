@@ -105,6 +105,13 @@ export function Workbench({ lang }: WorkbenchProps) {
 
   const report = result?.kind === 'report' ? result.report : null;
   const display = result ? formatResult(result) : null;
+  const outputState = pending
+    ? 'pending'
+    : error
+      ? 'error'
+      : display
+        ? 'ready'
+        : 'idle';
 
   async function copyOutput() {
     if (!display) return;
@@ -248,7 +255,15 @@ export function Workbench({ lang }: WorkbenchProps) {
             </button>
           </div>
 
-          <output className="wf-output" aria-live="polite" aria-busy={pending}>
+          <output
+            className="wf-output wf-compute-result"
+            data-state={outputState}
+            aria-live="polite"
+            aria-busy={pending}
+          >
+            <span className="wf-compute-label">
+              {t(`app.compute.${outputState}`)}
+            </span>
             {error ? (
               <span className="wf-output__error" role="alert">
                 {translateError(lang, error)}

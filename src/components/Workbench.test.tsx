@@ -19,6 +19,7 @@ describe('Workbench', () => {
   it('encodes the default input to Base64 end-to-end', async () => {
     render(<Workbench lang="it" />);
     expect(await screen.findByText('SGV4c21pdGg=')).toBeInTheDocument();
+    expect(screen.getByText('Risultato disponibile')).toBeInTheDocument();
   });
 
   it('decodes a valid Base64 string back to text', async () => {
@@ -35,6 +36,7 @@ describe('Workbench', () => {
     const alert = await screen.findByRole('alert');
     expect(alert.textContent ?? '').not.toMatch(/WfError|stack|undefined/i);
     expect(alert.textContent ?? '').toMatch(/Decodifica fallita/);
+    expect(screen.getByText('Errore di calcolo')).toBeInTheDocument();
   });
 
   it('renders a report for an analyze operation (JWT inspect)', async () => {

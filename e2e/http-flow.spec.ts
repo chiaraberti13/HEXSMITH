@@ -34,4 +34,27 @@ test('HTTP flow lab: change policy, compare, annotate, report', async ({
   await page.getByLabel('WAF simulato').selectOption('block');
   await expect(page.getByText('non raggiunto')).toBeVisible();
   expect(external).toEqual([]);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Passo', exact: true }).click();
+  await expect(
+    page.locator('.wf-flow--playback [aria-current="step"]'),
+  ).toContainText('Browser virtuale');
+  await page.getByRole('button', { name: 'Passo', exact: true }).click();
+  await expect(
+    page.locator('.wf-flow--playback [aria-current="step"]'),
+  ).toContainText('WAF');
+  await page.getByRole('button', { name: 'Passo', exact: true }).click();
+  await expect(
+    page.locator('.wf-flow--playback [aria-current="step"]'),
+  ).toContainText('HTTP 403');
+  await expect(
+    page.locator('.wf-flow--playback [data-state="skipped"]'),
+  ).toContainText('non raggiunto');
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  expect(external).toEqual([]);
 });

@@ -19,9 +19,9 @@ Ogni applicazione resta autonoma, offline dove già prevista, senza dipendenze o
 
 I tre livelli (base, intermedio, avanzato) non sono obbligatori: un utente esperto può entrare da qualunque punto. I livelli esistenti (base/avanzato) restano; l'intermedio si introduce senza duplicare né impoverire.
 
-## 2. Le sette macrosezioni
+## 2. Le sette aree funzionali e le cinque voci visibili
 
-Ordine fisso in tutte le app della suite; l'etichetta visibile è una sola parola o un sostantivo breve.
+HEXSMITH espone cinque voci principali, in ordine fisso: **Panoramica · Manuale · Laboratori · Verifica · Glossario** (EN: Overview · Manual · Labs · Assessment · Glossary). L'hub Laboratori (`#/practice`) raccoglie Strumenti, Esperimenti e Simulazioni: le sette aree funzionali sotto elencate continuano a esistere con le loro rotte originali. Il testo del menu non determina l'identità di rotta. Il ritorno all'hub è un unico pulsante esplicito, non duplicato da una seconda azione identica nel breadcrumb.
 
 | # | IT | EN | Identificativo di rotta | Responsabilità |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ Regole:
 
 - Gli strumenti restano raggiungibili rapidamente anche dalla Panoramica (griglia di accesso rapido). Le funzioni specialistiche vivono in **sottosezioni** della macrosezione (tab secondarie o gruppi), non come voci principali aggiuntive.
 - **Compatibilità**: ogni rotta, scheda o parametro preesistente continua a funzionare tramite alias dichiarati in un'unica tabella (`ROUTE_ALIASES`) con test; deep link, query/hash, ricarica, Back/Forward e stato pertinente sono preservati. Nessun router viene unificato a forza: ciascuna app mantiene il proprio stack (HEXSMITH: stato locale + hash; BITERADAR: hash; CRACKLAB: path).
-- **Header**: l'inline compatto si usa solo se le sette voci entrano senza andare a capo; altrimenti il menu collassa nel drawer (il kit misura l'ingombro reale, non un breakpoint fisso).
+- **Header**: l'inline compatto si usa solo se le cinque voci entrano senza andare a capo; altrimenti il menu collassa nel drawer (il kit misura l'ingombro reale, non un breakpoint fisso).
 - Light/Dark e IT/EN completi in ogni sezione, mockup e report; parità delle chiavi verificata da test.
 
 ## 3. Contratto logico dei contenuti

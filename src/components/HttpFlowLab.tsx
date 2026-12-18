@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
+import { FlowPlayback } from './FlowPlayback.tsx';
 import {
   buildFlowReport,
   buildFlowReportJson,
@@ -28,6 +29,8 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
   const [config, setConfig] = useState<FlowConfig>(DEFAULT_FLOW_CONFIG);
   const [requestId, setRequestId] = useState<FlowRequestId>('account');
   const [tab, setTab] = useState<Tab>('headers');
+  const tabPrefix = useId();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [entries, setEntries] = useState<NotebookEntry[]>([]);
   const [nextId, setNextId] = useState(1);
   const [draft, setDraft] = useState('');
@@ -111,12 +114,6 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
       </select>
     </label>
   );
-  const nodeState = (node: 'waf' | 'server') =>
-    node === 'waf'
-      ? (outcome.logs.find((l) => l.actor === 'waf')?.code ?? 'waf.pass')
-      : outcome.serverProcessed
-        ? 'served'
-        : 'skipped';
 
   return (
     <div className="wf-lab">
@@ -213,19 +210,11 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
           ))}
         </fieldset>
 
-        <ol className="wf-flow" aria-label={t('lab.flow.diagram')}>
-          <li>{t('lab.flow.node.browser')}</li>
-          <li>
-            {t('lab.flow.node.waf')}: {t(`lab.flow.log.${nodeState('waf')}`)}
-          </li>
-          <li>
-            {t('lab.flow.node.server')}:{' '}
-            {t(`lab.flow.node.${nodeState('server')}`)}
-          </li>
-          <li>
-            {t('lab.flow.node.response')}: HTTP {outcome.response.status}
-          </li>
-        </ol>
+        <FlowPlayback
+          key={JSON.stringify([config, requestId])}
+          lang={lang}
+          outcome={outcome}
+        />
 
         <div className="wf-devtools">
           <div className="wf-devtools__chrome">
@@ -242,12 +231,35 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
             role="tablist"
             aria-label={t('lab.flow.panels')}
           >
-            {TABS.map((id) => (
+            {TABS.map((id, index) => (
               <button
                 key={id}
                 type="button"
                 role="tab"
+                ref={(node) => {
+                  tabRefs.current[index] = node;
+                }}
+                id={`${tabPrefix}-${id}`}
+                aria-controls={`${tabPrefix}-panel`}
+                tabIndex={tab === id ? 0 : -1}
                 aria-selected={tab === id}
+                onKeyDown={(event) => {
+                  const next =
+                    event.key === 'ArrowRight'
+                      ? (index + 1) % TABS.length
+                      : event.key === 'ArrowLeft'
+                        ? (index + TABS.length - 1) % TABS.length
+                        : event.key === 'Home'
+                          ? 0
+                          : event.key === 'End'
+                            ? TABS.length - 1
+                            : -1;
+                  const target = TABS[next];
+                  if (!target) return;
+                  event.preventDefault();
+                  setTab(target);
+                  tabRefs.current[next]?.focus();
+                }}
                 className={`wf-devtools__tab${tab === id ? ' is-active' : ''}`}
                 onClick={() => setTab(id)}
               >
@@ -257,7 +269,13 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
               </button>
             ))}
           </div>
-          <div className="wf-devtools__panel" role="tabpanel">
+          <div
+            className="wf-devtools__panel"
+            role="tabpanel"
+            id={`${tabPrefix}-panel`}
+            aria-labelledby={`${tabPrefix}-${tab}`}
+            tabIndex={0}
+          >
             {tab === 'headers' && (
               <>
                 <h4 className="wf-devtools__heading">
@@ -285,24 +303,26 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
               </>
             )}
             {tab === 'log' && (
-              <table className="wf-devtools__table">
-                <thead>
-                  <tr>
-                    <th>UTC</th>
-                    <th>{t('lab.flow.actor')}</th>
-                    <th>{t('lab.flow.event')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {outcome.logs.map((l) => (
-                    <tr key={l.time}>
-                      <td className="wf-devtools__mono">{l.time}</td>
-                      <td>{t(`lab.flow.node.${l.actor}`)}</td>
-                      <td>{t(`lab.flow.log.${l.code}`)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <ol className="wf-flow-log" aria-label={t('lab.flow.tab.log')}>
+                {outcome.logs.map((log) => (
+                  <li key={log.time}>
+                    <dl>
+                      <div>
+                        <dt>UTC</dt>
+                        <dd className="wf-devtools__mono">{log.time}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('lab.flow.actor')}</dt>
+                        <dd>{t(`lab.flow.node.${log.actor}`)}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('lab.flow.event')}</dt>
+                        <dd>{t(`lab.flow.log.${log.code}`)}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                ))}
+              </ol>
             )}
             {tab === 'compare' && (
               <div role="status">

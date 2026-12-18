@@ -85,7 +85,7 @@ const SECTION_ICONS: Record<Section, LucideIcon> = {
 };
 
 /** «Pratica» accorpa questi tre spazi operativi in un'unica voce di menu di primo
- *  livello, con uno switch d'area interno. Le rotte restano invariate (navigation.ts),
+ *  livello, con un catalogo di attività. Le rotte restano invariate (navigation.ts),
  *  così i deep-link storici (#/tools/…, #/labs/…, #/simulations) continuano a funzionare. */
 const PRACTICE_SECTIONS = ['tools', 'labs', 'simulations'] as const;
 function isPracticeSection(s: Section): boolean {
@@ -234,11 +234,11 @@ export default function App() {
     simpleNavItem('glossary'),
   ];
 
-  // Switch d'area interno a «Pratica» + intestazione comune, riusato dal pannello
+  // Breadcrumb e intestazione comune, riusati dal pannello
   // Strumenti (montato a parte) e dal pannello condiviso (Laboratori/Simulazioni).
   const practiceHeader = (
     <>
-      <div className="wf-crumb">
+      <nav className="wf-crumb" aria-label={t('practice.crumb')}>
         <button
           type="button"
           className="ds-btn ds-btn--sm wf-crumb__back"
@@ -247,22 +247,13 @@ export default function App() {
           <Icon icon={ChevronLeft} />
           <span>{t('practice.back')}</span>
         </button>
-        <nav className="wf-crumb__trail" aria-label={t('practice.crumb')}>
-          <button
-            type="button"
-            className="wf-crumb__root"
-            onClick={() => navigate({ section: 'practice' })}
-          >
-            {t('practice.crumb')}
-          </button>
-          <span className="wf-crumb__sep" aria-hidden="true">
-            /
-          </span>
-          <span className="wf-crumb__here" aria-current="page">
-            {t(`section.${section}`)}
-          </span>
-        </nav>
-      </div>
+        <span className="wf-crumb__sep" aria-hidden="true">
+          /
+        </span>
+        <span className="wf-crumb__here" aria-current="page">
+          {t(`section.${section}`)}
+        </span>
+      </nav>
       <PageHeader
         eyebrow={t('section.practice')}
         title={t(`section.${section}`)}

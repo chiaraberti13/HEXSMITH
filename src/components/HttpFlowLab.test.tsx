@@ -40,4 +40,19 @@ describe('HttpFlowLab (HS-G01)', () => {
     expect(screen.getByText(/not reached/)).toBeInTheDocument();
     expect(screen.getByText(/No network request is sent/)).toBeInTheDocument();
   });
+  it('resets playback on a changed request and navigates inspector tabs by keyboard', () => {
+    const { container } = render(<HttpFlowLab lang="en" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Step' }));
+    expect(
+      container.querySelector('[aria-current="step"]'),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: /GET \/search/ }));
+    expect(container.querySelector('[aria-current="step"]')).toBeNull();
+    const headers = screen.getByRole('tab', { name: 'Headers' });
+    fireEvent.keyDown(headers, { key: 'ArrowRight' });
+    const logs = screen.getByRole('tab', { name: 'Log' });
+    expect(logs).toHaveFocus();
+    expect(logs).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel', { name: 'Log' })).toBeInTheDocument();
+  });
 });
