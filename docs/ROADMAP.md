@@ -971,3 +971,9 @@ Secondo allineamento all'architettura informativa condivisa (richiesta utente, r
 - Hub **Laboratori** in stile OSI: tre sotto-sezioni con intestazione, descrizione e conteggio — **Strumenti (5) · Esperimenti (14) · Simulazioni (7)** — con una scheda per singola attività («Apri →») e breadcrumb «← Torna ai Laboratori» sulle aree aperte. Ordine da tastiera (frecce · Home · End) coerente col nuovo ordine (ultima scheda = Glossario).
 - Verifiche reali (Chromium): `tsc + vite build` PASS, `vitest` **404/404**, `e2e` 63/63 non-visuali + **36/36 visive** (baseline invariate: clippano il contenuto del pannello, non le etichette d'intestazione), `ds:check` kit v2.0.0 intatto, `ds:contrast` 110/110. Screenshot hub IT/desktop con le tre sotto-sezioni e i conteggi.
 - Residuo: stesso schema su BITERADAR; OSI solo icone + ordine; Firefox/WebKit, lettore di schermo, deploy Vercel.
+
+## Banner e card allineati all'ecosistema — 2026-12-18
+Su richiesta dell'utente (riferimento: dashboard BITERADAR): hero/banner con barra di colore laterale e card singole piatte, animazione conservata.
+- `.wf-hero`: allineato al banner condiviso dell'ecosistema (stile BITERADAR) — wash accent + rail sinistro 4 px accent→primary con glow + griglia puntinata mascherata; la base `.wf-panel` fornisce bordo/raggio/padding (prima: bordo sinistro 3 px + puntinato).
+- `.wf-feature` (card «Come funziona»): rimosso il `border-top: 2px` accent → card piatta con bordo neutro 1 px; animazione hover (lift + bordo accent) conservata.
+Solo `src/index.css`; `ds/*` invariati. Verifiche: typecheck PASS, `vitest` 404/404, `ds:check` kit v2.0.0 intatto, `ds:contrast` 110/110, `build` PASS, baseline visiva rigenerata (36/36, overview). Chromium: hero rail 4 px + wash, card con bordo neutro 1 px (rail superiore rimosso). Residuo: Firefox/WebKit (CI advisory), lettore di schermo.
