@@ -74,6 +74,36 @@ const it: Catalog = {
   'app.copied': 'Copiato',
   'app.clear': 'Pulisci',
   'app.emptyInput': 'Inserisci un input per vedere il risultato.',
+  'manual.flow.http.title': 'Anatomia dello scambio HTTP',
+  'manual.flow.http.request.label': 'Richiesta',
+  'manual.flow.http.request.detail':
+    'Metodo, destinazione e header sono evidenze della richiesta: non dimostrano da soli che il server abbia eseguito l’azione.',
+  'manual.flow.http.policy.label': 'Controlli',
+  'manual.flow.http.policy.detail':
+    'Un controllo intermedio può consentire, registrare o bloccare. La decisione del server e l’autorizzazione rimangono verifiche distinte.',
+  'manual.flow.http.response.label': 'Risposta',
+  'manual.flow.http.response.detail':
+    'Codice di stato e header descrivono l’esito HTTP. Non attestano da soli che i dati siano corretti, completi o autorizzati.',
+  'manual.flow.encoding.title': 'Dal testo alla rappresentazione',
+  'manual.flow.encoding.text.label': 'Testo',
+  'manual.flow.encoding.text.detail':
+    'I caratteri sono concetti testuali: prima di elaborare il contenuto occorre conoscere la codifica dei caratteri.',
+  'manual.flow.encoding.bytes.label': 'Byte (UTF-8)',
+  'manual.flow.encoding.bytes.detail':
+    'UTF-8 rappresenta ciascun carattere con uno o più byte. Il numero di caratteri non coincide necessariamente con il numero di byte.',
+  'manual.flow.encoding.format.label': 'Formato (Base64/hex)',
+  'manual.flow.encoding.format.detail':
+    'Base64 e rappresentazione esadecimale trasformano i byte in testo reversibile: non forniscono cifratura o autenticità.',
+  'manual.flow.jwt.title': 'Leggere e validare un JWT',
+  'manual.flow.jwt.decode.label': 'Decodifica',
+  'manual.flow.jwt.decode.detail':
+    'Header e payload decodificabili sono dati dichiarati; un contenuto leggibile non è prova di autenticità.',
+  'manual.flow.jwt.verify.label': 'Firma',
+  'manual.flow.jwt.verify.detail':
+    'La firma va verificata in un ambiente autorizzato con algoritmi e chiavi attendibili; decodificare non equivale a verificarla.',
+  'manual.flow.jwt.claims.label': 'Claim e policy',
+  'manual.flow.jwt.claims.detail':
+    'Anche una firma valida non basta: controlla emittente, destinatario, scadenza e autorizzazioni secondo la policy dell’applicazione.',
   'app.compute.pending': 'Calcolo in corso',
   'app.compute.ready': 'Risultato disponibile',
   'app.compute.error': 'Errore di calcolo',
@@ -719,6 +749,19 @@ const it: Catalog = {
   'sim.intro':
     'Casi realistici con dati solo sintetici. Prova lo strumento, osserva l’output reale e apri la spiegazione: cosa significa e cosa NON puoi concludere.',
   'sim.scenario': 'Scenario',
+  'sim.mode.title': 'Modalità della simulazione',
+  'sim.mode.demo': 'Dimostrazione',
+  'sim.mode.mission': 'Missione',
+  'sim.mission.intro':
+    'Analizza il caso sintetico con lo strumento. Esegui, osserva le evidenze e formula un giudizio prima di leggere il debrief.',
+  'sim.mission.case': 'Caso',
+  'sim.mission.await': 'Esegui il caso per ottenere le evidenze.',
+  'sim.mission.decide': 'Qual è il giudizio supportato dalle evidenze?',
+  'sim.mission.edited':
+    'Hai variato il caso: l’output è reale, ma il verdetto del preset non è applicabile. Ripristina il caso per una verifica guidata.',
+  'sim.mission.check': 'Verifica giudizio',
+  'sim.mission.match': 'Giudizio coerente con il caso',
+  'sim.mission.review': 'Rivedi evidenze e limiti',
   'sim.filter.difficulty': 'Difficoltà',
   'sim.filter.verdict': 'Tipo di caso',
   'sim.filter.all': 'Tutti',
@@ -976,6 +1019,36 @@ const en: Catalog = {
   'app.copied': 'Copied',
   'app.clear': 'Clear',
   'app.emptyInput': 'Enter some input to see the result.',
+  'manual.flow.http.title': 'Anatomy of an HTTP exchange',
+  'manual.flow.http.request.label': 'Request',
+  'manual.flow.http.request.detail':
+    'Method, destination and headers are request evidence; they do not prove that the server performed the action.',
+  'manual.flow.http.policy.label': 'Controls',
+  'manual.flow.http.policy.detail':
+    'An intermediate control can allow, log or block. Server processing and authorization remain separate checks.',
+  'manual.flow.http.response.label': 'Response',
+  'manual.flow.http.response.detail':
+    'Status and headers describe the HTTP result. They alone cannot attest that data is correct, complete or authorized.',
+  'manual.flow.encoding.title': 'From text to representation',
+  'manual.flow.encoding.text.label': 'Text',
+  'manual.flow.encoding.text.detail':
+    'Characters are textual concepts: identify the character encoding before processing content.',
+  'manual.flow.encoding.bytes.label': 'Bytes (UTF-8)',
+  'manual.flow.encoding.bytes.detail':
+    'UTF-8 encodes each character as one or more bytes. Character count does not necessarily equal byte count.',
+  'manual.flow.encoding.format.label': 'Format (Base64/hex)',
+  'manual.flow.encoding.format.detail':
+    'Base64 and hexadecimal representations convert bytes into reversible text: they provide neither encryption nor authenticity.',
+  'manual.flow.jwt.title': 'Read and validate a JWT',
+  'manual.flow.jwt.decode.label': 'Decode',
+  'manual.flow.jwt.decode.detail':
+    'Decodable headers and payload are claimed data; readable content is not proof of authenticity.',
+  'manual.flow.jwt.verify.label': 'Signature',
+  'manual.flow.jwt.verify.detail':
+    'Verify the signature in an authorized environment with trusted algorithms and keys; decoding does not verify it.',
+  'manual.flow.jwt.claims.label': 'Claims and policy',
+  'manual.flow.jwt.claims.detail':
+    'A valid signature is not sufficient: check issuer, audience, expiration and authorization against application policy.',
   'app.compute.pending': 'Computing',
   'app.compute.ready': 'Result available',
   'app.compute.error': 'Calculation error',
@@ -1600,6 +1673,19 @@ const en: Catalog = {
   'sim.intro':
     'Realistic cases with synthetic data only. Try the tool, watch the real output and open the explanation: what it means and what you can NOT conclude.',
   'sim.scenario': 'Scenario',
+  'sim.mode.title': 'Simulation mode',
+  'sim.mode.demo': 'Demonstration',
+  'sim.mode.mission': 'Mission',
+  'sim.mission.intro':
+    'Inspect the synthetic case with the tool. Run it, observe the evidence and classify it before reading the debrief.',
+  'sim.mission.case': 'Case',
+  'sim.mission.await': 'Run the case to obtain evidence.',
+  'sim.mission.decide': 'Which classification is supported by the evidence?',
+  'sim.mission.edited':
+    'You changed the case: the output is real, but the preset verdict does not apply. Reset the case for guided review.',
+  'sim.mission.check': 'Check classification',
+  'sim.mission.match': 'Classification matches the case',
+  'sim.mission.review': 'Review the evidence and limitations',
   'sim.filter.difficulty': 'Difficulty',
   'sim.filter.verdict': 'Case type',
   'sim.filter.all': 'All',

@@ -91,6 +91,10 @@ export function SimulationExplorer({
   const [difficulty, setDifficulty] = useState<SimDifficulty | 'all'>('all');
   const [verdict, setVerdict] = useState<SimVerdict | 'all'>('all');
   const [explainOpen, setExplainOpen] = useState(false);
+  const [mission, setMission] = useState(false);
+  const [hasRun, setHasRun] = useState(false);
+  const [prediction, setPrediction] = useState<SimVerdict | null>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   const scenario = SIMULATION_BY_ID.get(scenarioId);
   const initialCase = scenario?.cases[0];
@@ -114,6 +118,9 @@ export function SimulationExplorer({
     setDraftParams(params);
     setRunInput(simCase.input);
     setRunParams(params);
+    setHasRun(false);
+    setPrediction(null);
+    setSubmitted(false);
   }, []);
 
   // Cambiando scenario, carica il primo caso del nuovo scenario.
@@ -144,7 +151,11 @@ export function SimulationExplorer({
     }
   }, [filtered, activeCaseId, applyCase]);
 
-  const { result, error, pending } = useOperation(meta, runInput, runParams);
+  const { result, error, pending } = useOperation(
+    mission && !hasRun ? undefined : meta,
+    runInput,
+    runParams,
+  );
   const report = result?.kind === 'report' ? result.report : null;
   const display =
     result && result.kind !== 'report' ? formatResult(result) : null;
@@ -162,8 +173,23 @@ export function SimulationExplorer({
 
   function runSimulated() {
     setRunInput(draftInput);
-    setRunParams(draftParams);
+    setRunParams({ ...draftParams });
+    setHasRun(true);
+    setPrediction(null);
+    setSubmitted(false);
   }
+
+  function changeMode(next: boolean) {
+    setMission(next);
+    setVerdict('all');
+    setHasRun(false);
+    setPrediction(null);
+    setSubmitted(false);
+    setExplainOpen(false);
+  }
+  const visibleResult = !mission || hasRun;
+  const canDecide =
+    mission && hasRun && !pending && !dirty && !!(result || error);
 
   function setBool(name: string, value: boolean) {
     setDraftParams((prev) => ({ ...prev, [name]: value }));
@@ -210,6 +236,26 @@ export function SimulationExplorer({
           </button>
         )}
 
+        <div className="ds-seg" role="group" aria-label={t('sim.mode.title')}>
+          <button
+            type="button"
+            aria-pressed={!mission}
+            onClick={() => changeMode(false)}
+          >
+            {t('sim.mode.demo')}
+          </button>
+          <button
+            type="button"
+            aria-pressed={mission}
+            onClick={() => changeMode(true)}
+          >
+            {t('sim.mode.mission')}
+          </button>
+        </div>
+        {mission && (
+          <p className="wf-op__description">{t('sim.mission.intro')}</p>
+        )}
+
         <div
           className="wf-segmented"
           role="group"
@@ -229,25 +275,27 @@ export function SimulationExplorer({
             </button>
           ))}
         </div>
-        <div
-          className="wf-segmented"
-          role="group"
-          aria-label={t('sim.filter.verdict')}
-        >
-          {(['all', ...SIM_VERDICTS] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              className="ds-btn ds-btn--sm"
-              aria-pressed={verdict === value}
-              onClick={() => setVerdict(value)}
-            >
-              {value === 'all'
-                ? t('sim.filter.all')
-                : t(`sim.verdict.${value}`)}
-            </button>
-          ))}
-        </div>
+        {!mission && (
+          <div
+            className="wf-segmented"
+            role="group"
+            aria-label={t('sim.filter.verdict')}
+          >
+            {(['all', ...SIM_VERDICTS] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                className="ds-btn ds-btn--sm"
+                aria-pressed={verdict === value}
+                onClick={() => setVerdict(value)}
+              >
+                {value === 'all'
+                  ? t('sim.filter.all')
+                  : t(`sim.verdict.${value}`)}
+              </button>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="wf-panel wf-sim__bench" aria-label={t('sim.bench')}>
@@ -257,7 +305,7 @@ export function SimulationExplorer({
             <p className="wf-output__hint">{t('sim.empty')}</p>
           ) : (
             <div className="wf-sim__preset-list">
-              {filtered.map((simCase) => (
+              {filtered.map((simCase, caseIndex) => (
                 <button
                   key={simCase.id}
                   type="button"
@@ -265,12 +313,18 @@ export function SimulationExplorer({
                   aria-pressed={activeCaseId === simCase.id}
                   onClick={() => applyCase(simCase)}
                 >
-                  <span>{t(`${simCase.i18nBase}.title`)}</span>
-                  <span
-                    className={`wf-verdict wf-verdict--${VERDICT_SEVERITY[simCase.verdict]}`}
-                  >
-                    {t(`sim.verdict.${simCase.verdict}`)}
+                  <span>
+                    {mission
+                      ? `${t('sim.mission.case')} ${caseIndex + 1}`
+                      : t(`${simCase.i18nBase}.title`)}
                   </span>
+                  {!mission && (
+                    <span
+                      className={`wf-verdict wf-verdict--${VERDICT_SEVERITY[simCase.verdict]}`}
+                    >
+                      {t(`sim.verdict.${simCase.verdict}`)}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
@@ -389,7 +443,9 @@ export function SimulationExplorer({
                   aria-live="polite"
                   aria-busy={pending}
                 >
-                  {error ? (
+                  {!visibleResult ? (
+                    <p className="wf-output__hint">{t('sim.mission.await')}</p>
+                  ) : error ? (
                     <span className="wf-output__error" role="alert">
                       {translateError(lang, error)}
                     </span>
@@ -405,7 +461,7 @@ export function SimulationExplorer({
             </div>
             <p className="wf-sim__note">{t('sim.commandHint')}</p>
 
-            {activeCase && (
+            {!mission && activeCase && (
               <button
                 type="button"
                 className="ds-btn"
@@ -418,12 +474,80 @@ export function SimulationExplorer({
         </div>
       </section>
 
-      {realTool && meta && (
+      {visibleResult && realTool && meta && (
         <RealToolPanel
           key={`${meta.id}:${runInput}`}
           lang={lang}
           tool={realTool}
         />
+      )}
+
+      {mission && canDecide && activeCase && (
+        <section
+          className="wf-panel wf-mission"
+          aria-labelledby="wf-mission-title"
+        >
+          <h3 id="wf-mission-title">{t('sim.mission.decide')}</h3>
+          {!executedPreset ? (
+            <p>{t('sim.mission.edited')}</p>
+          ) : (
+            <>
+              <div
+                className="wf-segmented"
+                role="group"
+                aria-label={t('sim.mission.decide')}
+              >
+                {SIM_VERDICTS.map((value) => (
+                  <button
+                    type="button"
+                    key={value}
+                    className="ds-btn"
+                    aria-pressed={prediction === value}
+                    disabled={submitted}
+                    onClick={() => setPrediction(value)}
+                  >
+                    {t(`sim.verdict.${value}`)}
+                  </button>
+                ))}
+              </div>
+              {!submitted && (
+                <button
+                  type="button"
+                  className="ds-btn ds-btn-primary"
+                  disabled={!prediction}
+                  onClick={() => setSubmitted(true)}
+                >
+                  {t('sim.mission.check')}
+                </button>
+              )}
+              {submitted && (
+                <div
+                  className="wf-mission__feedback"
+                  data-correct={prediction === activeCase.verdict}
+                >
+                  <p role="status">
+                    {t(
+                      prediction === activeCase.verdict
+                        ? 'sim.mission.match'
+                        : 'sim.mission.review',
+                    )}{' '}
+                    · {t(`sim.verdict.${activeCase.verdict}`)}
+                  </p>
+                  <dl className="wf-sim__explain">
+                    {(['observe', 'meaning', 'cannot', 'action'] as const).map(
+                      (field) => (
+                        <div key={field}>
+                          <dt>{t(`sim.${field}`)}</dt>
+                          <dd>{t(`${activeCase.i18nBase}.${field}`)}</dd>
+                        </div>
+                      ),
+                    )}
+                  </dl>
+                </div>
+              )}
+            </>
+          )}
+        </section>
       )}
 
       <p className="wf-sim__note" role="note">

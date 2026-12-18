@@ -14,6 +14,7 @@ import { ASSESSMENT_BY_MODULE } from '../content/assessment.ts';
 import { moduleSteps } from '../content/module-path.ts';
 import { translate, type Lang } from '../i18n/index.ts';
 import { ICONS, Icon } from '../ds';
+import { ManualFlow } from './ManualFlow.tsx';
 
 interface StudyGuideProps {
   lang: Lang;
@@ -276,6 +277,8 @@ export function StudyGuide({
           <Icon icon={ICONS.next} size="sm" />
         </button>
       </section>
+
+      <ManualFlow key={module.id} moduleId={module.id} lang={lang} />
 
       <article className="wf-panel wf-study__content">
         {sections.map(({ section, level: lvl }) => {

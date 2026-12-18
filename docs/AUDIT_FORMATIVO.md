@@ -58,3 +58,7 @@ Applicazione del vincolo inderogabile in [AGENTS.md](../AGENTS.md) (comprensione
 2. Un percorso formativo non è «pronto» se un criterio applicabile è PARZ o NV senza un difetto registrato con criterio di chiusura.
 3. Ogni difetto va anche in ROADMAP con ID, priorità, test ed evidenza; le correzioni aggiornano la matrice nello stesso commit.
 4. Le revisioni umane (tecnica, didattica, linguistica, tecnologie assistive) restano voci differite finché non svolte realmente.
+
+### Evidenze tranche HX-OSI — missioni (2026-12-18)
+
+`SimulationExplorer` distingue ora Dimostrazione e Missione: in Missione i preset hanno titoli neutri e nessun filtro/badge del verdetto, l'operazione locale viene avviata esplicitamente prima della classificazione, e il debrief testuale (osservazione, significato, limite, azione) compare dopo la scelta. L'esito del preset non è attribuito a variazioni dell'input. I diagrammi del Manuale per HTTP, encoding e JWT legano il concetto al passaggio causale. Evidenze: test componente e E2E Chromium missione (390px, zero rete); 410 unit/component test complessivi, parità i18n PASS. C8/C9 migliorati per il flusso di missione; nessuna promozione generale a OK senza revisione caso per caso dei distrattori e del contenuto. C5: non aggiunta capacità di rete o esecuzione reale fuori browser. Valutazione umana indipendente e ampliamento contenuti ancora differiti.

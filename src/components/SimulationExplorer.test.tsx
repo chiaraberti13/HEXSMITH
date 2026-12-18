@@ -67,4 +67,43 @@ describe('SimulationExplorer', () => {
     expect(await screen.findByText('hello')).toBeInTheDocument();
     expect(screen.queryByText(t('sim.dirty'))).toBeNull();
   });
+  it('hides preset verdicts in mission mode and shows debrief only after evidence and a decision', async () => {
+    renderSim();
+    fireEvent.click(
+      screen.getByRole('button', { name: t('sim.mode.mission') }),
+    );
+    expect(screen.queryByText(t('sim.jwt.standard.title'))).toBeNull();
+    expect(screen.getByText(t('sim.mission.await'))).toBeInTheDocument();
+    expect(screen.queryByText(t('sim.jwt.standard.cannot'))).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: t('sim.run') }));
+    expect(
+      await screen.findByText(t('sim.mission.decide')),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(t('sim.jwt.standard.cannot'))).toBeNull();
+    fireEvent.click(
+      screen.getByRole('button', { name: t('sim.verdict.correct') }),
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: t('sim.mission.check') }),
+    );
+    expect(screen.getByText(t('sim.jwt.standard.cannot'))).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: t('sim.reset') }));
+    expect(screen.queryByText(t('sim.jwt.standard.cannot'))).toBeNull();
+  });
+
+  it('does not apply the preset verdict to edited mission data', async () => {
+    renderSim({ scenarioId: 'encoding' });
+    fireEvent.click(
+      screen.getByRole('button', { name: t('sim.mode.mission') }),
+    );
+    fireEvent.change(screen.getByLabelText(t('sim.input')), {
+      target: { value: 'aGVsbG8=' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: t('sim.run') }));
+    expect(await screen.findByText('hello')).toBeInTheDocument();
+    expect(screen.getByText(t('sim.mission.edited'))).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: t('sim.mission.check') }),
+    ).toBeNull();
+  });
 });

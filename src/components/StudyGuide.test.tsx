@@ -95,4 +95,16 @@ describe('StudyGuide', () => {
     fireEvent.click(labBtn!);
     expect(props.onOpenLab).toHaveBeenCalledWith('hashing');
   });
+  it('explains JWT validation concepts without treating decoding as verification', () => {
+    renderGuide();
+    const flow = screen.getByRole('region', {
+      name: t('manual.flow.jwt.title'),
+    });
+    expect(flow).toHaveTextContent(t('manual.flow.jwt.decode.detail'));
+    fireEvent.click(
+      screen.getByRole('button', { name: t('manual.flow.jwt.verify.label') }),
+    );
+    expect(flow).toHaveTextContent(t('manual.flow.jwt.verify.detail'));
+    expect(flow).not.toHaveTextContent(t('manual.flow.jwt.decode.detail'));
+  });
 });

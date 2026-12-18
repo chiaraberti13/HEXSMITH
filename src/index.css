@@ -2809,3 +2809,86 @@ button.wf-glossary__index-link:focus-visible {
     transition: border-color 140ms ease;
   }
 }
+
+/* A mission reveals explanation only after a classification of computed evidence. */
+.wf-mission {
+  gap: var(--ds-space-3);
+}
+.wf-mission__feedback {
+  padding: var(--ds-space-3);
+  border-inline-start: 3px solid var(--ds-warning);
+  background: var(--ds-warning-soft);
+  border-radius: var(--ds-radius-control);
+}
+.wf-mission__feedback[data-correct='true'] {
+  border-inline-start-color: var(--ds-success);
+  background: var(--ds-success-soft);
+}
+.wf-mission__feedback p {
+  margin: 0 0 var(--ds-space-3);
+  font-weight: 700;
+}
+
+/* Concept flow: same semantic layout on desktop and a vertical mobile path. */
+.wf-manual-flow h3 {
+  margin: 0;
+  font-size: var(--ds-text-lg);
+}
+.wf-manual-flow__nodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-6);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wf-manual-flow__nodes li {
+  position: relative;
+  min-width: 0;
+}
+.wf-manual-flow__nodes button {
+  width: 100%;
+  min-height: var(--ds-control-min);
+  white-space: normal;
+}
+.wf-manual-flow__arrow {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ds-ink-muted);
+  pointer-events: none;
+}
+.wf-manual-flow__arrow-mobile {
+  display: none;
+}
+.wf-manual-flow__detail {
+  margin: 0;
+  padding: var(--ds-space-3);
+  background: var(--ds-surface-subtle);
+  border: 1px solid var(--ds-stroke);
+  border-radius: var(--ds-radius-control);
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  .wf-manual-flow__nodes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-5);
+  }
+  .wf-manual-flow__arrow {
+    display: none;
+  }
+  .wf-manual-flow__arrow-mobile {
+    display: block;
+    position: absolute;
+    bottom: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--ds-ink-muted);
+    pointer-events: none;
+  }
+}
