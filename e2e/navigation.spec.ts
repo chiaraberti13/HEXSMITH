@@ -53,7 +53,7 @@ test('every legacy tab id still opens its new destination', async ({
   );
   await page.goto('/#study');
   await expect(
-    page.getByRole('tab', { name: 'Guida', exact: true }),
+    page.getByRole('tab', { name: 'Manuale', exact: true }),
   ).toHaveAttribute('aria-selected', 'true');
 });
 
@@ -125,7 +125,7 @@ test('the guide links to the lab and the assessment, and back', async ({
   await page.goto('/#/guide/cookie');
   await page.getByRole('button', { name: /^Laboratorio/ }).click();
   await expect(page).toHaveURL(/#\/labs\/cookie$/);
-  await page.getByRole('button', { name: 'Guida', exact: true }).click();
+  await page.getByRole('button', { name: 'Manuale', exact: true }).click();
   await expect(page).toHaveURL(/#\/guide\/cookie$/);
   await page.getByRole('button', { name: 'Verifica', exact: true }).click();
   await expect(page).toHaveURL(/#\/assessment\/cookie$/);
@@ -141,7 +141,7 @@ test('glossary: search, filter and jump to the study module', async ({
   await expect(sameSite).toBeVisible();
   await expect(page.locator('#wf-term-digest')).toHaveCount(0);
   // Jump to the study module from that term's own card (stable as the glossary grows).
-  await sameSite.getByRole('button', { name: /^Guida/ }).click();
+  await sameSite.getByRole('button', { name: /^Manuale/ }).click();
   await expect(page).toHaveURL(/#\/guide\/cookie$/);
 });
 

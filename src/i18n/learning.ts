@@ -673,15 +673,15 @@ export const learningIt: Catalog = {
   'nav.sections': 'Sezioni di Hexsmith',
   'nav.subsections': 'Sottosezioni',
   'section.overview': 'Panoramica',
-  'section.guide': 'Guida',
-  'section.practice': 'Pratica',
+  'section.guide': 'Manuale',
+  'section.practice': 'Laboratori',
   'section.tools': 'Strumenti',
-  'section.labs': 'Laboratori',
+  'section.labs': 'Esperimenti',
   'section.simulations': 'Simulazioni',
   'section.glossary': 'Glossario',
   'section.assessment': 'Verifica',
   'practice.lead':
-    'Tutto il lavoro pratico in un posto: strumenti, laboratori e simulazioni. Apri una scheda, lavora a pieno schermo e torna al catalogo quando vuoi.',
+    'Tutto il lavoro pratico in un posto: strumenti, esperimenti e simulazioni. Apri una scheda, lavora a pieno schermo e torna al catalogo quando vuoi.',
   'practice.group.tools.desc':
     'Trasforma, componi e ispeziona dati reali, tutto in locale.',
   'practice.group.labs.desc':
@@ -689,10 +689,10 @@ export const learningIt: Catalog = {
   'practice.group.sims.desc':
     'Evidenze sintetiche da leggere: decidi e motiva la scelta.',
   'practice.open': 'Apri',
-  'practice.back': 'Torna alla Pratica',
-  'practice.crumb': 'Pratica',
+  'practice.back': 'Torna ai Laboratori',
+  'practice.crumb': 'Laboratori',
   'hint.practice':
-    'Scegli una scheda: Strumenti per trasformare e ispezionare dati, Laboratori per capire un meccanismo, Simulazioni per decidere sulle evidenze. Da ogni scheda torni qui con un clic.',
+    'Scegli una scheda: Strumenti per trasformare e ispezionare dati, Esperimenti per capire un meccanismo, Simulazioni per decidere sulle evidenze. Da ogni scheda torni qui con un clic.',
   'hint.overview':
     'Parti da qui: il percorso didattico, la copertura dei contenuti e l’accesso rapido agli strumenti.',
   'hint.glossary':
@@ -710,7 +710,7 @@ export const learningIt: Catalog = {
   'overview.chain.desc':
     'Ogni modulo segue la catena Guida → Strumento → Laboratorio → Simulazione → Verifica. Dove un passaggio non è ancora disponibile è indicato come pianificato, non simulato.',
   'overview.col.module': 'Modulo',
-  'overview.col.guide': 'Guida',
+  'overview.col.guide': 'Manuale',
   'overview.col.tool': 'Strumento',
   'overview.col.lab': 'Laboratorio',
   'overview.col.sim': 'Simulazione',
@@ -793,7 +793,7 @@ export const learningIt: Catalog = {
     'Cambia la ricerca o scegli un’altra categoria per vedere più termini.',
   'glossary.related': 'Moduli collegati',
   'glossary.standards': 'Standard di riferimento',
-  'glossary.openModule': 'Guida',
+  'glossary.openModule': 'Manuale',
 
   // --- laboratori ---
   'lab.intro': 'Esperimento su un solo concetto: configura, prevedi, verifica.',
@@ -801,7 +801,7 @@ export const learningIt: Catalog = {
   'lab.playground.title': 'Defense Playground',
   'lab.yes': 'Sì',
   'lab.no': 'No',
-  'lab.openGuide': 'Guida',
+  'lab.openGuide': 'Manuale',
   'lab.openSim': 'Simulazione',
   'lab.openAssess': 'Verifica',
   'lab.cookie.configure': 'Configura il cookie',
@@ -1200,7 +1200,7 @@ export const learningIt: Catalog = {
   'assess.review': 'Ripasso',
   'assess.review.empty': 'Nessun errore da ripassare.',
   'assess.review.intro': 'Esercizi sbagliati: rileggi il modulo e riprova.',
-  'assess.openGuide': 'Guida',
+  'assess.openGuide': 'Manuale',
   'assess.reset': 'Azzera',
   'assess.privacy':
     'I progressi salvano solo id dell’esercizio, esito e giorno, in questo browser. Nessun invio.',
@@ -1921,15 +1921,15 @@ export const learningEn: Catalog = {
   'nav.sections': 'Hexsmith sections',
   'nav.subsections': 'Subsections',
   'section.overview': 'Overview',
-  'section.guide': 'Guide',
-  'section.practice': 'Practice',
+  'section.guide': 'Manual',
+  'section.practice': 'Labs',
   'section.tools': 'Tools',
-  'section.labs': 'Labs',
+  'section.labs': 'Experiments',
   'section.simulations': 'Simulations',
   'section.glossary': 'Glossary',
   'section.assessment': 'Assessment',
   'practice.lead':
-    'All the hands-on work in one place: tools, labs and simulations. Open a card, work full-screen and return to the catalogue whenever you like.',
+    'All the hands-on work in one place: tools, experiments and simulations. Open a card, work full-screen and return to the catalogue whenever you like.',
   'practice.group.tools.desc':
     'Transform, compose and inspect real data, all locally.',
   'practice.group.labs.desc':
@@ -1937,10 +1937,10 @@ export const learningEn: Catalog = {
   'practice.group.sims.desc':
     'Synthetic evidence to read: decide and justify your choice.',
   'practice.open': 'Open',
-  'practice.back': 'Back to Practice',
-  'practice.crumb': 'Practice',
+  'practice.back': 'Back to Labs',
+  'practice.crumb': 'Labs',
   'hint.practice':
-    'Pick a card: Tools to transform and inspect data, Labs to understand a mechanism, Simulations to decide on evidence. Every card brings you back here with one click.',
+    'Pick a card: Tools to transform and inspect data, Experiments to understand a mechanism, Simulations to decide on evidence. Every card brings you back here with one click.',
   'hint.overview':
     'Start here: the learning path, content coverage and quick access to the tools.',
   'hint.glossary':
@@ -1958,7 +1958,7 @@ export const learningEn: Catalog = {
   'overview.chain.desc':
     'Each module follows the chain Guide → Tool → Lab → Simulation → Assessment. Where a step is not available yet it is marked as planned, not simulated.',
   'overview.col.module': 'Module',
-  'overview.col.guide': 'Guide',
+  'overview.col.guide': 'Manual',
   'overview.col.tool': 'Tool',
   'overview.col.lab': 'Lab',
   'overview.col.sim': 'Simulation',
@@ -2041,7 +2041,7 @@ export const learningEn: Catalog = {
     'Change the search or pick another category to see more terms.',
   'glossary.related': 'Related modules',
   'glossary.standards': 'Reference standards',
-  'glossary.openModule': 'Guide',
+  'glossary.openModule': 'Manual',
 
   // --- labs ---
   'lab.intro': 'An experiment on a single concept: configure, predict, check.',
@@ -2049,7 +2049,7 @@ export const learningEn: Catalog = {
   'lab.playground.title': 'Defense Playground',
   'lab.yes': 'Yes',
   'lab.no': 'No',
-  'lab.openGuide': 'Guide',
+  'lab.openGuide': 'Manual',
   'lab.openSim': 'Simulation',
   'lab.openAssess': 'Assessment',
   'lab.cookie.configure': 'Configure the cookie',
@@ -2445,7 +2445,7 @@ export const learningEn: Catalog = {
   'assess.review.empty': 'No mistakes to review.',
   'assess.review.intro':
     'Exercises you got wrong: reread the module and retry.',
-  'assess.openGuide': 'Guide',
+  'assess.openGuide': 'Manual',
   'assess.reset': 'Reset',
   'assess.privacy':
     'Progress only stores the exercise id, the outcome and the day, in this browser. Nothing is sent.',

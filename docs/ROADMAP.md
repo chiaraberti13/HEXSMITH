@@ -962,3 +962,12 @@ Riconciliazione dell'IA richiesta dall'utente sopra il main a 5 voci esistente, 
 Nessuna rotta storica cambiata (deep link intatti). e2e aggiornati alla nav a 5 voci (functional, privacy, helper); baseline visive dei pannelli di dettaglio rigenerate per il breadcrumb.
 
 Verifiche reali: `tsc + vite build` PASS, `vitest` **404/404**, `ds:check` kit intatto, `ds:contrast` 110/110, `eslint` pulito; **Playwright e2e 99/99 su Chromium** (incluse le viste visive con baseline aggiornate). Screenshot 1280/390 chiaro/scuro: nav a 5 voci, catalogo raggruppato (Strumenti 5 · Laboratori 14 · Simulazioni) e breadcrumb/ritorno, senza errori pagina. Residuo: replica su CRACKLAB e BITERADAR, Firefox/WebKit, lettore di schermo.
+
+## Menu unificato ecosistema: Manuale e hub Laboratori — 2026-12-18
+
+Secondo allineamento all'architettura informativa condivisa (richiesta utente, riferimento [OSI-CYBER-EXPLORER](https://github.com/chiaraberti13/osi-cyber-explorer) per l'organizzazione interna e le sotto-sezioni). Menu a cinque voci, stesso ordine e icone degli altri prodotti: **Panoramica · Manuale · Laboratori · Verifica · Glossario** (icone `LayoutGrid · BookOpen · FlaskConical · ClipboardCheck · Library`).
+
+- Rinomina etichette: `Guida → Manuale` (voce di menu, `intro.cta` e i collegamenti verso la guida `lab.openGuide` · `assess.openGuide` · `glossary.openModule` · `overview.col.guide`); `Pratica → Laboratori` (hub); l'area labs `Laboratori → Esperimenti` per non collidere con la nuova voce di menu. Nessuna rotta storica cambiata: deep link, ricarica e Indietro/Avanti intatti.
+- Hub **Laboratori** in stile OSI: tre sotto-sezioni con intestazione, descrizione e conteggio — **Strumenti (5) · Esperimenti (14) · Simulazioni (7)** — con una scheda per singola attività («Apri →») e breadcrumb «← Torna ai Laboratori» sulle aree aperte. Ordine da tastiera (frecce · Home · End) coerente col nuovo ordine (ultima scheda = Glossario).
+- Verifiche reali (Chromium): `tsc + vite build` PASS, `vitest` **404/404**, `e2e` 63/63 non-visuali + **36/36 visive** (baseline invariate: clippano il contenuto del pannello, non le etichette d'intestazione), `ds:check` kit v2.0.0 intatto, `ds:contrast` 110/110. Screenshot hub IT/desktop con le tre sotto-sezioni e i conteggi.
+- Residuo: stesso schema su BITERADAR; OSI solo icone + ordine; Firefox/WebKit, lettore di schermo, deploy Vercel.

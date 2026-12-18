@@ -65,7 +65,7 @@ const it: Catalog = {
   'intro.beginner.title': 'Anche per chi inizia',
   'intro.beginner.desc':
     'Modalità guidata, esempi pronti e il wizard “Suggerisci”.',
-  'intro.cta': 'Guida',
+  'intro.cta': 'Manuale',
   'app.inputLabel': 'Input',
   'app.inputPlaceholder': 'Incolla o scrivi qui il testo da trasformare…',
   'app.outputLabel': 'Output',
@@ -962,7 +962,7 @@ const en: Catalog = {
   'intro.beginner.title': 'Beginner-friendly',
   'intro.beginner.desc':
     'Guided mode, ready-made examples and the “Suggest” wizard.',
-  'intro.cta': 'Guide',
+  'intro.cta': 'Manual',
   'app.inputLabel': 'Input',
   'app.inputPlaceholder': 'Paste or type the text to transform…',
   'app.outputLabel': 'Output',

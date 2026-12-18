@@ -32,12 +32,12 @@ test('makes no unexpected network requests while in use', async ({ page }) => {
   await page.getByRole('button', { name: 'URL / href' }).click();
   await page.getByRole('tab', { name: 'Payload' }).click();
   await page.getByRole('tab', { name: 'Regex' }).click();
-  await openSection(page, 'Pratica');
+  await openSection(page, 'Laboratori');
   await openRoute(page, '#/labs/cookie');
   await page.getByRole('button', { name: 'Solida' }).click();
   await page.getByRole('tab', { name: 'Defense Playground' }).click();
   await openRoute(page, '#/simulations');
-  await openSection(page, 'Guida');
+  await openSection(page, 'Manuale');
   await openSection(page, 'Glossario');
   await page.getByLabel('Cerca un termine').fill('cookie');
   await openSection(page, 'Verifica');

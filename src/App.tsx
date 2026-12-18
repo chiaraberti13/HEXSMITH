@@ -216,7 +216,8 @@ export default function App() {
     onSelect: () => navigate({ section: id }),
   });
 
-  // Menu principale snellito a 5 voci: Panoramica · Guida · Pratica · Glossario · Verifica.
+  // Menu principale a 5 voci, stesso ordine e icone dell'ecosistema:
+  // Panoramica · Manuale · Laboratori · Verifica · Glossario.
   const navItems: NavItem[] = [
     simpleNavItem('overview'),
     simpleNavItem('guide'),
@@ -229,8 +230,8 @@ export default function App() {
       panelId: inPractice ? practicePanelId : 'wf-panel-practice',
       onSelect: () => navigate({ section: 'practice' }),
     },
-    simpleNavItem('glossary'),
     simpleNavItem('assessment'),
+    simpleNavItem('glossary'),
   ];
 
   // Switch d'area interno a «Pratica» + intestazione comune, riusato dal pannello
