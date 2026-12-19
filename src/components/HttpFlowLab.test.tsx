@@ -16,7 +16,9 @@ describe('HttpFlowLab (HS-G01)', () => {
     );
     expect(screen.getByText(/not readable by scripts/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: /Compare/ }));
-    expect(screen.getByText(/~ Set-Cookie/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Changed.*Set-Cookie/ }),
+    ).toBeInTheDocument();
 
     // 3. Annotate evidence as a fact and add a hypothesis; report keeps them apart.
     fireEvent.click(

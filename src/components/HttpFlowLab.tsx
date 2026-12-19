@@ -1,5 +1,6 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { FlowPlayback } from './FlowPlayback.tsx';
+import { FlowComparison } from './FlowComparison.tsx';
 import {
   buildFlowReport,
   buildFlowReportJson,
@@ -325,41 +326,12 @@ export function HttpFlowLab({ lang }: { lang: Lang }) {
               </ol>
             )}
             {tab === 'compare' && (
-              <div role="status">
-                <p>{t('lab.flow.cmp.intro')}</p>
-                {diffCount === 0 && (
-                  <p className="wf-devtools__empty">{t('lab.flow.cmp.same')}</p>
-                )}
-                {diff.status && (
-                  <p>
-                    {t('lab.flow.cmp.status')}: {diff.status.before} →{' '}
-                    {diff.status.after}
-                  </p>
-                )}
-                <ul>
-                  {diff.headersAdded.map((h) => (
-                    <li key={`a${h.name}`}>
-                      + {h.name}: {h.value}
-                    </li>
-                  ))}
-                  {diff.headersRemoved.map((h) => (
-                    <li key={`r${h.name}`}>
-                      − {h.name}: {h.value}
-                    </li>
-                  ))}
-                  {diff.headersChanged.map((h) => (
-                    <li key={`c${h.name}`}>
-                      ~ {h.name}: {h.before} → {h.after}
-                    </li>
-                  ))}
-                  {diff.observationsChanged.map((o) => (
-                    <li key={`o${o.id}`}>
-                      {o.before ? t(`lab.flow.obs.${o.before}`) : '—'} →{' '}
-                      {o.after ? t(`lab.flow.obs.${o.after}`) : '—'}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <FlowComparison
+                baseline={baseline}
+                outcome={outcome}
+                diff={diff}
+                lang={lang}
+              />
             )}
             {tab === 'notebook' && (
               <div>

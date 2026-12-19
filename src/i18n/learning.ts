@@ -138,6 +138,14 @@ export const learningIt: Catalog = {
   'lab.flow.cmp.same':
     'Nessuna differenza: identico alla configurazione debole.',
   'lab.flow.cmp.status': 'Stato HTTP',
+  'lab.flow.cmp.before': 'Debole (riferimento)',
+  'lab.flow.cmp.after': 'Configurazione corrente',
+  'lab.flow.cmp.added': 'Aggiunto',
+  'lab.flow.cmp.removed': 'Rimosso',
+  'lab.flow.cmp.changed': 'Modificato',
+  'lab.flow.cmp.observation': 'Osservazione',
+  'lab.flow.cmp.absent': 'Non presente',
+  'lab.flow.cmp.count': '{n} differenze osservate',
   'lab.flow.obs.cookie.scriptReadable':
     'Il cookie è leggibile da script della pagina (manca HttpOnly).',
   'lab.flow.obs.cookie.scriptHidden':
@@ -1401,6 +1409,14 @@ export const learningEn: Catalog = {
     'Differences from the weak configuration, for the selected request.',
   'lab.flow.cmp.same': 'No difference: identical to the weak configuration.',
   'lab.flow.cmp.status': 'HTTP status',
+  'lab.flow.cmp.before': 'Weak (baseline)',
+  'lab.flow.cmp.after': 'Current configuration',
+  'lab.flow.cmp.added': 'Added',
+  'lab.flow.cmp.removed': 'Removed',
+  'lab.flow.cmp.changed': 'Changed',
+  'lab.flow.cmp.observation': 'Observation',
+  'lab.flow.cmp.absent': 'Not present',
+  'lab.flow.cmp.count': '{n} observed differences',
   'lab.flow.obs.cookie.scriptReadable':
     'The cookie is readable by page scripts (HttpOnly missing).',
   'lab.flow.obs.cookie.scriptHidden':

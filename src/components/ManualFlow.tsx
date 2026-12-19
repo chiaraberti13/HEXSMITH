@@ -6,6 +6,10 @@ const concepts = {
   http: ['request', 'policy', 'response'],
   encoding: ['text', 'bytes', 'format'],
   jwt: ['decode', 'verify', 'claims'],
+  cookie: ['set', 'store', 'send'],
+  csp: ['policy', 'resource', 'decision'],
+  cors: ['origin', 'headers', 'read'],
+  hashing: ['input', 'digest', 'compare'],
 } as const;
 
 /** A selected node explains one causal step; all steps are real concepts, not progress points. */

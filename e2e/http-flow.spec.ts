@@ -21,7 +21,9 @@ test('HTTP flow lab: change policy, compare, annotate, report', async ({
   await expect(page.getByText('Set-Cookie').first()).toBeVisible();
   await page.getByRole('button', { name: 'Configurazione rafforzata' }).click();
   await page.getByRole('tab', { name: /Confronto/ }).click();
-  await expect(page.getByText(/~ Set-Cookie/)).toBeVisible();
+  await expect(
+    page.locator('.wf-flow-compare__rows h4').filter({ hasText: 'Set-Cookie' }),
+  ).toContainText('Modificato');
 
   await page
     .getByRole('button', { name: 'Aggiungi al taccuino come fatto' })
@@ -51,6 +53,19 @@ test('HTTP flow lab: change policy, compare, annotate, report', async ({
   await expect(
     page.locator('.wf-flow--playback [data-state="skipped"]'),
   ).toContainText('non raggiunto');
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await page.getByRole('tab', { name: /Confronto/ }).click();
+  const comparison = page.locator('.wf-flow-compare');
+  await expect(
+    comparison.getByRole('region', { name: 'Debole (riferimento)' }),
+  ).toContainText('HTTP 200');
+  await expect(
+    comparison.getByRole('region', { name: 'Configurazione corrente' }),
+  ).toContainText('HTTP 403');
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,

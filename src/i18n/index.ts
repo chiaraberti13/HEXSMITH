@@ -112,6 +112,46 @@ const it: Catalog = {
   'manual.flow.jwt.claims.label': 'Claim e policy',
   'manual.flow.jwt.claims.detail':
     'Anche una firma valida non basta: controlla emittente, destinatario, scadenza e autorizzazioni secondo la policy dell’applicazione.',
+  'manual.flow.cookie.title': 'Il ciclo di vita di un cookie',
+  'manual.flow.cookie.set.label': 'Set-Cookie',
+  'manual.flow.cookie.set.detail':
+    'Il server restituisce nome, valore e attributi. Il browser valuta dominio, percorso, scadenza e vincoli degli attributi prima di accettare il cookie.',
+  'manual.flow.cookie.store.label': 'Conservazione',
+  'manual.flow.cookie.store.detail':
+    'HttpOnly limita la lettura da script; Secure limita l’invio in chiaro. Gli attributi non certificano la validità della sessione lato server.',
+  'manual.flow.cookie.send.label': 'Richiesta successiva',
+  'manual.flow.cookie.send.detail':
+    'Il browser decide se allegare il cookie in base alle condizioni della richiesta e a SameSite; il server verifica comunque sessione e autorizzazioni.',
+  'manual.flow.csp.title': 'La decisione del browser secondo CSP',
+  'manual.flow.csp.policy.label': 'Policy CSP',
+  'manual.flow.csp.policy.detail':
+    'La risposta HTTP può dichiarare le origini ammesse e le regole per ciascuna categoria di risorse. Una policy Report-Only segnala violazioni senza bloccarle.',
+  'manual.flow.csp.resource.label': 'Risorsa richiesta',
+  'manual.flow.csp.resource.detail':
+    'Il browser considera direttive pertinenti, tipo di risorsa e origine o autorizzazione esplicita, come nonce o hash per script.',
+  'manual.flow.csp.decision.label': 'Applicazione',
+  'manual.flow.csp.decision.detail':
+    'Una policy applicata può bloccare una risorsa non autorizzata. Non sostituisce la corretta gestione dei dati e l’escaping lato applicazione.',
+  'manual.flow.cors.title': 'Lettura di una risposta cross-origin',
+  'manual.flow.cors.origin.label': 'Origine',
+  'manual.flow.cors.origin.detail':
+    'Il browser identifica l’origine di chi inizia la richiesta. Per alcune richieste effettua prima un controllo preflight.',
+  'manual.flow.cors.headers.label': 'Risposta CORS',
+  'manual.flow.cors.headers.detail':
+    'Il server dichiara quali origini e condizioni ammette tramite header CORS; l’eventuale preflight deve avere esito coerente.',
+  'manual.flow.cors.read.label': 'Accesso del codice client',
+  'manual.flow.cors.read.detail':
+    'Il browser decide se il codice può leggere la risposta. Un blocco CORS non implica necessariamente che il server non abbia ricevuto o elaborato la richiesta.',
+  'manual.flow.hashing.title': 'Dal dato alla verifica di integrità',
+  'manual.flow.hashing.input.label': 'Dato in ingresso',
+  'manual.flow.hashing.input.detail':
+    'Un hash opera su byte precisi. Anche una variazione di spaziatura o codifica può cambiare il digest.',
+  'manual.flow.hashing.digest.label': 'Calcolo del digest',
+  'manual.flow.hashing.digest.detail':
+    'L’algoritmo produce un valore di lunghezza definita; non è cifratura e non consente di recuperare il dato originale.',
+  'manual.flow.hashing.compare.label': 'Confronto',
+  'manual.flow.hashing.compare.detail':
+    'Confronta digest prodotti con lo stesso algoritmo e input coerente con una fonte di riferimento affidabile. La corrispondenza, da sola, non dimostra l’autenticità.',
   'app.compute.pending': 'Calcolo in corso',
   'app.compute.ready': 'Risultato disponibile',
   'app.compute.error': 'Errore di calcolo',
@@ -1065,6 +1105,46 @@ const en: Catalog = {
   'manual.flow.jwt.claims.label': 'Claims and policy',
   'manual.flow.jwt.claims.detail':
     'A valid signature is not sufficient: check issuer, audience, expiration and authorization against application policy.',
+  'manual.flow.cookie.title': 'A cookie’s lifecycle',
+  'manual.flow.cookie.set.label': 'Set-Cookie',
+  'manual.flow.cookie.set.detail':
+    'The server returns a name, value and attributes. The browser evaluates domain, path, expiration and attribute constraints before accepting the cookie.',
+  'manual.flow.cookie.store.label': 'Storage',
+  'manual.flow.cookie.store.detail':
+    'HttpOnly limits script access; Secure restricts unencrypted transmission. Attributes do not certify server-side session validity.',
+  'manual.flow.cookie.send.label': 'Subsequent request',
+  'manual.flow.cookie.send.detail':
+    'The browser decides whether to attach the cookie based on request conditions and SameSite; the server must still verify the session and authorization.',
+  'manual.flow.csp.title': 'A browser’s CSP decision',
+  'manual.flow.csp.policy.label': 'CSP policy',
+  'manual.flow.csp.policy.detail':
+    'The HTTP response can declare permitted origins and rules for resource categories. A Report-Only policy reports violations without blocking them.',
+  'manual.flow.csp.resource.label': 'Requested resource',
+  'manual.flow.csp.resource.detail':
+    'The browser considers relevant directives, resource type and origin or explicit authorization such as a script nonce or hash.',
+  'manual.flow.csp.decision.label': 'Enforcement',
+  'manual.flow.csp.decision.detail':
+    'An enforced policy may block a disallowed resource. This does not replace correct data handling and output escaping in the application.',
+  'manual.flow.cors.title': 'Reading a cross-origin response',
+  'manual.flow.cors.origin.label': 'Origin',
+  'manual.flow.cors.origin.detail':
+    'The browser identifies the origin initiating a request. Some requests require a preflight check first.',
+  'manual.flow.cors.headers.label': 'CORS response',
+  'manual.flow.cors.headers.detail':
+    'The server declares permitted origins and conditions using CORS headers; any required preflight must also succeed.',
+  'manual.flow.cors.read.label': 'Client code access',
+  'manual.flow.cors.read.detail':
+    'The browser decides whether code may read the response. A CORS block does not necessarily mean the server did not receive or process the request.',
+  'manual.flow.hashing.title': 'From data to an integrity check',
+  'manual.flow.hashing.input.label': 'Input data',
+  'manual.flow.hashing.input.detail':
+    'A hash operates on precise bytes. Even a change in whitespace or encoding can change the digest.',
+  'manual.flow.hashing.digest.label': 'Digest calculation',
+  'manual.flow.hashing.digest.detail':
+    'The algorithm produces a fixed-length value; this is not encryption and does not recover the original input.',
+  'manual.flow.hashing.compare.label': 'Comparison',
+  'manual.flow.hashing.compare.detail':
+    'Compare digests made with the same algorithm and consistent input against a trusted reference. A match alone does not demonstrate authenticity.',
   'app.compute.pending': 'Computing',
   'app.compute.ready': 'Result available',
   'app.compute.error': 'Calculation error',
