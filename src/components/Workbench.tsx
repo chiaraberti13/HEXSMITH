@@ -14,6 +14,7 @@ import { useOperation } from './useOperation.ts';
 import { DefensePanel } from './DefensePanel.tsx';
 import { ReportView } from './ReportView.tsx';
 import { RequestInterpretation } from './RequestInterpretation.tsx';
+import { ByteComparison } from './ByteComparison.tsx';
 
 const FIRST_OP_ID = OPERATIONS[0]?.id ?? '';
 
@@ -288,6 +289,10 @@ export function Workbench({ lang }: WorkbenchProps) {
           </output>
         </section>
       </div>
+
+      {!pending && !error && result && result.kind !== 'report' && (
+        <ByteComparison input={input} output={result} lang={lang} />
+      )}
 
       {opId === 'http-inspect' && (
         <details className="wf-panel wf-http-flow">

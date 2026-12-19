@@ -283,7 +283,9 @@ test('below 1280px the sections move into the hamburger drawer', async ({
   await drawer.getByRole('button', { name: 'Laboratori', exact: true }).click();
   await expect(drawer).toBeHidden();
   // Il catalogo della Pratica è ora il pannello attivo e raggiungibile da tastiera.
-  await expect(page.getByRole('tabpanel', { name: 'Laboratori' })).toBeVisible();
+  await expect(
+    page.getByRole('tabpanel', { name: 'Laboratori' }),
+  ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Laboratori', level: 2 }),
   ).toBeVisible();
@@ -299,6 +301,8 @@ test('the theme selector persists the choice under the shared key', async ({
   page,
 }) => {
   await page.goto('/');
+  const skip = page.getByRole('button', { name: 'Salta' });
+  if (await skip.isVisible().catch(() => false)) await skip.click();
   await page.getByRole('button', { name: 'Modalità chiara' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();

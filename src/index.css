@@ -2892,3 +2892,110 @@ button.wf-glossary__index-link:focus-visible {
     pointer-events: none;
   }
 }
+
+/* Bounded byte preview: positionally aligned, not a semantic diff. */
+.wf-byte-compare summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+  font-weight: 700;
+  cursor: pointer;
+  min-height: var(--ds-control-min);
+}
+.wf-byte-compare summary::before {
+  content: '▸';
+  color: var(--ds-ink-muted);
+}
+.wf-byte-compare[open] summary::before {
+  content: '▾';
+}
+.wf-byte-compare__counts {
+  margin-inline-start: auto;
+  font-family: var(--ds-font-mono);
+  color: var(--ds-ink-2);
+  font-size: 13px;
+}
+.wf-byte-compare__legend,
+.wf-byte-compare__types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+  font-size: 13px;
+  color: var(--ds-ink-2);
+}
+.wf-byte-compare__grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--ds-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wf-byte-compare__grid li {
+  display: grid;
+  justify-items: center;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-2) 0;
+  min-width: 0;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid var(--ds-stroke);
+  background: var(--ds-surface-subtle);
+}
+.wf-byte-compare__grid li[data-changed='true'] {
+  border-color: var(--ds-warning);
+  background: var(--ds-warning-soft);
+}
+.wf-byte-compare__position {
+  font-family: var(--ds-font-mono);
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+}
+.wf-byte-compare__arrow,
+.wf-byte-compare__mark {
+  color: var(--ds-ink-muted);
+}
+.wf-byte-compare__mark {
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .wf-byte-compare__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wf-byte-compare__grid li {
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+}
+
+.wf-practice__grid > li {
+  display: flex;
+  min-width: 0;
+}
+.wf-practice__card {
+  align-items: flex-start;
+  flex-direction: column;
+  min-width: 0;
+}
+.wf-practice__cardbody {
+  display: grid;
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+.wf-practice__carddesc {
+  font-size: 14px;
+  color: var(--ds-ink-2);
+  overflow-wrap: anywhere;
+}
+.wf-practice__cardcta {
+  margin-block-start: auto;
+  align-self: flex-end;
+}
+.wf-practice__intro input {
+  width: 100%;
+}

@@ -125,6 +125,7 @@ export default function App() {
   );
   const [toolTab, setToolTab] = useState<ToolTab>(() => toolOf(route.item));
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [practiceQuery, setPracticeQuery] = useState('');
   const [onboardingOpen, setOnboardingOpen] = useState(
     !onboardingSeen && route.section === 'overview',
   );
@@ -307,18 +308,20 @@ export default function App() {
             <Icon icon={ICONS.help} />
             <span>{t('help.open')}</span>
           </button>
-          <div className="ds-seg" role="group" aria-label={t('mode.label')}>
-            {(['guided', 'expert'] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={mode === m}
-                onClick={() => setMode(m)}
-              >
-                {t(`mode.${m}`)}
-              </button>
-            ))}
-          </div>
+          {section === 'tools' && toolTab === 'transform' && (
+            <div className="ds-seg" role="group" aria-label={t('mode.label')}>
+              {(['guided', 'expert'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={mode === m}
+                  onClick={() => setMode(m)}
+                >
+                  {t(`mode.${m}`)}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <main className="wf-main">
           {toolsVisited && (
@@ -421,7 +424,12 @@ export default function App() {
               )}
 
               {section === 'practice' && (
-                <PracticeHub lang={lang} onOpen={navigate} />
+                <PracticeHub
+                  lang={lang}
+                  onOpen={navigate}
+                  query={practiceQuery}
+                  onQueryChange={setPracticeQuery}
+                />
               )}
 
               {section === 'guide' && (

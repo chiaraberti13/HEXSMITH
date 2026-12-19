@@ -699,6 +699,8 @@ export const learningIt: Catalog = {
   'practice.group.sims.desc':
     'Evidenze sintetiche da leggere: decidi e motiva la scelta.',
   'practice.open': 'Apri',
+  'practice.search': 'Cerca nei laboratori',
+  'practice.results': 'Risultati',
   'practice.back': 'Torna ai Laboratori',
   'practice.crumb': 'Laboratori',
   'hint.practice':
@@ -1957,6 +1959,8 @@ export const learningEn: Catalog = {
   'practice.group.sims.desc':
     'Synthetic evidence to read: decide and justify your choice.',
   'practice.open': 'Open',
+  'practice.search': 'Search labs',
+  'practice.results': 'Results',
   'practice.back': 'Back to Labs',
   'practice.crumb': 'Labs',
   'hint.practice':

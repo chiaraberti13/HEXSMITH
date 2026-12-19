@@ -25,6 +25,7 @@ import {
 import type { StepOutcome } from '../recipes/engine.ts';
 import { DefensePanel } from './DefensePanel.tsx';
 import { useRecipeOutcomes } from './useRecipeOutcomes.ts';
+import { ByteComparison } from './ByteComparison.tsx';
 
 const FIRST_OP_ID = OPERATIONS[0]?.id ?? '';
 
@@ -339,6 +340,17 @@ export function RecipeBoard({ lang }: RecipeBoardProps) {
           })}
         </ol>
       )}
+
+      {!pending &&
+        outcomes.length === recipe.steps.length &&
+        lastOutcome?.result &&
+        lastOutcome.result.kind !== 'report' && (
+          <ByteComparison
+            input={input}
+            output={lastOutcome.result}
+            lang={lang}
+          />
+        )}
 
       {lastOutcome && !lastOutcome.error && lastOutcome.result && (
         <section className="wf-panel wf-recipe__final">

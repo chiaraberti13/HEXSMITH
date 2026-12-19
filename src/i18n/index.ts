@@ -74,6 +74,14 @@ const it: Catalog = {
   'app.copied': 'Copiato',
   'app.clear': 'Pulisci',
   'app.emptyInput': 'Inserisci un input per vedere il risultato.',
+  'byte.compare.title': 'Confronto dei byte',
+  'byte.compare.count': '{before} → {after} byte',
+  'byte.compare.hint':
+    'Anteprima dei primi 16 byte in esadecimale: confronto per posizione, non delle modifiche semantiche. Il risultato completo resta sopra.',
+  'byte.compare.changed': '≠ byte diversi',
+  'byte.compare.missing': '— byte assente',
+  'byte.compare.position': 'Posizione {n}: {before} → {after}',
+  'byte.compare.raw': 'Byte grezzi',
   'manual.flow.http.title': 'Anatomia dello scambio HTTP',
   'manual.flow.http.request.label': 'Richiesta',
   'manual.flow.http.request.detail':
@@ -1019,6 +1027,14 @@ const en: Catalog = {
   'app.copied': 'Copied',
   'app.clear': 'Clear',
   'app.emptyInput': 'Enter some input to see the result.',
+  'byte.compare.title': 'Byte comparison',
+  'byte.compare.count': '{before} → {after} bytes',
+  'byte.compare.hint':
+    'Preview of the first 16 bytes in hexadecimal: positional comparison, not semantic changes. The full result remains above.',
+  'byte.compare.changed': '≠ different bytes',
+  'byte.compare.missing': '— missing byte',
+  'byte.compare.position': 'Position {n}: {before} → {after}',
+  'byte.compare.raw': 'Raw bytes',
   'manual.flow.http.title': 'Anatomy of an HTTP exchange',
   'manual.flow.http.request.label': 'Request',
   'manual.flow.http.request.detail':

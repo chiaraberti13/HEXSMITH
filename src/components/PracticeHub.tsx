@@ -7,6 +7,8 @@ import { SIMULATIONS } from '../content/simulations.ts';
 
 interface PracticeHubProps {
   lang: Lang;
+  query: string;
+  onQueryChange: (value: string) => void;
   /** Apre l'elemento della Pratica a pieno schermo (rotte storiche tools/labs/simulations). */
   onOpen: (route: Route) => void;
 }
@@ -14,6 +16,7 @@ interface PracticeHubProps {
 interface Entry {
   route: Route;
   title: string;
+  description: string;
 }
 
 interface Group {
@@ -30,7 +33,12 @@ interface Group {
  * invariata); da lì si torna qui con il breadcrumb «Torna alla Pratica». Ordine dei
  * gruppi stabile e condiviso fra i prodotti dell'ecosistema.
  */
-export function PracticeHub({ lang, onOpen }: PracticeHubProps) {
+export function PracticeHub({
+  lang,
+  onOpen,
+  query,
+  onQueryChange,
+}: PracticeHubProps) {
   const t = (key: string) => translate(lang, key);
 
   const groups: readonly Group[] = [
@@ -42,6 +50,7 @@ export function PracticeHub({ lang, onOpen }: PracticeHubProps) {
       entries: TOOL_TABS.map((id) => ({
         route: { section: 'tools', item: id },
         title: t(`tab.${id}`),
+        description: t(`guide.${id}`),
       })),
     },
     {
@@ -52,6 +61,9 @@ export function PracticeHub({ lang, onOpen }: PracticeHubProps) {
       entries: LABS.map((lab) => ({
         route: { section: 'labs', item: lab.id },
         title: t(`${lab.i18nBase}.title`),
+        description: t(
+          lab.id === 'playground' ? 'guide.playground' : `hint.lab.${lab.id}`,
+        ),
       })),
     },
     {
@@ -62,18 +74,50 @@ export function PracticeHub({ lang, onOpen }: PracticeHubProps) {
       entries: SIMULATIONS.map((scenario) => ({
         route: { section: 'simulations', item: scenario.id },
         title: t(`${scenario.i18nBase}.label`),
+        description: t(`${scenario.i18nBase}.intro`),
       })),
     },
   ];
+
+  const normalized = query.trim().toLocaleLowerCase(lang);
+  const visibleGroups = groups
+    .map((group) => ({
+      ...group,
+      entries: group.entries.filter((entry) =>
+        `${entry.title} ${entry.description}`
+          .toLocaleLowerCase(lang)
+          .includes(normalized),
+      ),
+    }))
+    .filter((group) => group.entries.length > 0);
+  const count = visibleGroups.reduce(
+    (sum, group) => sum + group.entries.length,
+    0,
+  );
 
   return (
     <div className="wf-practice">
       <section className="wf-panel wf-practice__intro">
         <h2 className="wf-practice__title">{t('section.practice')}</h2>
         <p className="wf-practice__lead">{t('practice.lead')}</p>
+        <label className="wf-panel__label" htmlFor="wf-practice-search">
+          {t('practice.search')}
+        </label>
+        <input
+          id="wf-practice-search"
+          className="ds-input"
+          value={query}
+          onChange={(event) => onQueryChange(event.target.value)}
+        />
+        {normalized && (
+          <p role="status">
+            {t('practice.results')}: {count}
+          </p>
+        )}
       </section>
 
-      {groups.map((group) => {
+      {count === 0 && <p className="wf-panel">{t('search.emptyHint')}</p>}
+      {visibleGroups.map((group) => {
         const GroupIcon = group.icon;
         return (
           <section
@@ -82,7 +126,10 @@ export function PracticeHub({ lang, onOpen }: PracticeHubProps) {
             aria-labelledby={`wf-practice-${group.key}`}
           >
             <div className="wf-practice__grouphead">
-              <GroupIcon aria-hidden="true" className="wf-practice__groupicon" />
+              <GroupIcon
+                aria-hidden="true"
+                className="wf-practice__groupicon"
+              />
               <div>
                 <h3
                   id={`wf-practice-${group.key}`}
@@ -104,8 +151,13 @@ export function PracticeHub({ lang, onOpen }: PracticeHubProps) {
                     className="ds-card ds-card--interactive wf-practice__card"
                     onClick={() => onOpen(entry.route)}
                   >
-                    <span className="wf-practice__cardtitle">
-                      {entry.title}
+                    <span className="wf-practice__cardbody">
+                      <span className="wf-practice__cardtitle">
+                        {entry.title}
+                      </span>
+                      <span className="wf-practice__carddesc">
+                        {entry.description}
+                      </span>
                     </span>
                     <span className="wf-practice__cardcta">
                       {t('practice.open')}
