@@ -147,3 +147,7 @@ Il catalogo dei Laboratori ora consente ricerca sui titoli e sulle descrizioni g
 ### Tranche implementativa 4 — HX-OSI
 
 Confronto HTTP su medesima richiesta sintetica: due risposte e stato server affiancati, stack mobile, variazioni di header e osservazioni derivate dal motore, assenze esplicitate. Manuale: diagrammi selezionabili in tutti i sette moduli attuali, inclusi Cookie, CSP, CORS e Hashing, testo IT/EN e stato annunciato. Vitest 430/430, Chromium 65/65 E2E funzionali (36 screenshot opt-in non eseguiti), build PWA/single-file, typecheck/lint, DS 9 file/110 coppie. Smoke Firefox/WebKit 4/4 (390 e 1440 pixel, browser revisioni esterne al lockfile, HTTP/CORS, assenza overflow ed eccezioni); non sostituisce la suite nativa. Residui dettagliati nella ROADMAP.
+
+### Tranche implementativa 5 — HX-OSI
+
+La sequenza HTTP comprende selezione diretta dei nodi raggiunti (tap e tastiera), controllo velocità didattica 0,5×/1×/2×, pausa al cambio evento, server saltato statico. I risultati restano esclusivamente prodotti dal motore sintetico; nessuna rete. 431/431 Vitest, E2E HTTP 3/3 Chromium/Firefox/WebKit, build PWA/single-file, typecheck/lint e DS. Sul commit precedente della tranche 4 sono stati eseguiti anche 26/26 test nativi mirati Firefox/WebKit su layout, navigazione, HTTP, missione e catalogo. HX-OSI-02 funzionalmente completo; HX-OSI-06 resta aperto per consolidamento.

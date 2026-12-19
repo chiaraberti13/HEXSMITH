@@ -42,6 +42,30 @@ describe('HttpFlowLab (HS-G01)', () => {
     expect(screen.getByText(/not reached/)).toBeInTheDocument();
     expect(screen.getByText(/No network request is sent/)).toBeInTheDocument();
   });
+  it('selects only reached flow events and adjusts playback speed', () => {
+    const { container } = render(<HttpFlowLab lang="en" />);
+    fireEvent.click(screen.getByRole('button', { name: /Server.*processed/i }));
+    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent(
+      'Server',
+    );
+    fireEvent.change(screen.getByLabelText('Speed'), {
+      target: { value: '2' },
+    });
+    expect(screen.getByLabelText('Speed')).toHaveValue('2');
+    fireEvent.click(screen.getByRole('radio', { name: /GET \/search/ }));
+    fireEvent.change(screen.getByLabelText('Simulated WAF'), {
+      target: { value: 'block' },
+    });
+    expect(
+      screen.queryByRole('button', { name: /Server.*not reached/i }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: /Response.*HTTP 403/i }),
+    );
+    expect(container.querySelector('[aria-current="step"]')).toHaveTextContent(
+      'HTTP 403',
+    );
+  });
   it('resets playback on a changed request and navigates inspector tabs by keyboard', () => {
     const { container } = render(<HttpFlowLab lang="en" />);
     fireEvent.click(screen.getByRole('button', { name: 'Step' }));

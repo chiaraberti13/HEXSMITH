@@ -14,6 +14,7 @@ export function FlowPlayback({
   const t = (key: string) => translate(lang, key);
   const [cursor, setCursor] = useState(-1);
   const [running, setRunning] = useState(false);
+  const [speed, setSpeed] = useState(1);
   const last = outcome.logs.length - 1;
 
   useEffect(() => {
@@ -22,9 +23,9 @@ export function FlowPlayback({
       const next = cursor + 1;
       setCursor(next);
       if (next === last) setRunning(false);
-    }, 850);
+    }, 850 / speed);
     return () => window.clearTimeout(timer);
-  }, [running, cursor, last]);
+  }, [running, cursor, last, speed]);
 
   const nodes = [
     {
@@ -86,9 +87,26 @@ export function FlowPlayback({
               data-state={state}
               aria-current={state === 'current' ? 'step' : undefined}
             >
-              <NodeIcon aria-hidden="true" size={22} />
-              <strong>{t(`lab.flow.node.${id}`)}</strong>
-              <span>{detail}</span>
+              {isSkipped ? (
+                <div className="wf-flow-node">
+                  <NodeIcon aria-hidden="true" size={22} />
+                  <strong>{t(`lab.flow.node.${id}`)}</strong>
+                  <span>{detail}</span>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="wf-flow-node"
+                  onClick={() => {
+                    setRunning(false);
+                    setCursor(index);
+                  }}
+                >
+                  <NodeIcon aria-hidden="true" size={22} />
+                  <strong>{t(`lab.flow.node.${id}`)}</strong>
+                  <span>{detail}</span>
+                </button>
+              )}
             </li>
           );
         })}
@@ -122,6 +140,18 @@ export function FlowPlayback({
         >
           {t('lab.flow.play.reset')}
         </button>
+        <label className="wf-flow-player__speed">
+          <span>{t('lab.flow.play.speed')}</span>
+          <select
+            className="wf-select"
+            value={speed}
+            onChange={(event) => setSpeed(Number(event.target.value))}
+          >
+            <option value={0.5}>0.5×</option>
+            <option value={1}>1×</option>
+            <option value={2}>2×</option>
+          </select>
+        </label>
       </div>
       <p className="wf-flow-player__status" role="status">
         {cursor < 0

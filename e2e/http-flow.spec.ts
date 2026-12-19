@@ -58,6 +58,16 @@ test('HTTP flow lab: change policy, compare, annotate, report', async ({
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+  await page.getByLabel('Velocità').selectOption('2');
+  await page.getByRole('button', { name: /Browser virtuale/ }).click();
+  await expect(
+    page.locator('.wf-flow--playback [aria-current="step"]'),
+  ).toContainText('Browser virtuale');
+  await page.getByRole('button', { name: /Risposta.*HTTP 403/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.locator('.wf-flow--playback [aria-current="step"]'),
+  ).toContainText('HTTP 403');
   await page.getByRole('tab', { name: /Confronto/ }).click();
   const comparison = page.locator('.wf-flow-compare');
   await expect(
