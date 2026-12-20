@@ -1,4 +1,10 @@
-import { ChevronRight, FlaskConical, MonitorPlay, Wrench } from 'lucide-react';
+import {
+  ChevronRight,
+  FlaskConical,
+  MonitorPlay,
+  Search,
+  Wrench,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
 import { TOOL_TABS, type Route } from '../navigation.ts';
@@ -97,24 +103,32 @@ export function PracticeHub({
 
   return (
     <div className="wf-practice">
-      <section className="wf-panel wf-practice__intro">
-        <h2 className="wf-practice__title">{t('section.practice')}</h2>
-        <p className="wf-practice__lead">{t('practice.lead')}</p>
-        <label className="wf-panel__label" htmlFor="wf-practice-search">
+      <header className="ds-page-head wf-practice__intro">
+        <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
+        <h2 className="ds-h1">{t('section.practice')}</h2>
+        <p className="ds-lead">{t('practice.lead')}</p>
+      </header>
+      <div className="wf-practice__find">
+        <label className="ds-sr-only" htmlFor="wf-practice-search">
           {t('practice.search')}
         </label>
-        <input
-          id="wf-practice-search"
-          className="ds-input"
-          value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
-        />
+        <div className="wf-search">
+          <Search aria-hidden="true" className="wf-search__icon" />
+          <input
+            id="wf-practice-search"
+            type="search"
+            className="ds-input wf-search__input"
+            placeholder={t('practice.search')}
+            value={query}
+            onChange={(event) => onQueryChange(event.target.value)}
+          />
+        </div>
         {normalized && (
-          <p role="status">
+          <p role="status" className="wf-practice__status">
             {t('practice.results')}: {count}
           </p>
         )}
-      </section>
+      </div>
 
       {count === 0 && <p className="wf-panel">{t('search.emptyHint')}</p>}
       {visibleGroups.map((group) => {

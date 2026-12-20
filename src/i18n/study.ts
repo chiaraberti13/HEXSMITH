@@ -79,7 +79,7 @@ export const studyIt: Catalog = {
     'Teoria e pratica: scegli un modulo, alterna livello Base e Avanzato, consulta il glossario e salta alla simulazione collegata.',
   'study.intro':
     'Guida allo studio collegata alle simulazioni: ogni modulo spiega uno strumento reale su due livelli e rimanda alla pratica.',
-  'study.pageTitle': 'Guida allo studio',
+  'study.pageTitle': 'Manuale',
   'study.module': 'Modulo',
   'study.level': 'Livello di approfondimento',
   'study.level.base': 'Base',
@@ -716,7 +716,7 @@ export const studyEn: Catalog = {
     'Theory and practice: pick a module, switch between Base and Advanced, consult the glossary and jump to the linked simulation.',
   'study.intro':
     'Study guide linked to the simulations: each module explains a real tool on two levels and points back to the practice.',
-  'study.pageTitle': 'Study guide',
+  'study.pageTitle': 'Manual',
   'study.module': 'Module',
   'study.level': 'Depth level',
   'study.level.base': 'Base',

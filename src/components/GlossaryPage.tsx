@@ -8,7 +8,7 @@ import {
 import { STUDY_MODULES } from '../content/study.ts';
 import { LABS } from '../content/labs.ts';
 import { referencesForFamily } from '../content/references.ts';
-import { SearchX } from 'lucide-react';
+import { Search, SearchX } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
 import { EmptyState } from './EmptyState.tsx';
 import type { Route } from '../navigation.ts';
@@ -91,15 +91,19 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
         <label className="wf-panel__label" htmlFor="wf-glossary-search">
           {t('glossary.search')}
         </label>
-        <input
-          id="wf-glossary-search"
-          type="search"
-          className="wf-input-text"
-          value={query}
-          autoComplete="off"
-          spellCheck={false}
-          onChange={(event) => setQuery(event.target.value)}
-        />
+        <div className="wf-search">
+          <Search aria-hidden="true" className="wf-search__icon" />
+          <input
+            id="wf-glossary-search"
+            type="search"
+            className="wf-input-text wf-search__input"
+            value={query}
+            placeholder={t('glossary.placeholder')}
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
         <div
           className="wf-segmented"
           role="group"
@@ -192,7 +196,7 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
                         <button
                           key={module.id}
                           type="button"
-                          className="ds-btn ds-btn--sm"
+                          className="ds-btn ds-btn-link"
                           aria-label={`${t('glossary.openModule')}: ${translate(lang, `${module.i18nBase}.title`)}`}
                           onClick={() =>
                             onNavigate({ section: 'guide', item: module.id })
@@ -205,7 +209,7 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
                         <button
                           key={lab.id}
                           type="button"
-                          className="ds-btn ds-btn--sm"
+                          className="ds-btn ds-btn-link"
                           aria-label={`${t('overview.col.lab')}: ${translate(lang, `${lab.i18nBase}.title`)}`}
                           onClick={() =>
                             onNavigate({ section: 'labs', item: lab.id })

@@ -128,10 +128,10 @@ export function StudyGuide({
 
   return (
     <div className="wf-study">
-      <header className="wf-pagehead">
-        <p className="wf-eyebrow">{t('overview.eyebrow')}</p>
-        <h2 className="wf-pagehead__title">{t('study.pageTitle')}</h2>
-        <p className="wf-pagehead__sub">{t('study.intro')}</p>
+      <header className="ds-page-head wf-pagehead">
+        <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
+        <h2 className="ds-h1">{t('study.pageTitle')}</h2>
+        <p className="ds-lead">{t('study.intro')}</p>
       </header>
 
       <section className="wf-panel wf-study__controls">
@@ -162,7 +162,7 @@ export function StudyGuide({
               <button
                 key={value}
                 type="button"
-                className="ds-btn ds-btn--sm"
+                className="ds-btn"
                 aria-pressed={level === value}
                 onClick={() => {
                   setLevel(value);
@@ -175,7 +175,7 @@ export function StudyGuide({
           </div>
           <button
             type="button"
-            className="ds-btn ds-btn-primary"
+            className="ds-btn ds-btn-primary wf-study__lead-action"
             onClick={() => onOpenSimulation(module.simulationId)}
           >
             {t('study.openSim')}

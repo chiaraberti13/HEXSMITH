@@ -725,8 +725,6 @@ export const learningIt: Catalog = {
 
   // --- panoramica ---
   'overview.title': 'Laboratorio di sicurezza web e applicativa',
-  'overview.lead':
-    'Impari a leggere cookie, token, policy e codifiche del web, a capire cosa dimostrano davvero e quale difesa serve. Tutto avviene nel browser, con dati sintetici.',
   'overview.chain.title': 'Percorso didattico',
   'overview.chain.desc':
     'Ogni modulo segue la catena Guida → Strumento → Laboratorio → Simulazione → Verifica. Dove un passaggio non è ancora disponibile è indicato come pianificato, non simulato.',
@@ -773,7 +771,7 @@ export const learningIt: Catalog = {
   'overview.subtitle':
     'Impara a leggere i dati del web, a capire cosa dimostrano davvero e quale difesa serve — tutto nel browser, con dati sintetici.',
   'overview.hero.eyebrow': 'Inizia qui',
-  'overview.hero.title': 'Benvenuta in Hexsmith',
+  'overview.hero.title': 'Ti diamo il benvenuto in Hexsmith',
   'overview.hero.ctaPrimary': 'Inizia il percorso',
   'overview.hero.ctaSecondary': 'Apri la guida',
   'overview.how.title': 'Come funziona',
@@ -795,6 +793,7 @@ export const learningIt: Catalog = {
   // --- glossario ---
   'glossary.title': 'Glossario',
   'glossary.search': 'Cerca un termine',
+  'glossary.placeholder': 'Es. CSP, SameSite, HMAC',
   'glossary.index': 'Vai alla lettera',
   'glossary.category': 'Categoria',
   'glossary.all': 'Tutte',
@@ -1994,8 +1993,6 @@ export const learningEn: Catalog = {
 
   // --- overview ---
   'overview.title': 'Web & application security lab',
-  'overview.lead':
-    'Learn to read cookies, tokens, policies and encodings on the web, to see what they really prove and which defense is needed. Everything runs in the browser, on synthetic data.',
   'overview.chain.title': 'Learning path',
   'overview.chain.desc':
     'Each module follows the chain Guide → Tool → Lab → Simulation → Assessment. Where a step is not available yet it is marked as planned, not simulated.',
@@ -2064,6 +2061,7 @@ export const learningEn: Catalog = {
   // --- glossary ---
   'glossary.title': 'Glossary',
   'glossary.search': 'Search for a term',
+  'glossary.placeholder': 'E.g. CSP, SameSite, HMAC',
   'glossary.index': 'Jump to letter',
   'glossary.category': 'Category',
   'glossary.all': 'All',

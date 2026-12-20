@@ -102,14 +102,23 @@ body {
 }
 
 /* ---- App shell ---- */
+/* Same column as the header (kit v2.1.0): the content's edges line up with the brand mark
+   and the last header control. Long text is limited on the text itself. */
 .wf-app {
-  max-width: 1080px;
+  box-sizing: border-box;
+  max-width: var(--ds-content-max);
   margin: 0 auto;
-  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1rem, 3vw, 1.5rem) 3rem;
+  padding: var(--ds-space-6) var(--ds-space-4) 3rem;
   display: flex;
   flex-direction: column;
   gap: clamp(1.1rem, 2.5vw, 1.6rem);
   min-height: 100%;
+}
+
+@media (min-width: 640px) {
+  .wf-app {
+    padding: var(--ds-space-8) var(--ds-space-6) 3rem;
+  }
 }
 
 .wf-main {
@@ -221,8 +230,10 @@ body {
     box-shadow var(--wf-transition);
 }
 
+/* Choice controls read as interface, not data: body face (data fields keep the mono face). */
 .wf-select {
   cursor: pointer;
+  font-family: var(--ds-font-sans);
 }
 
 .wf-textarea:hover,
@@ -949,12 +960,16 @@ body {
   gap: 0.7rem;
 }
 
+/* Level switch on the left, the module's actions grouped on the right; one control height. */
 .wf-study__meta {
   display: flex;
-  gap: 0.6rem;
+  gap: var(--ds-space-2);
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+}
+.wf-study__lead-action {
+  margin-inline-start: auto;
 }
 
 .wf-study__tools {
@@ -1598,11 +1613,7 @@ body {
 }
 
 /* Intestazione di pagina: occhiello + titolo + sottotitolo. */
-.wf-pagehead {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
+/* Page head geometry comes from the kit's .ds-page-head (kit v2.1.0). */
 
 .wf-pagehead__title {
   margin: 0;
@@ -2403,10 +2414,9 @@ button.wf-glossary__index-link:focus-visible {
 }
 
 .wf-progression__stage {
-  padding: var(--ds-space-3);
+  padding: var(--ds-space-4);
   border: 1px solid var(--wf-border);
-  border-left: 3px solid var(--ds-accent);
-  border-radius: var(--wf-radius-sm);
+  border-radius: var(--ds-radius-card);
   background: var(--wf-surface);
 }
 
@@ -2472,23 +2482,28 @@ button.wf-glossary__index-link:focus-visible {
   margin: 0;
 }
 
+/* Search field: the magnifier sits inside the field, as in the kit's .ds-search. */
 .wf-search {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
+  position: relative;
   margin-top: var(--ds-space-2);
 }
 
 .wf-search__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
   width: 1.1rem;
   height: 1.1rem;
+  transform: translateY(-50%);
   color: var(--wf-muted);
-  flex: none;
+  pointer-events: none;
 }
 
 .wf-search__input {
-  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
+  min-height: var(--ds-control-min);
+  padding-left: 40px;
 }
 
 .wf-search__results {
@@ -2530,10 +2545,16 @@ button.wf-glossary__index-link:focus-visible {
   flex-direction: column;
   gap: var(--ds-space-5);
 }
-.wf-practice__intro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-2);
+.wf-practice > .ds-page-head {
+  margin-bottom: var(--ds-space-4);
+}
+.wf-practice__find {
+  margin-bottom: var(--ds-space-4);
+}
+.wf-practice__status {
+  margin: var(--ds-space-2) 0 0;
+  color: var(--wf-muted);
+  font-size: var(--ds-text-sm);
 }
 .wf-practice__title {
   margin: 0;
@@ -3027,7 +3048,7 @@ button.wf-flow-node:hover {
   margin-block-start: auto;
   align-self: flex-end;
 }
-.wf-practice__intro input {
+.wf-practice__find input {
   width: 100%;
 }
 
@@ -3103,4 +3124,9 @@ button.wf-flow-node:hover {
   .wf-flow-compare__values {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The overview hero is the page head; the column gap already spaces it from the next section. */
+.wf-overview > .wf-hero-page {
+  margin-bottom: 0;
 }

@@ -288,27 +288,33 @@ export default function App() {
         navLabel="Hexsmith"
         collapse="xl"
         onNavigate={focusActivePanel}
+        actions={
+          <>
+            <button
+              type="button"
+              className="ds-btn"
+              aria-label={t('wizard.open')}
+              onClick={() => setWizardOpen(true)}
+            >
+              <Icon icon={Compass} />
+              <span className="ds-btn-label">{t('wizard.open')}</span>
+            </button>
+            <button
+              type="button"
+              className="ds-btn"
+              aria-label={t('help.open')}
+              onClick={() => setOnboardingOpen(true)}
+            >
+              <Icon icon={ICONS.help} />
+              <span className="ds-btn-label">{t('help.open')}</span>
+            </button>
+          </>
+        }
       />
 
       <div className="wf-app">
-        <div className="wf-toolbar">
-          <button
-            type="button"
-            className="ds-btn"
-            onClick={() => setWizardOpen(true)}
-          >
-            <Icon icon={Compass} />
-            <span>{t('wizard.open')}</span>
-          </button>
-          <button
-            type="button"
-            className="ds-btn"
-            onClick={() => setOnboardingOpen(true)}
-          >
-            <Icon icon={ICONS.help} />
-            <span>{t('help.open')}</span>
-          </button>
-          {section === 'tools' && toolTab === 'transform' && (
+        {section === 'tools' && toolTab === 'transform' && (
+          <div className="wf-toolbar">
             <div className="ds-seg" role="group" aria-label={t('mode.label')}>
               {(['guided', 'expert'] as const).map((m) => (
                 <button
@@ -321,8 +327,8 @@ export default function App() {
                 </button>
               ))}
             </div>
-          )}
-        </div>
+          </div>
+        )}
         <main className="wf-main">
           {toolsVisited && (
             <section

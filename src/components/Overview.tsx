@@ -90,20 +90,16 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
 
   return (
     <div className="wf-overview">
-      <header className="wf-pagehead">
-        <p className="wf-eyebrow">{t('overview.eyebrow')}</p>
-        <h2 className="wf-pagehead__title">{t('section.overview')}</h2>
-        <p className="wf-pagehead__sub">{t('overview.subtitle')}</p>
-      </header>
-
-      <section className="wf-panel wf-hero" aria-labelledby="wf-hero-title">
-        <p className="wf-eyebrow">{t('overview.hero.eyebrow')}</p>
-        <h3 id="wf-hero-title" className="wf-hero__title">
+      {/* The welcome hero is the page head of the overview: one title, no stacked header + banner. */}
+      <section className="ds-hero wf-hero-page" aria-labelledby="wf-hero-title">
+        <p className="ds-eyebrow">{t('overview.hero.eyebrow')}</p>
+        <h2 id="wf-hero-title" className="ds-hero-title">
+          <span className="ds-sr-only">{t('section.overview')}: </span>
           {t('overview.hero.title')}
-        </h3>
-        <p className="wf-hero__lead">{t('overview.lead')}</p>
-        <p className="wf-detect__hint">{t('overview.privacy')}</p>
-        <div className="wf-hero__cta">
+        </h2>
+        <p className="ds-hero-lead">{t('overview.subtitle')}</p>
+        <p className="ds-hero-note">{t('overview.privacy')}</p>
+        <div className="ds-hero-actions">
           <button
             type="button"
             className="ds-btn ds-btn-primary"
@@ -126,7 +122,7 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
           {t('overview.how.title')}
         </h3>
         <div className="wf-features">
-          {HOW_CARDS.map((card, index) => {
+          {HOW_CARDS.map((card) => {
             const CardIcon = card.icon;
             return (
               <button
@@ -138,9 +134,6 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
                 <span className="wf-feature__top">
                   <span className="wf-feature__icon">
                     <CardIcon aria-hidden="true" />
-                  </span>
-                  <span className="wf-feature__num">
-                    {String(index + 1).padStart(2, '0')}
                   </span>
                 </span>
                 <span className="wf-feature__title">

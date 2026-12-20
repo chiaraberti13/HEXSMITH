@@ -14,7 +14,7 @@ test('opens on the overview with the start-here hero and learning path', async (
   ).toHaveAttribute('aria-selected', 'true');
   // the start-here hero and its primary call to action
   await expect(
-    page.getByRole('heading', { name: 'Benvenuta in Hexsmith' }),
+    page.getByRole('heading', { name: /Ti diamo il benvenuto in Hexsmith/ }),
   ).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Inizia il percorso' }),

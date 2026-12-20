@@ -14,10 +14,10 @@ interface PageHeaderProps {
  */
 export function PageHeader({ eyebrow, title, subtitle }: PageHeaderProps) {
   return (
-    <header className="wf-pagehead">
-      <p className="wf-eyebrow">{eyebrow}</p>
-      <h2 className="wf-pagehead__title">{title}</h2>
-      {subtitle ? <p className="wf-pagehead__sub">{subtitle}</p> : null}
+    <header className="ds-page-head wf-pagehead">
+      <p className="ds-eyebrow">{eyebrow}</p>
+      <h2 className="ds-h1">{title}</h2>
+      {subtitle ? <p className="ds-lead">{subtitle}</p> : null}
     </header>
   );
 }

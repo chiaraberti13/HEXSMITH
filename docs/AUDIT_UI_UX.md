@@ -151,3 +151,23 @@ Confronto HTTP su medesima richiesta sintetica: due risposte e stato server affi
 ### Tranche implementativa 5 — HX-OSI
 
 La sequenza HTTP comprende selezione diretta dei nodi raggiunti (tap e tastiera), controllo velocità didattica 0,5×/1×/2×, pausa al cambio evento, server saltato statico. I risultati restano esclusivamente prodotti dal motore sintetico; nessuna rete. 431/431 Vitest, E2E HTTP 3/3 Chromium/Firefox/WebKit, build PWA/single-file, typecheck/lint e DS. Sul commit precedente della tranche 4 sono stati eseguiti anche 26/26 test nativi mirati Firefox/WebKit su layout, navigazione, HTTP, missione e catalogo. HX-OSI-02 funzionalmente completo; HX-OSI-06 resta aperto per consolidamento.
+
+## Standard di pagina del kit v2.1.0 — 2026-12-20
+
+Richiesta dell'utente: qualità visiva di fascia alta nelle cinque app dell'ecosistema. Prospettive applicate dallo stesso assistente (Visual/UI Designer, Design System Specialist, Accessibility, QA); nessuna revisione umana.
+
+| Rilievo (schermate Chromium 1440 chiaro/scuro e 390 scuro) | Intervento |
+|---|---|
+| Capsula di navigazione allungata a tutta riga | Kit canonico v2.1.0 (`width: fit-content`), sincronizzato con `ds:sync` |
+| Contenuto a 1032 px, non allineato all'header (1232 px) | `.wf-app` a `--ds-content-max`, `border-box`, padding 16/24 px come `.ds-header-inner` |
+| «Suggerisci» e «Aiuto» orfani sopra ogni pagina | Spostati nelle azioni dell'header (`actions`, etichetta nascosta su schermi stretti, nome accessibile invariato); la barra resta solo per Guidata/Esperta in Trasforma |
+| Panoramica con due titoli (intestazione «Panoramica» + banner) e saluto al femminile | Il banner `.ds-hero` è l'intestazione (un solo titolo, prefisso «Panoramica:» per i lettori di schermo); «Ti diamo il benvenuto in Hexsmith» |
+| Numeri «01–04» nelle schede «Come funziona» | Rimossi (l'ordine delle schede numera già) |
+| Intestazioni di pagina dentro card (Laboratori) o con spaziatura incoerente | `PageHeader`, Manuale e Laboratori su `.ds-page-head` (titolo 30/40 px, lead 18 px) |
+| Titolo «Guida allo studio» diverso dalla navigazione «Manuale» | `study.pageTitle` = «Manuale» / «Manual» |
+| Riga azioni del Manuale sparsa (space-between, misure miste) | Livello a sinistra, azioni del modulo raggruppate a destra, una sola altezza di controllo |
+| Ricerche senza icona né segnaposto; selettori in monospazio | Icona dentro il campo, segnaposto IT/EN (`glossary.placeholder`), selettori nel carattere di testo |
+| Collegamenti «Manuale» del glossario come pulsanti incorniciati fuori linea | Stile collegamento (`ds-btn-link`), bersaglio 44 px conservato |
+| Schede del percorso con barra laterale | Card piatte (bordo neutro, raggio card) |
+
+Verifiche: `typecheck`, `lint`, `ds:check` (v2.1.0), `ds:contrast` 110/110, vitest 431/431, Playwright Chromium 65 passati (visual saltati senza `VISUAL=1`), snapshot visivi rigenerati e riverificati 36/36. Limiti: solo Chromium locale, nessun lettore di schermo né dispositivo reale. L'avviso CSS di minificazione (`:visible:is()`) è preesistente: Tailwind legge un selettore dei test e2e.
