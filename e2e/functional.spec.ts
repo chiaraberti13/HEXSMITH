@@ -287,7 +287,7 @@ test('below 1280px the sections move into the hamburger drawer', async ({
     page.getByRole('tabpanel', { name: 'Laboratori' }),
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'Laboratori', level: 2 }),
+    page.getByRole('heading', { name: 'Laboratori', level: 1 }),
   ).toBeVisible();
   await menu.click();
   await expect(

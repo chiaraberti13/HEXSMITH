@@ -130,7 +130,7 @@ export function StudyGuide({
     <div className="wf-study">
       <header className="ds-page-head wf-pagehead">
         <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
-        <h2 className="ds-h1">{t('study.pageTitle')}</h2>
+        <h1 className="ds-h1">{t('study.pageTitle')}</h1>
         <p className="ds-lead">{t('study.intro')}</p>
       </header>
 

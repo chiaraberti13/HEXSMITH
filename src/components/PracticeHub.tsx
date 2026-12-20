@@ -105,7 +105,7 @@ export function PracticeHub({
     <div className="wf-practice">
       <header className="ds-page-head wf-practice__intro">
         <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
-        <h2 className="ds-h1">{t('section.practice')}</h2>
+        <h1 className="ds-h1">{t('section.practice')}</h1>
         <p className="ds-lead">{t('practice.lead')}</p>
       </header>
       <div className="wf-practice__find">

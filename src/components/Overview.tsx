@@ -93,10 +93,10 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
       {/* The welcome hero is the page head of the overview: one title, no stacked header + banner. */}
       <section className="ds-hero wf-hero-page" aria-labelledby="wf-hero-title">
         <p className="ds-eyebrow">{t('overview.hero.eyebrow')}</p>
-        <h2 id="wf-hero-title" className="ds-hero-title">
+        <h1 id="wf-hero-title" className="ds-hero-title">
           <span className="ds-sr-only">{t('section.overview')}: </span>
           {t('overview.hero.title')}
-        </h2>
+        </h1>
         <p className="ds-hero-lead">{t('overview.subtitle')}</p>
         <p className="ds-hero-note">{t('overview.privacy')}</p>
         <div className="ds-hero-actions">

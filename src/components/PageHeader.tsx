@@ -16,7 +16,7 @@ export function PageHeader({ eyebrow, title, subtitle }: PageHeaderProps) {
   return (
     <header className="ds-page-head wf-pagehead">
       <p className="ds-eyebrow">{eyebrow}</p>
-      <h2 className="ds-h1">{title}</h2>
+      <h1 className="ds-h1">{title}</h1>
       {subtitle ? <p className="ds-lead">{subtitle}</p> : null}
     </header>
   );
