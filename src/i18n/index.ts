@@ -161,6 +161,8 @@ const it: Catalog = {
   'app.chars': '{n} caratteri',
   'app.binaryNote': 'output binario, mostrato in esadecimale',
   'lang.switch': 'Lingua',
+  'scroll.top': 'Torna su',
+  'scroll.bottom': 'Vai in fondo',
   'app.builtBy': 'Costruito da Chiara Berti',
   'app.footerDisclaimer':
     'Payload inerti, per test autorizzati, CTF e studio. L’uso non autorizzato è illegale e a responsabilità dell’utente.',
@@ -1154,6 +1156,8 @@ const en: Catalog = {
   'app.chars': '{n} characters',
   'app.binaryNote': 'binary output, shown in hexadecimal',
   'lang.switch': 'Language',
+  'scroll.top': 'Back to top',
+  'scroll.bottom': 'Jump to bottom',
   'app.builtBy': 'Built by Chiara Berti',
   'app.footerDisclaimer':
     'Inert payloads, for authorized testing, CTF and study. Unauthorized use is illegal and the user’s responsibility.',

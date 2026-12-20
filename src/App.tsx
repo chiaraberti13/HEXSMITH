@@ -14,6 +14,7 @@ import {
 import { AppHeader, ICONS, Icon, type NavItem } from './ds';
 import { useAppStore } from './store.ts';
 import { translate } from './i18n/index.ts';
+import { ScrollDock } from './components/ScrollDock';
 import { XSS_CONTEXTS } from './content/xss.ts';
 import { PAYLOAD_PACKS } from './content/payloads.ts';
 import { Workbench } from './components/Workbench.tsx';
@@ -552,6 +553,7 @@ export default function App() {
         )}
         {onboardingOpen && <Onboarding lang={lang} onDone={finishOnboarding} />}
       </div>
+      <ScrollDock lang={lang} />
     </>
   );
 }
