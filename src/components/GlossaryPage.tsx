@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   GLOSSARY,
   GLOSSARY_CATEGORIES,
@@ -8,7 +8,7 @@ import {
 import { STUDY_MODULES } from '../content/study.ts';
 import { LABS } from '../content/labs.ts';
 import { referencesForFamily } from '../content/references.ts';
-import { Search, SearchX } from 'lucide-react';
+import { Search, SearchX, X } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
 import { EmptyState } from './EmptyState.tsx';
 import type { Route } from '../navigation.ts';
@@ -25,6 +25,27 @@ function fold(value: string): string {
   return value.toLocaleLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
 
+/** Evidenzia ogni occorrenza (senza distinzione di maiuscole/accenti) della ricerca. */
+function Highlight({ text, query }: { text: string; query: string }) {
+  const needle = query.trim();
+  if (!needle) return <>{text}</>;
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = text.split(new RegExp(`(${escaped})`, 'ig'));
+  return (
+    <>
+      {parts.map((part, index) =>
+        fold(part) === fold(needle) && part ? (
+          <mark key={index} className="wf-glossary__mark">
+            {part}
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 /**
  * Glossario A–Z ricercabile, con filtro per categoria e collegamenti ai moduli di
  * studio e ai laboratori che usano ogni termine (relazione derivata dai cataloghi,
@@ -35,6 +56,8 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
     translate(lang, key, params);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<GlossaryCategory | 'all'>('all');
+  const searchRef = useRef<HTMLInputElement>(null);
+  const hasFilters = query.trim().length > 0 || category !== 'all';
 
   // Deep link (e.g. from the global search): bring the focused term into view.
   // Guarded for environments without scrollIntoView (jsdom in tests).
@@ -91,11 +114,12 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
         <label className="wf-panel__label" htmlFor="wf-glossary-search">
           {t('glossary.search')}
         </label>
-        <div className="wf-search">
+        <div className={`wf-search${query ? ' wf-search--clearable' : ''}`}>
           <Search aria-hidden="true" className="wf-search__icon" />
           <input
             id="wf-glossary-search"
-            type="search"
+            ref={searchRef}
+            type="text"
             className="wf-input-text wf-search__input"
             value={query}
             placeholder={t('glossary.placeholder')}
@@ -103,6 +127,19 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
             spellCheck={false}
             onChange={(event) => setQuery(event.target.value)}
           />
+          {query && (
+            <button
+              type="button"
+              className="wf-search__clear"
+              aria-label={t('glossary.clear')}
+              onClick={() => {
+                setQuery('');
+                searchRef.current?.focus();
+              }}
+            >
+              <X aria-hidden="true" />
+            </button>
+          )}
         </div>
         <div
           className="wf-segmented"
@@ -121,11 +158,24 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
             </button>
           ))}
         </div>
-        {visible.length > 0 && (
+        <div className="wf-glossary__status">
           <p className="wf-detect__hint" role="status">
-            {t('glossary.count', { n: visible.length })}
+            {t('glossary.count', { n: visible.length, total: entries.length })}
           </p>
-        )}
+          {hasFilters && (
+            <button
+              type="button"
+              className="ds-btn ds-btn--sm"
+              onClick={() => {
+                setQuery('');
+                setCategory('all');
+                searchRef.current?.focus();
+              }}
+            >
+              {t('glossary.reset')}
+            </button>
+          )}
+        </div>
       </section>
 
       {visible.length === 0 && (
@@ -180,13 +230,17 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
                 data-focused={focusId === term.id ? 'true' : undefined}
               >
                 <dt>
-                  <strong>{title}</strong>
+                  <strong>
+                    <Highlight text={title} query={query} />
+                  </strong>
                   <span className="wf-chip">
                     {t(`glossary.cat.${term.category}`)}
                   </span>
                 </dt>
                 <dd>
-                  <p className="wf-glossary__def">{def}</p>
+                  <p className="wf-glossary__def">
+                    <Highlight text={def} query={query} />
+                  </p>
                   {(modules.length > 0 || labs.length > 0) && (
                     <p className="wf-glossary__links">
                       <span className="wf-panel__label">
@@ -247,6 +301,12 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
           </dl>
         </section>
       ))}
+
+      {visible.length > 0 && (
+        <p className="wf-glossary__footer">
+          {t('glossary.footer', { n: entries.length })}
+        </p>
+      )}
     </div>
   );
 }

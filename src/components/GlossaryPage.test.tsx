@@ -27,7 +27,9 @@ describe('GlossaryPage', () => {
   it('shows every term, sorted, with its definition', () => {
     render(<GlossaryPage lang="it" onNavigate={vi.fn()} />);
     expect(
-      screen.getByText(t('glossary.count', { n: GLOSSARY.length })),
+      screen.getByText(
+        t('glossary.count', { n: GLOSSARY.length, total: GLOSSARY.length }),
+      ),
     ).toBeInTheDocument();
     const titles = screen
       .getAllByRole('term')
@@ -41,7 +43,12 @@ describe('GlossaryPage', () => {
     const input = screen.getByLabelText(t('glossary.search'));
     fireEvent.change(input, { target: { value: 'HTTPONLY' } });
     expect(
-      screen.getByText(t('glossary.count', { n: countMatching('httponly') })),
+      screen.getByText(
+        t('glossary.count', {
+          n: countMatching('httponly'),
+          total: GLOSSARY.length,
+        }),
+      ),
     ).toBeInTheDocument();
     fireEvent.change(input, { target: { value: 'zzzz-nessuno' } });
     expect(screen.getByText(t('glossary.empty'))).toBeInTheDocument();
@@ -73,7 +80,12 @@ describe('GlossaryPage', () => {
       screen.getByRole('button', { name: t('glossary.cat.csp') }),
     );
     expect(
-      screen.getByText(t('glossary.count', { n: countCategory('csp') })),
+      screen.getByText(
+        t('glossary.count', {
+          n: countCategory('csp'),
+          total: GLOSSARY.length,
+        }),
+      ),
     ).toBeInTheDocument();
   });
 

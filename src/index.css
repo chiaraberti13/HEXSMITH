@@ -2585,6 +2585,56 @@ button.wf-glossary__index-link:focus-visible {
   padding-left: 40px;
 }
 
+.wf-search--clearable .wf-search__input {
+  padding-right: 42px;
+}
+.wf-search__clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  color: var(--wf-muted);
+  cursor: pointer;
+}
+.wf-search__clear:hover {
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+}
+.wf-search__clear svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Glossary: count + reset row, match highlight, footer count. */
+.wf-glossary__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  flex-wrap: wrap;
+}
+.wf-glossary__mark {
+  background: var(--ds-accent-soft);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.wf-glossary__footer {
+  margin-top: var(--ds-space-4);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--wf-muted);
+}
+
 .wf-search__results {
   list-style: none;
   margin: var(--ds-space-2) 0 0;
