@@ -134,22 +134,57 @@ export function StudyGuide({
         <p className="ds-lead">{t('study.intro')}</p>
       </header>
 
+      <section
+        className="wf-panel wf-study__index"
+        aria-label={t('study.modules')}
+      >
+        <span className="wf-panel__label">{t('study.modules')}</span>
+        <p className="wf-detect__hint">{t('study.modules.intro')}</p>
+        <ul className="wf-study__module-grid">
+          {STUDY_MODULES.map((entry) => {
+            const active = entry.id === module.id;
+            return (
+              <li key={entry.id}>
+                <button
+                  type="button"
+                  className="wf-study__module-card"
+                  aria-pressed={active}
+                  aria-current={active ? 'true' : undefined}
+                  onClick={() => onModuleChange(entry.id)}
+                >
+                  <span className="wf-study__module-title">
+                    {translate(lang, `${entry.i18nBase}.title`)}
+                    {active && (
+                      <span className="ds-sr-only">
+                        {' '}
+                        {t('study.module.current')}
+                      </span>
+                    )}
+                  </span>
+                  <span className="wf-study__module-sum">
+                    {translate(lang, `${entry.i18nBase}.summary`)}
+                  </span>
+                  <span className="wf-study__module-tags">
+                    {entry.toolIds.map((id) => (
+                      <span key={id} className="wf-chip">
+                        {translate(
+                          lang,
+                          `op.${OPERATION_BY_ID.get(id)?.i18nBase ?? id}.label`,
+                        )}
+                      </span>
+                    ))}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
       <section className="wf-panel wf-study__controls">
-        <label className="wf-panel__label" htmlFor="wf-study-module">
-          {t('study.module')}
-        </label>
-        <select
-          id="wf-study-module"
-          className="wf-select"
-          value={module.id}
-          onChange={(event) => onModuleChange(event.target.value)}
-        >
-          {STUDY_MODULES.map((entry) => (
-            <option key={entry.id} value={entry.id}>
-              {translate(lang, `${entry.i18nBase}.title`)}
-            </option>
-          ))}
-        </select>
+        <h2 className="ds-h2 wf-study__current">
+          {t(`${base}.title`)}
+        </h2>
         <p className="wf-op__description">{t(`${base}.summary`)}</p>
 
         <div className="wf-study__meta">

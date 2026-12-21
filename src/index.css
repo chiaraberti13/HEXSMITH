@@ -960,6 +960,66 @@ body {
   gap: 0.7rem;
 }
 
+.wf-study__current {
+  margin: 0;
+}
+
+/* Browsable module index: cards replace the old dropdown. */
+.wf-study__index {
+  gap: 0.6rem;
+}
+.wf-study__module-grid {
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ds-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.wf-study__module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  height: 100%;
+  text-align: start;
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.wf-study__module-card:hover {
+  border-color: var(--ds-accent);
+}
+.wf-study__module-card:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}
+.wf-study__module-card[aria-current='true'] {
+  border-color: var(--ds-accent);
+  box-shadow: inset 3px 0 0 0 var(--ds-accent);
+}
+.wf-study__module-title {
+  font-weight: 650;
+  font-size: 1.02rem;
+}
+.wf-study__module-sum {
+  color: var(--wf-muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.wf-study__module-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
 /* Level switch on the left, the module's actions grouped on the right; one control height. */
 .wf-study__meta {
   display: flex;
