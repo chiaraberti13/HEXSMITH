@@ -9,6 +9,10 @@ import { test, expect } from '@playwright/test';
 const ROUTES = [
   'overview',
   'guide',
+  'practice',
+  'practice/tools',
+  'practice/labs',
+  'practice/simulations',
   'tools/transform',
   'tools/compose',
   'tools/context',

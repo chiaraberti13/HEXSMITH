@@ -32,10 +32,12 @@ test('makes no unexpected network requests while in use', async ({ page }) => {
   await page.getByRole('button', { name: 'URL / href' }).click();
   await page.getByRole('tab', { name: 'Payload' }).click();
   await page.getByRole('tab', { name: 'Regex' }).click();
-  await openSection(page, 'Laboratori');
+  await openSection(page, 'Pratica');
   await openRoute(page, '#/labs/cookie');
   await page.getByRole('button', { name: 'Solida' }).click();
-  await page.getByRole('tab', { name: 'Defense Playground' }).click();
+  await page
+    .getByLabel('Cambia laboratorio')
+    .selectOption({ label: 'Defense Playground' });
   await openRoute(page, '#/simulations');
   await openSection(page, 'Manuale');
   await openSection(page, 'Glossario');
@@ -43,7 +45,7 @@ test('makes no unexpected network requests while in use', async ({ page }) => {
   await openSection(page, 'Verifica');
   await page.getByRole('radio').first().check();
   await page.getByRole('button', { name: 'Rispondi' }).first().click();
-  await openSection(page, 'Panoramica');
+  await openSection(page, 'Dashboard');
   await page.waitForTimeout(500);
 
   expect(unexpected, unexpected.join('\n')).toEqual([]);

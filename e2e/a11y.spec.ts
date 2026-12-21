@@ -4,6 +4,10 @@ import { openRoute } from './helpers.ts';
 
 const VIEWS: Array<[string, string]> = [
   ['overview', '#/overview'],
+  ['practice catalog', '#/practice'],
+  ['tools catalog', '#/practice/tools'],
+  ['labs catalog', '#/practice/labs'],
+  ['simulations catalog', '#/practice/simulations'],
   ['transform', '#/tools/transform'],
   ['compose', '#/tools/compose'],
   ['context', '#/tools/context'],

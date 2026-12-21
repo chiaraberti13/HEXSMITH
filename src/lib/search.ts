@@ -8,10 +8,11 @@
  */
 import { STUDY_MODULES } from '../content/study.ts';
 import { LABS } from '../content/labs.ts';
+import { SIMULATIONS } from '../content/simulations.ts';
 import { GLOSSARY } from '../content/glossary.ts';
 import { TOOL_TABS } from '../navigation.ts';
 
-export type SearchKind = 'module' | 'lab' | 'glossary' | 'tool';
+export type SearchKind = 'module' | 'lab' | 'glossary' | 'tool' | 'simulation';
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -58,6 +59,18 @@ export function buildSearchEntries(translate: Translate): SearchEntry[] {
     });
   }
 
+  for (const simulation of SIMULATIONS) {
+    const label = translate(`${simulation.i18nBase}.label`);
+    entries.push({
+      kind: 'simulation',
+      id: simulation.id,
+      label,
+      haystack: normalizeText(
+        `${label} ${simulation.id} ${translate(`${simulation.i18nBase}.intro`)}`,
+      ),
+    });
+  }
+
   for (const term of GLOSSARY) {
     const label = translate(`${term.i18nBase}.term`);
     const def = translate(`${term.i18nBase}.def`);
@@ -99,7 +112,8 @@ export function searchEntries(
     module: 0,
     lab: 1,
     tool: 2,
-    glossary: 3,
+    simulation: 3,
+    glossary: 4,
   };
 
   return entries

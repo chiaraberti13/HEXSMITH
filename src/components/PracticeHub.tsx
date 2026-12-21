@@ -1,19 +1,22 @@
-import {
-  ChevronRight,
-  FlaskConical,
-  MonitorPlay,
-  Search,
-  Wrench,
-} from 'lucide-react';
+import { FlaskConical, MonitorPlay, Search, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
-import { TOOL_TABS, type Route } from '../navigation.ts';
+import { TOOL_TABS, type Route, type PracticeCategory } from '../navigation.ts';
 import { LABS } from '../content/labs.ts';
 import { SIMULATIONS } from '../content/simulations.ts';
+import {
+  LAB_STAGE,
+  PROGRESSION_STAGES,
+  type ProgressionStage,
+} from '../content/progression.ts';
+import { normalizeText } from '../lib/search.ts';
+import { useState } from 'react';
 
 interface PracticeHubProps {
   lang: Lang;
   query: string;
+  category?: PracticeCategory | undefined;
+  onCategoryChange?: (category?: PracticeCategory) => void;
   onQueryChange: (value: string) => void;
   /** Apre l'elemento della Pratica a pieno schermo (rotte storiche tools/labs/simulations). */
   onOpen: (route: Route) => void;
@@ -23,10 +26,11 @@ interface Entry {
   route: Route;
   title: string;
   description: string;
+  stage?: ProgressionStage | undefined;
 }
 
 interface Group {
-  key: string;
+  key: PracticeCategory;
   icon: LucideIcon;
   title: string;
   desc: string;
@@ -44,9 +48,12 @@ export function PracticeHub({
   onOpen,
   query,
   onQueryChange,
+  category,
+  onCategoryChange,
 }: PracticeHubProps) {
   const t = (key: string) => translate(lang, key);
 
+  const [stage, setStage] = useState<ProgressionStage | 'all'>('all');
   const groups: readonly Group[] = [
     {
       key: 'tools',
@@ -67,13 +74,14 @@ export function PracticeHub({
       entries: LABS.map((lab) => ({
         route: { section: 'labs', item: lab.id },
         title: t(`${lab.i18nBase}.title`),
+        stage: LAB_STAGE[lab.id],
         description: t(
           lab.id === 'playground' ? 'guide.playground' : `hint.lab.${lab.id}`,
         ),
       })),
     },
     {
-      key: 'sims',
+      key: 'simulations',
       icon: MonitorPlay,
       title: t('section.simulations'),
       desc: t('practice.group.sims.desc'),
@@ -85,14 +93,23 @@ export function PracticeHub({
     },
   ];
 
-  const normalized = query.trim().toLocaleLowerCase(lang);
+  const normalized = normalizeText(query);
+  const words = normalized.split(/\s+/).filter(Boolean);
   const visibleGroups = groups
+    .filter((group) => !category || group.key === category)
     .map((group) => ({
       ...group,
-      entries: group.entries.filter((entry) =>
-        `${entry.title} ${entry.description}`
-          .toLocaleLowerCase(lang)
-          .includes(normalized),
+      entries: group.entries.filter(
+        (entry) =>
+          words.every((word) =>
+            normalizeText(
+              `${entry.title} ${entry.description} ${entry.route.item ?? ''}`,
+            ).includes(word),
+          ) &&
+          (category !== 'labs' ||
+            group.key !== 'labs' ||
+            stage === 'all' ||
+            entry.stage === stage),
       ),
     }))
     .filter((group) => group.entries.length > 0);
@@ -108,7 +125,47 @@ export function PracticeHub({
         <h1 className="ds-h1">{t('section.practice')}</h1>
         <p className="ds-lead">{t('practice.lead')}</p>
       </header>
-      <div className="wf-practice__find">
+      {onCategoryChange && (
+        <div
+          className="wf-category-switch"
+          role="group"
+          aria-label={t('practice.categories')}
+        >
+          <button
+            type="button"
+            className="ds-btn"
+            aria-pressed={!category}
+            onClick={() => {
+              setStage('all');
+              onCategoryChange();
+            }}
+          >
+            {t('practice.all')}
+          </button>
+          {groups.map((group) => {
+            const GroupIcon = group.icon;
+            return (
+              <button
+                key={group.key}
+                type="button"
+                className="ds-btn wf-category-button"
+                aria-pressed={category === group.key}
+                onClick={() => {
+                  setStage('all');
+                  onCategoryChange(group.key);
+                }}
+              >
+                <GroupIcon aria-hidden="true" size={20} />
+                <span>{group.title}</span>
+                <span className="wf-category-count">
+                  {group.entries.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div className="wf-practice__find wf-catalog-controls">
         <label className="ds-sr-only" htmlFor="wf-practice-search">
           {t('practice.search')}
         </label>
@@ -123,11 +180,28 @@ export function PracticeHub({
             onChange={(event) => onQueryChange(event.target.value)}
           />
         </div>
-        {normalized && (
-          <p role="status" className="wf-practice__status">
-            {t('practice.results')}: {count}
-          </p>
+        {category === 'labs' && (
+          <label className="wf-catalog-stage">
+            <span>{t('progression.title')}</span>
+            <select
+              className="ds-select"
+              value={stage}
+              onChange={(event) =>
+                setStage(event.target.value as ProgressionStage | 'all')
+              }
+            >
+              <option value="all">{t('practice.allStages')}</option>
+              {PROGRESSION_STAGES.map((id) => (
+                <option key={id} value={id}>
+                  {t(`progression.stage.${id}`)}
+                </option>
+              ))}
+            </select>
+          </label>
         )}
+        <p role="status" className="wf-practice__status">
+          {t('practice.results')}: {count}
+        </p>
       </div>
 
       {count === 0 && <p className="wf-panel">{t('search.emptyHint')}</p>}
@@ -145,12 +219,12 @@ export function PracticeHub({
                 className="wf-practice__groupicon"
               />
               <div>
-                <h3
+                <h2
                   id={`wf-practice-${group.key}`}
                   className="wf-practice__grouptitle"
                 >
                   {group.title}
-                </h3>
+                </h2>
                 <p className="wf-practice__groupdesc">{group.desc}</p>
               </div>
               <span className="wf-chip wf-practice__count">
@@ -172,10 +246,14 @@ export function PracticeHub({
                       <span className="wf-practice__carddesc">
                         {entry.description}
                       </span>
+                      {entry.stage && (
+                        <span className="wf-chip wf-stage-chip">
+                          {t(`progression.stage.${entry.stage}`)}
+                        </span>
+                      )}
                     </span>
                     <span className="wf-practice__cardcta">
                       {t('practice.open')}
-                      <ChevronRight aria-hidden="true" />
                     </span>
                   </button>
                 </li>

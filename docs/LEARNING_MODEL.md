@@ -21,7 +21,7 @@ I tre livelli (base, intermedio, avanzato) non sono obbligatori: un utente esper
 
 ## 2. Le sette aree funzionali e le cinque voci visibili
 
-HEXSMITH espone cinque voci principali, in ordine fisso: **Panoramica · Manuale · Laboratori · Verifica · Glossario** (EN: Overview · Manual · Labs · Assessment · Glossary). L'hub Laboratori (`#/practice`) raccoglie Strumenti, Esperimenti e Simulazioni: le sette aree funzionali sotto elencate continuano a esistere con le loro rotte originali. Il testo del menu non determina l'identità di rotta. Il ritorno all'hub è un unico pulsante esplicito, non duplicato da una seconda azione identica nel breadcrumb.
+HEXSMITH espone cinque voci principali, in ordine fisso: **Dashboard · Manuale · Pratica · Verifica · Glossario** (EN: Dashboard · Manual · Practice · Assessment · Glossary). L'hub Pratica (`#/practice`) raccoglie Strumenti, Laboratori e Simulazioni, ciascuno filtrabile direttamente con `#/practice/tools`, `#/practice/labs`, `#/practice/simulations`: le sette aree funzionali sotto elencate continuano a esistere con le loro rotte originali. Il testo del menu non determina l'identità di rotta. Il dettaglio mostra il titolo dell'attività, un ritorno esplicito al catalogo della categoria e un accesso diretto alla Dashboard; il selettore dei laboratori è compatto e raggruppato per argomento. La ricerca del catalogo mantiene la query in sessione.
 
 | # | IT | EN | Identificativo di rotta | Responsabilità |
 |---|---|---|---|---|

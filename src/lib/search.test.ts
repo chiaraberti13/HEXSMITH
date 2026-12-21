@@ -15,7 +15,9 @@ describe('buildSearchEntries', () => {
   it('indexes modules, labs, glossary and tools', () => {
     const entries = buildSearchEntries(idT);
     const kinds = new Set(entries.map((e) => e.kind));
-    expect(kinds).toEqual(new Set(['module', 'lab', 'glossary', 'tool']));
+    expect(kinds).toEqual(
+      new Set(['module', 'lab', 'glossary', 'tool', 'simulation']),
+    );
     // every entry has an id and a non-empty haystack
     expect(entries.every((e) => e.id && e.haystack.length > 0)).toBe(true);
   });

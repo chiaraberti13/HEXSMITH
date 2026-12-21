@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   BookOpen,
   Wrench,
+  FlaskConical,
   MonitorPlay,
   ClipboardCheck,
   Search,
@@ -25,7 +26,8 @@ import {
 } from '../content/progression.ts';
 import { SIMULATIONS } from '../content/simulations.ts';
 import { ASSESSMENT_ITEMS } from '../content/assessment.ts';
-import { TOOL_TABS, type Route, type Section } from '../navigation.ts';
+import { TOOL_TABS, type Route } from '../navigation.ts';
+import { useAppStore } from '../store.ts';
 
 interface OverviewProps {
   lang: Lang;
@@ -36,14 +38,27 @@ interface OverviewProps {
 interface HowCard {
   key: string;
   icon: LucideIcon;
-  section: Section;
+  route: Route;
 }
 
 const HOW_CARDS: readonly HowCard[] = [
-  { key: 'studia', icon: BookOpen, section: 'guide' },
-  { key: 'sperimenta', icon: Wrench, section: 'tools' },
-  { key: 'simula', icon: MonitorPlay, section: 'simulations' },
-  { key: 'verifica', icon: ClipboardCheck, section: 'assessment' },
+  { key: 'studia', icon: BookOpen, route: { section: 'guide' } },
+  {
+    key: 'sperimenta',
+    icon: Wrench,
+    route: { section: 'practice', item: 'tools' },
+  },
+  {
+    key: 'laboratori',
+    icon: FlaskConical,
+    route: { section: 'practice', item: 'labs' },
+  },
+  {
+    key: 'simula',
+    icon: MonitorPlay,
+    route: { section: 'practice', item: 'simulations' },
+  },
+  { key: 'verifica', icon: ClipboardCheck, route: { section: 'assessment' } },
 ];
 
 /**
@@ -57,6 +72,13 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
     translate(lang, key, params);
 
   const [query, setQuery] = useState('');
+  const assessment = useAppStore((state) => state.assessment);
+  const attempted = ASSESSMENT_ITEMS.filter(
+    (item) => assessment[item.id] !== undefined,
+  ).length;
+  const correct = ASSESSMENT_ITEMS.filter(
+    (item) => assessment[item.id]?.correct,
+  ).length;
   const entries = useMemo(
     () => buildSearchEntries((key) => translate(lang, key)),
     [lang],
@@ -76,6 +98,8 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
         return { section: 'glossary', item: id };
       case 'tool':
         return { section: 'tools', item: id };
+      case 'simulation':
+        return { section: 'simulations', item: id };
     }
   };
 
@@ -110,17 +134,54 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
           <button
             type="button"
             className="ds-btn"
-            onClick={() => onNavigate({ section: 'guide' })}
+            onClick={() => onNavigate({ section: 'practice' })}
           >
-            {t('overview.hero.ctaSecondary')}
+            {t('overview.openPractice')}
           </button>
         </div>
       </section>
 
+      <section className="wf-overview-stats" aria-label={t('overview.stats')}>
+        <div className="ds-card wf-stat">
+          <strong>{STUDY_MODULES.length}</strong>
+          <span>{t('progression.modules')}</span>
+        </div>
+        <div className="ds-card wf-stat">
+          <strong>{LABS.length}</strong>
+          <span>{t('section.labs')}</span>
+        </div>
+        <div className="ds-card wf-stat">
+          <strong>
+            {SIMULATIONS.reduce((n, item) => n + item.cases.length, 0)}
+          </strong>
+          <span>{t('overview.simCases')}</span>
+        </div>
+        <button
+          type="button"
+          className="ds-card ds-card--interactive wf-stat wf-stat-progress"
+          onClick={() => onNavigate({ section: 'assessment' })}
+        >
+          <div className="wf-stat-progress-line">
+            <strong>
+              {correct}/{ASSESSMENT_ITEMS.length}
+            </strong>
+            <span>{t('overview.correct')}</span>
+          </div>
+          <progress
+            aria-label={t('overview.correct')}
+            max={ASSESSMENT_ITEMS.length}
+            value={correct}
+          />
+          <span>
+            {attempted}/{ASSESSMENT_ITEMS.length} {t('overview.attempted')}
+          </span>
+        </button>
+      </section>
+
       <section aria-labelledby="wf-overview-how">
-        <h3 id="wf-overview-how" className="wf-study__h">
+        <h2 id="wf-overview-how" className="wf-study__h">
           {t('overview.how.title')}
-        </h3>
+        </h2>
         <div className="wf-features">
           {HOW_CARDS.map((card) => {
             const CardIcon = card.icon;
@@ -129,7 +190,7 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
                 key={card.key}
                 type="button"
                 className="wf-feature"
-                onClick={() => onNavigate({ section: card.section })}
+                onClick={() => onNavigate(card.route)}
               >
                 <span className="wf-feature__top">
                   <span className="wf-feature__icon">
