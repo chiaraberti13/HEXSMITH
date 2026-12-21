@@ -2030,6 +2030,25 @@ button.wf-glossary__index-link:focus-visible {
   border-left-color: var(--wf-danger);
 }
 
+/* State-driven reveal: the per-option verdict arrives with a brief, one-shot
+   entrance rather than a silent swap. Base rule carries no opacity, so under
+   reduced motion the feedback is shown in its final state at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .wf-assess__why {
+    animation: wf-assess-reveal 200ms ease-out both;
+  }
+  @keyframes wf-assess-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 /* ---- Footer ---- */
 .wf-footer {
   display: flex;
