@@ -3453,3 +3453,90 @@ button.wf-flow-node:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* "Da dove iniziare": concise numbered recommended path on the home, aligned
+   with the sibling apps (OSI's where-to-start, COMPTIA's overview). A tinted
+   on-ramp above the detailed progression; built only on the shared tokens. */
+.wf-start {
+  margin-top: var(--ds-space-5);
+  padding: var(--ds-space-5);
+  background: var(--ds-accent-soft);
+  border: 1px solid var(--ds-accent);
+  border-radius: var(--ds-radius-card);
+}
+.wf-start__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+}
+@media (min-width: 720px) {
+  .wf-start__head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .wf-start__cta {
+    flex: 0 0 auto;
+  }
+}
+.wf-start__lead {
+  margin: var(--ds-space-2) 0 0;
+  color: var(--wf-muted);
+}
+.wf-start__steps {
+  list-style: none;
+  padding: 0;
+  margin: var(--ds-space-4) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-3);
+}
+@media (max-width: 640px) {
+  .wf-start__steps {
+    grid-template-columns: 1fr;
+  }
+}
+.wf-start__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1, 0.25rem);
+  padding: var(--ds-space-4);
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-border);
+  border-radius: var(--ds-radius-card);
+}
+.wf-start__k {
+  font-weight: 650;
+  color: var(--ds-accent);
+}
+.wf-start__b {
+  color: var(--wf-muted);
+  font-size: var(--ds-text-sm);
+  line-height: 1.55;
+}
+.wf-start__link {
+  margin-top: var(--ds-space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ds-accent);
+  font-weight: 600;
+  font-size: var(--ds-text-sm);
+}
+.wf-start__link:hover {
+  text-decoration: underline;
+}
+.wf-start__link svg {
+  width: 1rem;
+  height: 1rem;
+}
+.wf-start__note {
+  margin: var(--ds-space-4) 0 0;
+  color: var(--wf-muted);
+  font-size: var(--ds-text-sm);
+}

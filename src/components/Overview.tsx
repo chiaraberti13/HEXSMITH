@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   Search,
   SearchX,
+  ArrowRight,
   type LucideIcon,
 } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
@@ -139,6 +140,48 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
             {t('overview.openPractice')}
           </button>
         </div>
+      </section>
+
+      {/* Where to start: the concise, numbered recommended path, aligned with the
+          sibling apps. It is the short on-ramp above the detailed progression below. */}
+      <section className="wf-start" aria-labelledby="wf-start-title">
+        <div className="wf-start__head">
+          <div>
+            <p className="ds-eyebrow">{t('overview.start.eyebrow')}</p>
+            <h2 id="wf-start-title" className="ds-h2">
+              {t('overview.start.title')}
+            </h2>
+            <p className="wf-start__lead">{t('overview.start.lead')}</p>
+          </div>
+          <button type="button" className="ds-btn ds-btn-primary wf-start__cta" onClick={startPath}>
+            {t('overview.start.cta')}
+          </button>
+        </div>
+        <ol className="wf-start__steps">
+          {(
+            [
+              { n: 1, key: 'studia', route: { section: 'guide' } as Route },
+              { n: 2, key: 'sperimenta', route: { section: 'practice' } as Route },
+              { n: 3, key: 'verifica', route: { section: 'assessment' } as Route },
+            ]
+          ).map((step) => (
+            <li key={step.key} className="wf-start__step">
+              <span className="wf-start__k">
+                {t('overview.start.word')} {step.n} · {t(`overview.start.${step.key}.name`)}
+              </span>
+              <span className="wf-start__b">{t(`overview.start.${step.key}.body`)}</span>
+              <button
+                type="button"
+                className="wf-start__link"
+                onClick={() => onNavigate(step.route)}
+              >
+                {t(`overview.start.${step.key}.cta`)}
+                <ArrowRight aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p className="wf-start__note">{t('overview.start.note')}</p>
       </section>
 
       <section className="wf-overview-stats" aria-label={t('overview.stats')}>
