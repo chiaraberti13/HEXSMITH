@@ -691,7 +691,7 @@ export const learningIt: Catalog = {
   // --- sezioni ---
   'nav.sections': 'Sezioni di Hexsmith',
   'nav.subsections': 'Sottosezioni',
-  'section.overview': 'Panoramica',
+  'section.overview': 'Dashboard',
   'section.guide': 'Manuale',
   'section.practice': 'Laboratori',
   'section.tools': 'Strumenti',
@@ -1959,7 +1959,7 @@ export const learningEn: Catalog = {
   // --- sections ---
   'nav.sections': 'Hexsmith sections',
   'nav.subsections': 'Subsections',
-  'section.overview': 'Overview',
+  'section.overview': 'Dashboard',
   'section.guide': 'Manual',
   'section.practice': 'Labs',
   'section.tools': 'Tools',
