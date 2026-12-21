@@ -171,3 +171,8 @@ Richiesta dell'utente: qualità visiva di fascia alta nelle cinque app dell'ecos
 | Schede del percorso con barra laterale | Card piatte (bordo neutro, raggio card) |
 
 Verifiche: `typecheck`, `lint`, `ds:check` (v2.1.0), `ds:contrast` 110/110, vitest 431/431, Playwright Chromium 65 passati (visual saltati senza `VISUAL=1`), snapshot visivi rigenerati e riverificati 36/36. Limiti: solo Chromium locale, nessun lettore di schermo né dispositivo reale. L'avviso CSS di minificazione (`:visible:is()`) è preesistente: Tailwind legge un selettore dei test e2e.
+
+
+## Tranche UX-NAV — 2026-12-21
+
+Verifica della demo precedente e del codice: catalogo con tutte le attività nella stessa vista, sottomenu dei laboratori esteso prima dell'attività, ritorno al catalogo poco contextualizzato. Correzioni: accessi diretti Dashboard, categorie filtrabili e cercabili, dettaglio con titolo e ritorni, selettore lab per stadio, guida a espansione. Il test mobile ha inoltre rilevato che l'override di `identity.css` impediva la misura reale dell'header e richiudeva il drawer; eliminato l'override conflittuale, mantenendo il comportamento adattivo del kit. Nessuna variazione al DS canonico. **Validazione parziale:** 70 E2E Chromium superati (36 confronti pixel opt-in non eseguiti), layout a 320/390/768/1280, axe WCAG 2 A/AA senza violazioni serious/critical, privacy senza richieste esterne. Screenshot a 390 e 1280 px ispezionati, con rifinitura del padding delle statistiche e affiancamento obiettivi/terminale desktop; Firefox/WebKit, dispositivi e AT reali e baseline pixel su runner restano da verificare. Nessuna revisione umana indipendente.

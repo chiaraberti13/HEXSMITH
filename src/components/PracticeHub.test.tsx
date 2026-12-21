@@ -7,6 +7,29 @@ import { TOOL_TABS } from '../navigation.ts';
 import { SIMULATIONS } from '../content/simulations.ts';
 
 describe('PracticeHub', () => {
+  it('only shows the selected category; selecting a different category requests a route change', () => {
+    const onCategoryChange = vi.fn();
+    const { container } = render(
+      <PracticeHub
+        lang="en"
+        category="labs"
+        onOpen={vi.fn()}
+        query=""
+        onQueryChange={vi.fn()}
+        onCategoryChange={onCategoryChange}
+      />,
+    );
+    expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(
+      LABS.length,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Tools/ }));
+    expect(onCategoryChange).toHaveBeenCalledWith('tools');
+    fireEvent.change(screen.getByRole('combobox'), {
+      target: { value: 'data' },
+    });
+    expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(2);
+  });
+
   it('keeps all catalog activities and filters by localized title or description', () => {
     const onOpen = vi.fn();
     function Harness() {
@@ -27,7 +50,7 @@ describe('PracticeHub', () => {
     for (const desc of container.querySelectorAll('.wf-practice__carddesc')) {
       expect(desc.textContent).not.toMatch(/^(hint\.lab\.|guide\.|sim\.)/);
     }
-    const query = screen.getByLabelText('Search labs');
+    const query = screen.getByLabelText('Search activities');
     fireEvent.change(query, { target: { value: 'Defense Playground' } });
     const target = screen.getByRole('button', { name: /Defense Playground/ });
     fireEvent.click(target);

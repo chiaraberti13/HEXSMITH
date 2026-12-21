@@ -37,7 +37,7 @@ test('the regex tester runs in a worker and shows matches', async ({
 
 test('supports keyboard navigation between tool tabs', async ({ page }) => {
   await page.goto('/#/overview');
-  const transform = page.getByRole('tab', { name: 'Panoramica', exact: true });
+  const transform = page.getByRole('tab', { name: 'Dashboard', exact: true });
   const compose = page.getByRole('tab', { name: 'Manuale', exact: true });
   // Menu order Panoramica · Manuale · Laboratori · Verifica · Glossario → last tab is Glossario.
   const last = page.getByRole('tab', { name: 'Glossario', exact: true });
@@ -59,7 +59,7 @@ test('supports keyboard navigation between tool tabs', async ({ page }) => {
   await expect(transform).toBeFocused();
   // The header utilities (mode, wizard, help, language, theme) sit between the tab list
   // and the panel; the panel must stay reachable by Tab, and Tab must leave the tablist.
-  const panel = page.getByRole('tabpanel', { name: 'Panoramica' });
+  const panel = page.getByRole('tabpanel', { name: 'Dashboard' });
   for (let i = 0; i < 12; i += 1) {
     await page.keyboard.press('Tab');
     if (await panel.evaluate((el) => el === document.activeElement)) break;
@@ -175,7 +175,7 @@ test('runs a guided simulation and opens its explanation note', async ({
   // heavier first paint on WebKit, so allow the tripled timeout.
   test.slow();
   // Nav a 5 voci: la Pratica è il catalogo; si entra nelle simulazioni via rotta storica.
-  await page.getByRole('tab', { name: 'Laboratori' }).click();
+  await page.getByRole('tab', { name: 'Pratica' }).click();
   await page.evaluate(() => {
     window.location.hash = '#/simulations/jwt';
   });
@@ -236,7 +236,7 @@ test('study guide: switches level, uses the glossary and links to practice', asy
 
   // theory → practice
   await page.getByRole('button', { name: 'Prova', exact: true }).click();
-  await expect(page.getByRole('tab', { name: 'Laboratori' })).toHaveAttribute(
+  await expect(page.getByRole('tab', { name: 'Pratica' })).toHaveAttribute(
     'aria-selected',
     'true',
   );
@@ -280,14 +280,12 @@ test('below 1280px the sections move into the hamburger drawer', async ({
   await menu.click();
   const drawer = page.getByRole('dialog');
   await expect(drawer).toBeVisible();
-  await drawer.getByRole('button', { name: 'Laboratori', exact: true }).click();
+  await drawer.getByRole('button', { name: 'Pratica', exact: true }).click();
   await expect(drawer).toBeHidden();
   // Il catalogo della Pratica è ora il pannello attivo e raggiungibile da tastiera.
+  await expect(page.getByRole('tabpanel', { name: 'Pratica' })).toBeVisible();
   await expect(
-    page.getByRole('tabpanel', { name: 'Laboratori' }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'Laboratori', level: 1 }),
+    page.getByRole('heading', { name: 'Pratica', level: 1 }),
   ).toBeVisible();
   await menu.click();
   await expect(

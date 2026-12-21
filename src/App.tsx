@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   BookOpen,
-  ChevronLeft,
   ClipboardCheck,
   Compass,
   FlaskConical,
@@ -56,6 +55,7 @@ import {
   type Route,
   type Section,
   type ToolTab,
+  type PracticeCategory,
 } from './navigation.ts';
 import { Wizard } from './components/Wizard.tsx';
 import { Onboarding } from './components/Onboarding.tsx';
@@ -171,6 +171,10 @@ export default function App() {
     ? (route.item as string)
     : FIRST_SCENARIO_ID;
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [route.section, route.item]);
+
   // Navigazione bidirezionale pratica ↔ teoria.
   function openStudyFor(simulationId: string) {
     const module = STUDY_BY_SIMULATION.get(simulationId);
@@ -221,7 +225,7 @@ export default function App() {
   });
 
   // Menu principale a 5 voci, stesso ordine e icone dell'ecosistema:
-  // Panoramica · Manuale · Laboratori · Verifica · Glossario.
+  // Dashboard · Manuale · Pratica · Verifica · Glossario.
   const navItems: NavItem[] = [
     simpleNavItem('overview'),
     simpleNavItem('guide'),
@@ -238,39 +242,48 @@ export default function App() {
     simpleNavItem('glossary'),
   ];
 
-  // Breadcrumb e intestazione comune, riusati dal pannello
-  // Strumenti (montato a parte) e dal pannello condiviso (Laboratori/Simulazioni).
+  const currentTitle =
+    section === 'tools'
+      ? t(`tab.${toolTab}`)
+      : section === 'labs'
+        ? t(`${LABS.find((lab) => lab.id === labId)?.i18nBase}.title`)
+        : t(
+            `${SIMULATIONS.find((sim) => sim.id === scenarioId)?.i18nBase}.label`,
+          );
   const practiceHeader = (
-    <>
-      <nav className="wf-crumb" aria-label={t('practice.crumb')}>
+    <header className="wf-workspace-head">
+      <nav className="wf-workspace-nav" aria-label={t('practice.crumb')}>
         <button
           type="button"
-          className="ds-btn ds-btn--sm wf-crumb__back"
-          onClick={() => navigate({ section: 'practice' })}
+          className="ds-btn"
+          onClick={() => navigate({ section: 'overview' })}
         >
-          <Icon icon={ChevronLeft} />
-          <span>{t('practice.back')}</span>
+          <Icon icon={LayoutGrid} />
+          {t('section.overview')}
         </button>
-        <span className="wf-crumb__sep" aria-hidden="true">
-          /
-        </span>
-        <span className="wf-crumb__here" aria-current="page">
-          {t(`section.${section}`)}
-        </span>
+        <button
+          type="button"
+          className="ds-btn"
+          onClick={() =>
+            navigate({ section: 'practice', item: section as PracticeCategory })
+          }
+        >
+          {t('practice.back')}
+        </button>
+        <span className="wf-chip">{t(`section.${section}`)}</span>
       </nav>
-      <PageHeader
-        eyebrow={t('section.practice')}
-        title={t(`section.${section}`)}
-        subtitle={hint}
-      />
-    </>
+      <h1 className="ds-h1">{currentTitle}</h1>
+      <p className="ds-lead">{hint}</p>
+    </header>
   );
 
   // After choosing a section from the drawer, move focus to the section's content.
   function focusActivePanel() {
     requestAnimationFrame(() =>
       document
-        .querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])')
+        .querySelector<HTMLElement>(
+          'main > section[role="tabpanel"]:not([hidden])',
+        )
         ?.focus(),
     );
   }
@@ -314,22 +327,6 @@ export default function App() {
       />
 
       <div className="wf-app">
-        {section === 'tools' && toolTab === 'transform' && (
-          <div className="wf-toolbar">
-            <div className="ds-seg" role="group" aria-label={t('mode.label')}>
-              {(['guided', 'expert'] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  aria-pressed={mode === m}
-                  onClick={() => setMode(m)}
-                >
-                  {t(`mode.${m}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
         <main className="wf-main">
           {toolsVisited && (
             <section
@@ -340,6 +337,26 @@ export default function App() {
               hidden={section !== 'tools'}
             >
               {practiceHeader}
+              {section === 'tools' && toolTab === 'transform' && (
+                <div className="wf-toolbar">
+                  <div
+                    className="ds-seg"
+                    role="group"
+                    aria-label={t('mode.label')}
+                  >
+                    {(['guided', 'expert'] as const).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        aria-pressed={mode === m}
+                        onClick={() => setMode(m)}
+                      >
+                        {t(`mode.${m}`)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <SubTabs
                 label={t('nav.subsections')}
                 items={TOOL_TABS.map((id) => ({ id, label: t(`tab.${id}`) }))}
@@ -349,8 +366,8 @@ export default function App() {
               <SubPanel id="transform" hidden={toolTab !== 'transform'}>
                 <>
                   {mode === 'guided' && (
-                    <section className="wf-intro" aria-label={t('intro.lead')}>
-                      <p className="wf-intro__lead">{t('intro.lead')}</p>
+                    <details className="wf-intro wf-intro-compact">
+                      <summary>{t('intro.lead')}</summary>
                       <ul className="wf-intro__points">
                         <li>
                           <strong>{t('intro.local.title')}</strong>
@@ -372,7 +389,7 @@ export default function App() {
                       >
                         {t('intro.cta')}
                       </button>
-                    </section>
+                    </details>
                   )}
                   <Workbench lang={lang} />
                 </>
@@ -434,6 +451,14 @@ export default function App() {
                 <PracticeHub
                   lang={lang}
                   onOpen={navigate}
+                  category={route.item as PracticeCategory | undefined}
+                  onCategoryChange={(item) =>
+                    navigate(
+                      item
+                        ? { section: 'practice', item }
+                        : { section: 'practice' },
+                    )
+                  }
                   query={practiceQuery}
                   onQueryChange={setPracticeQuery}
                 />
@@ -456,22 +481,32 @@ export default function App() {
 
               {section === 'labs' && (
                 <>
-                  <SubTabs
-                    label={t('nav.subsections')}
-                    groups={PROGRESSION_STAGES.map((stage) => ({
-                      id: stage,
-                      label: t(`progression.stage.${stage}`),
-                      items: labsInStage(stage).map((id) => ({
-                        id,
-                        label: t(
-                          `${LABS.find((lab) => lab.id === id)?.i18nBase ?? ''}.title`,
-                        ),
-                      })),
-                    }))}
-                    current={labId}
-                    onSelect={(id) => navigate({ section: 'labs', item: id })}
-                  />
-                  <SubPanel id={labId}>
+                  <label className="wf-workspace-picker">
+                    <span>{t('practice.switchLab')}</span>
+                    <select
+                      className="ds-select"
+                      value={labId}
+                      onChange={(e) =>
+                        navigate({ section: 'labs', item: e.target.value })
+                      }
+                    >
+                      {PROGRESSION_STAGES.map((stage) => (
+                        <optgroup
+                          key={stage}
+                          label={t(`progression.stage.${stage}`)}
+                        >
+                          {labsInStage(stage).map((id) => (
+                            <option key={id} value={id}>
+                              {t(
+                                `${LABS.find((lab) => lab.id === id)?.i18nBase}.title`,
+                              )}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
+                  <section className="wf-subpanel" aria-label={currentTitle}>
                     {labId === 'cookie' && (
                       <CookieLab lang={lang} onNavigate={navigate} />
                     )}
@@ -496,7 +531,7 @@ export default function App() {
                     {labId === 'playground' && (
                       <DefensePlayground lang={lang} />
                     )}
-                  </SubPanel>
+                  </section>
                 </>
               )}
 

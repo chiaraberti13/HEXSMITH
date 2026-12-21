@@ -693,27 +693,31 @@ export const learningIt: Catalog = {
   'nav.subsections': 'Sottosezioni',
   'section.overview': 'Dashboard',
   'section.guide': 'Manuale',
-  'section.practice': 'Laboratori',
+  'section.practice': 'Pratica',
   'section.tools': 'Strumenti',
-  'section.labs': 'Esperimenti',
+  'section.labs': 'Laboratori',
   'section.simulations': 'Simulazioni',
   'section.glossary': 'Glossario',
   'section.assessment': 'Verifica',
   'practice.lead':
-    'Tutto il lavoro pratico in un posto: strumenti, esperimenti e simulazioni. Apri una scheda, lavora a pieno schermo e torna al catalogo quando vuoi.',
+    'Seleziona un’area, cerca un’attività e aprila direttamente. Strumenti locali, laboratori interattivi e simulazioni su dati sintetici.',
   'practice.group.tools.desc':
     'Trasforma, componi e ispeziona dati reali, tutto in locale.',
   'practice.group.labs.desc':
     'Un meccanismo alla volta: prevedi, prova e confronta col motore.',
   'practice.group.sims.desc':
     'Evidenze sintetiche da leggere: decidi e motiva la scelta.',
+  'practice.categories': 'Categorie di pratica',
+  'practice.all': 'Tutte',
+  'practice.allStages': 'Tutti gli argomenti',
+  'practice.switchLab': 'Cambia laboratorio',
   'practice.open': 'Apri',
-  'practice.search': 'Cerca nei laboratori',
+  'practice.search': 'Cerca attività',
   'practice.results': 'Risultati',
-  'practice.back': 'Torna ai Laboratori',
-  'practice.crumb': 'Laboratori',
+  'practice.back': 'Torna al catalogo',
+  'practice.crumb': 'Area pratica',
   'hint.practice':
-    'Scegli una scheda: Strumenti per trasformare e ispezionare dati, Esperimenti per capire un meccanismo, Simulazioni per decidere sulle evidenze. Da ogni scheda torni qui con un clic.',
+    'Scegli una scheda: Strumenti per trasformare e ispezionare dati, Laboratori per capire un meccanismo, Simulazioni per decidere sulle evidenze. Da ogni scheda torni qui con un clic.',
   'hint.overview':
     'Parti da qui: il percorso didattico, la copertura dei contenuti e l’accesso rapido agli strumenti.',
   'hint.glossary':
@@ -739,7 +743,8 @@ export const learningIt: Catalog = {
   'overview.coverage':
     '{modules} moduli di studio · {labs} laboratori · {sims} casi di simulazione · {items} esercizi di verifica.',
   'search.title': 'Ricerca',
-  'search.placeholder': 'Cerca moduli, laboratori, termini, strumenti…',
+  'search.placeholder':
+    'Cerca moduli, laboratori, simulazioni, termini, strumenti…',
   'search.results': 'Risultati della ricerca',
   'search.empty': 'Nessun risultato',
   'search.emptyHint': 'Prova un altro termine o controlla l’ortografia.',
@@ -747,6 +752,7 @@ export const learningIt: Catalog = {
   'search.kind.lab': 'Laboratorio',
   'search.kind.glossary': 'Glossario',
   'search.kind.tool': 'Strumento',
+  'search.kind.simulation': 'Simulazione',
   'progression.title': 'Percorso di apprendimento',
   'progression.desc':
     'Un ordine didattico reale: dai dati ai protocolli, poi ai controlli di sicurezza, fino alle vulnerabilità applicative. Ogni stadio poggia sul precedente; apri moduli e laboratori nell’ordine proposto.',
@@ -774,14 +780,22 @@ export const learningIt: Catalog = {
   'overview.hero.title': 'Ti diamo il benvenuto in Hexsmith',
   'overview.hero.ctaPrimary': 'Inizia il percorso',
   'overview.hero.ctaSecondary': 'Apri la guida',
-  'overview.how.title': 'Come funziona',
+  'overview.stats': 'Copertura e progressi',
+  'overview.simCases': 'Casi simulati',
+  'overview.correct': 'Risposte corrette',
+  'overview.attempted': 'svolti',
+  'overview.openPractice': 'Apri la pratica',
+  'overview.how.laboratori.title': 'Laboratori',
+  'overview.how.laboratori.desc':
+    'Verifica meccanismi e controlli con esperimenti interattivi.',
+  'overview.how.title': 'Scegli cosa fare',
   'overview.how.studia.title': 'Studia',
   'overview.how.studia.desc':
     'Brevi lezioni su due livelli, collegate al glossario e a una verifica commentata.',
-  'overview.how.sperimenta.title': 'Sperimenta',
+  'overview.how.sperimenta.title': 'Strumenti',
   'overview.how.sperimenta.desc':
     'Strumenti reali nel browser: codifiche, hash, ispettori di token e header.',
-  'overview.how.simula.title': 'Simula',
+  'overview.how.simula.title': 'Simulazioni',
   'overview.how.simula.desc':
     'Casi guidati su dati sintetici: osservi richieste, risposte e artefatti reali.',
   'overview.how.verifica.title': 'Verifica',
@@ -1961,27 +1975,31 @@ export const learningEn: Catalog = {
   'nav.subsections': 'Subsections',
   'section.overview': 'Dashboard',
   'section.guide': 'Manual',
-  'section.practice': 'Labs',
+  'section.practice': 'Practice',
   'section.tools': 'Tools',
-  'section.labs': 'Experiments',
+  'section.labs': 'Labs',
   'section.simulations': 'Simulations',
   'section.glossary': 'Glossary',
   'section.assessment': 'Assessment',
   'practice.lead':
-    'All the hands-on work in one place: tools, experiments and simulations. Open a card, work full-screen and return to the catalogue whenever you like.',
+    'Select an area, search for an activity and open it directly. Local tools, interactive labs and simulations using synthetic data.',
   'practice.group.tools.desc':
     'Transform, compose and inspect real data, all locally.',
   'practice.group.labs.desc':
     'One mechanism at a time: predict, try and compare with the engine.',
   'practice.group.sims.desc':
     'Synthetic evidence to read: decide and justify your choice.',
+  'practice.categories': 'Practice categories',
+  'practice.all': 'All',
+  'practice.allStages': 'All topics',
+  'practice.switchLab': 'Switch lab',
   'practice.open': 'Open',
-  'practice.search': 'Search labs',
+  'practice.search': 'Search activities',
   'practice.results': 'Results',
-  'practice.back': 'Back to Labs',
-  'practice.crumb': 'Labs',
+  'practice.back': 'Back to catalogue',
+  'practice.crumb': 'Practice workspace',
   'hint.practice':
-    'Pick a card: Tools to transform and inspect data, Experiments to understand a mechanism, Simulations to decide on evidence. Every card brings you back here with one click.',
+    'Pick a card: Tools to transform and inspect data, Labs to understand a mechanism, Simulations to decide on evidence. Every card brings you back here with one click.',
   'hint.overview':
     'Start here: the learning path, content coverage and quick access to the tools.',
   'hint.glossary':
@@ -2007,7 +2025,7 @@ export const learningEn: Catalog = {
   'overview.coverage':
     '{modules} study modules · {labs} labs · {sims} simulation cases · {items} assessment exercises.',
   'search.title': 'Search',
-  'search.placeholder': 'Search modules, labs, terms, tools…',
+  'search.placeholder': 'Search modules, labs, simulations, terms, tools…',
   'search.results': 'Search results',
   'search.empty': 'No results',
   'search.emptyHint': 'Try another term or check the spelling.',
@@ -2015,6 +2033,7 @@ export const learningEn: Catalog = {
   'search.kind.lab': 'Lab',
   'search.kind.glossary': 'Glossary',
   'search.kind.tool': 'Tool',
+  'search.kind.simulation': 'Simulation',
   'progression.title': 'Learning path',
   'progression.desc':
     'A real teaching order: from data to protocols, then security controls, up to application vulnerabilities. Each stage builds on the previous one; open the modules and labs in the order shown.',
@@ -2042,14 +2061,22 @@ export const learningEn: Catalog = {
   'overview.hero.title': 'Welcome to Hexsmith',
   'overview.hero.ctaPrimary': 'Start the path',
   'overview.hero.ctaSecondary': 'Open the guide',
-  'overview.how.title': 'How it works',
+  'overview.stats': 'Coverage and progress',
+  'overview.simCases': 'Simulated cases',
+  'overview.correct': 'Correct answers',
+  'overview.attempted': 'attempted',
+  'overview.openPractice': 'Open practice',
+  'overview.how.laboratori.title': 'Labs',
+  'overview.how.laboratori.desc':
+    'Verify mechanisms and controls through interactive experiments.',
+  'overview.how.title': 'Choose an activity',
   'overview.how.studia.title': 'Study',
   'overview.how.studia.desc':
     'Short lessons on two levels, linked to the glossary and a commented assessment.',
-  'overview.how.sperimenta.title': 'Experiment',
+  'overview.how.sperimenta.title': 'Tools',
   'overview.how.sperimenta.desc':
     'Real tools in the browser: encodings, hashes, token and header inspectors.',
-  'overview.how.simula.title': 'Simulate',
+  'overview.how.simula.title': 'Simulations',
   'overview.how.simula.desc':
     'Guided cases on synthetic data: inspect real requests, responses and artifacts.',
   'overview.how.verifica.title': 'Check',

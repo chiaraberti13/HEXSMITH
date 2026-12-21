@@ -10,7 +10,7 @@ test('opens on the overview with the start-here hero and learning path', async (
   page,
 }) => {
   await expect(
-    page.getByRole('tab', { name: 'Panoramica', exact: true }),
+    page.getByRole('tab', { name: 'Dashboard', exact: true }),
   ).toHaveAttribute('aria-selected', 'true');
   // the start-here hero and its primary call to action
   await expect(

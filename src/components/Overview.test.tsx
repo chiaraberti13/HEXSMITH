@@ -24,7 +24,10 @@ describe('Overview', () => {
       .getByText(t('overview.how.simula.title'))
       .closest('button');
     fireEvent.click(card!);
-    expect(onNavigate).toHaveBeenCalledWith({ section: 'simulations' });
+    expect(onNavigate).toHaveBeenCalledWith({
+      section: 'practice',
+      item: 'simulations',
+    });
   });
 
   it('keeps the honest "planned" note about modules without a lab', () => {

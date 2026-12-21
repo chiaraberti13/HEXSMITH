@@ -31,7 +31,7 @@ export function VirtualTerminal({ lang }: { lang: Lang }) {
   const completed = MISSIONS.filter((m) => done.has(m)).length;
 
   return (
-    <div className="wf-lab">
+    <div className="wf-lab wf-vterm-workspace">
       <p className="wf-xss__intro">{t('lab.term.intro')}</p>
 
       <section className="wf-panel">

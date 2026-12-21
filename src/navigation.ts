@@ -29,6 +29,9 @@ export const TOOL_TABS = [
   'payloads',
   'regex',
 ] as const;
+export const PRACTICE_CATEGORIES = ['tools', 'labs', 'simulations'] as const;
+export type PracticeCategory = (typeof PRACTICE_CATEGORIES)[number];
+
 export type ToolTab = (typeof TOOL_TABS)[number];
 
 export interface Route {
@@ -60,6 +63,8 @@ export function validItems(section: Section): readonly string[] | null {
     case 'guide':
     case 'assessment':
       return STUDY_MODULES.map((module) => module.id);
+    case 'practice':
+      return PRACTICE_CATEGORIES;
     case 'tools':
       return TOOL_TABS;
     case 'labs':

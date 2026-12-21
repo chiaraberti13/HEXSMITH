@@ -2,6 +2,12 @@
 
 # 🦷 Hexsmith — Offensive Web Toolkit
 
+## Tranche UX-NAV — catalogo e navigazione operativa (2026-12-21)
+
+**FEATURE_DONE — validazione finale parziale.** Su richiesta diretta, riprogettata la navigazione di HEXSMITH mantenendo l'identità dell'ecosistema e le cinque voci Dashboard, Manuale, Pratica, Verifica, Glossario (IT/EN). La Dashboard mostra accessi alle tre famiglie di pratica e progressi effettivi della verifica; il catalogo offre categorie, conteggi, ricerca multi-parola e filtro per stadio dei laboratori. Ogni attività ha un titolo proprio, ritorno esplicito al catalogo e alla Dashboard, selettore dei laboratori compatto e istruzioni guidate richiudibili. I deep link preesistenti e lo stato degli strumenti restano compatibili. Il drawer mobile usa nuovamente la misura del kit, senza override CSS che ne causava la chiusura immediata. Nessuna modifica ai motori, al kit canonico o all'isolamento locale.
+
+**Evidenze:** 432 test unitari/componente, typecheck e build PWA verdi; controllo integrità DS (9 file) e contrasto (110 coppie) eseguiti. Suite Chromium: 70 E2E verdi (36 confronti pixel opt-in non eseguiti), inclusi privacy, Dashboard/catalogo/lab, categorie, selettori e controlli axe/layout. Screenshot di Dashboard/catalogo/terminale ispezionati a 390 e 1280 px; terminale affiancato agli obiettivi su desktop. Vedi [audit UI/UX](AUDIT_UI_UX.md) e [audit formativo](AUDIT_FORMATIVO.md). Restano differiti Firefox/WebKit, dispositivi reali, tecnologie assistive e rigenerazione baseline visiva sul runner. Non si dichiara una validazione umana indipendente.
+
 ## 🎯 Direttiva trasversale — pratica interattiva, hands-on e animazioni (2026-12-20)
 
 **Riferimenti.** Grafica e design system: **OSI-CYBER-EXPLORER** (fonte canonica, invariata). Pratica, interattività e animazioni: ispirazione da **TryHackMe** e **duckintel.io** (riferimenti esterni; alla data non raggiungibili dall'ambiente di sviluppo di sessione — verificarne i pattern su fonte primaria prima di adottarli). Esemplare interno già allineato: **SOC-VIRTUAL-ACADEMY** (missioni evidence-first, identità «Command Center» con movimento sobrio guidato dallo stato).
