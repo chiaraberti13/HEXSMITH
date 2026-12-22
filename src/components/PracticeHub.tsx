@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import { FlaskConical, MonitorPlay, Search, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
@@ -231,12 +232,12 @@ export function PracticeHub({
                 {group.entries.length}
               </span>
             </div>
-            <ul className="wf-practice__grid" role="list">
+            <ul className="eco-grid wf-practice__grid" role="list">
               {group.entries.map((entry) => (
                 <li key={`${entry.route.section}-${entry.route.item}`}>
                   <button
                     type="button"
-                    className="ds-card ds-card--interactive wf-practice__card"
+                    className="eco-card ds-card ds-card--interactive wf-practice__card"
                     onClick={() => onOpen(entry.route)}
                   >
                     <span className="wf-practice__cardbody">

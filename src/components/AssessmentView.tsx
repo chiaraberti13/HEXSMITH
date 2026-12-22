@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import { useState } from 'react';
 import {
   ASSESSMENT_ITEMS,

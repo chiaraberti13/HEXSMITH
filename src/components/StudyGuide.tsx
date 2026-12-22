@@ -1,3 +1,4 @@
+import '../ecosystem-layout.css';
 import { useEffect, useRef, useState } from 'react';
 import {
   STUDY_MODULES,
@@ -140,14 +141,14 @@ export function StudyGuide({
       >
         <span className="wf-panel__label">{t('study.modules')}</span>
         <p className="wf-detect__hint">{t('study.modules.intro')}</p>
-        <ul className="wf-study__module-grid">
+        <ul className="eco-grid wf-study__module-grid">
           {STUDY_MODULES.map((entry, i) => {
             const active = entry.id === module.id;
             return (
               <li key={entry.id}>
                 <button
                   type="button"
-                  className="wf-study__module-card"
+                  className="eco-card wf-study__module-card"
                   aria-pressed={active}
                   aria-current={active ? 'true' : undefined}
                   onClick={() => onModuleChange(entry.id)}
