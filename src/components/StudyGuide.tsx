@@ -141,7 +141,7 @@ export function StudyGuide({
         <span className="wf-panel__label">{t('study.modules')}</span>
         <p className="wf-detect__hint">{t('study.modules.intro')}</p>
         <ul className="wf-study__module-grid">
-          {STUDY_MODULES.map((entry) => {
+          {STUDY_MODULES.map((entry, i) => {
             const active = entry.id === module.id;
             return (
               <li key={entry.id}>
@@ -152,6 +152,9 @@ export function StudyGuide({
                   aria-current={active ? 'true' : undefined}
                   onClick={() => onModuleChange(entry.id)}
                 >
+                  <span className="wf-study__module-n" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <span className="wf-study__module-title">
                     {translate(lang, `${entry.i18nBase}.title`)}
                     {active && (
@@ -163,16 +166,6 @@ export function StudyGuide({
                   </span>
                   <span className="wf-study__module-sum">
                     {translate(lang, `${entry.i18nBase}.summary`)}
-                  </span>
-                  <span className="wf-study__module-tags">
-                    {entry.toolIds.map((id) => (
-                      <span key={id} className="wf-chip">
-                        {translate(
-                          lang,
-                          `op.${OPERATION_BY_ID.get(id)?.i18nBase ?? id}.label`,
-                        )}
-                      </span>
-                    ))}
                   </span>
                 </button>
               </li>

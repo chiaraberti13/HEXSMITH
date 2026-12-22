@@ -1005,6 +1005,12 @@ body {
   border-color: var(--ds-accent);
   box-shadow: inset 3px 0 0 0 var(--ds-accent);
 }
+.wf-study__module-n {
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--ds-accent);
+}
 .wf-study__module-title {
   font-weight: 650;
   font-size: 1.02rem;
