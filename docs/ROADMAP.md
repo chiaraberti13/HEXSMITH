@@ -1065,3 +1065,10 @@ Verifiche reali: `typecheck` pulito, `ds:check` kit v2.1.0 intatto, `vitest` 431
 
 ### Header: soglia uniforme dell'ecosistema a 1024px — 2026-12-21
 Su richiesta dell'utente (menu inline uguale in tutte le app: inline da ≥1024px, hamburger sotto 1024). L'AppHeader del kit decide con una misura di ingombro, quindi ogni app collassava a larghezze diverse; HEXSMITH, con due pulsanti utility a testo ("Suggerisci"/"Aiuto"), sforava di ~90px a 1024. Correzione in `src/identity.css` (nessun file del kit): soglia dura `@media (max-width:1023.98px)` (nav nascosta, hamburger mostrato) e compattazione `@media (min-width:1024px) and (max-width:1279.98px)` con padding header/tab ridotti e label utility a sola icona, così la navigazione completa entra a 1024. Verifiche Chromium: 1023 hamburger, 1024/1152/1280 inline senza overflow; typecheck pulito, ds:check kit v2.1.0 intatto, test 431/431, build OK. Residuo: Firefox/WebKit, lettore di schermo.
+
+
+### DS-ALIGN-2026-12-22 — Allineamento al layout comune
+
+**READY_TO_CLOSE** · Priorità alta · dipendenze: Studio DS 2.1.1. Coerenza del flusso animato e tema Light iniziale; navigazione a cinque voci, manuale, utility e simulazioni esistenti conservati.
+
+Criteri: nessun dataset o motore modificato, mantenere deep link e preferenze, kit integro e test. Typecheck PASS, 432/432 Vitest, build PASS. Verifica visuale completa e deployment live da confermare; nessuna migrazione distruttiva.
