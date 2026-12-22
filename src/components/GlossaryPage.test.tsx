@@ -48,7 +48,7 @@ describe('GlossaryPage – ecosystem catalog',()=>{
   const {container}=render(<GlossaryPage lang="it" onNavigate={vi.fn()}/>);
   const first=container.querySelector('.eco-card') as HTMLElement;
   fireEvent.click(within(first).getByRole('button',{name:/^Preferito:/}));
-  fireEvent.click(screen.getByRole('button',{name:'Preferiti',exact:true}));
+  fireEvent.click(screen.getByRole('button',{name:/^Preferiti$/}));
   expect(container.querySelectorAll('.eco-card').length).toBe(1);
   fireEvent.click(screen.getByRole('tab',{name:'Allenamento acronimi'}));
   fireEvent.click(screen.getByRole('button',{name:'Mostra risposta'}));
