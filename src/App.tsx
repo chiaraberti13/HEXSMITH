@@ -435,7 +435,7 @@ export default function App() {
             >
               {(section === 'labs' || section === 'simulations') &&
                 practiceHeader}
-              {(section === 'glossary' || section === 'assessment') && (
+              {section === 'assessment' && (
                 <PageHeader
                   eyebrow={t('overview.eyebrow')}
                   title={t(`section.${section}`)}

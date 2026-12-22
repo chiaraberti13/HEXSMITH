@@ -1,3 +1,4 @@
+import { EcosystemQuestionNav } from './EcosystemQuestionNav';
 import '../ecosystem-layout.css';
 import { useState } from 'react';
 import {
@@ -40,6 +41,9 @@ export function AssessmentView({
     ? ASSESSMENT_ITEMS.filter((item) => item.moduleId === moduleId)
     : ASSESSMENT_ITEMS;
   const summary = summarize(items, assessment);
+  const [index, setIndex] = useState(0);
+  const [all, setAll] = useState(false);
+  const current = Math.min(index, Math.max(0, items.length - 1));
   const wrong = items.filter((item) => assessment[item.id]?.correct === false);
 
   function submit(item: AssessmentItem) {
@@ -59,7 +63,7 @@ export function AssessmentView({
   }
 
   return (
-    <div className="wf-assess">
+    <div className="wf-assess eco-assessment-shell">
       <section className="wf-panel wf-assess__controls">
         <label className="wf-panel__label" htmlFor="wf-assess-module">
           {t('assess.module')}
@@ -68,13 +72,14 @@ export function AssessmentView({
           id="wf-assess-module"
           className="wf-select"
           value={moduleId ?? ''}
-          onChange={(event) =>
+          onChange={(event) => {
+            setIndex(0);
             onNavigate(
               event.target.value
                 ? { section: 'assessment', item: event.target.value }
                 : { section: 'assessment' },
-            )
-          }
+            );
+          }}
         >
           <option value="">{t('assess.all')}</option>
           {STUDY_MODULES.map((module) => (
@@ -92,7 +97,8 @@ export function AssessmentView({
         </p>
       </section>
 
-      {items.map((item) => {
+      <EcosystemQuestionNav lang={lang} count={items.length} index={current} onChange={setIndex} all={all} onAllChange={setAll} answered={summary.answered}/>
+      {items.map((item, n) => {
         const shown = revealed[item.id] === true;
         const choice = picked[item.id];
         const module = STUDY_BY_ID.get(item.moduleId);
@@ -100,7 +106,8 @@ export function AssessmentView({
         return (
           <section
             key={item.id}
-            className="wf-panel wf-assess__item"
+            className="wf-panel wf-assess__item eco-question-card"
+            hidden={!all && n !== current}
             aria-labelledby={`wf-assess-q-${item.id}`}
           >
             <div className="wf-sim__badges">
@@ -249,6 +256,7 @@ export function AssessmentView({
               resetAssessment();
               setPicked({});
               setRevealed({});
+              setIndex(0);
             }}
           >
             {t('assess.reset')}
