@@ -7,6 +7,7 @@ export interface EcoTerm {
   term: string;
   definition: string;
   expansion?: string | undefined;
+  acronym?: string | undefined;
   area?: string | undefined;
   category?: string | undefined;
   tip?: string | undefined;
@@ -471,7 +472,7 @@ export function EcosystemGlossary({
             <p>
               {(index % acronyms.length) + 1} / {acronyms.length}
             </p>
-            <h2>{card.term.split(/[—–(]/)[0]?.trim()}</h2>
+            <h2>{card.acronym ?? card.term.split(/[—–(]/)[0]?.trim()}</h2>
             <p>
               {tr('Qual è il significato esteso?', 'What does it stand for?')}
             </p>

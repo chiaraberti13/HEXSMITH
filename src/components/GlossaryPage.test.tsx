@@ -44,6 +44,11 @@ describe('GlossaryPage – ecosystem catalog',()=>{
    expect(onNavigate).toHaveBeenLastCalledWith({section:'labs',item:'cookie'});
   }finally{Element.prototype.scrollIntoView=original;}
  });
+ it('distinguishes TTL’s expansion from the DNS context and recognises CA',()=>{
+  const {container}=render(<GlossaryPage lang="it" onNavigate={vi.fn()}/>);
+  expect(container.querySelector('#wf-term-ttl-dns')?.textContent).toContain('Time to Live');
+  expect(container.querySelector('#wf-term-ca')?.textContent).toContain('Certification Authority');
+ });
  it('drills source acronyms and bookmarks terms',()=>{
   const {container}=render(<GlossaryPage lang="it" onNavigate={vi.fn()}/>);
   const first=container.querySelector('.eco-card') as HTMLElement;
