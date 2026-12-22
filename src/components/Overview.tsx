@@ -1,12 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeftRight,
   BookOpen,
+  Braces,
   Wrench,
   FlaskConical,
   MonitorPlay,
   ClipboardCheck,
+  Play,
+  Pause,
   Search,
   SearchX,
+  ShieldCheck,
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react';
@@ -28,7 +33,6 @@ import {
 import { SIMULATIONS } from '../content/simulations.ts';
 import { ASSESSMENT_ITEMS } from '../content/assessment.ts';
 import { TOOL_TABS, type Route } from '../navigation.ts';
-import { useAppStore } from '../store.ts';
 
 interface OverviewProps {
   lang: Lang;
@@ -73,13 +77,6 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
     translate(lang, key, params);
 
   const [query, setQuery] = useState('');
-  const assessment = useAppStore((state) => state.assessment);
-  const attempted = ASSESSMENT_ITEMS.filter(
-    (item) => assessment[item.id] !== undefined,
-  ).length;
-  const correct = ASSESSMENT_ITEMS.filter(
-    (item) => assessment[item.id]?.correct,
-  ).length;
   const entries = useMemo(
     () => buildSearchEntries((key) => translate(lang, key)),
     [lang],
@@ -113,144 +110,195 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
         : { section: 'guide' },
     );
 
+  // New-local bilingual strings for the shared "impostazione" header (hero flow +
+  // the tile-grid subtitle). The rest of the page keeps the typed catalog.
+  const tr = (it: string, en: string) => (lang === 'it' ? it : en);
+  const flow: { Icon: LucideIcon; name: string; caption: string }[] = [
+    {
+      Icon: Braces,
+      name: tr('Contesto', 'Context'),
+      caption: tr(
+        'Identifica il formato, la sorgente e il significato dei dati.',
+        'Identify the format, source and meaning of the data.',
+      ),
+    },
+    {
+      Icon: ArrowLeftRight,
+      name: tr('Trasforma', 'Transform'),
+      caption: tr(
+        'Confronta input e output di una trasformazione locale.',
+        'Compare input and output of a local transformation.',
+      ),
+    },
+    {
+      Icon: ShieldCheck,
+      name: tr('Difendi', 'Defend'),
+      caption: tr(
+        "Spiega i limiti dell'evidenza e scegli la difesa.",
+        'Explain the limits of the evidence and choose the defense.',
+      ),
+    },
+  ];
+  const [step, setStep] = useState(0);
+  const flowTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const stopFlow = () => {
+    if (flowTimer.current) {
+      clearInterval(flowTimer.current);
+      flowTimer.current = null;
+    }
+    setPlaying(false);
+  };
+  useEffect(() => () => stopFlow(), []);
+  const playFlow = () => {
+    if (flowTimer.current) {
+      stopFlow();
+      return;
+    }
+    setStep(0);
+    setPlaying(true);
+    flowTimer.current = setInterval(() => {
+      setStep((s) => {
+        if (s >= flow.length - 1) {
+          stopFlow();
+          return s;
+        }
+        return s + 1;
+      });
+    }, 1300);
+  };
+  const advanceFlow = () => {
+    stopFlow();
+    setStep((s) => (s + 1) % flow.length);
+  };
+
   return (
     <div className="wf-overview">
-      {/* The welcome hero is the page head of the overview: one title, no stacked header + banner. */}
-      <section className="ds-hero wf-hero-page" aria-labelledby="wf-hero-title">
-        <p className="ds-eyebrow">{t('overview.hero.eyebrow')}</p>
-        <h1 id="wf-hero-title" className="ds-hero-title">
-          <span className="ds-sr-only">{t('section.overview')}: </span>
-          {t('overview.hero.title')}
-        </h1>
-        <p className="ds-hero-lead">{t('overview.subtitle')}</p>
-        <p className="ds-hero-note">{t('overview.privacy')}</p>
-        <div className="ds-hero-actions">
-          <button
-            type="button"
-            className="ds-btn ds-btn-primary"
-            onClick={startPath}
-          >
-            {t('overview.hero.ctaPrimary')}
-          </button>
-          <button
-            type="button"
-            className="ds-btn"
-            onClick={() => onNavigate({ section: 'practice' })}
-          >
-            {t('overview.openPractice')}
-          </button>
-        </div>
-      </section>
+      {/* Shared ecosystem "impostazione" header, scoped to .studio so the wf-*
+          sections below keep their own styling. Hero + interactive learning flow,
+          a stat row and the "choose an activity" tile grid. */}
+      <div className="studio">
+        <div className="fade">
+          <section className="hero">
+            <div>
+              <div className="eyebrow">{t('overview.hero.eyebrow')}</div>
+              <h1 id="wf-hero-title">
+                <span className="ds-sr-only">{t('section.overview')}: </span>
+                {t('overview.hero.title')}
+              </h1>
+              <p>{t('overview.subtitle')}</p>
+              <div className="actions">
+                <button type="button" className="st-btn primary" onClick={startPath}>
+                  <Play aria-hidden="true" />
+                  {t('overview.hero.ctaPrimary')}
+                </button>
+                <button
+                  type="button"
+                  className="st-btn"
+                  onClick={() => onNavigate({ section: 'practice' })}
+                >
+                  {t('overview.openPractice')}
+                </button>
+              </div>
+              <div className="hint">{t('overview.privacy')}</div>
+            </div>
+            <div className="flow">
+              <div className="flow-top">
+                <span>{tr('Flusso di apprendimento', 'Learning flow')}</span>
+                <span className="status">
+                  <i className="dot" aria-hidden="true" />
+                  {tr('Demo locale', 'Local demo')}
+                </span>
+              </div>
+              <div className="flow-lane">
+                {flow.map((f, i) => {
+                  const Icon = f.Icon;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      className={`flow-node${step === i ? ' active' : ''}`}
+                      onClick={() => {
+                        stopFlow();
+                        setStep(i);
+                      }}
+                    >
+                      <span className="flow-icon" aria-hidden="true">
+                        <Icon />
+                      </span>
+                      <span>{f.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flow-caption" aria-live="polite">
+                {flow[step]?.caption ?? ''}
+              </div>
+              <div className="line" aria-hidden="true">
+                <span style={{ width: `${((step + 1) * 100) / flow.length}%` }} />
+              </div>
+              <div className="flow-bottom">
+                <button type="button" className="st-btn" onClick={playFlow}>
+                  {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                  {playing ? tr('Pausa', 'Pause') : tr('Riproduci', 'Play')}
+                </button>
+                <button type="button" className="st-btn" onClick={advanceFlow}>
+                  {tr('Passo successivo', 'Next step')}
+                  <ArrowRight aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </section>
 
-      {/* Where to start: the concise, numbered recommended path, aligned with the
-          sibling apps. It is the short on-ramp above the detailed progression below. */}
-      <section className="wf-start" aria-labelledby="wf-start-title">
-        <div className="wf-start__head">
-          <div>
-            <p className="ds-eyebrow">{t('overview.start.eyebrow')}</p>
-            <h2 id="wf-start-title" className="ds-h2">
-              {t('overview.start.title')}
-            </h2>
-            <p className="wf-start__lead">{t('overview.start.lead')}</p>
+          <div className="stats">
+            <div className="stat">
+              <strong>{TOOL_TABS.length}</strong>
+              <span>{t('section.tools')}</span>
+            </div>
+            <div className="stat">
+              <strong>{LABS.length}</strong>
+              <span>{t('section.labs')}</span>
+            </div>
+            <div className="stat">
+              <strong>{SIMULATIONS.reduce((n, item) => n + item.cases.length, 0)}</strong>
+              <span>{t('overview.simCases')}</span>
+            </div>
+            <div className="stat">
+              <strong>{STUDY_MODULES.length}</strong>
+              <span>{t('progression.modules')}</span>
+            </div>
           </div>
-          <button type="button" className="ds-btn ds-btn-primary wf-start__cta" onClick={startPath}>
-            {t('overview.start.cta')}
-          </button>
-        </div>
-        <ol className="wf-start__steps">
-          {(
-            [
-              { n: 1, key: 'studia', route: { section: 'guide' } as Route },
-              { n: 2, key: 'sperimenta', route: { section: 'practice' } as Route },
-              { n: 3, key: 'verifica', route: { section: 'assessment' } as Route },
-            ]
-          ).map((step) => (
-            <li key={step.key} className="wf-start__step">
-              <span className="wf-start__k">
-                {t('overview.start.word')} {step.n} · {t(`overview.start.${step.key}.name`)}
-              </span>
-              <span className="wf-start__b">{t(`overview.start.${step.key}.body`)}</span>
-              <button
-                type="button"
-                className="wf-start__link"
-                onClick={() => onNavigate(step.route)}
-              >
-                {t(`overview.start.${step.key}.cta`)}
-                <ArrowRight aria-hidden="true" />
-              </button>
-            </li>
-          ))}
-        </ol>
-        <p className="wf-start__note">{t('overview.start.note')}</p>
-      </section>
 
-      <section className="wf-overview-stats" aria-label={t('overview.stats')}>
-        <div className="ds-card wf-stat">
-          <strong>{STUDY_MODULES.length}</strong>
-          <span>{t('progression.modules')}</span>
-        </div>
-        <div className="ds-card wf-stat">
-          <strong>{LABS.length}</strong>
-          <span>{t('section.labs')}</span>
-        </div>
-        <div className="ds-card wf-stat">
-          <strong>
-            {SIMULATIONS.reduce((n, item) => n + item.cases.length, 0)}
-          </strong>
-          <span>{t('overview.simCases')}</span>
-        </div>
-        <button
-          type="button"
-          className="ds-card ds-card--interactive wf-stat wf-stat-progress"
-          onClick={() => onNavigate({ section: 'assessment' })}
-        >
-          <div className="wf-stat-progress-line">
-            <strong>
-              {correct}/{ASSESSMENT_ITEMS.length}
-            </strong>
-            <span>{t('overview.correct')}</span>
+          <div className="sectionhead">
+            <h2 id="wf-overview-how">{t('overview.how.title')}</h2>
+            <span>{tr('Teoria → esperienza → verifica', 'Theory → experience → assessment')}</span>
           </div>
-          <progress
-            aria-label={t('overview.correct')}
-            max={ASSESSMENT_ITEMS.length}
-            value={correct}
-          />
-          <span>
-            {attempted}/{ASSESSMENT_ITEMS.length} {t('overview.attempted')}
-          </span>
-        </button>
-      </section>
-
-      <section aria-labelledby="wf-overview-how">
-        <h2 id="wf-overview-how" className="wf-study__h">
-          {t('overview.how.title')}
-        </h2>
-        <div className="wf-features">
-          {HOW_CARDS.map((card) => {
-            const CardIcon = card.icon;
-            return (
-              <button
-                key={card.key}
-                type="button"
-                className="wf-feature"
-                onClick={() => onNavigate(card.route)}
-              >
-                <span className="wf-feature__top">
-                  <span className="wf-feature__icon">
-                    <CardIcon aria-hidden="true" />
+          <div className="cardgrid">
+            {HOW_CARDS.map((card, i) => {
+              const CardIcon = card.icon;
+              return (
+                <button
+                  key={card.key}
+                  type="button"
+                  className="card"
+                  style={{ ['--i' as string]: i }}
+                  onClick={() => onNavigate(card.route)}
+                >
+                  <span className="tile-icon" aria-hidden="true">
+                    <CardIcon />
                   </span>
-                </span>
-                <span className="wf-feature__title">
-                  {t(`overview.how.${card.key}.title`)}
-                </span>
-                <span className="wf-feature__desc">
-                  {t(`overview.how.${card.key}.desc`)}
-                </span>
-              </button>
-            );
-          })}
+                  <h3>{t(`overview.how.${card.key}.title`)}</h3>
+                  <p>{t(`overview.how.${card.key}.desc`)}</p>
+                  <span className="arrow">
+                    {tr('Apri', 'Open')}
+                    <ArrowRight aria-hidden="true" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </section>
+      </div>
 
       <section className="wf-panel" aria-labelledby="wf-overview-search">
         <h3 id="wf-overview-search" className="wf-study__h">
