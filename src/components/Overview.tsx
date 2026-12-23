@@ -265,7 +265,7 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
             </div>
             <div className="stat">
               <strong>{STUDY_MODULES.length}</strong>
-              <span>{t('progression.modules')}</span>
+              <span>{t('overview.statModules')}</span>
             </div>
           </div>
 
