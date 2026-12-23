@@ -295,6 +295,7 @@ export default function App() {
         brand={{
           mark: <FangMark />,
           title: 'Hexsmith',
+          href: '#/overview',
         }}
         items={navItems}
         navVariant="tabs"
