@@ -126,6 +126,16 @@ export function PracticeHub({
         <h1 className="ds-h1">{t('section.practice')}</h1>
         <p className="ds-lead">{t('practice.lead')}</p>
       </header>
+      <div className="eco-stats">
+        <div className="eco-stat">
+          <strong>{groups.reduce((sum, group) => sum + group.entries.length, 0)}</strong>
+          <span>{lang === 'it' ? 'Attività' : 'Activities'}</span>
+        </div>
+        <div className="eco-stat">
+          <strong>{groups.length}</strong>
+          <span>{lang === 'it' ? 'Categorie' : 'Categories'}</span>
+        </div>
+      </div>
       {onCategoryChange && (
         <div
           className="wf-category-switch"
