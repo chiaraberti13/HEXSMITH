@@ -57,6 +57,7 @@ export function StudyGuide({
   const [level, setLevel] = useState<StudyLevel>('base');
   const [openTerm, setOpenTerm] = useState<string | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
+  const [manualQuery, setManualQuery] = useState('');
   const glossaryRef = useRef<HTMLElement>(null);
 
   const module = STUDY_BY_ID.get(moduleId) ?? STUDY_MODULES[0];
@@ -135,14 +136,54 @@ export function StudyGuide({
         <p className="ds-lead">{t('study.intro')}</p>
       </header>
 
-      <section
-        className="wf-panel wf-study__index"
-        aria-label={t('study.modules')}
-      >
+      <div className="eco-stats">
+        {(
+          [
+            [STUDY_MODULES.length, lang === 'it' ? 'Moduli' : 'Modules'],
+            [STUDY_LEVELS.length, lang === 'it' ? 'Livelli per modulo' : 'Levels per module'],
+            [
+              new Set(STUDY_MODULES.map((m) => m.simulationId)).size,
+              lang === 'it' ? 'Simulazioni collegate' : 'Linked simulations',
+            ],
+          ] as [number, string][]
+        ).map(([n, label]) => (
+          <div className="eco-stat" key={label}>
+            <strong>{n}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+
+      <section className="eco-controls">
+        <div className="eco-searchrow">
+          <label>
+            {lang === 'it' ? 'Cerca nel manuale' : 'Search the manual'}
+            <input
+              value={manualQuery}
+              onChange={(e) => setManualQuery(e.target.value)}
+              placeholder={
+                lang === 'it' ? 'Titolo o descrizione…' : 'Title or description…'
+              }
+            />
+          </label>
+        </div>
+      </section>
+
+      <section className="wf-study__index" aria-label={t('study.modules')}>
         <span className="wf-panel__label">{t('study.modules')}</span>
         <p className="wf-detect__hint">{t('study.modules.intro')}</p>
         <ul className="eco-grid wf-study__module-grid">
-          {STUDY_MODULES.map((entry, i) => {
+          {STUDY_MODULES.filter((entry) => {
+            const q = manualQuery.trim().toLowerCase();
+            if (!q) return true;
+            const hay = (
+              translate(lang, `${entry.i18nBase}.title`) +
+              ' ' +
+              translate(lang, `${entry.i18nBase}.summary`)
+            ).toLowerCase();
+            return hay.includes(q);
+          }).map((entry) => {
+            const i = STUDY_MODULES.indexOf(entry);
             const active = entry.id === module.id;
             return (
               <li key={entry.id}>
