@@ -51,7 +51,6 @@ export function EcosystemGlossary({
   focusId,
   description,
   extra,
-  scopeFilter = false,
 }: {
   lang: 'it' | 'en';
   project: string;
@@ -59,7 +58,6 @@ export function EcosystemGlossary({
   focusId?: string | undefined;
   description: string;
   extra?: ReactNode;
-  scopeFilter?: boolean;
 }) {
   const it = lang === 'it';
   const tr = (a: string, b: string) => (it ? a : b);
@@ -67,7 +65,6 @@ export function EcosystemGlossary({
   const [area, setArea] = useState('');
   const [category, setCategory] = useState('');
   const [letter, setLetter] = useState('');
-  const [scope, setScope] = useState('all');
   const [quick, setQuick] = useState('');
   const [view, setView] = useState('terms');
   const [index, setIndex] = useState(0);
@@ -115,12 +112,9 @@ export function EcosystemGlossary({
   ].sort();
   const visible = entries
     .filter((e) => {
-      const hay =
-        scope === 'term'
-          ? e.term + ' ' + (e.expansion ?? '')
-          : scope === 'definition'
-            ? e.definition
-            : [e.term, e.expansion, e.definition, e.tip, e.keywords].join(' ');
+      const hay = [e.term, e.expansion, e.definition, e.tip, e.keywords].join(
+        ' ',
+      );
       return (
         (!query.trim() || fold(hay).includes(fold(query.trim()))) &&
         (!area || e.area === area) &&
@@ -142,7 +136,6 @@ export function EcosystemGlossary({
     setCategory('');
     setLetter('');
     setQuick('');
-    setScope('all');
     document.getElementById(searchId)?.focus();
   };
   const stats = [
@@ -216,14 +209,10 @@ export function EcosystemGlossary({
                 {tr('Cerca un termine', 'Search a term')}
                 <input
                   id={searchId}
-                  aria-label={
-                    scopeFilter
-                      ? tr(
-                          'Cerca termini o definizioni del glossario',
-                          'Search glossary terms or definitions',
-                        )
-                      : undefined
-                  }
+                  aria-label={tr(
+                    'Cerca termini o definizioni del glossario',
+                    'Search glossary terms or definitions',
+                  )}
                   aria-describedby={statusId}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -245,40 +234,27 @@ export function EcosystemGlossary({
                   ×
                 </button>
               )}
-              {scopeFilter && (
-                <label>
-                  {tr('Cerca in', 'Search in')}
-                  <select
-                    value={scope}
-                    onChange={(e) => setScope(e.target.value)}
-                  >
-                    <option value="all">
-                      {tr('Termini e definizioni', 'Terms and definitions')}
-                    </option>
-                    <option value="term">
-                      {tr('Solo termini', 'Terms only')}
-                    </option>
-                    <option value="definition">
-                      {tr('Solo definizioni', 'Definitions only')}
-                    </option>
-                  </select>
-                </label>
-              )}
-              <button
-                className="ds-btn"
-                disabled={
-                  !query &&
-                  !area &&
-                  !category &&
-                  !letter &&
-                  !quick &&
-                  scope === 'all'
-                }
-                onClick={reset}
-              >
-                {tr('Azzera filtri', 'Reset filters')}
-              </button>
             </div>
+            <div className="eco-searchmeta">
+              <span id={statusId} className="eco-count" role="status">
+                {visible.length
+                  ? visible.length +
+                    ' ' +
+                    tr('di', 'of') +
+                    ' ' +
+                    entries.length +
+                    ' ' +
+                    tr('termini', 'terms')
+                  : tr('Nessun termine trovato.', 'No terms found.')}
+              </span>
+              {(query || area || category || letter || quick) && (
+                <button className="ds-btn ds-btn--sm" onClick={reset}>
+                  {tr('Azzera filtri', 'Reset filters')}
+                </button>
+              )}
+            </div>
+          </section>
+          <section className="eco-controls">
             {areas.length > 0 && (
               <div
                 className="eco-filtergroup"
@@ -386,17 +362,6 @@ export function EcosystemGlossary({
               ))}
             </div>
           </section>
-          <p id={statusId} className="eco-count" role="status">
-            {visible.length
-              ? visible.length +
-                ' ' +
-                tr('di', 'of') +
-                ' ' +
-                entries.length +
-                ' ' +
-                tr('termini', 'terms')
-              : tr('Nessun termine trovato.', 'No terms found.')}
-          </p>
           {extra}
           <div className="eco-grid">
             {visible.map((e) => (
