@@ -25,7 +25,6 @@ import { RegexTester } from './components/RegexTester.tsx';
 import { SimulationExplorer } from './components/SimulationExplorer.tsx';
 import { StudyGuide } from './components/StudyGuide.tsx';
 import { Overview } from './components/Overview.tsx';
-import { PageHeader } from './components/PageHeader.tsx';
 import { GlossaryPage } from './components/GlossaryPage.tsx';
 import { HmacLab } from './components/HmacLab.tsx';
 import { VirtualTerminal } from './components/VirtualTerminal.tsx';
@@ -436,11 +435,11 @@ export default function App() {
               {(section === 'labs' || section === 'simulations') &&
                 practiceHeader}
               {section === 'assessment' && (
-                <PageHeader
-                  eyebrow={t('overview.eyebrow')}
-                  title={t(`section.${section}`)}
-                  subtitle={hint}
-                />
+                <header className="eco-assessment-head intro">
+                  <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
+                  <h1 className="ds-h1">{t(`section.${section}`)}</h1>
+                  {hint ? <p className="ds-lead">{hint}</p> : null}
+                </header>
               )}
 
               {section === 'overview' && (
