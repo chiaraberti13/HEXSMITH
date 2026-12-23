@@ -16,7 +16,8 @@ describe('GlossaryPage – ecosystem catalog',()=>{
  });
  it('filters by category, letters and query; resets all filters',()=>{
   const {container}=render(<GlossaryPage lang="it" onNavigate={vi.fn()}/>);
-  fireEvent.change(screen.getByLabelText('Categoria'),{target:{value:t('glossary.cat.csp')}});
+  const catGroup=screen.getByRole('group',{name:'Filtra per categoria'});
+  fireEvent.click(within(catGroup).getByRole('button',{name:(n:string)=>n.startsWith(t('glossary.cat.csp'))}));
   expect(container.querySelectorAll('.eco-card').length).toBe(GLOSSARY.filter(e=>e.category==='csp').length);
   fireEvent.click(screen.getByRole('button',{name:'Azzera filtri'}));
   const index=screen.getByRole('group',{name:'Indice alfabetico'});
