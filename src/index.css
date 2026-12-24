@@ -2497,6 +2497,16 @@ button.wf-glossary__index-link:focus-visible {
   padding: 0;
   display: grid;
   gap: var(--ds-space-3);
+  /* Tile the stage cards in a two-column grid like the OSI curriculum domain
+     grid, instead of a full-width vertical stack. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+@media (max-width: 48rem) {
+  .wf-progression {
+    grid-template-columns: 1fr;
+  }
 }
 
 .wf-progression__stage {
