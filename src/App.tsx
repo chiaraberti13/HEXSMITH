@@ -126,9 +126,7 @@ export default function App() {
   const [toolTab, setToolTab] = useState<ToolTab>(() => toolOf(route.item));
   const [wizardOpen, setWizardOpen] = useState(false);
   const [practiceQuery, setPracticeQuery] = useState('');
-  const [onboardingOpen, setOnboardingOpen] = useState(
-    !onboardingSeen && route.section === 'overview',
-  );
+  const [onboardingOpen, setOnboardingOpen] = useState(!onboardingSeen);
   const [xssContextId, setXssContextId] = useState(FIRST_CONTEXT_ID);
   const [packId, setPackId] = useState(FIRST_PACK_ID);
 
