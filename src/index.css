@@ -2500,7 +2500,9 @@ button.wf-glossary__index-link:focus-visible {
   /* Tile the stage cards in a two-column grid like the OSI curriculum domain
      grid, instead of a full-width vertical stack. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  /* Equal-height cards per row so the grid stays geometric even when stages
+     carry a different number of module/lab chips. */
+  align-items: stretch;
 }
 
 @media (max-width: 48rem) {
