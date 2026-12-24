@@ -1020,6 +1020,13 @@ body {
   font-size: 0.92rem;
   line-height: 1.4;
 }
+.wf-study__module-open {
+  margin-top: auto;
+  padding-top: 0.2rem;
+  color: var(--ds-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
 .wf-study__module-tags {
   display: flex;
   flex-wrap: wrap;

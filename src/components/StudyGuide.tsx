@@ -209,6 +209,9 @@ export function StudyGuide({
                   <span className="wf-study__module-sum">
                     {translate(lang, `${entry.i18nBase}.summary`)}
                   </span>
+                  <span className="wf-study__module-open" aria-hidden="true">
+                    {lang === 'it' ? 'Apri →' : 'Open →'}
+                  </span>
                 </button>
               </li>
             );
