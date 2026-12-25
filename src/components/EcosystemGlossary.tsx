@@ -83,7 +83,10 @@ export function EcosystemGlossary({
     }
   });
   const searchId = useId(),
-    statusId = useId();
+    statusId = useId(),
+    tabTermsId = useId(),
+    tabDrillId = useId(),
+    panelId = useId();
   useEffect(() => {
     try {
       localStorage.setItem(project + '.glossary.saved', JSON.stringify(saved));
@@ -156,19 +159,33 @@ export function EcosystemGlossary({
         className="eco-tabs"
         role="tablist"
         aria-label={tr('Modalità glossario', 'Glossary mode')}
+        onKeyDown={(e) => {
+          if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+          e.preventDefault();
+          const next = e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'Home' ? 'terms' : 'drill';
+          if (next === 'drill' && !acronyms.length) return;
+          setView(next);
+          requestAnimationFrame(() => document.getElementById(next === 'terms' ? tabTermsId : tabDrillId)?.focus());
+        }}
       >
         <button
+          id={tabTermsId}
           className="ds-btn"
           role="tab"
           aria-selected={view === 'terms'}
+          aria-controls={panelId}
+          tabIndex={view === 'terms' ? 0 : -1}
           onClick={() => setView('terms')}
         >
           {tr('Glossario termini', 'Glossary terms')}
         </button>
         <button
+          id={tabDrillId}
           className="ds-btn"
           role="tab"
           aria-selected={view === 'drill'}
+          aria-controls={panelId}
+          tabIndex={view === 'drill' ? 0 : -1}
           disabled={!acronyms.length}
           onClick={() => setView('drill')}
         >
@@ -201,6 +218,7 @@ export function EcosystemGlossary({
           </div>
         ))}
       </div>
+      <div role="tabpanel" id={panelId} tabIndex={-1} aria-labelledby={view === 'terms' ? tabTermsId : tabDrillId}>
       {view === 'terms' ? (
         <>
           <section className="eco-controls">
@@ -524,6 +542,7 @@ export function EcosystemGlossary({
           </div>
         )
       )}
+      </div>
     </section>
   );
 }
