@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   SIMULATION_BY_ID,
   SIMULATIONS,
@@ -109,6 +109,9 @@ export function SimulationExplorer({
   const [runParams, setRunParams] = useState<Record<string, unknown>>(() =>
     initialCase ? caseParams(initialCase) : {},
   );
+  // Holds whether the draft has unsaved edits, so an effect can read it without
+  // re-running on every keystroke (that would swap the case away after a run).
+  const dirtyRef = useRef(false);
 
   // Carica un caso: aggiorna sia il draft modificabile sia lo snapshot eseguito.
   const applyCase = useCallback((simCase: SimulationCase) => {
@@ -143,8 +146,11 @@ export function SimulationExplorer({
     [scenario, difficulty, verdict],
   );
 
-  // Se i filtri nascondono il caso attivo, carica il primo caso visibile.
+  // Se i filtri nascondono il caso attivo, carica il primo caso visibile — ma solo
+  // se non ci sono modifiche non salvate: in tal caso il filtro nasconde la voce dal
+  // selettore e il banco resta operativo sul draft corrente, senza perderlo.
   useEffect(() => {
+    if (dirtyRef.current) return;
     if (filtered.length > 0 && !filtered.some((c) => c.id === activeCaseId)) {
       const first = filtered[0];
       if (first) applyCase(first);
@@ -165,6 +171,8 @@ export function SimulationExplorer({
   const dirty =
     draftInput !== runInput ||
     JSON.stringify(draftParams) !== JSON.stringify(runParams);
+  // Keep the ref in step so the filter effect can protect unsaved edits.
+  dirtyRef.current = dirty;
   // La spiegazione guidata vale solo se l'output eseguito è quello del preset.
   const executedPreset =
     !!activeCase &&
