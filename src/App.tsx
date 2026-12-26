@@ -563,18 +563,14 @@ export default function App() {
           )}
         </main>
 
-        <footer className="wf-footer">
-          <p className="wf-footer__disclaimer">{t('app.footerDisclaimer')}</p>
-          <p className="wf-footer__author">
-            {t('app.builtBy')} ·{' '}
-            <a
-              href="https://github.com/chiaraberti13/hexsmith"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-          </p>
+        <footer className="eco-footer">
+          <p className="eco-footer-note">{lang === 'it'
+            ? 'Strumento didattico · Dati sintetici · Nessuna azione reale o di rete · I progressi restano in questo browser · Non è una certificazione.'
+            : 'Educational tool · Synthetic data · No real or network actions · Progress stays in this browser · Not a certification.'}</p>
+          <div className="eco-footer-meta">
+            <span>{lang === 'it' ? 'Costruito da Chiara Berti © 2026 · ' : 'Built by Chiara Berti © 2026 · '}<a href="https://github.com/chiaraberti13/HEXSMITH" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+            <span>{lang === 'it' ? 'Licenza GPL-3.0' : 'GPL-3.0 license'} · <a href="https://github.com/chiaraberti13/HEXSMITH/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a></span>
+          </div>
         </footer>
 
         {wizardOpen && (
