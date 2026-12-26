@@ -150,7 +150,7 @@ test('glossary: a search with no match shows the coherent empty state', async ({
 }) => {
   await page.goto('/#/glossary');
   await page.getByLabel('Cerca un termine').fill('zzzz-nessun-termine');
-  const empty = page.locator('.wf-empty');
+  const empty = page.locator('.eco-empty');
   await expect(empty).toBeVisible();
   await expect(empty).toContainText('Nessun termine trovato');
   // The guided hint tells the user what to try next, not just that it is empty.

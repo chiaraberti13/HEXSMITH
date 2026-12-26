@@ -249,10 +249,6 @@ export function EcosystemGlossary({
                   {tr('Cerca un termine', 'Search a term')}
                   <input
                     id={searchId}
-                    aria-label={tr(
-                      'Cerca termini o definizioni del glossario',
-                      'Search glossary terms or definitions',
-                    )}
                     aria-describedby={statusId}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
@@ -525,10 +521,10 @@ export function EcosystemGlossary({
               ))}
             </div>
             {!visible.length && (
-              <p>
+              <p className="eco-empty" role="status">
                 {tr(
-                  'Nessun termine corrisponde alla ricerca.',
-                  'No term matches the search.',
+                  'Nessun termine trovato. Cambia la ricerca o azzera i filtri.',
+                  'No term found. Change the search or clear the filters.',
                 )}
               </p>
             )}
