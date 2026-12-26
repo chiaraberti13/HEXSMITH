@@ -58,7 +58,9 @@ test('dashboard routes to each practice area and a lab can be changed without re
   await page.getByRole('button', { name: /Trasforma/ }).click();
   await page.getByRole('button', { name: 'Dashboard', exact: true }).click();
   await expect(page).toHaveURL(/#\/overview$/);
-  await expect(page.locator('.wf-overview-stats progress')).toHaveCount(1);
+  // The dashboard was redesigned: the overview now shows a row of stat tiles
+  // (no <progress>). Assert the stats rendered after the round-trip navigation.
+  await expect(page.locator('.wf-overview .stats .stat')).toHaveCount(4);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
