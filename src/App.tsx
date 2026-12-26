@@ -126,7 +126,12 @@ export default function App() {
   const [toolTab, setToolTab] = useState<ToolTab>(() => toolOf(route.item));
   const [wizardOpen, setWizardOpen] = useState(false);
   const [practiceQuery, setPracticeQuery] = useState('');
-  const [onboardingOpen, setOnboardingOpen] = useState(!onboardingSeen);
+  // Auto-open onboarding only on the home route; a deep link (practice, a
+  // simulation, a lab) must not be blocked by the modal. The Help button still
+  // opens it anywhere.
+  const [onboardingOpen, setOnboardingOpen] = useState(
+    !onboardingSeen && route.section === 'overview',
+  );
   const [xssContextId, setXssContextId] = useState(FIRST_CONTEXT_ID);
   const [packId, setPackId] = useState(FIRST_PACK_ID);
 
