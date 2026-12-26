@@ -1,6 +1,6 @@
 import { EcosystemQuestionNav } from './EcosystemQuestionNav';
 import '../ecosystem-layout.css';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ASSESSMENT_ITEMS,
   ASSESSMENT_OPTIONS,
@@ -45,6 +45,19 @@ export function AssessmentView({
   const [all, setAll] = useState(false);
   const current = Math.min(index, Math.max(0, items.length - 1));
   const wrong = items.filter((item) => assessment[item.id]?.correct === false);
+  const pendingFocus = useRef(false);
+  // Move focus to the exercise the learner navigated to, so keyboard and screen-reader
+  // users land on the new question. Only on explicit navigation, never on first render
+  // or when switching view mode, so it does not fight their place.
+  useEffect(() => {
+    if (!pendingFocus.current || all) {
+      pendingFocus.current = false;
+      return;
+    }
+    pendingFocus.current = false;
+    const target = items[current];
+    if (target) document.getElementById(`wf-assess-sec-${target.id}`)?.focus();
+  }, [current, all, items]);
 
   function submit(item: AssessmentItem) {
     const choice = picked[item.id];
@@ -101,7 +114,10 @@ export function AssessmentView({
         lang={lang}
         count={items.length}
         index={current}
-        onChange={setIndex}
+        onChange={(i) => {
+          pendingFocus.current = true;
+          setIndex(i);
+        }}
         all={all}
         onAllChange={setAll}
         answered={summary.answered}
@@ -114,6 +130,8 @@ export function AssessmentView({
         return (
           <section
             key={item.id}
+            id={`wf-assess-sec-${item.id}`}
+            tabIndex={-1}
             className="wf-panel wf-assess__item eco-question-card"
             hidden={!all && n !== current}
             aria-labelledby={`wf-assess-q-${item.id}`}
