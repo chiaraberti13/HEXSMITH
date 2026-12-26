@@ -3566,3 +3566,15 @@ button.wf-flow-node:hover {
   color: var(--wf-muted);
   font-size: var(--ds-text-sm);
 }
+
+/* Re-audit 2026-12-26 (QA-01): no horizontal overflow in the lab workspaces at
+   320/390px. WebKit sizes flex/grid items and <select> to their widest content
+   unless told to shrink, so constrain the workbench columns, the lab picker and
+   the choice/text controls to the available width. */
+.wf-workbench__io > * { min-width: 0; }
+.wf-panel { min-width: 0; }
+.wf-select--compact { max-width: 100%; }
+.wf-input-text { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.wf-workspace-picker { display: grid; gap: 4px; min-width: 0; max-width: 100%; }
+.wf-workspace-picker select,
+.wf-workspace-picker .ds-select { max-width: 100%; min-width: 0; }
