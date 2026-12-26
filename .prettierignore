@@ -18,3 +18,7 @@ src/ds/
 public/ds-theme-init.js
 scripts/ds-sync.mjs
 scripts/ds-contrast.mjs
+
+# Shared, byte-identical layout artifacts (formatted canonically, checksummed)
+src/ecosystem-layout.css
+src/studio.css

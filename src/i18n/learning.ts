@@ -2092,7 +2092,8 @@ export const learningEn: Catalog = {
   'overview.start.cta': 'Continue with the manual',
   'overview.start.word': 'Step',
   'overview.start.studia.name': 'Study',
-  'overview.start.studia.body': 'Read the first module and follow its examples.',
+  'overview.start.studia.body':
+    'Read the first module and follow its examples.',
   'overview.start.studia.cta': 'Open the guide',
   'overview.start.sperimenta.name': 'Experiment',
   'overview.start.sperimenta.body': 'Try the tools and the labs.',

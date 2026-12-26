@@ -128,7 +128,9 @@ export function PracticeHub({
       </header>
       <div className="eco-stats">
         <div className="eco-stat">
-          <strong>{groups.reduce((sum, group) => sum + group.entries.length, 0)}</strong>
+          <strong>
+            {groups.reduce((sum, group) => sum + group.entries.length, 0)}
+          </strong>
           <span>{lang === 'it' ? 'Attività' : 'Activities'}</span>
         </div>
         <div className="eco-stat">

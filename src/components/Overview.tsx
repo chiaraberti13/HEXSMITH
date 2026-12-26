@@ -188,7 +188,11 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
               </h1>
               <p>{t('overview.subtitle')}</p>
               <div className="actions">
-                <button type="button" className="st-btn primary" onClick={startPath}>
+                <button
+                  type="button"
+                  className="st-btn primary"
+                  onClick={startPath}
+                >
                   <Play aria-hidden="true" />
                   {t('overview.hero.ctaPrimary')}
                 </button>
@@ -235,11 +239,17 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
                 {flow[step]?.caption ?? ''}
               </div>
               <div className="line" aria-hidden="true">
-                <span style={{ width: `${((step + 1) * 100) / flow.length}%` }} />
+                <span
+                  style={{ width: `${((step + 1) * 100) / flow.length}%` }}
+                />
               </div>
               <div className="flow-bottom">
                 <button type="button" className="st-btn" onClick={playFlow}>
-                  {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                  {playing ? (
+                    <Pause aria-hidden="true" />
+                  ) : (
+                    <Play aria-hidden="true" />
+                  )}
                   {playing ? tr('Pausa', 'Pause') : tr('Riproduci', 'Play')}
                 </button>
                 <button type="button" className="st-btn" onClick={advanceFlow}>
@@ -260,7 +270,9 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
               <span>{t('section.labs')}</span>
             </div>
             <div className="stat">
-              <strong>{SIMULATIONS.reduce((n, item) => n + item.cases.length, 0)}</strong>
+              <strong>
+                {SIMULATIONS.reduce((n, item) => n + item.cases.length, 0)}
+              </strong>
               <span>{t('overview.simCases')}</span>
             </div>
             <div className="stat">
@@ -271,7 +283,12 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
 
           <div className="sectionhead">
             <h2 id="wf-overview-how">{t('overview.how.title')}</h2>
-            <span>{tr('Teoria → esperienza → verifica', 'Theory → experience → assessment')}</span>
+            <span>
+              {tr(
+                'Teoria → esperienza → verifica',
+                'Theory → experience → assessment',
+              )}
+            </span>
           </div>
           <div className="cardgrid">
             {HOW_CARDS.map((card, i) => {

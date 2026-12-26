@@ -97,7 +97,15 @@ export function AssessmentView({
         </p>
       </section>
 
-      <EcosystemQuestionNav lang={lang} count={items.length} index={current} onChange={setIndex} all={all} onAllChange={setAll} answered={summary.answered}/>
+      <EcosystemQuestionNav
+        lang={lang}
+        count={items.length}
+        index={current}
+        onChange={setIndex}
+        all={all}
+        onAllChange={setAll}
+        answered={summary.answered}
+      />
       {items.map((item, n) => {
         const shown = revealed[item.id] === true;
         const choice = picked[item.id];

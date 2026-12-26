@@ -140,7 +140,10 @@ export function StudyGuide({
         {(
           [
             [STUDY_MODULES.length, lang === 'it' ? 'Moduli' : 'Modules'],
-            [STUDY_LEVELS.length, lang === 'it' ? 'Livelli per modulo' : 'Levels per module'],
+            [
+              STUDY_LEVELS.length,
+              lang === 'it' ? 'Livelli per modulo' : 'Levels per module',
+            ],
             [
               new Set(STUDY_MODULES.map((m) => m.simulationId)).size,
               lang === 'it' ? 'Simulazioni collegate' : 'Linked simulations',
@@ -162,7 +165,9 @@ export function StudyGuide({
               value={manualQuery}
               onChange={(e) => setManualQuery(e.target.value)}
               placeholder={
-                lang === 'it' ? 'Titolo o descrizione…' : 'Title or description…'
+                lang === 'it'
+                  ? 'Titolo o descrizione…'
+                  : 'Title or description…'
               }
             />
           </label>
@@ -220,9 +225,7 @@ export function StudyGuide({
       </section>
 
       <section className="wf-panel wf-study__controls">
-        <h2 className="ds-h2 wf-study__current">
-          {t(`${base}.title`)}
-        </h2>
+        <h2 className="ds-h2 wf-study__current">{t(`${base}.title`)}</h2>
         <p className="wf-op__description">{t(`${base}.summary`)}</p>
 
         <div className="wf-study__meta">

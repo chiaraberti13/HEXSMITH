@@ -25,7 +25,8 @@ export function ScrollDock({ lang }: { lang: Lang }) {
     window.addEventListener('resize', update, { passive: true });
     // ResizeObserver catches content growth after a route change with no scroll;
     // guard it for environments (e.g. jsdom) that do not provide it.
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
     ro?.observe(document.documentElement);
     return () => {
       window.removeEventListener('scroll', update);
@@ -34,7 +35,11 @@ export function ScrollDock({ lang }: { lang: Lang }) {
     };
   }, []);
   if (!canUp && !canDown) return null;
-  const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const behavior: ScrollBehavior = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches
+    ? 'auto'
+    : 'smooth';
   const topLabel = translate(lang, 'scroll.top');
   const bottomLabel = translate(lang, 'scroll.bottom');
   return (
@@ -56,7 +61,12 @@ export function ScrollDock({ lang }: { lang: Lang }) {
           className="ds-btn ds-btn-primary scroll-dock-btn"
           aria-label={bottomLabel}
           title={bottomLabel}
-          onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior })}
+          onClick={() =>
+            window.scrollTo({
+              top: document.documentElement.scrollHeight,
+              behavior,
+            })
+          }
         >
           <ArrowDown aria-hidden="true" size={20} />
         </button>
