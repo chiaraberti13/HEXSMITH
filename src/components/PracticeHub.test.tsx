@@ -5,20 +5,29 @@ import { PracticeHub } from './PracticeHub.tsx';
 import { LABS } from '../content/labs.ts';
 import { TOOL_TABS } from '../navigation.ts';
 import { SIMULATIONS } from '../content/simulations.ts';
+import type { ProgressionStage } from '../content/progression.ts';
 
 describe('PracticeHub', () => {
   it('only shows the selected category; selecting a different category requests a route change', () => {
     const onCategoryChange = vi.fn();
-    const { container } = render(
-      <PracticeHub
-        lang="en"
-        category="labs"
-        onOpen={vi.fn()}
-        query=""
-        onQueryChange={vi.fn()}
-        onCategoryChange={onCategoryChange}
-      />,
-    );
+    // The stage filter is controlled by the parent (so it survives returning from a
+    // lab); drive it here with local state, as the app does.
+    function Harness() {
+      const [stage, setStage] = useState<ProgressionStage | 'all'>('all');
+      return (
+        <PracticeHub
+          lang="en"
+          category="labs"
+          onOpen={vi.fn()}
+          query=""
+          onQueryChange={vi.fn()}
+          onCategoryChange={onCategoryChange}
+          stage={stage}
+          onStageChange={setStage}
+        />
+      );
+    }
+    const { container } = render(<Harness />);
     expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(
       LABS.length,
     );

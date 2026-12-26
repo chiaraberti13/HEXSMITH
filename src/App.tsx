@@ -41,6 +41,7 @@ import { HttpLab } from './components/HttpLab.tsx';
 import { CookieLab } from './components/CookieLab.tsx';
 import { AssessmentView } from './components/AssessmentView.tsx';
 import { PracticeHub } from './components/PracticeHub.tsx';
+import type { ProgressionStage } from './content/progression.ts';
 import { SubPanel, SubTabs } from './components/SubTabs.tsx';
 import { SIMULATIONS } from './content/simulations.ts';
 import { LABS } from './content/labs.ts';
@@ -126,6 +127,10 @@ export default function App() {
   const [toolTab, setToolTab] = useState<ToolTab>(() => toolOf(route.item));
   const [wizardOpen, setWizardOpen] = useState(false);
   const [practiceQuery, setPracticeQuery] = useState('');
+  // Held here so the Practice stage filter survives returning from a lab or simulation.
+  const [practiceStage, setPracticeStage] = useState<ProgressionStage | 'all'>(
+    'all',
+  );
   // Auto-open onboarding only on the home route; a deep link (practice, a
   // simulation, a lab) must not be blocked by the modal. The Help button still
   // opens it anywhere.
@@ -464,6 +469,8 @@ export default function App() {
                   }
                   query={practiceQuery}
                   onQueryChange={setPracticeQuery}
+                  stage={practiceStage}
+                  onStageChange={setPracticeStage}
                 />
               )}
 

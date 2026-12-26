@@ -11,7 +11,6 @@ import {
   type ProgressionStage,
 } from '../content/progression.ts';
 import { normalizeText } from '../lib/search.ts';
-import { useState } from 'react';
 
 interface PracticeHubProps {
   lang: Lang;
@@ -19,6 +18,9 @@ interface PracticeHubProps {
   category?: PracticeCategory | undefined;
   onCategoryChange?: (category?: PracticeCategory) => void;
   onQueryChange: (value: string) => void;
+  /** Filtro per tappa, tenuto nel parent così sopravvive al ritorno dalla Pratica. */
+  stage?: ProgressionStage | 'all';
+  onStageChange?: (stage: ProgressionStage | 'all') => void;
   /** Apre l'elemento della Pratica a pieno schermo (rotte storiche tools/labs/simulations). */
   onOpen: (route: Route) => void;
 }
@@ -51,10 +53,10 @@ export function PracticeHub({
   onQueryChange,
   category,
   onCategoryChange,
+  stage = 'all',
+  onStageChange,
 }: PracticeHubProps) {
   const t = (key: string) => translate(lang, key);
-
-  const [stage, setStage] = useState<ProgressionStage | 'all'>('all');
   const groups: readonly Group[] = [
     {
       key: 'tools',
@@ -149,7 +151,7 @@ export function PracticeHub({
             className="ds-btn"
             aria-pressed={!category}
             onClick={() => {
-              setStage('all');
+              onStageChange?.('all');
               onCategoryChange();
             }}
           >
@@ -164,7 +166,7 @@ export function PracticeHub({
                 className="ds-btn wf-category-button"
                 aria-pressed={category === group.key}
                 onClick={() => {
-                  setStage('all');
+                  onStageChange?.('all');
                   onCategoryChange(group.key);
                 }}
               >
@@ -200,7 +202,7 @@ export function PracticeHub({
               className="ds-select"
               value={stage}
               onChange={(event) =>
-                setStage(event.target.value as ProgressionStage | 'all')
+                onStageChange?.(event.target.value as ProgressionStage | 'all')
               }
             >
               <option value="all">{t('practice.allStages')}</option>
