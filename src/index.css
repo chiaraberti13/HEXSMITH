@@ -2737,7 +2737,8 @@ button.wf-glossary__index-link:focus-visible {
 }
 .wf-practice__grouptitle {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 .wf-practice__groupdesc {
   margin: 0;
