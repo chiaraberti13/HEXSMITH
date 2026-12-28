@@ -59,7 +59,7 @@ body {
   color: var(--wf-fg);
   font-family: var(--wf-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: var(--ds-leading-normal);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
