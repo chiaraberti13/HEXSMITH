@@ -177,4 +177,9 @@
    footer-to-content spacing consistent with the rest of the ecosystem). */
 .wf-app > .eco-footer {
   margin-top: 0;
+  /* The .wf-app column is already inset by its own padding; the shared footer's
+     horizontal padding would add a second inset, pushing the footer text ~20px
+     right of the content above. Drop it so the footer lines up with the blocks. */
+  padding-left: 0;
+  padding-right: 0;
 }
