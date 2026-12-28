@@ -171,3 +171,10 @@
     display: none;
   }
 }
+
+/* The .wf-app column already provides a gap before the footer; the shared
+   .eco-footer margin-top would add a second gap, so drop it here (keeps the
+   footer-to-content spacing consistent with the rest of the ecosystem). */
+.wf-app > .eco-footer {
+  margin-top: 0;
+}
