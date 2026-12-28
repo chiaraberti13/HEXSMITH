@@ -1138,7 +1138,7 @@ body {
 
 .wf-study__h {
   margin: 0 0 0.35rem;
-  font-size: 16px;
+  font-size: 1.1rem;
   color: var(--wf-fg);
 }
 
@@ -2546,7 +2546,7 @@ button.wf-glossary__index-link:focus-visible {
 
 .wf-progression__name {
   margin: 0;
-  font-size: var(--ds-text-base, 1rem);
+  font-size: 1.04rem;
 }
 
 .wf-progression__desc {
@@ -3571,10 +3571,29 @@ button.wf-flow-node:hover {
    320/390px. WebKit sizes flex/grid items and <select> to their widest content
    unless told to shrink, so constrain the workbench columns, the lab picker and
    the choice/text controls to the available width. */
-.wf-workbench__io > * { min-width: 0; }
-.wf-panel { min-width: 0; }
-.wf-select--compact { max-width: 100%; }
-.wf-input-text { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
-.wf-workspace-picker { display: grid; gap: 4px; min-width: 0; max-width: 100%; }
+.wf-workbench__io > * {
+  min-width: 0;
+}
+.wf-panel {
+  min-width: 0;
+}
+.wf-select--compact {
+  max-width: 100%;
+}
+.wf-input-text {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.wf-workspace-picker {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
 .wf-workspace-picker select,
-.wf-workspace-picker .ds-select { max-width: 100%; min-width: 0; }
+.wf-workspace-picker .ds-select {
+  max-width: 100%;
+  min-width: 0;
+}
