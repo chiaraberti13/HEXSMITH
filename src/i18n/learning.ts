@@ -698,6 +698,18 @@ export const learningIt: Catalog = {
   'section.labs': 'Laboratori',
   'section.simulations': 'Simulazioni',
   'section.glossary': 'Glossario',
+  'overview.how.practice.desc':
+    'Strumenti locali, laboratori interattivi e simulazioni su evidenze.',
+  'overview.how.glossary.desc': 'Cerca i concetti e torna ai moduli collegati.',
+  'overview.progress.title': 'I tuoi progressi nella verifica',
+  'overview.progress.attempted': 'Quesiti affrontati',
+  'overview.progress.correct': 'Ultimi esiti corretti',
+  'overview.progress.resume': 'Apri il prossimo modulo da verificare',
+  'overview.progress.review': 'Rivedi la verifica',
+  'practice.recommended': 'Attività consigliata',
+  'practice.recommended.desc':
+    'Inizia dalle trasformazioni e confronta i dati di ingresso e di uscita, poi passa ai laboratori.',
+  'practice.reset': 'Azzera filtri',
   'section.assessment': 'Verifica',
   'practice.lead':
     'Seleziona un’area, cerca un’attività e aprila direttamente. Strumenti locali, laboratori interattivi e simulazioni su dati sintetici.',
@@ -1999,6 +2011,19 @@ export const learningEn: Catalog = {
   'section.labs': 'Labs',
   'section.simulations': 'Simulations',
   'section.glossary': 'Glossary',
+  'overview.how.practice.desc':
+    'Local tools, interactive labs and evidence-based simulations.',
+  'overview.how.glossary.desc':
+    'Find concepts and return to their related modules.',
+  'overview.progress.title': 'Your assessment progress',
+  'overview.progress.attempted': 'Questions attempted',
+  'overview.progress.correct': 'Latest correct results',
+  'overview.progress.resume': 'Open the next module to assess',
+  'overview.progress.review': 'Review assessment',
+  'practice.recommended': 'Recommended activity',
+  'practice.recommended.desc':
+    'Start with transformations and compare input and output data, then move to the labs.',
+  'practice.reset': 'Reset filters',
   'section.assessment': 'Assessment',
   'practice.lead':
     'Select an area, search for an activity and open it directly. Local tools, interactive labs and simulations using synthetic data.',

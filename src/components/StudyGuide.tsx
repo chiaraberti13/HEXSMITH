@@ -16,10 +16,13 @@ import { moduleSteps } from '../content/module-path.ts';
 import { translate, type Lang } from '../i18n/index.ts';
 import { ICONS, Icon } from '../ds';
 import { ManualFlow } from './ManualFlow.tsx';
+import { normalizeText } from '../lib/search.ts';
+import { BookOpen, ArrowLeft, ArrowRight } from 'lucide-react';
 
 interface StudyGuideProps {
   lang: Lang;
-  moduleId: string;
+  moduleId?: string | undefined;
+  onBackToCatalog?: () => void;
   onModuleChange: (id: string) => void;
   /** Vai alla simulazione collegata (teoria → pratica). */
   onOpenSimulation: (simulationId: string) => void;
@@ -49,6 +52,7 @@ export function StudyGuide({
   lang,
   moduleId,
   onModuleChange,
+  onBackToCatalog,
   onOpenSimulation,
   onOpenLab,
   onOpenAssessment,
@@ -60,7 +64,7 @@ export function StudyGuide({
   const [manualQuery, setManualQuery] = useState('');
   const glossaryRef = useRef<HTMLElement>(null);
 
-  const module = STUDY_BY_ID.get(moduleId) ?? STUDY_MODULES[0];
+  const module = STUDY_BY_ID.get(moduleId ?? '') ?? STUDY_MODULES[0];
 
   // Cambiando modulo, chiudi il glossario e riporta il percorso all'inizio.
   // La posizione è solo stato di sessione: nessun progresso viene registrato.
@@ -128,298 +132,416 @@ export function StudyGuide({
           level: 'advanced' as const,
         }));
 
-  return (
-    <div className="wf-study">
-      <header className="ds-page-head wf-pagehead">
-        <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
-        <h1 className="ds-h1">{t('study.pageTitle')}</h1>
-        <p className="ds-lead">{t('study.intro')}</p>
-      </header>
+  const visibleModules = STUDY_MODULES.filter((entry) => {
+    const keys = [
+      `${entry.i18nBase}.title`,
+      `${entry.i18nBase}.summary`,
+      ...STUDY_BASE_SECTIONS.map(
+        (section) => `${entry.i18nBase}.base.${section}`,
+      ),
+      ...STUDY_ADV_SECTIONS.map(
+        (section) => `${entry.i18nBase}.advanced.${section}`,
+      ),
+      ...entry.glossary.map((id) => `glossary.${id}.term`),
+    ];
+    const hay = normalizeText(keys.map(t).join(' '));
+    return normalizeText(manualQuery)
+      .split(/\s+/)
+      .filter(Boolean)
+      .every((word) => hay.includes(word));
+  });
+  const index = STUDY_MODULES.indexOf(module);
+  const scrollTo = (id: string) => {
+    const heading = document.getElementById(id);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start' });
+  };
 
-      <div className="eco-stats">
-        {(
-          [
-            [STUDY_MODULES.length, lang === 'it' ? 'Moduli' : 'Modules'],
-            [
-              STUDY_LEVELS.length,
-              lang === 'it' ? 'Livelli per modulo' : 'Levels per module',
-            ],
-            [
-              new Set(STUDY_MODULES.map((m) => m.simulationId)).size,
-              lang === 'it' ? 'Simulazioni collegate' : 'Linked simulations',
-            ],
-          ] as [number, string][]
-        ).map(([n, label]) => (
-          <div className="eco-stat" key={label}>
-            <strong>{n}</strong>
-            <span>{label}</span>
+  if (!moduleId)
+    return (
+      <div className="wf-study">
+        <header className="eco-manual-head">
+          <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
+          <h1>{t('study.pageTitle')}</h1>
+          <p>{t('study.intro')}</p>
+        </header>
+        <div className="eco-stats">
+          <div className="eco-stat">
+            <strong>{STUDY_MODULES.length}</strong>
+            <span>{t('study.modules')}</span>
           </div>
-        ))}
-      </div>
-
-      <section className="eco-controls">
-        <div className="eco-searchrow">
-          <label>
-            {lang === 'it' ? 'Cerca nel manuale' : 'Search the manual'}
-            <input
-              value={manualQuery}
-              onChange={(e) => setManualQuery(e.target.value)}
-              placeholder={
-                lang === 'it'
-                  ? 'Titolo o descrizione…'
-                  : 'Title or description…'
-              }
-            />
-          </label>
+          <div className="eco-stat">
+            <strong>{STUDY_LEVELS.length}</strong>
+            <span>{t('study.levelCount')}</span>
+          </div>
+          <div className="eco-stat">
+            <strong>
+              {new Set(STUDY_MODULES.map((m) => m.simulationId)).size}
+            </strong>
+            <span>{t('study.simCount')}</span>
+          </div>
         </div>
-      </section>
-
-      <section className="wf-study__index" aria-label={t('study.modules')}>
-        <span className="wf-panel__label">{t('study.modules')}</span>
-        <p className="wf-detect__hint">{t('study.modules.intro')}</p>
-        <ul className="eco-grid wf-study__module-grid">
-          {STUDY_MODULES.filter((entry) => {
-            const q = manualQuery.trim().toLowerCase();
-            if (!q) return true;
-            const hay = (
-              translate(lang, `${entry.i18nBase}.title`) +
-              ' ' +
-              translate(lang, `${entry.i18nBase}.summary`)
-            ).toLowerCase();
-            return hay.includes(q);
-          }).map((entry) => {
-            const i = STUDY_MODULES.indexOf(entry);
-            const active = entry.id === module.id;
-            return (
+        <section className="eco-controls">
+          <div className="eco-searchrow">
+            <label>
+              {t('study.search')}
+              <input
+                type="search"
+                value={manualQuery}
+                onChange={(e) => setManualQuery(e.target.value)}
+                placeholder={t('study.search.placeholder')}
+              />
+            </label>
+          </div>
+          <div className="eco-searchmeta">
+            <p role="status">
+              {t('study.resultCount')}: {visibleModules.length}/
+              {STUDY_MODULES.length}
+            </p>
+            {manualQuery && (
+              <button
+                className="ds-btn"
+                type="button"
+                onClick={() => setManualQuery('')}
+              >
+                {t('practice.reset')}
+              </button>
+            )}
+          </div>
+        </section>
+        <section aria-label={t('study.modules')}>
+          <h2 className="eco-subhead">{t('study.modules')}</h2>
+          <ul className="eco-manual-grid wf-manual-catalog">
+            {visibleModules.map((entry) => (
               <li key={entry.id}>
                 <button
                   type="button"
-                  className="eco-card wf-study__module-card"
-                  aria-pressed={active}
-                  aria-current={active ? 'true' : undefined}
+                  className="eco-manual-card"
                   onClick={() => onModuleChange(entry.id)}
                 >
-                  <span className="wf-study__module-n" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
+                  <span className="eco-tile" aria-hidden="true">
+                    <BookOpen />
                   </span>
-                  <span className="wf-study__module-title">
-                    {translate(lang, `${entry.i18nBase}.title`)}
-                    {active && (
-                      <span className="ds-sr-only">
-                        {' '}
-                        {t('study.module.current')}
-                      </span>
-                    )}
-                  </span>
-                  <span className="wf-study__module-sum">
-                    {translate(lang, `${entry.i18nBase}.summary`)}
-                  </span>
-                  <span className="wf-study__module-open" aria-hidden="true">
-                    {lang === 'it' ? 'Apri →' : 'Open →'}
+                  <h3>{t(`${entry.i18nBase}.title`)}</h3>
+                  <p>{t(`${entry.i18nBase}.summary`)}</p>
+                  <span>
+                    {t('practice.open')}{' '}
+                    <ArrowRight size={16} aria-hidden="true" />
                   </span>
                 </button>
               </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section className="wf-panel wf-study__controls">
-        <h2 className="ds-h2 wf-study__current">{t(`${base}.title`)}</h2>
-        <p className="wf-op__description">{t(`${base}.summary`)}</p>
-
-        <div className="wf-study__meta">
-          <div
-            className="wf-segmented"
-            role="group"
-            aria-label={t('study.level')}
-          >
-            {STUDY_LEVELS.map((value) => (
-              <button
-                key={value}
-                type="button"
-                className="ds-btn"
-                aria-pressed={level === value}
-                onClick={() => {
-                  setLevel(value);
-                  setStepIndex(value === 'base' ? 0 : 1);
-                }}
-              >
-                {t(`study.level.${value}`)}
-              </button>
             ))}
-          </div>
-          <button
-            type="button"
-            className="ds-btn ds-btn-primary wf-study__lead-action"
-            onClick={() => onOpenSimulation(module.simulationId)}
-          >
-            {t('study.openSim')}
-          </button>
-          {module.labIds.map((labId) => (
-            <button
-              key={labId}
-              type="button"
-              className="ds-btn"
-              aria-label={`${t('study.openLab')}: ${t(`lab.${labId}.title`)}`}
-              onClick={() => onOpenLab(labId)}
-            >
-              {t('study.openLab')}
-            </button>
-          ))}
-          {ASSESSMENT_BY_MODULE.has(module.id) && (
-            <button
-              type="button"
-              className="ds-btn"
-              onClick={() => onOpenAssessment(module.id)}
-            >
-              {t('study.openAssess')}
+          </ul>
+          {visibleModules.length === 0 && <p>{t('search.emptyHint')}</p>}
+        </section>
+      </div>
+    );
+
+  return (
+    <div className="wf-study">
+      <header className="eco-manual-head">
+        <div className="eco-actions">
+          {onBackToCatalog && (
+            <button type="button" className="ds-btn" onClick={onBackToCatalog}>
+              <ArrowLeft size={16} aria-hidden="true" />
+              {t('study.catalog')}
             </button>
           )}
-        </div>
-
-        <div className="wf-study__tools">
-          <span className="wf-panel__label">{t('study.tools')}</span>
-          <span className="wf-sim__badges">
-            {module.toolIds.map((id) => (
-              <span key={id} className="wf-chip">
-                {t(`op.${OPERATION_BY_ID.get(id)?.i18nBase ?? id}.label`)}
-              </span>
-            ))}
+          <span>
+            {t('study.module')} {index + 1}/{STUDY_MODULES.length}
           </span>
         </div>
-      </section>
-
-      <section
-        className="wf-panel wf-study__path"
-        aria-label={t('study.path.title')}
-      >
-        <div className="wf-study__path-head">
-          <span className="wf-panel__label">{t('study.path.title')}</span>
-          <span className="wf-study__path-pos" data-step-total={steps.length}>
-            {translate(lang, 'study.path.position', {
-              n: stepIndex + 1,
-              total: steps.length,
-            })}
-          </span>
-        </div>
-        <p className="wf-detect__hint">{t('study.path.intro')}</p>
-        <ol className="wf-study__path-list">
-          {steps.map((step) => {
-            const state =
-              step.index === stepIndex
-                ? 'current'
-                : step.index < stepIndex
-                  ? 'behind'
-                  : 'ahead';
-            const label =
-              step.kind === 'lab' && step.labId
-                ? `${t('study.path.step.lab')}: ${t(`lab.${step.labId}.title`)}`
-                : t(`study.path.step.${step.kind}`);
-            return (
-              <li
-                key={`${step.kind}-${step.labId ?? step.index}`}
-                className="wf-study__path-item"
-                data-step-state={state}
-              >
-                <button
-                  type="button"
-                  className="ds-btn wf-study__path-btn"
-                  data-step-kind={step.kind}
-                  aria-current={state === 'current' ? 'step' : undefined}
-                  onClick={() => runStep(step.index)}
-                >
-                  <span className="wf-study__path-num" aria-hidden="true">
-                    {step.index + 1}
-                  </span>
-                  <span className="wf-study__path-label">{label}</span>
-                  {state === 'current' && (
-                    <span className="ds-sr-only">
-                      {t('study.path.current')}
-                    </span>
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-        <button
-          type="button"
-          className="ds-btn ds-btn-primary wf-study__path-next"
-          onClick={() => runStep(Math.min(stepIndex + 1, lastStep))}
-          disabled={stepIndex >= lastStep}
+        <p className="ds-eyebrow">{t('study.pageTitle')}</p>
+        <h1>{t(`${base}.title`)}</h1>
+        <p>{t(`${base}.summary`)}</p>
+      </header>
+      <div className="wf-manual-reader">
+        <nav
+          className="eco-controls wf-manual-rail"
+          aria-label={t('study.contents')}
         >
-          {t('study.path.next')}
-          <Icon icon={ICONS.next} size="sm" />
-        </button>
-      </section>
-
-      <ManualFlow key={module.id} moduleId={module.id} lang={lang} />
-
-      <article className="wf-panel wf-study__content">
-        {sections.map(({ section, level: lvl }) => {
-          const key = `${base}.${lvl}.${section}`;
-          const isList = STUDY_LIST_SECTIONS.includes(section);
-          return (
-            <section key={section} className="wf-study__section">
-              <h3 className="wf-study__h">{t(`study.section.${section}`)}</h3>
-              {isList ? <Lines text={t(key)} /> : <p>{t(key)}</p>}
-            </section>
-          );
-        })}
-      </article>
-
-      <section className="wf-panel wf-study__checklist">
-        <h3 className="wf-study__h">{t('study.checklist')}</h3>
-        <div className="wf-study__checklist-grid">
-          {STUDY_CHECKLIST_SECTIONS.map((s) => (
-            <div key={s} className="wf-study__checklist-col">
-              <h4 className="wf-study__h4">{t(`study.checklist.${s}`)}</h4>
-              <Lines text={t(`${base}.checklist.${s}`)} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="wf-panel wf-study__glossary" ref={glossaryRef}>
-        <span className="wf-panel__label">{t('study.glossary')}</span>
-        <p className="wf-detect__hint">{t('study.glossary.intro')}</p>
-        <div className="wf-study__terms">
-          {module.glossary.map((id) => (
+          <h2 className="eco-subhead">{t('study.contents')}</h2>
+          {sections.map(({ section }) => (
             <button
-              key={id}
+              key={section}
               type="button"
-              className="ds-btn ds-btn--sm"
-              aria-expanded={openTerm === id}
-              onClick={() => setOpenTerm((prev) => (prev === id ? null : id))}
+              className="ds-btn"
+              onClick={() => scrollTo(`manual-section-${section}`)}
             >
-              {t(`glossary.${id}.term`)}
+              {t(`study.section.${section}`)}
             </button>
           ))}
-        </div>
-        {openTerm && (
-          <div className="wf-study__def" role="note">
-            <div className="wf-study__def-head">
-              <strong>{t(`glossary.${openTerm}.term`)}</strong>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => scrollTo('manual-diagram')}
+          >
+            {t('study.diagram')}
+          </button>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => scrollTo('manual-checklist')}
+          >
+            {t('study.checklist')}
+          </button>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => scrollTo('manual-glossary')}
+          >
+            {t('study.glossary')}
+          </button>
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => scrollTo('manual-path')}
+          >
+            {t('study.path.title')}
+          </button>
+        </nav>
+        <div className="wf-manual-body">
+          <section className="wf-panel wf-study__controls">
+            <div className="wf-study__meta">
+              <div
+                className="wf-segmented"
+                role="group"
+                aria-label={t('study.level')}
+              >
+                {STUDY_LEVELS.map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className="ds-btn"
+                    aria-pressed={level === value}
+                    onClick={() => {
+                      setLevel(value);
+                      setStepIndex(value === 'base' ? 0 : 1);
+                    }}
+                  >
+                    {t(`study.level.${value}`)}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
-                className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
-                aria-label={t('study.close')}
-                onClick={() => setOpenTerm(null)}
+                className="ds-btn ds-btn-primary wf-study__lead-action"
+                onClick={() => onOpenSimulation(module.simulationId)}
               >
-                <Icon icon={ICONS.close} size="sm" />
+                {t('study.openSim')}
               </button>
+              {module.labIds.map((labId) => (
+                <button
+                  key={labId}
+                  type="button"
+                  className="ds-btn"
+                  aria-label={`${t('study.openLab')}: ${t(`lab.${labId}.title`)}`}
+                  onClick={() => onOpenLab(labId)}
+                >
+                  {t('study.openLab')}
+                </button>
+              ))}
+              {ASSESSMENT_BY_MODULE.has(module.id) && (
+                <button
+                  type="button"
+                  className="ds-btn"
+                  onClick={() => onOpenAssessment(module.id)}
+                >
+                  {t('study.openAssess')}
+                </button>
+              )}
             </div>
-            <p className="wf-study__def-body">
-              {t(`glossary.${openTerm}.def`)}
-            </p>
-          </div>
-        )}
-      </section>
 
-      <p className="wf-sim__note" role="note">
-        {t('study.standardsNote')}
-      </p>
+            <div className="wf-study__tools">
+              <span className="wf-panel__label">{t('study.tools')}</span>
+              <span className="wf-sim__badges">
+                {module.toolIds.map((id) => (
+                  <span key={id} className="wf-chip">
+                    {t(`op.${OPERATION_BY_ID.get(id)?.i18nBase ?? id}.label`)}
+                  </span>
+                ))}
+              </span>
+            </div>
+          </section>
+
+          <article className="wf-panel wf-study__content">
+            {sections.map(({ section, level: lvl }) => {
+              const key = `${base}.${lvl}.${section}`;
+              const isList = STUDY_LIST_SECTIONS.includes(section);
+              return (
+                <section key={section} className="wf-study__section">
+                  <h3
+                    className="wf-study__h"
+                    id={`manual-section-${section}`}
+                    tabIndex={-1}
+                  >
+                    {t(`study.section.${section}`)}
+                  </h3>
+                  {isList ? <Lines text={t(key)} /> : <p>{t(key)}</p>}
+                </section>
+              );
+            })}
+          </article>
+
+          <div id="manual-diagram" tabIndex={-1}>
+            <ManualFlow key={module.id} moduleId={module.id} lang={lang} />
+          </div>
+
+          <section className="wf-panel wf-study__checklist">
+            <h3 className="wf-study__h" id="manual-checklist" tabIndex={-1}>
+              {t('study.checklist')}
+            </h3>
+            <div className="wf-study__checklist-grid">
+              {STUDY_CHECKLIST_SECTIONS.map((s) => (
+                <div key={s} className="wf-study__checklist-col">
+                  <h4 className="wf-study__h4">{t(`study.checklist.${s}`)}</h4>
+                  <Lines text={t(`${base}.checklist.${s}`)} />
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="wf-panel wf-study__glossary" ref={glossaryRef}>
+            <h3 className="wf-study__h" id="manual-glossary" tabIndex={-1}>
+              {t('study.glossary')}
+            </h3>
+            <p className="wf-detect__hint">{t('study.glossary.intro')}</p>
+            <div className="wf-study__terms">
+              {module.glossary.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="ds-btn ds-btn--sm"
+                  aria-expanded={openTerm === id}
+                  onClick={() =>
+                    setOpenTerm((prev) => (prev === id ? null : id))
+                  }
+                >
+                  {t(`glossary.${id}.term`)}
+                </button>
+              ))}
+            </div>
+            {openTerm && (
+              <div className="wf-study__def" role="note">
+                <div className="wf-study__def-head">
+                  <strong>{t(`glossary.${openTerm}.term`)}</strong>
+                  <button
+                    type="button"
+                    className="ds-btn ds-btn-ghost ds-btn--icon ds-btn--sm"
+                    aria-label={t('study.close')}
+                    onClick={() => setOpenTerm(null)}
+                  >
+                    <Icon icon={ICONS.close} size="sm" />
+                  </button>
+                </div>
+                <p className="wf-study__def-body">
+                  {t(`glossary.${openTerm}.def`)}
+                </p>
+              </div>
+            )}
+          </section>
+
+          <section
+            className="wf-panel wf-study__path"
+            aria-label={t('study.path.title')}
+          >
+            <div className="wf-study__path-head">
+              <h2 className="wf-study__h" id="manual-path" tabIndex={-1}>
+                {t('study.path.title')}
+              </h2>
+              <span
+                className="wf-study__path-pos"
+                data-step-total={steps.length}
+              >
+                {translate(lang, 'study.path.position', {
+                  n: stepIndex + 1,
+                  total: steps.length,
+                })}
+              </span>
+            </div>
+            <p className="wf-detect__hint">{t('study.path.intro')}</p>
+            <ol className="wf-study__path-list">
+              {steps.map((step) => {
+                const state =
+                  step.index === stepIndex
+                    ? 'current'
+                    : step.index < stepIndex
+                      ? 'behind'
+                      : 'ahead';
+                const label =
+                  step.kind === 'lab' && step.labId
+                    ? `${t('study.path.step.lab')}: ${t(`lab.${step.labId}.title`)}`
+                    : t(`study.path.step.${step.kind}`);
+                return (
+                  <li
+                    key={`${step.kind}-${step.labId ?? step.index}`}
+                    className="wf-study__path-item"
+                    data-step-state={state}
+                  >
+                    <button
+                      type="button"
+                      className="ds-btn wf-study__path-btn"
+                      data-step-kind={step.kind}
+                      aria-current={state === 'current' ? 'step' : undefined}
+                      onClick={() => runStep(step.index)}
+                    >
+                      <span className="wf-study__path-num" aria-hidden="true">
+                        {step.index + 1}
+                      </span>
+                      <span className="wf-study__path-label">{label}</span>
+                      {state === 'current' && (
+                        <span className="ds-sr-only">
+                          {t('study.path.current')}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <button
+              type="button"
+              className="ds-btn ds-btn-primary wf-study__path-next"
+              onClick={() => runStep(Math.min(stepIndex + 1, lastStep))}
+              disabled={stepIndex >= lastStep}
+            >
+              {t('study.path.next')}
+              <Icon icon={ICONS.next} size="sm" />
+            </button>
+          </section>
+
+          <p className="wf-sim__note" role="note">
+            {t('study.standardsNote')}
+          </p>
+          <nav
+            className="eco-actions wf-manual-pagination"
+            aria-label={t('study.modules')}
+          >
+            {index > 0 && (
+              <button
+                type="button"
+                className="ds-btn"
+                onClick={() => onModuleChange(STUDY_MODULES[index - 1]!.id)}
+              >
+                <ArrowLeft size={16} aria-hidden="true" />
+                {t('study.prev')}:{' '}
+                {t(`${STUDY_MODULES[index - 1]!.i18nBase}.title`)}
+              </button>
+            )}
+            {index < STUDY_MODULES.length - 1 && (
+              <button
+                type="button"
+                className="ds-btn"
+                onClick={() => onModuleChange(STUDY_MODULES[index + 1]!.id)}
+              >
+                {t('study.next')}:{' '}
+                {t(`${STUDY_MODULES[index + 1]!.i18nBase}.title`)}
+                <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            )}
+          </nav>
+        </div>
+      </div>
     </div>
   );
 }

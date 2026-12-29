@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { Overview } from './Overview.tsx';
 import { translate } from '../i18n/index.ts';
 import { PROGRESSION_STAGES, modulesInStage } from '../content/progression.ts';
+import { useAppStore } from '../store.ts';
+import { ASSESSMENT_ITEMS } from '../content/assessment.ts';
 
 const t = (key: string) => translate('it', key);
 
@@ -17,17 +19,42 @@ describe('Overview', () => {
     expect(onNavigate).toHaveBeenCalledWith({ section: 'guide', item: first });
   });
 
-  it('the "how it works" cards navigate to their section', () => {
+  it('offers the four canonical doors with exact destinations', () => {
     const onNavigate = vi.fn();
-    render(<Overview lang="it" onNavigate={onNavigate} />);
-    const card = screen
-      .getByText(t('overview.how.simula.title'))
-      .closest('button');
-    fireEvent.click(card!);
-    expect(onNavigate).toHaveBeenCalledWith({
-      section: 'practice',
-      item: 'simulations',
+    const { container } = render(
+      <Overview lang="it" onNavigate={onNavigate} />,
+    );
+    const cards = container.querySelectorAll('.eco-dashboard-card');
+    const sections = ['guide', 'practice', 'assessment', 'glossary'];
+    expect(cards).toHaveLength(4);
+    cards.forEach((card, i) => {
+      expect(card).toHaveTextContent(t(`section.${sections[i]}`));
+      fireEvent.click(card);
+      expect(onNavigate).toHaveBeenLastCalledWith({ section: sections[i] });
     });
+  });
+
+  it('reports real assessment attempts and selects the next module', () => {
+    const first = ASSESSMENT_ITEMS[0]!;
+    useAppStore.getState().recordAssessment(first.id, true);
+    try {
+      const onNavigate = vi.fn();
+      render(<Overview lang="it" onNavigate={onNavigate} />);
+      const progress = screen.getByRole('progressbar', {
+        name: t('overview.progress.attempted'),
+      });
+      expect(progress).toHaveAttribute('value', '1');
+      expect(progress).toHaveAttribute('max', String(ASSESSMENT_ITEMS.length));
+      fireEvent.click(
+        screen.getByRole('button', { name: t('overview.progress.resume') }),
+      );
+      expect(onNavigate).toHaveBeenLastCalledWith({
+        section: 'assessment',
+        item: ASSESSMENT_ITEMS[1]!.moduleId,
+      });
+    } finally {
+      act(() => useAppStore.getState().resetAssessment());
+    }
   });
 
   it('keeps the honest "planned" note about modules without a lab', () => {

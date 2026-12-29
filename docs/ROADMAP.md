@@ -1079,3 +1079,14 @@ Criteri: nessun dataset o motore modificato, mantenere deep link e preferenze, k
 **READY_TO_CLOSE — priorità alta.** Verifica a esercizio singolo con filtro modulo, indice completo e risposte conservate. Rimossa intestazione duplicata del Glossario. Test mirati PASS (7).
 - Build Vite e typecheck PASS. Nessuna modifica agli archivi didattici, identificativi o schema dei progressi.
 - Criterio di chiusura: pubblicazione su main, deploy confermato e audit responsive visuale; quest’ultimo resta da verificare su tutte le larghezze.
+
+### DS-ALIGN-2026-12-29 — Dashboard, Manuale consultabile, Pratica
+
+**FEATURE_DONE per la tranche funzionale; priorità alta.** Dipendenze: kit DS v2.1.1 e rotte storiche (invariate). Ripresa dal main `cac2eed` senza riscrivere il lavoro precedente.
+
+- Dashboard: quattro porte canoniche Manuale/Pratica/Verifica/Glossario, ricerca globale e collegamenti diretti agli strumenti, percorso formativo e flusso interattivo preservati. La scheda progressi deriva dai soli ID effettivi della Verifica persistiti nello store: tentativi, ultimo esito corretto e prossimo modulo da verificare. Nessuna percentuale inventata per i laboratori non tracciati.
+- Manuale: separati catalogo e lettore mediante le rotte esistenti, ricerca normalizzata su titoli, sintesi, testo Base/Avanzato e termini del glossario; conteggio, reset e stato vuoto. Nel lettore indice contestuale sticky su desktop e in flusso su mobile, focus sulle sezioni, ritorno esplicito, precedente/successivo. Tutti i 7 moduli, i diagrammi, i livelli, il glossario contestuale, gli strumenti, le checklist e i collegamenti pratica/verifica conservati.
+- Pratica: conteggi reali per le tre categorie (strumenti, laboratori, simulazioni); attività iniziale consigliata apre direttamente Trasformazioni; reset di ricerca/categoria/tappa e risultati esistenti. Ritorno al catalogo con categoria del workspace. Nessuna modifica ai motori, ai dataset, allo schema dello store o alle dipendenze.
+- Stile: classi canoniche condivise `eco-dashboard-grid`, `eco-card eco-dashboard-card`, `eco-manual-grid`, `eco-manual-card`, `eco-stat` e `eco-controls`; sole regole locali di disposizione del lettore e focus/scroll. Nessuna modifica a kit, ecosystem-layout.css o studio.css in questa tranche.
+
+Evidenze: installazione frozen lockfile riuscita; typecheck, lint mirato, ds:check (9 file kit), Vitest 435/435 su 77 file, test aggiuntivo mirato Dashboard 8/8 (progressi reali), build Vite PASS (warning preesistenti di chunk e CSS). Suite E2E persistente `e2e/ecosystem-journey.spec.ts`: 8/8 combinazioni Chromium PASS 390/1440, IT/EN, Light/Dark, percorso dashboard → manuale → pratica, focus del lettore, reset filtri, apertura strumento, ritorno categoria, controllo overflow e errori JS. Restano verifica CSS cross-repo centralizzata, screenshot sulle altre larghezze e Firefox/WebKit, accessibilità con tecnologie assistive reali, deploy live e consolidamento formativo.

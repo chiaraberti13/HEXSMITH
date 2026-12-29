@@ -3,9 +3,8 @@ import {
   ArrowLeftRight,
   BookOpen,
   Braces,
-  Wrench,
   FlaskConical,
-  MonitorPlay,
+  Library,
   ClipboardCheck,
   Play,
   Pause,
@@ -33,6 +32,8 @@ import {
 import { SIMULATIONS } from '../content/simulations.ts';
 import { ASSESSMENT_ITEMS } from '../content/assessment.ts';
 import { TOOL_TABS, type Route } from '../navigation.ts';
+import { useAppStore } from '../store.ts';
+import { GLOSSARY } from '../content/glossary.ts';
 
 interface OverviewProps {
   lang: Lang;
@@ -48,22 +49,9 @@ interface HowCard {
 
 const HOW_CARDS: readonly HowCard[] = [
   { key: 'studia', icon: BookOpen, route: { section: 'guide' } },
-  {
-    key: 'sperimenta',
-    icon: Wrench,
-    route: { section: 'practice', item: 'tools' },
-  },
-  {
-    key: 'laboratori',
-    icon: FlaskConical,
-    route: { section: 'practice', item: 'labs' },
-  },
-  {
-    key: 'simula',
-    icon: MonitorPlay,
-    route: { section: 'practice', item: 'simulations' },
-  },
+  { key: 'practice', icon: FlaskConical, route: { section: 'practice' } },
   { key: 'verifica', icon: ClipboardCheck, route: { section: 'assessment' } },
+  { key: 'glossary', icon: Library, route: { section: 'glossary' } },
 ];
 
 /**
@@ -77,6 +65,12 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
     translate(lang, key, params);
 
   const [query, setQuery] = useState('');
+  const assessment = useAppStore((state) => state.assessment);
+  const attempts = ASSESSMENT_ITEMS.filter((item) => assessment[item.id]);
+  const correct = attempts.filter(
+    (item) => assessment[item.id]?.correct,
+  ).length;
+  const pending = ASSESSMENT_ITEMS.find((item) => !assessment[item.id]);
   const entries = useMemo(
     () => buildSearchEntries((key) => translate(lang, key)),
     [lang],
@@ -290,25 +284,24 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
               )}
             </span>
           </div>
-          <div className="cardgrid">
-            {HOW_CARDS.map((card, i) => {
+          <div className="eco-dashboard-grid">
+            {HOW_CARDS.map((card) => {
               const CardIcon = card.icon;
               return (
                 <button
                   key={card.key}
                   type="button"
-                  className="card"
-                  style={{ ['--i' as string]: i }}
+                  className="eco-card eco-dashboard-card"
                   onClick={() => onNavigate(card.route)}
                 >
-                  <span className="tile-icon" aria-hidden="true">
+                  <span className="eco-tile" aria-hidden="true">
                     <CardIcon />
                   </span>
-                  <h3>{t(`overview.how.${card.key}.title`)}</h3>
+                  <h3>{t(`section.${card.route.section}`)}</h3>
                   <p>{t(`overview.how.${card.key}.desc`)}</p>
-                  <span className="arrow">
+                  <span className="eco-actions">
                     {tr('Apri', 'Open')}
-                    <ArrowRight aria-hidden="true" />
+                    <ArrowRight size={16} aria-hidden="true" />
                   </span>
                 </button>
               );
@@ -316,6 +309,53 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
           </div>
         </div>
       </div>
+
+      <section
+        className="eco-controls"
+        aria-labelledby="wf-overview-assessment"
+      >
+        <h2 className="eco-subhead" id="wf-overview-assessment">
+          {t('overview.progress.title')}
+        </h2>
+        <div className="eco-stats">
+          <div className="eco-stat">
+            <strong>
+              {attempts.length}/{ASSESSMENT_ITEMS.length}
+            </strong>
+            <span>{t('overview.progress.attempted')}</span>
+          </div>
+          <div className="eco-stat">
+            <strong>{correct}</strong>
+            <span>{t('overview.progress.correct')}</span>
+          </div>
+          <div className="eco-stat">
+            <strong>{GLOSSARY.length}</strong>
+            <span>{t('section.glossary')}</span>
+          </div>
+        </div>
+        <progress
+          value={attempts.length}
+          max={ASSESSMENT_ITEMS.length}
+          aria-label={t('overview.progress.attempted')}
+        />
+        <div className="eco-actions">
+          <button
+            type="button"
+            className="ds-btn ds-btn-primary"
+            onClick={() =>
+              onNavigate(
+                pending
+                  ? { section: 'assessment', item: pending.moduleId }
+                  : { section: 'assessment' },
+              )
+            }
+          >
+            {t(
+              pending ? 'overview.progress.resume' : 'overview.progress.review',
+            )}
+          </button>
+        </div>
+      </section>
 
       <section className="wf-panel" aria-labelledby="wf-overview-search">
         <h3 id="wf-overview-search" className="wf-study__h">

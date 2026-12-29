@@ -80,6 +80,16 @@ export const studyIt: Catalog = {
   'study.intro':
     'Guida allo studio collegata alle simulazioni: ogni modulo spiega uno strumento reale su due livelli e rimanda alla pratica.',
   'study.pageTitle': 'Manuale',
+  'study.catalog': 'Torna ai moduli',
+  'study.search': 'Cerca nel manuale',
+  'study.search.placeholder': 'Titolo, concetto o testo…',
+  'study.contents': 'In questa pagina',
+  'study.diagram': 'Diagramma interattivo',
+  'study.prev': 'Modulo precedente',
+  'study.next': 'Modulo successivo',
+  'study.resultCount': 'Moduli trovati',
+  'study.levelCount': 'Livelli per modulo',
+  'study.simCount': 'Simulazioni collegate',
   'study.module': 'Modulo',
   'study.modules': 'Moduli del manuale',
   'study.modules.intro':
@@ -721,6 +731,16 @@ export const studyEn: Catalog = {
   'study.intro':
     'Study guide linked to the simulations: each module explains a real tool on two levels and points back to the practice.',
   'study.pageTitle': 'Manual',
+  'study.catalog': 'Back to modules',
+  'study.search': 'Search the manual',
+  'study.search.placeholder': 'Title, concept or text…',
+  'study.contents': 'On this page',
+  'study.diagram': 'Interactive diagram',
+  'study.prev': 'Previous module',
+  'study.next': 'Next module',
+  'study.resultCount': 'Modules found',
+  'study.levelCount': 'Levels per module',
+  'study.simCount': 'Linked simulations',
   'study.module': 'Module',
   'study.modules': 'Manual modules',
   'study.modules.intro':

@@ -19,15 +19,53 @@ function renderGuide(overrides: Partial<Record<string, unknown>> = {}) {
 }
 
 describe('StudyGuide', () => {
+  it('filters the catalog on theory and opens a deep-linked module', () => {
+    const { props, container } = renderGuide({ moduleId: undefined });
+    expect(container.querySelectorAll('.eco-manual-card')).toHaveLength(7);
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: 'JWT' },
+    });
+    expect(
+      container.querySelectorAll('.eco-manual-card').length,
+    ).toBeGreaterThan(0);
+    fireEvent.click(
+      screen
+        .getByRole('heading', { name: t('study.jwt.title') })
+        .closest('button')!,
+    );
+    expect(props.onModuleChange).toHaveBeenCalledWith('jwt');
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: 'nothing-here-9f4f' },
+    });
+    expect(container.querySelectorAll('.eco-manual-card')).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: t('practice.reset') }));
+    expect(container.querySelectorAll('.eco-manual-card')).toHaveLength(7);
+  });
+  it('keeps the in-page rail and actual previous/next module destinations', () => {
+    const { props } = renderGuide();
+    const rail = screen.getByRole('navigation', { name: t('study.contents') });
+    expect(rail).toHaveTextContent(t('study.checklist'));
+    fireEvent.click(screen.getByRole('button', { name: /^Modulo precedente/ }));
+    expect(props.onModuleChange).toHaveBeenCalledWith('http');
+    fireEvent.click(screen.getByRole('button', { name: /^Modulo successivo/ }));
+    expect(props.onModuleChange).toHaveBeenCalledWith('cookie');
+  });
+
   it('shows the base level by default and switches to advanced', () => {
     renderGuide();
-    expect(screen.getByText(t('study.section.goal'))).toBeInTheDocument();
-    expect(screen.queryByText(t('study.section.internals'))).toBeNull();
+    expect(
+      screen.getByRole('heading', { name: t('study.section.goal') }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: t('study.section.internals') }),
+    ).toBeNull();
 
     fireEvent.click(
       screen.getByRole('button', { name: t('study.level.advanced') }),
     );
-    expect(screen.getByText(t('study.section.internals'))).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: t('study.section.internals') }),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(t('study.jwt.advanced.internals')),
     ).toBeInTheDocument();
@@ -73,10 +111,14 @@ describe('StudyGuide', () => {
 
   it('advances to advanced theory when "next step" is pressed', () => {
     renderGuide();
-    expect(screen.queryByText(t('study.section.internals'))).toBeNull();
+    expect(
+      screen.queryByRole('heading', { name: t('study.section.internals') }),
+    ).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: t('study.path.next') }));
     // The advanced content is now shown and the pointer moved.
-    expect(screen.getByText(t('study.section.internals'))).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: t('study.section.internals') }),
+    ).toBeInTheDocument();
     const path = screen.getByRole('region', { name: t('study.path.title') });
     expect(
       path

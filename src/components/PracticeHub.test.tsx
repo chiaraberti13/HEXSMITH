@@ -72,5 +72,14 @@ describe('PracticeHub', () => {
       screen.getByText('Try another term or check the spelling.'),
     ).toBeInTheDocument();
     expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(
+      LABS.length + TOOL_TABS.length + SIMULATIONS.length,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Open:.*Transform/ }));
+    expect(onOpen).toHaveBeenLastCalledWith({
+      section: 'tools',
+      item: 'transform',
+    });
   });
 });

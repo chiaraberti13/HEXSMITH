@@ -3598,3 +3598,68 @@ button.wf-flow-node:hover {
   max-width: 100%;
   min-width: 0;
 }
+
+/* Page structure only: colours, card sizes and hover stay in ecosystem-layout.css. */
+.wf-manual-catalog {
+  list-style: none;
+  padding: 0;
+  margin: var(--ds-space-3) 0 0;
+}
+.wf-manual-catalog > li > button {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.wf-manual-catalog > li > button > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+.wf-manual-reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--eco-grid-gap);
+  align-items: start;
+}
+.wf-manual-body,
+.wf-manual-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--eco-grid-gap);
+}
+.wf-manual-rail {
+  position: sticky;
+  top: 100px;
+  max-height: calc(100dvh - 116px);
+  overflow: auto;
+  gap: var(--ds-space-2);
+}
+.wf-manual-rail .ds-btn {
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
+}
+.wf-manual-body [tabindex='-1'] {
+  scroll-margin-top: 120px;
+}
+.wf-manual-pagination {
+  justify-content: space-between;
+}
+.wf-overview .eco-dashboard-card {
+  cursor: pointer;
+}
+.wf-overview progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--ds-accent);
+}
+@media (max-width: 767px) {
+  .wf-manual-reader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wf-manual-rail {
+    position: static;
+    max-height: none;
+  }
+}

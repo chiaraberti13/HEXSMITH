@@ -172,8 +172,8 @@ export default function App() {
     ? (route.item as string)
     : FIRST_LAB_ID;
   const moduleId = STUDY_MODULES.some((module) => module.id === route.item)
-    ? (route.item as string)
-    : FIRST_MODULE_ID;
+    ? route.item
+    : undefined;
   const scenarioId = SIMULATIONS.some((scenario) => scenario.id === route.item)
     ? (route.item as string)
     : FIRST_SCENARIO_ID;
@@ -478,6 +478,7 @@ export default function App() {
                 <StudyGuide
                   lang={lang}
                   moduleId={moduleId}
+                  onBackToCatalog={() => navigate({ section: 'guide' })}
                   onModuleChange={(id) =>
                     navigate({ section: 'guide', item: id })
                   }

@@ -135,11 +135,33 @@ export function PracticeHub({
           </strong>
           <span>{lang === 'it' ? 'Attività' : 'Activities'}</span>
         </div>
-        <div className="eco-stat">
-          <strong>{groups.length}</strong>
-          <span>{lang === 'it' ? 'Categorie' : 'Categories'}</span>
-        </div>
+        {groups.map((group) => (
+          <div className="eco-stat" key={group.key}>
+            <strong>{group.entries.length}</strong>
+            <span>{group.title}</span>
+          </div>
+        ))}
       </div>
+      {!category && !query.trim() && (
+        <section
+          className="eco-controls"
+          aria-labelledby="wf-practice-recommended"
+        >
+          <h2 id="wf-practice-recommended" className="eco-subhead">
+            {t('practice.recommended')}
+          </h2>
+          <p>{t('practice.recommended.desc')}</p>
+          <div className="eco-actions">
+            <button
+              type="button"
+              className="ds-btn ds-btn-primary"
+              onClick={() => onOpen({ section: 'tools', item: 'transform' })}
+            >
+              {t('practice.open')}: {t('tab.transform')}
+            </button>
+          </div>
+        </section>
+      )}
       {onCategoryChange && (
         <div
           className="wf-category-switch"
@@ -213,6 +235,19 @@ export function PracticeHub({
               ))}
             </select>
           </label>
+        )}
+        {(query || category || stage !== 'all') && (
+          <button
+            type="button"
+            className="ds-btn"
+            onClick={() => {
+              onQueryChange('');
+              onStageChange?.('all');
+              onCategoryChange?.();
+            }}
+          >
+            {t('practice.reset')}
+          </button>
         )}
         <p role="status" className="wf-practice__status">
           {t('practice.results')}: {count}
