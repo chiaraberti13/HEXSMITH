@@ -50,8 +50,8 @@ interface HowCard {
 const HOW_CARDS: readonly HowCard[] = [
   { key: 'studia', icon: BookOpen, route: { section: 'guide' } },
   { key: 'practice', icon: FlaskConical, route: { section: 'practice' } },
-  { key: 'verifica', icon: ClipboardCheck, route: { section: 'assessment' } },
   { key: 'glossary', icon: Library, route: { section: 'glossary' } },
+  { key: 'verifica', icon: ClipboardCheck, route: { section: 'assessment' } },
 ];
 
 /**

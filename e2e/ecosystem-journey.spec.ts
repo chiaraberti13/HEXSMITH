@@ -42,10 +42,10 @@ for (const width of [390, 1440]) {
         await expect(doors).toHaveCount(4);
         await expect(doors.nth(0)).toContainText(it ? 'Manuale' : 'Manual');
         await expect(doors.nth(1)).toContainText(it ? 'Pratica' : 'Practice');
-        await expect(doors.nth(2)).toContainText(
+        await expect(doors.nth(2)).toContainText(it ? 'Glossario' : 'Glossary');
+        await expect(doors.nth(3)).toContainText(
           it ? 'Verifica' : 'Assessment',
         );
-        await expect(doors.nth(3)).toContainText(it ? 'Glossario' : 'Glossary');
         await doors.first().hover();
         await expect(doors.first()).toHaveCSS('transform', 'none');
         await noOverflow();

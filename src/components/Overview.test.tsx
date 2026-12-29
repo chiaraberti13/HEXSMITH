@@ -25,7 +25,7 @@ describe('Overview', () => {
       <Overview lang="it" onNavigate={onNavigate} />,
     );
     const cards = container.querySelectorAll('.eco-dashboard-card');
-    const sections = ['guide', 'practice', 'assessment', 'glossary'];
+    const sections = ['guide', 'practice', 'glossary', 'assessment'];
     expect(cards).toHaveLength(4);
     cards.forEach((card, i) => {
       expect(card).toHaveTextContent(t(`section.${sections[i]}`));
