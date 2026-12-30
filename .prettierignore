@@ -25,3 +25,6 @@ src/studio.css
 
 # Approved standalone prototype: preserve the exact cross-repository bytes.
 docs/CYBERSECURITY-ECOSYSTEM-PROTOTIPO-COMPLETO.html
+
+# Byte-identical cross-repository browser style contract
+scripts/eco-reader-contract.cjs

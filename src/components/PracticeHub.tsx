@@ -1,4 +1,3 @@
-import '../ecosystem-layout.css';
 import { FlaskConical, MonitorPlay, Search, Wrench } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';

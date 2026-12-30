@@ -1,4 +1,3 @@
-import '../ecosystem-layout.css';
 import { useEffect, useRef, useState } from 'react';
 import {
   STUDY_MODULES,
@@ -255,17 +254,14 @@ export function StudyGuide({
         <h1>{t(`${base}.title`)}</h1>
         <p>{t(`${base}.summary`)}</p>
       </header>
-      <div className="wf-manual-reader">
-        <nav
-          className="eco-controls wf-manual-rail"
-          aria-label={t('study.contents')}
-        >
+      <div className="eco-manual-reader">
+        <nav className="eco-manual-rail" aria-label={t('study.contents')}>
           <h2 className="eco-subhead">{t('study.contents')}</h2>
           {sections.map(({ section }) => (
             <button
               key={section}
               type="button"
-              className="ds-btn"
+              className="eco-manual-jump"
               onClick={() => scrollTo(`manual-section-${section}`)}
             >
               {t(`study.section.${section}`)}
@@ -273,35 +269,35 @@ export function StudyGuide({
           ))}
           <button
             type="button"
-            className="ds-btn"
+            className="eco-manual-jump"
             onClick={() => scrollTo('manual-diagram')}
           >
             {t('study.diagram')}
           </button>
           <button
             type="button"
-            className="ds-btn"
+            className="eco-manual-jump"
             onClick={() => scrollTo('manual-checklist')}
           >
             {t('study.checklist')}
           </button>
           <button
             type="button"
-            className="ds-btn"
+            className="eco-manual-jump"
             onClick={() => scrollTo('manual-glossary')}
           >
             {t('study.glossary')}
           </button>
           <button
             type="button"
-            className="ds-btn"
+            className="eco-manual-jump"
             onClick={() => scrollTo('manual-path')}
           >
             {t('study.path.title')}
           </button>
         </nav>
-        <div className="wf-manual-body">
-          <section className="wf-panel wf-study__controls">
+        <div className="eco-manual-body">
+          <section className="wf-panel eco-manual-panel wf-study__controls">
             <div className="wf-study__meta">
               <div
                 className="wf-segmented"
@@ -364,7 +360,7 @@ export function StudyGuide({
             </div>
           </section>
 
-          <article className="wf-panel wf-study__content">
+          <article className="wf-panel eco-manual-panel wf-study__content">
             {sections.map(({ section, level: lvl }) => {
               const key = `${base}.${lvl}.${section}`;
               const isList = STUDY_LIST_SECTIONS.includes(section);
@@ -387,7 +383,7 @@ export function StudyGuide({
             <ManualFlow key={module.id} moduleId={module.id} lang={lang} />
           </div>
 
-          <section className="wf-panel wf-study__checklist">
+          <section className="wf-panel eco-manual-panel wf-study__checklist">
             <h3 className="wf-study__h" id="manual-checklist" tabIndex={-1}>
               {t('study.checklist')}
             </h3>
@@ -401,7 +397,10 @@ export function StudyGuide({
             </div>
           </section>
 
-          <section className="wf-panel wf-study__glossary" ref={glossaryRef}>
+          <section
+            className="wf-panel eco-manual-panel wf-study__glossary"
+            ref={glossaryRef}
+          >
             <h3 className="wf-study__h" id="manual-glossary" tabIndex={-1}>
               {t('study.glossary')}
             </h3>
@@ -442,7 +441,7 @@ export function StudyGuide({
           </section>
 
           <section
-            className="wf-panel wf-study__path"
+            className="wf-panel eco-manual-panel wf-study__path"
             aria-label={t('study.path.title')}
           >
             <div className="wf-study__path-head">
