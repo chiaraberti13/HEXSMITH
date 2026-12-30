@@ -1,16 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
-  ArrowLeftRight,
   BookOpen,
-  Braces,
   FlaskConical,
   Library,
   ClipboardCheck,
   Play,
-  Pause,
   Search,
   SearchX,
-  ShieldCheck,
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react';
@@ -107,64 +103,8 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
   // New-local bilingual strings for the shared "impostazione" header (hero flow +
   // the tile-grid subtitle). The rest of the page keeps the typed catalog.
   const tr = (it: string, en: string) => (lang === 'it' ? it : en);
-  const flow: { Icon: LucideIcon; name: string; caption: string }[] = [
-    {
-      Icon: Braces,
-      name: tr('Contesto', 'Context'),
-      caption: tr(
-        'Identifica il formato, la sorgente e il significato dei dati.',
-        'Identify the format, source and meaning of the data.',
-      ),
-    },
-    {
-      Icon: ArrowLeftRight,
-      name: tr('Trasforma', 'Transform'),
-      caption: tr(
-        'Confronta input e output di una trasformazione locale.',
-        'Compare input and output of a local transformation.',
-      ),
-    },
-    {
-      Icon: ShieldCheck,
-      name: tr('Difendi', 'Defend'),
-      caption: tr(
-        "Spiega i limiti dell'evidenza e scegli la difesa.",
-        'Explain the limits of the evidence and choose the defense.',
-      ),
-    },
-  ];
-  const [step, setStep] = useState(0);
-  const flowTimer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const stopFlow = () => {
-    if (flowTimer.current) {
-      clearInterval(flowTimer.current);
-      flowTimer.current = null;
-    }
-    setPlaying(false);
-  };
-  useEffect(() => () => stopFlow(), []);
-  const playFlow = () => {
-    if (flowTimer.current) {
-      stopFlow();
-      return;
-    }
-    setStep(0);
-    setPlaying(true);
-    flowTimer.current = setInterval(() => {
-      setStep((s) => {
-        if (s >= flow.length - 1) {
-          stopFlow();
-          return s;
-        }
-        return s + 1;
-      });
-    }, 1300);
-  };
-  const advanceFlow = () => {
-    stopFlow();
-    setStep((s) => (s + 1) % flow.length);
-  };
+  const recLab = LABS[0];
+  const recLabTitle = recLab ? t(`${recLab.i18nBase}.title`) : '';
 
   return (
     <div className="wf-overview">
@@ -200,57 +140,45 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
               </div>
               <div className="hint">{t('overview.privacy')}</div>
             </div>
-            <div className="flow">
+            <div className="flow prac-preview">
               <div className="flow-top">
-                <span>{tr('Flusso di apprendimento', 'Learning flow')}</span>
+                <span>{tr('Anteprima pratica', 'Practice preview')}</span>
                 <span className="status">
-                  <i className="dot" aria-hidden="true" />
-                  {tr('Demo locale', 'Local demo')}
+                  {tr('Scenario sintetico', 'Synthetic scenario')}
                 </span>
               </div>
-              <div className="flow-lane">
-                {flow.map((f, i) => {
-                  const Icon = f.Icon;
-                  return (
-                    <button
-                      key={i}
-                      type="button"
-                      className={`flow-node${step === i ? ' active' : ''}`}
-                      onClick={() => {
-                        stopFlow();
-                        setStep(i);
-                      }}
-                    >
-                      <span className="flow-icon" aria-hidden="true">
-                        <Icon />
-                      </span>
-                      <span>{f.name}</span>
-                    </button>
-                  );
-                })}
+              <div className="prac-tiles">
+                <div className="prac-tile active">
+                  <span>{tr('Laboratorio', 'Lab')}</span>
+                  <strong>{recLabTitle}</strong>
+                </div>
+                <div className="prac-tile">
+                  <span>{tr('Strumenti', 'Tools')}</span>
+                  <strong>
+                    {recLab ? String(recLab.toolIds.length) : '—'}
+                  </strong>
+                </div>
+                <div className="prac-tile">
+                  <span>{tr('Concetti', 'Concepts')}</span>
+                  <strong>
+                    {recLab ? String(recLab.glossary.length) : '—'}
+                  </strong>
+                </div>
               </div>
-              <div className="flow-caption" aria-live="polite">
-                {flow[step]?.caption ?? ''}
-              </div>
-              <div className="line" aria-hidden="true">
-                <span
-                  style={{ width: `${((step + 1) * 100) / flow.length}%` }}
-                />
-              </div>
-              <div className="flow-bottom">
-                <button type="button" className="st-btn" onClick={playFlow}>
-                  {playing ? (
-                    <Pause aria-hidden="true" />
-                  ) : (
-                    <Play aria-hidden="true" />
-                  )}
-                  {playing ? tr('Pausa', 'Pause') : tr('Riproduci', 'Play')}
-                </button>
-                <button type="button" className="st-btn" onClick={advanceFlow}>
-                  {tr('Passo successivo', 'Next step')}
-                  <ArrowRight aria-hidden="true" />
-                </button>
-              </div>
+              <p className="prac-cap">
+                {tr(
+                  "Identifica il formato, trasforma i dati e verifica i limiti dell'evidenza.",
+                  'Identify the format, transform the data and check the limits of the evidence.',
+                )}
+              </p>
+              <button
+                type="button"
+                className="st-btn primary"
+                onClick={() => onNavigate({ section: 'practice' })}
+              >
+                {tr('Prova lo scenario', 'Try the scenario')}
+                <ArrowRight aria-hidden="true" />
+              </button>
             </div>
           </section>
 
