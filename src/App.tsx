@@ -232,7 +232,7 @@ export default function App() {
   });
 
   // Menu principale a 5 voci, stesso ordine e icone dell'ecosistema:
-  // Dashboard · Manuale · Pratica · Verifica · Glossario.
+  // Dashboard · Manuale · Pratica · Glossario · Verifica.
   const navItems: NavItem[] = [
     simpleNavItem('overview'),
     simpleNavItem('guide'),
@@ -245,8 +245,8 @@ export default function App() {
       panelId: inPractice ? practicePanelId : 'wf-panel-practice',
       onSelect: () => navigate({ section: 'practice' }),
     },
-    simpleNavItem('assessment'),
     simpleNavItem('glossary'),
+    simpleNavItem('assessment'),
   ];
 
   const currentTitle =

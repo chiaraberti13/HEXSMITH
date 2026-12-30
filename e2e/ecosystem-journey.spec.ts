@@ -37,6 +37,25 @@ for (const width of [390, 1440]) {
         };
 
         await page.goto('/#/overview');
+        const navLabels = it
+          ? ['Dashboard', 'Manuale', 'Pratica', 'Glossario', 'Verifica']
+          : ['Dashboard', 'Manual', 'Practice', 'Glossary', 'Assessment'];
+        const menu = page.getByRole('button', {
+          name: it ? 'Apri il menu' : 'Open menu',
+        });
+        if (await menu.isVisible()) {
+          await menu.click();
+          const drawer = page.getByRole('dialog');
+          await expect(
+            drawer.getByRole('navigation').getByRole('button'),
+          ).toHaveText(navLabels);
+          await page.keyboard.press('Escape');
+          await expect(drawer).not.toBeVisible();
+        } else {
+          await expect(
+            page.getByRole('tablist', { name: 'Hexsmith' }).getByRole('tab'),
+          ).toHaveText(navLabels);
+        }
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         const doors = page.locator('.eco-dashboard-card');
         await expect(doors).toHaveCount(4);

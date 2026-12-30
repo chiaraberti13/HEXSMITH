@@ -36,11 +36,14 @@ test('the regex tester runs in a worker and shows matches', async ({
 });
 
 test('supports keyboard navigation between tool tabs', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/#/overview');
   const transform = page.getByRole('tab', { name: 'Dashboard', exact: true });
   const compose = page.getByRole('tab', { name: 'Manuale', exact: true });
-  // Menu order Panoramica · Manuale · Laboratori · Verifica · Glossario → last tab is Glossario.
-  const last = page.getByRole('tab', { name: 'Glossario', exact: true });
+  const last = page.getByRole('tab', { name: 'Verifica', exact: true });
+  await expect(
+    page.getByRole('tablist', { name: 'Hexsmith' }).getByRole('tab'),
+  ).toHaveText(['Dashboard', 'Manuale', 'Pratica', 'Glossario', 'Verifica']);
   await expect(transform).toBeVisible();
 
   await transform.focus();

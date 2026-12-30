@@ -286,13 +286,11 @@ export function PracticeHub({
                 <li key={`${entry.route.section}-${entry.route.item}`}>
                   <button
                     type="button"
-                    className="eco-card ds-card ds-card--interactive wf-practice__card"
+                    className="eco-card wf-practice__card"
                     onClick={() => onOpen(entry.route)}
                   >
                     <span className="wf-practice__cardbody">
-                      <span className="wf-practice__cardtitle">
-                        {entry.title}
-                      </span>
+                      <span className="eco-subhead">{entry.title}</span>
                       <span className="wf-practice__carddesc">
                         {entry.description}
                       </span>
