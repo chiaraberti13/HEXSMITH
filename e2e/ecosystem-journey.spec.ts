@@ -47,7 +47,10 @@ for (const width of [390, 1440]) {
           it ? 'Verifica' : 'Assessment',
         );
         await doors.first().hover();
-        await expect(doors.first()).toHaveCSS('transform', 'none');
+        await expect(doors.first()).toHaveCSS(
+          'transform',
+          'matrix(1, 0, 0, 1, 0, -4)',
+        );
         await noOverflow();
 
         await doors.first().click();

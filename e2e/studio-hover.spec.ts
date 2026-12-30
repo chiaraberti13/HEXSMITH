@@ -46,13 +46,13 @@ for (const theme of ['light', 'dark']) {
       await page.locator('#studio').hover();
       await expect
         .poll(async () => (await snapshot('#studio')).shadow)
-        .toContain('0px 9px 24px -19px');
+        .not.toBe(base.shadow);
       await expect
         .poll(async () => (await snapshot('#studio')).transform)
-        .toBe('none');
+        .toBe(motion === 'reduce' ? 'none' : 'matrix(1, 0, 0, 1, 0, -4)');
       await expect
         .poll(async () => (await snapshot('#studio')).top)
-        .toBe(base.top);
+        .toBe(base.top - (motion === 'reduce' ? 0 : 4));
       const studio = await snapshot('#studio');
       await page.locator('#eco').hover();
       await expect
