@@ -1632,6 +1632,10 @@ body {
   flex-direction: column;
   gap: var(--ds-space-5);
 }
+/* Dashboard sections keep the approved prototype's 24px rhythm. */
+.wf-overview {
+  gap: var(--ds-space-6);
+}
 
 .wf-overview__heading {
   display: flex;
