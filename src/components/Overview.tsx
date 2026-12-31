@@ -379,8 +379,6 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
                   </span>
                   <div>
                     <strong>{t(`progression.stage.${stage}`)}</strong>
-                    <br />
-                    <small>{t(`progression.stage.${stage}.desc`)}</small>
                   </div>
                   <button
                     type="button"

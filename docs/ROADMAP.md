@@ -1140,3 +1140,5 @@ Segnalazione della proprietaria: la sezione «Percorso di apprendimento» della 
 Moduli e laboratori di ogni stadio restano raggiungibili dal Manuale e dalla Pratica (filtro per stadio). Ricerca e accesso rapido agli strumenti restano invariati sotto.
 
 Verifiche: lint (solo l'avviso preesistente in `EcosystemGlossary.tsx`), 437 test (test della Dashboard aggiornati: statistiche, apertura dello stadio, un laboratorio per stadio), build, baseline visiva 36/36 con le 8 schermate della Dashboard rigenerate e controllate a vista; Chromium a 1440 chiaro e 390 scuro: 0 overflow, 0 errori. Limiti: solo Chromium.
+
+Seguito (2026-12-31, richiesta della proprietaria): tolte dalle righe del «Tuo percorso» le descrizioni delle tappe. Ora ogni riga mostra numero, titolo e «Apri», come in CrackLab e BiteRadar. Le chiavi `progression.stage.*.desc` restano nel catalogo i18n. Verifiche: tsc, lint (0 errori), 437 test, build, 36/36 schermate di confronto (8 della Dashboard rigenerate e controllate a vista).
