@@ -74,7 +74,7 @@ export function GlossaryPage({ lang, focusId, onNavigate }: GlossaryPageProps) {
                 </button>
               ))}
               {!!refs.length && (
-                <p>
+                <p className="wf-chip-line">
                   {t('glossary.standards')}:{' '}
                   {refs.map((ref) => (
                     <a

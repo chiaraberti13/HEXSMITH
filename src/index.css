@@ -339,6 +339,11 @@ body {
   color: var(--wf-muted);
 }
 
+/* In an action row the hint sits beside a button: centre it, no block margin. */
+.eco-actions > .wf-detect__hint {
+  margin: 0;
+}
+
 /* ---- Stato vuoto coerente (nessun risultato) ---- */
 .wf-empty {
   display: flex;
@@ -909,6 +914,14 @@ body {
   max-width: 100%;
   gap: 0.4rem;
   align-items: center;
+}
+
+/* Reference chips in a sentence: keep them apart from each other and from the label. */
+.wf-chip-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
 }
 
 .wf-chip {
@@ -2562,7 +2575,7 @@ button.wf-glossary__index-link:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ds-space-1);
+  gap: var(--ds-space-2);
   margin-top: var(--ds-space-1);
 }
 
