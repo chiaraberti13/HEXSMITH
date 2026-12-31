@@ -1123,3 +1123,6 @@ Le quattro statistiche principali di ogni Dashboard hanno ora la riga `stat-top`
 
 ### Pulizia del codice non più usato (2026-12-31)
 Rimosso `src/components/PageHeader.tsx`, che nessuna pagina importava più dopo l'adozione dell'intestazione condivisa. Nessun contenuto toccato. Lint, 437 test unitari e build verdi.
+
+### Ripresa dopo la tranche ChatGPT «catalog, practice e assessment» (2026-12-31)
+Integrati da `main` i tre commit di allineamento visivo (schede di catalogo, ritmo della Dashboard, Pratica e feedback della Verifica); foglio condiviso `ecosystem-layout.css` identico nei sei repository. Verificati qui: lint, test unitari e build verdi. Le baseline visive non erano state rigenerate: confrontate a vista con le schermate nuove (differenze volute, coerenti fra le app) e poi aggiornate con `CI=1`.
