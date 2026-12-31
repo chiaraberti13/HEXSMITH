@@ -128,7 +128,7 @@ export function PracticeHub({
   );
 
   return (
-    <div className="wf-practice">
+    <div className="wf-practice eco-catalog-stack">
       <header className="ds-page-head wf-practice__intro">
         <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
         <h1 className="ds-h1">{t('section.practice')}</h1>
@@ -294,27 +294,26 @@ export function PracticeHub({
                 {group.entries.length}
               </span>
             </div>
-            <ul className="eco-grid wf-practice__grid" role="list">
+            <ul className="eco-grid eco-practice-grid" role="list">
               {group.entries.map((entry) => (
                 <li key={`${entry.route.section}-${entry.route.item}`}>
                   <button
                     type="button"
-                    className="eco-card wf-practice__card"
+                    className="eco-card"
                     onClick={() => onOpen(entry.route)}
                   >
-                    <span className="wf-practice__cardbody">
-                      <span className="eco-subhead">{entry.title}</span>
-                      <span className="wf-practice__carddesc">
-                        {entry.description}
-                      </span>
-                      {entry.stage && (
-                        <span className="wf-chip wf-stage-chip">
-                          {t(`progression.stage.${entry.stage}`)}
-                        </span>
-                      )}
+                    <span className="eco-tile" aria-hidden="true">
+                      <GroupIcon />
                     </span>
-                    <span className="wf-practice__cardcta">
-                      {t('practice.open')}
+                    <span className="eco-card-title">{entry.title}</span>
+                    <span className="eco-card-desc">{entry.description}</span>
+                    {entry.stage && (
+                      <span className="wf-chip wf-stage-chip">
+                        {t(`progression.stage.${entry.stage}`)}
+                      </span>
+                    )}
+                    <span className="eco-actions">
+                      {t('practice.open')} <ArrowRight aria-hidden="true" />
                     </span>
                   </button>
                 </li>
