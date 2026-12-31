@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import {
   BookOpen,
   FlaskConical,
+  MonitorPlay,
+  Wrench,
   Library,
   ClipboardCheck,
   Play,
@@ -184,21 +186,33 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
 
           <div className="stats">
             <div className="stat">
-              <strong>{TOOL_TABS.length}</strong>
+              <div className="eco-stat-top">
+                <strong>{TOOL_TABS.length}</strong>
+                <Wrench className="eco-stat-icon" aria-hidden="true" />
+              </div>
               <span>{t('section.tools')}</span>
             </div>
             <div className="stat">
-              <strong>{LABS.length}</strong>
+              <div className="eco-stat-top">
+                <strong>{LABS.length}</strong>
+                <FlaskConical className="eco-stat-icon" aria-hidden="true" />
+              </div>
               <span>{t('section.labs')}</span>
             </div>
             <div className="stat">
-              <strong>
-                {SIMULATIONS.reduce((n, item) => n + item.cases.length, 0)}
-              </strong>
+              <div className="eco-stat-top">
+                <strong>
+                  {SIMULATIONS.reduce((n, item) => n + item.cases.length, 0)}
+                </strong>
+                <MonitorPlay className="eco-stat-icon" aria-hidden="true" />
+              </div>
               <span>{t('overview.simCases')}</span>
             </div>
             <div className="stat">
-              <strong>{STUDY_MODULES.length}</strong>
+              <div className="eco-stat-top">
+                <strong>{STUDY_MODULES.length}</strong>
+                <BookOpen className="eco-stat-icon" aria-hidden="true" />
+              </div>
               <span>{t('overview.statModules')}</span>
             </div>
           </div>
