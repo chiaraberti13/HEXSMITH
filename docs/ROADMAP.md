@@ -1120,3 +1120,6 @@ Decisione della proprietaria: le sezioni che il prototipo approvato sostituisce 
 
 ### DS-CANON-02 — schede statistiche con icona, come nel prototipo (2026-12-31)
 Le quattro statistiche principali di ogni Dashboard hanno ora la riga `stat-top` del prototipo: numero e icona lineare da 18 px in colore accento (opacità 0,85) sulla stessa riga, etichetta sotto. Classi condivise `.eco-stat-top` / `.eco-stat-icon` nel foglio comune; misure della scheda allineate al prototipo in `ecosystem-layout.css` e `studio.css` (padding 19/21 px, altezza minima 108 px, numero 32 px / 710, etichetta 12 px, raggio 14 px; sotto 768 px padding 14, altezza 94, numero 27, spazio 10). Misurato in Chromium nelle sei app a 1440 chiaro e 390 scuro: icona 18 px centrata sul numero, stesso margine destro e stessa altezza ovunque, nessun overflow. Lint, test unitari e build verdi; baseline visive rigenerate con `CI=1` e controllate a vista.
+
+### Pulizia del codice non più usato (2026-12-31)
+Rimosso `src/components/PageHeader.tsx`, che nessuna pagina importava più dopo l'adozione dell'intestazione condivisa. Nessun contenuto toccato. Lint, 437 test unitari e build verdi.
