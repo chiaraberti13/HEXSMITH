@@ -1,4 +1,11 @@
-import { FlaskConical, MonitorPlay, Search, Wrench } from 'lucide-react';
+import {
+  LayoutGrid,
+  ArrowRight,
+  FlaskConical,
+  MonitorPlay,
+  Search,
+  Wrench,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { translate, type Lang } from '../i18n/index.ts';
 import { TOOL_TABS, type Route, type PracticeCategory } from '../navigation.ts';
@@ -129,14 +136,20 @@ export function PracticeHub({
       </header>
       <div className="eco-stats">
         <div className="eco-stat">
-          <strong>
-            {groups.reduce((sum, group) => sum + group.entries.length, 0)}
-          </strong>
+          <div className="eco-stat-top">
+            <strong>
+              {groups.reduce((sum, group) => sum + group.entries.length, 0)}
+            </strong>
+            <LayoutGrid className="eco-stat-icon" aria-hidden="true" />
+          </div>
           <span>{lang === 'it' ? 'Attività' : 'Activities'}</span>
         </div>
         {groups.map((group) => (
           <div className="eco-stat" key={group.key}>
-            <strong>{group.entries.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{group.entries.length}</strong>
+              <group.icon className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{group.title}</span>
           </div>
         ))}
@@ -156,7 +169,8 @@ export function PracticeHub({
               className="ds-btn ds-btn-primary"
               onClick={() => onOpen({ section: 'tools', item: 'transform' })}
             >
-              {t('practice.open')}: {t('tab.transform')}
+              {t('practice.open')}: {t('tab.transform')}{' '}
+              <ArrowRight size={16} aria-hidden="true" />
             </button>
           </div>
         </section>

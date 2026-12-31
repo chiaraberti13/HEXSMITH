@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  CheckCircle2,
   BookOpen,
   FlaskConical,
   MonitorPlay,
@@ -109,12 +110,12 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
   const recLabTitle = recLab ? t(`${recLab.i18nBase}.title`) : '';
 
   return (
-    <div className="wf-overview">
+    <div className="wf-overview eco-dashboard-stack">
       {/* Shared ecosystem "impostazione" header, scoped to .studio so the wf-*
           sections below keep their own styling. Hero + interactive learning flow,
           a stat row and the "choose an activity" tile grid. */}
       <div className="studio">
-        <div className="fade">
+        <div className="fade eco-dashboard-stack">
           <section className="hero">
             <div>
               <div className="eyebrow">{t('overview.hero.eyebrow')}</div>
@@ -184,22 +185,22 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
             </div>
           </section>
 
-          <div className="stats">
-            <div className="stat">
+          <div className="eco-stats">
+            <div className="eco-stat">
               <div className="eco-stat-top">
                 <strong>{TOOL_TABS.length}</strong>
                 <Wrench className="eco-stat-icon" aria-hidden="true" />
               </div>
               <span>{t('section.tools')}</span>
             </div>
-            <div className="stat">
+            <div className="eco-stat">
               <div className="eco-stat-top">
                 <strong>{LABS.length}</strong>
                 <FlaskConical className="eco-stat-icon" aria-hidden="true" />
               </div>
               <span>{t('section.labs')}</span>
             </div>
-            <div className="stat">
+            <div className="eco-stat">
               <div className="eco-stat-top">
                 <strong>
                   {SIMULATIONS.reduce((n, item) => n + item.cases.length, 0)}
@@ -208,7 +209,7 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
               </div>
               <span>{t('overview.simCases')}</span>
             </div>
-            <div className="stat">
+            <div className="eco-stat">
               <div className="eco-stat-top">
                 <strong>{STUDY_MODULES.length}</strong>
                 <BookOpen className="eco-stat-icon" aria-hidden="true" />
@@ -217,43 +218,45 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
             </div>
           </div>
 
-          <div className="sectionhead">
-            <h2 id="wf-overview-how">{t('overview.how.title')}</h2>
-            <span>
-              {tr(
-                'Teoria → esperienza → verifica',
-                'Theory → experience → assessment',
-              )}
-            </span>
-          </div>
-          <div className="eco-dashboard-grid">
-            {HOW_CARDS.map((card) => {
-              const CardIcon = card.icon;
-              return (
-                <button
-                  key={card.key}
-                  type="button"
-                  className="eco-card eco-dashboard-card"
-                  onClick={() => onNavigate(card.route)}
-                >
-                  <span className="eco-tile" aria-hidden="true">
-                    <CardIcon />
-                  </span>
-                  <h3>{t(`section.${card.route.section}`)}</h3>
-                  <p>{t(`overview.how.${card.key}.desc`)}</p>
-                  <span className="eco-actions">
-                    {tr('Apri', 'Open')}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <section className="eco-dashboard-section">
+            <div className="sectionhead">
+              <h2 id="wf-overview-how">{t('overview.how.title')}</h2>
+              <span>
+                {tr(
+                  'Teoria → esperienza → verifica',
+                  'Theory → experience → assessment',
+                )}
+              </span>
+            </div>
+            <div className="eco-dashboard-grid">
+              {HOW_CARDS.map((card) => {
+                const CardIcon = card.icon;
+                return (
+                  <button
+                    key={card.key}
+                    type="button"
+                    className="eco-card eco-dashboard-card"
+                    onClick={() => onNavigate(card.route)}
+                  >
+                    <span className="eco-tile" aria-hidden="true">
+                      <CardIcon />
+                    </span>
+                    <h3>{t(`section.${card.route.section}`)}</h3>
+                    <p>{t(`overview.how.${card.key}.desc`)}</p>
+                    <span className="eco-actions">
+                      {tr('Apri', 'Open')}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </div>
 
       <section
-        className="eco-controls"
+        className="eco-controls eco-progress-panel"
         aria-labelledby="wf-overview-assessment"
       >
         <h2 className="eco-subhead" id="wf-overview-assessment">
@@ -261,17 +264,26 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
         </h2>
         <div className="eco-stats">
           <div className="eco-stat">
-            <strong>
-              {attempts.length}/{ASSESSMENT_ITEMS.length}
-            </strong>
+            <div className="eco-stat-top">
+              <strong>
+                {attempts.length}/{ASSESSMENT_ITEMS.length}
+              </strong>
+              <ClipboardCheck className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{t('overview.progress.attempted')}</span>
           </div>
           <div className="eco-stat">
-            <strong>{correct}</strong>
+            <div className="eco-stat-top">
+              <strong>{correct}</strong>
+              <CheckCircle2 className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{t('overview.progress.correct')}</span>
           </div>
           <div className="eco-stat">
-            <strong>{GLOSSARY.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{GLOSSARY.length}</strong>
+              <Library className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{t('section.glossary')}</span>
           </div>
         </div>

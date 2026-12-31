@@ -76,7 +76,7 @@ export function AssessmentView({
 
   return (
     <div className="wf-assess eco-assessment-shell">
-      <section className="wf-panel wf-assess__controls">
+      <section className="eco-controls">
         <label className="wf-panel__label" htmlFor="wf-assess-module">
           {t('assess.module')}
         </label>
@@ -131,7 +131,7 @@ export function AssessmentView({
             key={item.id}
             id={`wf-assess-sec-${item.id}`}
             tabIndex={-1}
-            className="wf-panel wf-assess__item eco-question-card"
+            className="eco-question-card"
             hidden={!all && n !== current}
             aria-labelledby={`wf-assess-q-${item.id}`}
           >
@@ -147,7 +147,7 @@ export function AssessmentView({
                 </span>
               )}
             </div>
-            <fieldset className="wf-assess__fieldset" disabled={shown}>
+            <fieldset className="eco-assessment-options" disabled={shown}>
               <legend id={`wf-assess-q-${item.id}`}>
                 {t(`assess.${item.id}.q`)}
               </legend>
@@ -156,10 +156,10 @@ export function AssessmentView({
                 return (
                   <div
                     key={index}
-                    className="wf-assess__option"
+                    className="eco-assessment-option-group"
                     data-chosen={shown && choice === index ? 'true' : 'false'}
                   >
-                    <label className="wf-lab__radio">
+                    <label className="eco-assessment-option">
                       <input
                         type="radio"
                         name={`wf-assess-${item.id}`}
@@ -172,7 +172,7 @@ export function AssessmentView({
                     </label>
                     {shown && (
                       <p
-                        className="wf-assess__why"
+                        className="eco-assessment-feedback"
                         data-correct={isCorrect ? 'true' : 'false'}
                       >
                         <strong>
@@ -186,6 +186,23 @@ export function AssessmentView({
                 );
               })}
             </fieldset>
+            {shown && choice !== undefined && (
+              <div
+                className="eco-assessment-feedback"
+                data-correct={choice === item.correct}
+              >
+                <span aria-hidden="true">
+                  {choice === item.correct ? '✓' : '✗'}
+                </span>
+                <p role="status">
+                  <strong>
+                    {choice === item.correct
+                      ? t('assess.correct')
+                      : t('assess.wrong')}
+                  </strong>
+                </p>
+              </div>
+            )}
             {shown && choice !== undefined && choice !== item.correct && (
               <div
                 className="wf-assess__explain"
@@ -208,7 +225,7 @@ export function AssessmentView({
                 <p className="wf-detect__hint">{t('assess.explain.method')}</p>
               </div>
             )}
-            <div className="wf-lab__actions">
+            <div className="eco-actions">
               {!shown ? (
                 <button
                   type="button"
@@ -246,7 +263,10 @@ export function AssessmentView({
         );
       })}
 
-      <section className="wf-panel" aria-labelledby="wf-assess-review">
+      <section
+        className="eco-assessment-review"
+        aria-labelledby="wf-assess-review"
+      >
         <h3 id="wf-assess-review" className="wf-study__h">
           {t('assess.review')}
         </h3>
@@ -273,7 +293,7 @@ export function AssessmentView({
             </ul>
           </>
         )}
-        <div className="wf-lab__actions">
+        <div className="eco-actions">
           <button
             type="button"
             className="ds-btn"

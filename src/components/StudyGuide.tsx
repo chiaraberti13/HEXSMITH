@@ -16,7 +16,13 @@ import { translate, type Lang } from '../i18n/index.ts';
 import { ICONS, Icon } from '../ds';
 import { ManualFlow } from './ManualFlow.tsx';
 import { normalizeText } from '../lib/search.ts';
-import { BookOpen, ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  GraduationCap,
+  MonitorPlay,
+  BookOpen,
+  ArrowLeft,
+  ArrowRight,
+} from 'lucide-react';
 
 interface StudyGuideProps {
   lang: Lang;
@@ -158,7 +164,7 @@ export function StudyGuide({
 
   if (!moduleId)
     return (
-      <div className="wf-study">
+      <div className="wf-study eco-catalog-stack">
         <header className="eco-manual-head">
           <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
           <h1>{t('study.pageTitle')}</h1>
@@ -166,17 +172,26 @@ export function StudyGuide({
         </header>
         <div className="eco-stats">
           <div className="eco-stat">
-            <strong>{STUDY_MODULES.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{STUDY_MODULES.length}</strong>
+              <BookOpen className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{t('study.modules')}</span>
           </div>
           <div className="eco-stat">
-            <strong>{STUDY_LEVELS.length}</strong>
+            <div className="eco-stat-top">
+              <strong>{STUDY_LEVELS.length}</strong>
+              <GraduationCap className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{t('study.levelCount')}</span>
           </div>
           <div className="eco-stat">
-            <strong>
-              {new Set(STUDY_MODULES.map((m) => m.simulationId)).size}
-            </strong>
+            <div className="eco-stat-top">
+              <strong>
+                {new Set(STUDY_MODULES.map((m) => m.simulationId)).size}
+              </strong>
+              <MonitorPlay className="eco-stat-icon" aria-hidden="true" />
+            </div>
             <span>{t('study.simCount')}</span>
           </div>
         </div>
@@ -191,47 +206,46 @@ export function StudyGuide({
                 placeholder={t('study.search.placeholder')}
               />
             </label>
-          </div>
-          <div className="eco-searchmeta">
-            <p role="status">
-              {t('study.resultCount')}: {visibleModules.length}/
-              {STUDY_MODULES.length}
-            </p>
-            {manualQuery && (
-              <button
-                className="ds-btn"
-                type="button"
-                onClick={() => setManualQuery('')}
-              >
-                {t('practice.reset')}
-              </button>
-            )}
+            <button
+              className="ds-btn"
+              type="button"
+              disabled={!manualQuery}
+              onClick={() => setManualQuery('')}
+            >
+              {t('practice.reset')}
+            </button>
           </div>
         </section>
+        <p className="eco-count" role="status">
+          {t('study.resultCount')}: {visibleModules.length}/
+          {STUDY_MODULES.length}
+        </p>
         <section aria-label={t('study.modules')}>
-          <h2 className="eco-subhead">{t('study.modules')}</h2>
-          <ul className="eco-manual-grid wf-manual-catalog">
+          <ul className="eco-manual-grid">
             {visibleModules.map((entry) => (
               <li key={entry.id}>
                 <button
                   type="button"
-                  className="eco-manual-card"
+                  className="eco-card eco-manual-card"
                   onClick={() => onModuleChange(entry.id)}
                 >
                   <span className="eco-tile" aria-hidden="true">
                     <BookOpen />
                   </span>
-                  <h3>{t(`${entry.i18nBase}.title`)}</h3>
+                  <h2>{t(`${entry.i18nBase}.title`)}</h2>
                   <p>{t(`${entry.i18nBase}.summary`)}</p>
-                  <span>
-                    {t('practice.open')}{' '}
-                    <ArrowRight size={16} aria-hidden="true" />
+                  <span className="eco-actions">
+                    {t('practice.open')} <ArrowRight aria-hidden="true" />
                   </span>
                 </button>
               </li>
             ))}
           </ul>
-          {visibleModules.length === 0 && <p>{t('search.emptyHint')}</p>}
+          {visibleModules.length === 0 && (
+            <p className="eco-count" role="status">
+              {t('search.emptyHint')}
+            </p>
+          )}
         </section>
       </div>
     );

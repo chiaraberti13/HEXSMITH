@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { AssessmentView } from './AssessmentView.tsx';
-import { ASSESSMENT_BY_MODULE } from '../content/assessment.ts';
+import {
+  ASSESSMENT_BY_MODULE,
+  ASSESSMENT_OPTIONS,
+} from '../content/assessment.ts';
 import { translate } from '../i18n/index.ts';
 import { useAppStore } from '../store.ts';
 
@@ -38,6 +41,9 @@ describe('AssessmentView', () => {
 
   it('reveals an explanation for every option, records the result and offers review', () => {
     render(<AssessmentView lang="it" moduleId="cookie" onNavigate={vi.fn()} />);
+    expect(section().querySelectorAll('.eco-assessment-option')).toHaveLength(
+      ASSESSMENT_OPTIONS,
+    );
     const wrongIndex = (first.correct + 1) % 3;
     fireEvent.click(
       screen.getByRole('radio', {
@@ -49,7 +55,14 @@ describe('AssessmentView', () => {
         name: t('assess.answer'),
       }),
     );
-    for (let n = 0; n < 3; n += 1) {
+    expect(
+      section()
+        .closest('section')!
+        .querySelector(
+          '.eco-assessment-feedback[data-correct=false] [role=status]',
+        ),
+    ).toBeTruthy();
+    for (let n = 0; n < ASSESSMENT_OPTIONS; n += 1) {
       expect(
         screen.getByText(t(`assess.${first.id}.w${n}`)),
       ).toBeInTheDocument();
