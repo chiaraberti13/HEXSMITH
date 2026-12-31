@@ -701,7 +701,7 @@ export const learningIt: Catalog = {
   'overview.how.practice.desc':
     'Strumenti locali, laboratori interattivi e simulazioni su evidenze.',
   'overview.how.glossary.desc': 'Cerca i concetti e torna ai moduli collegati.',
-  'overview.progress.title': 'I tuoi progressi nella verifica',
+  'overview.progress.title': 'I tuoi progressi',
   'overview.progress.attempted': 'Quesiti affrontati',
   'overview.progress.correct': 'Ultimi esiti corretti',
   'overview.progress.resume': 'Apri il prossimo modulo da verificare',
@@ -2015,7 +2015,7 @@ export const learningEn: Catalog = {
     'Local tools, interactive labs and evidence-based simulations.',
   'overview.how.glossary.desc':
     'Find concepts and return to their related modules.',
-  'overview.progress.title': 'Your assessment progress',
+  'overview.progress.title': 'Your progress',
   'overview.progress.attempted': 'Questions attempted',
   'overview.progress.correct': 'Latest correct results',
   'overview.progress.resume': 'Open the next module to assess',

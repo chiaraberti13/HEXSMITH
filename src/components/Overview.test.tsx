@@ -2,7 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { Overview } from './Overview.tsx';
 import { translate } from '../i18n/index.ts';
-import { PROGRESSION_STAGES, modulesInStage } from '../content/progression.ts';
+import {
+  PROGRESSION_STAGES,
+  labsInStage,
+  modulesInStage,
+} from '../content/progression.ts';
+import { LAB_BY_ID } from '../content/labs.ts';
 import { useAppStore } from '../store.ts';
 import { ASSESSMENT_ITEMS } from '../content/assessment.ts';
 
@@ -40,11 +45,10 @@ describe('Overview', () => {
     try {
       const onNavigate = vi.fn();
       render(<Overview lang="it" onNavigate={onNavigate} />);
-      const progress = screen.getByRole('progressbar', {
-        name: t('overview.progress.attempted'),
-      });
-      expect(progress).toHaveAttribute('value', '1');
-      expect(progress).toHaveAttribute('max', String(ASSESSMENT_ITEMS.length));
+      // One attempt, answered correctly: attempted and correct both read 1/total.
+      expect(screen.getAllByText(`1/${ASSESSMENT_ITEMS.length}`)).toHaveLength(
+        2,
+      );
       fireEvent.click(
         screen.getByRole('button', { name: t('overview.progress.resume') }),
       );
@@ -62,21 +66,32 @@ describe('Overview', () => {
     expect(screen.getByText(/pianificati/)).toBeInTheDocument();
   });
 
-  it('shows the four learning-path stages and opens a lab from one', () => {
+  it('shows the four learning-path stages and opens each from the manual', () => {
     const onNavigate = vi.fn();
     render(<Overview lang="it" onNavigate={onNavigate} />);
     for (const stage of ['data', 'protocols', 'controls', 'vulnerabilities']) {
       expect(
-        screen.getByText(t(`progression.stage.${stage}`)),
-      ).toBeInTheDocument();
+        screen.getAllByText(t(`progression.stage.${stage}`)).length,
+      ).toBeGreaterThan(0);
     }
+    // Each stage opens its first module in the manual.
     fireEvent.click(
-      screen.getByRole('button', { name: t('lab.traffic.title') }),
+      screen.getByRole('button', {
+        name: `${t('practice.open')}: ${t('progression.stage.data')}`,
+      }),
     );
-    expect(onNavigate).toHaveBeenCalledWith({
-      section: 'labs',
-      item: 'traffic',
+    expect(onNavigate).toHaveBeenLastCalledWith({
+      section: 'guide',
+      item: modulesInStage(PROGRESSION_STAGES[0])[0],
     });
+    // The recommended activities list one lab per stage.
+    for (const stage of PROGRESSION_STAGES) {
+      const lab = LAB_BY_ID.get(labsInStage(stage)[0] ?? '');
+      if (lab)
+        expect(
+          screen.getByRole('heading', { name: t(`${lab.i18nBase}.title`) }),
+        ).toBeInTheDocument();
+    }
   });
 
   it('global search finds a lab and navigates to it', () => {

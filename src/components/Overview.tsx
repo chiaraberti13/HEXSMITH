@@ -26,7 +26,6 @@ import {
   PROGRESSION_STAGES,
   labsInStage,
   modulesInStage,
-  stageIndex,
 } from '../content/progression.ts';
 import { SIMULATIONS } from '../content/simulations.ts';
 import { ASSESSMENT_ITEMS } from '../content/assessment.ts';
@@ -106,6 +105,14 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
   // New-local bilingual strings for the shared "impostazione" header (hero flow +
   // the tile-grid subtitle). The rest of the page keeps the typed catalog.
   const tr = (it: string, en: string) => (lang === 'it' ? it : en);
+  const pendingModule = pending
+    ? STUDY_MODULES.find((m) => m.id === pending.moduleId)
+    : undefined;
+  // One recommended lab per stage, in the order of the learning path.
+  const stageLabs = PROGRESSION_STAGES.flatMap((stage) => {
+    const lab = LAB_BY_ID.get(labsInStage(stage)[0] ?? '');
+    return lab ? [{ stage, lab }] : [];
+  });
   const recLab = LABS[0];
   const recLabTitle = recLab ? t(`${recLab.i18nBase}.title`) : '';
 
@@ -255,61 +262,146 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
         </div>
       </div>
 
-      <section
-        className="eco-controls eco-progress-panel"
-        aria-labelledby="wf-overview-assessment"
-      >
-        <h2 className="eco-subhead" id="wf-overview-assessment">
-          {t('overview.progress.title')}
-        </h2>
-        <div className="eco-stats">
-          <div className="eco-stat">
-            <div className="eco-stat-top">
-              <strong>
-                {attempts.length}/{ASSESSMENT_ITEMS.length}
-              </strong>
-              <ClipboardCheck className="eco-stat-icon" aria-hidden="true" />
+      {/* Same composition as CRACKLAB and BITERADAR (shared studio.css): progress with
+          the recommended next step, then recommended activities beside the learning path. */}
+      <div className="studio">
+        <section
+          className="eco-controls eco-progress-panel"
+          aria-labelledby="wf-overview-assessment"
+        >
+          <h2 className="eco-subhead" id="wf-overview-assessment">
+            {t('overview.progress.title')}
+          </h2>
+          <div className="eco-stats">
+            <div className="eco-stat">
+              <div className="eco-stat-top">
+                <strong>
+                  {attempts.length}/{ASSESSMENT_ITEMS.length}
+                </strong>
+                <ClipboardCheck className="eco-stat-icon" aria-hidden="true" />
+              </div>
+              <span>{t('overview.progress.attempted')}</span>
             </div>
-            <span>{t('overview.progress.attempted')}</span>
-          </div>
-          <div className="eco-stat">
-            <div className="eco-stat-top">
-              <strong>{correct}</strong>
-              <CheckCircle2 className="eco-stat-icon" aria-hidden="true" />
+            <div className="eco-stat">
+              <div className="eco-stat-top">
+                <strong>
+                  {correct}/{ASSESSMENT_ITEMS.length}
+                </strong>
+                <CheckCircle2 className="eco-stat-icon" aria-hidden="true" />
+              </div>
+              <span>{t('overview.progress.correct')}</span>
             </div>
-            <span>{t('overview.progress.correct')}</span>
-          </div>
-          <div className="eco-stat">
-            <div className="eco-stat-top">
-              <strong>{GLOSSARY.length}</strong>
-              <Library className="eco-stat-icon" aria-hidden="true" />
+            <div className="eco-stat">
+              <div className="eco-stat-top">
+                <strong>{GLOSSARY.length}</strong>
+                <Library className="eco-stat-icon" aria-hidden="true" />
+              </div>
+              <span>{t('section.glossary')}</span>
             </div>
-            <span>{t('section.glossary')}</span>
           </div>
-        </div>
-        <progress
-          value={attempts.length}
-          max={ASSESSMENT_ITEMS.length}
-          aria-label={t('overview.progress.attempted')}
-        />
-        <div className="eco-actions">
-          <button
-            type="button"
-            className="ds-btn ds-btn-primary"
-            onClick={() =>
-              onNavigate(
+          <div className="mission-row">
+            <span className="tile-icon" aria-hidden="true">
+              <ClipboardCheck />
+            </span>
+            <div>
+              <h3>
+                {pendingModule
+                  ? translate(lang, `${pendingModule.i18nBase}.title`)
+                  : t('overview.progress.review')}
+              </h3>
+              <p>
+                {t(
+                  pending
+                    ? 'overview.progress.resume'
+                    : 'overview.progress.review',
+                )}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="st-btn primary"
+              aria-label={t(
                 pending
-                  ? { section: 'assessment', item: pending.moduleId }
-                  : { section: 'assessment' },
-              )
-            }
-          >
-            {t(
-              pending ? 'overview.progress.resume' : 'overview.progress.review',
-            )}
-          </button>
+                  ? 'overview.progress.resume'
+                  : 'overview.progress.review',
+              )}
+              onClick={() =>
+                onNavigate(
+                  pending
+                    ? { section: 'assessment', item: pending.moduleId }
+                    : { section: 'assessment' },
+                )
+              }
+            >
+              {t('practice.open')} <ArrowRight aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+
+        <div className="split">
+          <section className="panel" aria-labelledby="wf-overview-recommended">
+            <div className="panelhead">
+              <h2 id="wf-overview-recommended">
+                {tr('Attività consigliata', 'Recommended activity')}
+              </h2>
+            </div>
+            {stageLabs.map(({ stage, lab }) => (
+              <div key={lab.id} className="mission-row">
+                <span className="tile-icon" aria-hidden="true">
+                  <FlaskConical />
+                </span>
+                <div>
+                  <h3>{translate(lang, `${lab.i18nBase}.title`)}</h3>
+                  <p>{t(`progression.stage.${stage}`)}</p>
+                </div>
+                <button
+                  type="button"
+                  className="st-btn"
+                  onClick={() => onNavigate({ section: 'labs', item: lab.id })}
+                >
+                  {t('practice.open')} <ArrowRight aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+          </section>
+          <section className="panel" aria-labelledby="wf-overview-progress">
+            <div className="panelhead">
+              <h2 id="wf-overview-progress">
+                {tr('Il tuo percorso', 'Your learning path')}
+              </h2>
+            </div>
+            {PROGRESSION_STAGES.map((stage, i) => {
+              const first = modulesInStage(stage)[0];
+              return (
+                <div key={stage} className="module-row" data-stage={stage}>
+                  <span aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <strong>{t(`progression.stage.${stage}`)}</strong>
+                    <br />
+                    <small>{t(`progression.stage.${stage}.desc`)}</small>
+                  </div>
+                  <button
+                    type="button"
+                    className="st-btn"
+                    aria-label={`${t('practice.open')}: ${t(`progression.stage.${stage}`)}`}
+                    onClick={() =>
+                      onNavigate(
+                        first
+                          ? { section: 'guide', item: first }
+                          : { section: 'guide' },
+                      )
+                    }
+                  >
+                    {t('practice.open')}
+                  </button>
+                </div>
+              );
+            })}
+          </section>
         </div>
-      </section>
+      </div>
 
       <section className="wf-panel" aria-labelledby="wf-overview-search">
         <h3 id="wf-overview-search" className="wf-study__h">
@@ -352,86 +444,6 @@ export function Overview({ lang, onNavigate }: OverviewProps) {
               ))}
             </ul>
           ))}
-      </section>
-
-      <section className="wf-panel" aria-labelledby="wf-overview-progress">
-        <h3 id="wf-overview-progress" className="wf-study__h">
-          {t('progression.title')}
-        </h3>
-        <p className="wf-op__description">{t('progression.desc')}</p>
-        <ol className="wf-progression">
-          {PROGRESSION_STAGES.map((stage) => {
-            const mods = modulesInStage(stage);
-            const stageLabs = labsInStage(stage);
-            return (
-              <li
-                key={stage}
-                className="wf-progression__stage"
-                data-stage={stage}
-              >
-                <div className="wf-progression__head">
-                  <span className="wf-progression__num">
-                    {stageIndex(stage) + 1}
-                  </span>
-                  <h4 className="wf-progression__name">
-                    {t(`progression.stage.${stage}`)}
-                  </h4>
-                </div>
-                <p className="wf-progression__desc">
-                  {t(`progression.stage.${stage}.desc`)}
-                </p>
-                {mods.length > 0 && (
-                  <div className="wf-progression__row">
-                    <span className="wf-progression__label">
-                      {t('progression.modules')}
-                    </span>
-                    {mods.map((id) => {
-                      const mod = STUDY_MODULES.find((m) => m.id === id);
-                      if (!mod) return null;
-                      const title = translate(lang, `${mod.i18nBase}.title`);
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          className="ds-btn ds-btn--sm"
-                          onClick={() =>
-                            onNavigate({ section: 'guide', item: id })
-                          }
-                        >
-                          {title}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-                {stageLabs.length > 0 && (
-                  <div className="wf-progression__row">
-                    <span className="wf-progression__label">
-                      {t('progression.labs')}
-                    </span>
-                    {stageLabs.map((id) => {
-                      const lab = LAB_BY_ID.get(id);
-                      if (!lab) return null;
-                      const title = translate(lang, `${lab.i18nBase}.title`);
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          className="ds-btn ds-btn--sm"
-                          onClick={() =>
-                            onNavigate({ section: 'labs', item: id })
-                          }
-                        >
-                          {title}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
       </section>
 
       <section className="wf-panel" aria-labelledby="wf-overview-tools">
