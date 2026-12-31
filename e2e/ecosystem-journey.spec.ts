@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
+import {
+  assertCatalogCards,
+  assertDashboardRhythm,
+  assertStats,
+} from '../scripts/eco-rendered';
 
-for (const width of [390, 1440]) {
+for (const width of [390, 768, 1440]) {
   for (const lang of ['it', 'en'] as const) {
     for (const theme of ['light', 'dark']) {
       test(`ecosystem journey ${width} ${lang} ${theme}`, async ({ page }) => {
@@ -59,6 +64,7 @@ for (const width of [390, 1440]) {
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         const doors = page.locator('.eco-dashboard-card');
         await expect(doors).toHaveCount(4);
+        await assertDashboardRhythm(page, width);
         await expect(doors.nth(0)).toContainText(it ? 'Manuale' : 'Manual');
         await expect(doors.nth(1)).toContainText(it ? 'Pratica' : 'Practice');
         await expect(doors.nth(2)).toContainText(it ? 'Glossario' : 'Glossary');
@@ -75,6 +81,12 @@ for (const width of [390, 1440]) {
         await doors.first().click();
         await expect(page).toHaveURL(/#\/guide$/);
         await expect(page.locator('.eco-manual-card')).toHaveCount(7);
+        await assertCatalogCards(
+          page,
+          '.eco-manual-grid .eco-manual-card',
+          width,
+        );
+        await assertStats(page, width);
         const search = page.getByRole('searchbox');
         await search.fill('JWT');
         await expect(
@@ -108,11 +120,17 @@ for (const width of [390, 1440]) {
         await expect(page.locator('#wf-practice-recommended')).toBeVisible();
         const practiceSearch = page.getByRole('searchbox');
         await practiceSearch.fill('not-a-real-activity-7da9');
-        await expect(page.locator('.wf-practice__card')).toHaveCount(0);
+        await expect(page.locator('.eco-practice-grid .eco-card')).toHaveCount(
+          0,
+        );
         await page
           .getByRole('button', { name: it ? 'Azzera filtri' : 'Reset filters' })
           .click();
-        await expect(page.locator('.wf-practice__card').first()).toBeVisible();
+        await expect(
+          page.locator('.eco-practice-grid .eco-card').first(),
+        ).toBeVisible();
+        await assertCatalogCards(page, '.eco-practice-grid .eco-card', width);
+        await assertStats(page, width);
         await noOverflow();
         await page
           .locator('section')
@@ -127,7 +145,9 @@ for (const width of [390, 1440]) {
           })
           .click();
         await expect(page).toHaveURL(/#\/practice\/tools$/);
-        await expect(page.locator('.wf-practice__card').first()).toBeVisible();
+        await expect(
+          page.locator('.eco-practice-grid .eco-card').first(),
+        ).toBeVisible();
         expect(errors).toEqual([]);
       });
     }

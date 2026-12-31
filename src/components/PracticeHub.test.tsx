@@ -28,15 +28,17 @@ describe('PracticeHub', () => {
       );
     }
     const { container } = render(<Harness />);
-    expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(
-      LABS.length,
-    );
+    expect(
+      container.querySelectorAll('.eco-practice-grid .eco-card'),
+    ).toHaveLength(LABS.length);
     fireEvent.click(screen.getByRole('button', { name: /Tools/ }));
     expect(onCategoryChange).toHaveBeenCalledWith('tools');
     fireEvent.change(screen.getByRole('combobox'), {
       target: { value: 'data' },
     });
-    expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(2);
+    expect(
+      container.querySelectorAll('.eco-practice-grid .eco-card'),
+    ).toHaveLength(2);
   });
 
   it('keeps all catalog activities and filters by localized title or description', () => {
@@ -53,10 +55,12 @@ describe('PracticeHub', () => {
       );
     }
     const { container } = render(<Harness />);
-    expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(
-      LABS.length + TOOL_TABS.length + SIMULATIONS.length,
-    );
-    for (const desc of container.querySelectorAll('.wf-practice__carddesc')) {
+    expect(
+      container.querySelectorAll('.eco-practice-grid .eco-card'),
+    ).toHaveLength(LABS.length + TOOL_TABS.length + SIMULATIONS.length);
+    for (const desc of container.querySelectorAll(
+      '.eco-practice-grid .eco-card-desc',
+    )) {
       expect(desc.textContent).not.toMatch(/^(hint\.lab\.|guide\.|sim\.)/);
     }
     const query = screen.getByLabelText('Search activities');
@@ -71,11 +75,13 @@ describe('PracticeHub', () => {
     expect(
       screen.getByText('Try another term or check the spelling.'),
     ).toBeInTheDocument();
-    expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(0);
+    expect(
+      container.querySelectorAll('.eco-practice-grid .eco-card'),
+    ).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
-    expect(container.querySelectorAll('.wf-practice__card')).toHaveLength(
-      LABS.length + TOOL_TABS.length + SIMULATIONS.length,
-    );
+    expect(
+      container.querySelectorAll('.eco-practice-grid .eco-card'),
+    ).toHaveLength(LABS.length + TOOL_TABS.length + SIMULATIONS.length);
     fireEvent.click(screen.getByRole('button', { name: /Open:.*Transform/ }));
     expect(onOpen).toHaveBeenLastCalledWith({
       section: 'tools',
