@@ -19,10 +19,29 @@ import { normalizeText } from '../lib/search.ts';
 import {
   GraduationCap,
   MonitorPlay,
+  ArrowLeftRight,
+  Binary,
   BookOpen,
+  Cookie,
+  Fingerprint,
+  Globe,
+  KeyRound,
+  ShieldCheck,
   ArrowLeft,
   ArrowRight,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+/** Topic icon for each study module: the card tile shows what the module is about. */
+const MODULE_ICON: Record<string, LucideIcon> = {
+  http: Globe,
+  jwt: KeyRound,
+  cookie: Cookie,
+  csp: ShieldCheck,
+  cors: ArrowLeftRight,
+  encoding: Binary,
+  hashing: Fingerprint,
+};
 
 interface StudyGuideProps {
   lang: Lang;
@@ -230,7 +249,10 @@ export function StudyGuide({
                   onClick={() => onModuleChange(entry.id)}
                 >
                   <span className="eco-tile" aria-hidden="true">
-                    <BookOpen />
+                    {(() => {
+                      const Icon = MODULE_ICON[entry.id] ?? BookOpen;
+                      return <Icon />;
+                    })()}
                   </span>
                   <h2>{t(`${entry.i18nBase}.title`)}</h2>
                   <p>{t(`${entry.i18nBase}.summary`)}</p>
