@@ -1,8 +1,30 @@
 import {
   LayoutGrid,
   ArrowRight,
+  ArrowLeftRight,
+  Binary,
+  Cookie,
+  Database,
+  FileSearch,
   FlaskConical,
+  Fingerprint,
+  Globe,
+  KeyRound,
+  Layers,
   MonitorPlay,
+  Network,
+  Regex,
+  Repeat,
+  ShieldAlert,
+  ShieldBan,
+  ShieldCheck,
+  SquareTerminal,
+  Stamp,
+  Syringe,
+  TextSearch,
+  UserCheck,
+  Waypoints,
+  Workflow,
   Wrench,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -29,6 +51,33 @@ interface PracticeHubProps {
   /** Apre l'elemento della Pratica a pieno schermo (rotte storiche tools/labs/simulations). */
   onOpen: (route: Route) => void;
 }
+
+/** Icona legata all'argomento di ogni scheda; il gruppo resta il ripiego. */
+const ENTRY_ICON: Readonly<Record<string, LucideIcon>> = {
+  transform: Repeat,
+  compose: Layers,
+  context: TextSearch,
+  payloads: Syringe,
+  regex: Regex,
+  access: UserCheck,
+  artifact: FileSearch,
+  cookie: Cookie,
+  csrf: ShieldAlert,
+  flow: Workflow,
+  hashing: Fingerprint,
+  hmac: Stamp,
+  http: Globe,
+  playground: FlaskConical,
+  proxy: Waypoints,
+  sqli: Database,
+  terminal: SquareTerminal,
+  traffic: Network,
+  websec: ShieldCheck,
+  jwt: KeyRound,
+  csp: ShieldBan,
+  cors: ArrowLeftRight,
+  encoding: Binary,
+};
 
 interface Entry {
   route: Route;
@@ -264,7 +313,6 @@ export function PracticeHub({
 
       {count === 0 && <p className="wf-panel">{t('search.emptyHint')}</p>}
       {visibleGroups.map((group) => {
-        const GroupIcon = group.icon;
         return (
           <section
             key={group.key}
@@ -279,29 +327,34 @@ export function PracticeHub({
             </div>
             <p>{group.desc}</p>
             <ul className="eco-grid eco-practice-grid" role="list">
-              {group.entries.map((entry) => (
-                <li key={`${entry.route.section}-${entry.route.item}`}>
-                  <button
-                    type="button"
-                    className="eco-card"
-                    onClick={() => onOpen(entry.route)}
-                  >
-                    <span className="eco-tile" aria-hidden="true">
-                      <GroupIcon />
-                    </span>
-                    <span className="eco-card-title">{entry.title}</span>
-                    <span className="eco-card-desc">{entry.description}</span>
-                    {entry.stage && (
-                      <span className="eco-tag eco-tag--area">
-                        {t(`progression.stage.${entry.stage}`)}
+              {group.entries.map((entry) => {
+                const EntryIcon =
+                  (entry.route.item && ENTRY_ICON[entry.route.item]) ||
+                  group.icon;
+                return (
+                  <li key={`${entry.route.section}-${entry.route.item}`}>
+                    <button
+                      type="button"
+                      className="eco-card"
+                      onClick={() => onOpen(entry.route)}
+                    >
+                      <span className="eco-tile" aria-hidden="true">
+                        <EntryIcon />
                       </span>
-                    )}
-                    <span className="eco-actions">
-                      {t('practice.open')} <ArrowRight aria-hidden="true" />
-                    </span>
-                  </button>
-                </li>
-              ))}
+                      <span className="eco-card-title">{entry.title}</span>
+                      <span className="eco-card-desc">{entry.description}</span>
+                      {entry.stage && (
+                        <span className="eco-tag eco-tag--area">
+                          {t(`progression.stage.${entry.stage}`)}
+                        </span>
+                      )}
+                      <span className="eco-actions">
+                        {t('practice.open')} <ArrowRight aria-hidden="true" />
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         );
