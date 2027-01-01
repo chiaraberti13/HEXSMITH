@@ -444,7 +444,7 @@ export default function App() {
               {(section === 'labs' || section === 'simulations') &&
                 practiceHeader}
               {section === 'assessment' && (
-                <header className="eco-assessment-head intro">
+                <header className="eco-assessment-head">
                   <p className="ds-eyebrow">{t('overview.eyebrow')}</p>
                   <h1 className="ds-h1">{t(`section.${section}`)}</h1>
                   {hint ? <p className="ds-lead">{hint}</p> : null}

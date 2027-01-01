@@ -148,6 +148,25 @@ for (const width of [355, 356, 390, 768, 1440]) {
         await expect(
           page.locator('.eco-practice-grid .eco-card').first(),
         ).toBeVisible();
+        await page.goto('/#/assessment');
+        const assessmentHead = page.locator('.eco-assessment-head');
+        await expect(assessmentHead).toBeVisible();
+        await expect(assessmentHead).toHaveAttribute(
+          'class',
+          'eco-assessment-head',
+        );
+        await expect(assessmentHead.locator('h1.ds-h1')).toBeVisible();
+        expect(
+          await assessmentHead.locator('h1.ds-h1').evaluate((heading) => {
+            const style = getComputedStyle(heading);
+            return Number(
+              (
+                parseFloat(style.lineHeight) / parseFloat(style.fontSize)
+              ).toFixed(2),
+            );
+          }),
+        ).toBe(1.2);
+        await noOverflow();
         expect(errors).toEqual([]);
       });
     }
