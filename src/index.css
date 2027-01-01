@@ -235,6 +235,9 @@ body {
 .wf-select {
   cursor: pointer;
   font-family: var(--ds-font-sans);
+  min-height: var(--ds-control-min);
+  padding-block: 6px;
+  line-height: var(--ds-leading-tight);
 }
 
 .wf-textarea:hover,
@@ -2224,7 +2227,7 @@ button.wf-glossary__index-link:focus-visible {
 .wf-vterm__input {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   background: transparent;
   color: var(--ds-code-ink);
   border: 1px solid color-mix(in srgb, var(--ds-code-muted) 45%, transparent);
@@ -3432,7 +3435,7 @@ button.wf-flow-node:hover {
 .wf-intro-compact summary {
   cursor: pointer;
   font-weight: 600;
-  min-height: 44px;
+  min-height: var(--ds-control-min);
   align-content: center;
 }
 @media (max-width: 1023px) {
